@@ -1,0 +1,11 @@
+---
+const { id, tone = 'default', eyebrow, title } = Astro.props;
+---
+
+<section class="section-block" data-tone={tone} id={id}>
+  <div class="layout-container">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    {title && <h2 class="editorial-heading">{title}</h2>}
+    <slot />
+  </div>
+</section>

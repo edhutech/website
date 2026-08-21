@@ -1,0 +1,275 @@
+---
+import '../styles/global.css';
+import Button from '@shared/ui/Button.astro';
+import Container from '@shared/ui/Container.astro';
+import CornerLine from '@shared/ui/CornerLine.astro';
+import Logo from '@shared/ui/Logo.astro';
+import Metadata from '@shared/ui/Metadata.astro';
+import Section from '@shared/ui/Section.astro';
+import TextLink from '@shared/ui/TextLink.astro';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Signal Editorial UI Reference | Edhutech</title>
+  </head>
+  <body>
+    <main>
+      <Section>
+        <Logo />
+        <div class="catalog-intro">
+          <Metadata>Development reference</Metadata>
+          <h1 class="catalog-title">Signal Editorial UI</h1>
+          <p class="editorial-copy">
+            A visual reference surface for the reusable foundation. This catalog
+            uses the production primitives and is not a public marketing page.
+          </p>
+        </div>
+      </Section>
+
+      <Section eyebrow="Foundations" title="Type, signal, structure">
+        <div class="foundation-grid">
+          <div class="type-specimen">
+            <p class="specimen-label">Headings / Space Grotesk</p>
+            <p class="display-specimen">Ideas into products.</p>
+            <p class="body-specimen">
+              Inter carries extended reading and interface copy with measured
+              rhythm.
+            </p>
+          </div>
+          <div class="type-specimen type-specimen--dark" data-tone="inverse">
+            <p class="specimen-label">Metadata / IBM Plex Mono</p>
+            <p class="mono-specimen">PRODUCT · TECHNOLOGY · BUSINESS</p>
+            <p class="body-specimen">
+              A dark expression of the same system, not a separate component
+              family.
+            </p>
+          </div>
+        </div>
+      </Section>
+
+      <Section
+        eyebrow="Controls"
+        title="Actions with clear hierarchy"
+        tone="inverse"
+      >
+        <div class="control-row">
+          <Button label="Primary action" href="#surfaces" />
+          <Button
+            label="Secondary action"
+            href="#surfaces"
+            variant="secondary"
+          />
+          <Button label="Disabled action" disabled />
+        </div>
+        <p class="catalog-links">
+          <TextLink href="#metadata" tone="inverse"
+            >Explore the link treatment</TextLink
+          >
+        </p>
+      </Section>
+
+      <div class="theme-sample" data-theme="dark">
+        <Section
+          eyebrow="Dark theme"
+          title="The same system, a different theme"
+        >
+          <p class="editorial-copy">
+            Theme changes the global surface and text relationship. Editorial
+            tone remains an independent choice.
+          </p>
+        </Section>
+      </div>
+
+      <Section
+        id="metadata"
+        eyebrow="Metadata"
+        title="Editorial labels, not badges"
+      >
+        <div class="metadata-row">
+          <Metadata>Project - Open source</Metadata>
+          <Metadata>Updated - August 2026</Metadata>
+        </div>
+        <div class="linework-stage">
+          <CornerLine position="top-left" accent />
+          <CornerLine position="bottom-right" />
+          <p class="linework-caption">
+            Sparse linework guides entry and exit without enclosing every
+            surface.
+          </p>
+        </div>
+      </Section>
+
+      <Section
+        id="surfaces"
+        eyebrow="Surfaces"
+        title="Neutral planes and fine borders"
+      >
+        <div class="surface-grid">
+          <article class="surface-panel">
+            <Metadata>Default tone</Metadata>
+            <h3>Editorial surface</h3>
+            <p>
+              Controlled whitespace, a fine border, and no diffuse shadow keep
+              the content in focus.
+            </p>
+          </article>
+          <article
+            class="surface-panel surface-panel--inverse"
+            data-tone="inverse"
+          >
+            <Metadata tone="inverse">Inverse tone</Metadata>
+            <h3>Signal in the dark</h3>
+            <p>
+              The same geometry and hierarchy expressed against the dark
+              surface.
+            </p>
+          </article>
+        </div>
+      </Section>
+
+      <Section eyebrow="Reading pattern" title="Long-form remains comfortable">
+        <Container as="article">
+          <div class="prose">
+            <p>
+              Long-form content uses typography and whitespace before decorative
+              geometry. The reading column stays narrow enough to support
+              sustained attention.
+            </p>
+            <h2>Structure creates a signal</h2>
+            <p>
+              Inline <a href="#surfaces">links remain identifiable</a> without depending
+              on coral alone. Editorial patterns can support practical writing, references,
+              and technical decisions later.
+            </p>
+            <blockquote>
+              Technology appears through structure, form, and behavior rather
+              than cliché.
+            </blockquote>
+            <pre><code>const signal = 'structure before decoration';</code></pre>
+          </div>
+        </Container>
+      </Section>
+    </main>
+  </body>
+</html>
+
+<style>
+  .catalog-intro {
+    position: relative;
+    padding-block: clamp(4rem, 10vw, 9rem);
+  }
+
+  .catalog-title {
+    max-width: 10ch;
+    margin: 1rem 0 1.5rem;
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 9vw, 7rem);
+    font-weight: 600;
+    letter-spacing: -0.07em;
+    line-height: 0.94;
+  }
+
+  .foundation-grid,
+  .surface-grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .type-specimen,
+  .surface-panel {
+    position: relative;
+    min-height: 16rem;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-raised);
+  }
+
+  .type-specimen--dark,
+  .surface-panel--inverse {
+    background: var(--surface-strong);
+    color: var(--text-primary);
+  }
+
+  .specimen-label {
+    margin: 0;
+    color: var(--signal);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+  }
+
+  .display-specimen {
+    max-width: 8ch;
+    margin: 2rem 0 1rem;
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 600;
+    letter-spacing: -0.06em;
+    line-height: 0.98;
+  }
+
+  .body-specimen,
+  .surface-panel p {
+    max-width: 42ch;
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .mono-specimen {
+    margin: 2rem 0 1rem;
+    font-family: var(--font-mono);
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    line-height: 1.4;
+  }
+
+  .control-row,
+  .metadata-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .catalog-links {
+    margin: 2rem 0 0;
+  }
+
+  .linework-stage {
+    position: relative;
+    min-height: 14rem;
+    margin-top: 3rem;
+    border-block: 1px solid var(--border-subtle);
+    display: grid;
+    place-items: center;
+  }
+
+  .linework-caption {
+    max-width: 28ch;
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    letter-spacing: -0.04em;
+    line-height: 1.08;
+    text-align: center;
+  }
+
+  .surface-panel h3 {
+    margin: 3rem 0 1rem;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  @media (min-width: 40rem) {
+    .foundation-grid,
+    .surface-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -1,0 +1,92 @@
+---
+const {
+  href,
+  label,
+  variant = 'primary',
+  tone = 'default',
+  disabled = false,
+  type = 'button',
+} = Astro.props;
+
+const className = `signal-button signal-button--${variant}`;
+---
+
+{
+  href && !disabled ? (
+    <a class={className} data-tone={tone} href={href}>
+      <span>{label}</span>
+      <span class="signal-button__arrow" aria-hidden="true">
+        -&gt;
+      </span>
+    </a>
+  ) : (
+    <button class={className} data-tone={tone} type={type} disabled={disabled}>
+      <span>{label}</span>
+      <span class="signal-button__arrow" aria-hidden="true">
+        -&gt;
+      </span>
+    </button>
+  )
+}
+
+<style>
+  .signal-button {
+    display: inline-flex;
+    min-width: 9rem;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-control);
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    transition:
+      background-color var(--motion-standard),
+      color var(--motion-standard),
+      border-color var(--motion-standard),
+      transform var(--motion-standard);
+  }
+
+  .signal-button:hover {
+    transform: translateY(-2px);
+  }
+
+  .signal-button:active {
+    transform: translateY(0);
+  }
+
+  .signal-button--primary {
+    border-color: var(--signal);
+    background: var(--signal);
+    color: var(--color-ink-950);
+  }
+
+  .signal-button--primary:hover {
+    background: color-mix(in srgb, var(--signal) 88%, var(--color-ink-950));
+  }
+
+  .signal-button--secondary {
+    background: transparent;
+    color: var(--text-primary);
+  }
+
+  .signal-button--secondary:hover {
+    background: var(--surface-soft);
+  }
+
+  .signal-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.48;
+    transform: none;
+  }
+
+  .signal-button__arrow {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+  }
+</style>

@@ -1,0 +1,30 @@
+---
+const { href, tone = 'default' } = Astro.props;
+---
+
+<a class="signal-link" data-tone={tone} href={href}>
+  <span><slot /></span>
+  <span aria-hidden="true">-&gt;</span>
+</a>
+
+<style>
+  .signal-link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--text-primary);
+    font-weight: 600;
+    text-decoration-color: var(--signal);
+    text-decoration-thickness: 0.1em;
+    text-underline-offset: 0.25em;
+    transition:
+      color var(--motion-standard),
+      gap var(--motion-standard);
+  }
+
+  .signal-link:hover {
+    gap: 1rem;
+    color: var(--signal);
+  }
+</style>

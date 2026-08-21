@@ -1,0 +1,65 @@
+---
+const { position = 'top-left', tone = 'default', accent = false } = Astro.props;
+---
+
+<span
+  class:list={[
+    'corner-line',
+    `corner-line--${position}`,
+    { 'corner-line--accent': accent },
+  ]}
+  data-tone={tone}
+  aria-hidden="true"></span>
+
+<style>
+  .corner-line {
+    position: absolute;
+    width: 5rem;
+    height: 5rem;
+    border: 1px solid var(--border-subtle);
+    pointer-events: none;
+  }
+
+  .corner-line--top-left {
+    top: 1rem;
+    left: 1rem;
+    border-right: 0;
+    border-bottom: 0;
+    clip-path: polygon(0 0, 80% 0, 100% 20%, 100% 100%, 0 100%);
+  }
+
+  .corner-line--top-right {
+    top: 1rem;
+    right: 1rem;
+    border-bottom: 0;
+    border-left: 0;
+    clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%, 0 20%);
+  }
+
+  .corner-line--bottom-left {
+    bottom: 1rem;
+    left: 1rem;
+    border-right: 0;
+    border-top: 0;
+    clip-path: polygon(0 0, 100% 0, 100% 80%, 80% 100%, 0 100%);
+  }
+
+  .corner-line--bottom-right {
+    right: 1rem;
+    bottom: 1rem;
+    border-top: 0;
+    border-left: 0;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 20% 100%, 0 80%);
+  }
+
+  .corner-line--accent {
+    border-color: var(--signal);
+  }
+
+  @media (max-width: 39.999rem) {
+    .corner-line {
+      width: 3rem;
+      height: 3rem;
+    }
+  }
+</style>
