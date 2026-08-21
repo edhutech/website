@@ -1,0 +1,32 @@
+{
+  "name": "website",
+  "version": "1.0.0",
+  "description": "Edhutech website",
+  "type": "module",
+  "scripts": {
+    "build": "astro build",
+    "check": "astro check",
+    "dev": "astro dev",
+    "format": "prettier --write 'src/**/*.{astro,css,ts}' '*.{js,mjs,json,jsonc}'",
+    "format:check": "prettier --check 'src/**/*.{astro,css,ts}' '*.{js,mjs,json,jsonc}'",
+    "lint": "eslint .",
+    "preview": "astro preview",
+    "test": "vitest run --passWithNoTests"
+  },
+  "private": true,
+  "dependencies": {
+    "@astrojs/check": "^0.9.10",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.2.4",
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "eslint": "^10.9.0",
+    "eslint-plugin-astro": "^3.1.0",
+    "prettier": "^3.9.6",
+    "prettier-plugin-astro": "^0.14.1",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.11",
+    "wrangler": "^4.125.0"
+  }
+}
