@@ -1,100 +1,111 @@
 # Edhutech — Technical Architecture
 
-> Versión 1.0 · 21 de agosto de 2026  
-> Estado: arquitectura técnica aprobada para Edhutech Website V1.
-
-## 1. Propósito
-
-Este documento define **cómo se construye y opera técnicamente Edhutech V1**. Su función es evitar que la implementación tenga que reinterpretar decisiones de stack, modularidad, internacionalización, tema, infraestructura, seguridad, contenido, testing u operación.
-
-No define el copy ni rediseña Signal Editorial.
-
-### 1.1 Fuentes de verdad
-
-- `01-copy-master.md`: contenido, posicionamiento, arquitectura editorial, SEO editorial y copy aprobado.
-- `02-design-system-signal-editorial.md`: identidad visual, componentes, tokens, comportamiento y accesibilidad visual.
-- `03-technical-architecture.md`: arquitectura del software e infraestructura.
-- `04-implementation-plan.md`: secuencia de construcción, dependencias, gates y lanzamiento.
-
-Cuando exista una contradicción técnica con una nota histórica de los documentos anteriores, **este documento prevalece únicamente para la implementación técnica**. Nunca autoriza a reescribir el copy aprobado ni a reinterpretar el sistema visual.
+> Version 1.1 · August 21, 2026  
+> Status: approved technical architecture for Edhutech Website V1.  
+> Repository language policy: code, technical documentation, comments, tests, configuration, agent prompts, Work/Task descriptions, and commit messages are written in English. Localized user-facing content uses its target language.
 
 ---
 
-## 2. Definición arquitectónica
+## 1. Purpose
 
-Edhutech se construirá como:
+This document defines **how Edhutech V1 is built and operated technically**.
 
-> **Un monolito modular web, static-first, content-driven y component-driven, construido con Astro, con capacidades dinámicas serverless/edge aisladas y Cloudflare como capa de entrega y seguridad.**
+It prevents implementation Works from reinterpreting stack, modularity, localization, theme, content, Blog, infrastructure, security, testing, and deployment decisions.
 
-### 2.1 Principios
+It does not define approved website copy and does not redesign Signal Editorial.
 
-1. **Static-first, no static-only.** Todo lo que pueda resolverse durante build debe permanecer estático. El código dinámico se introduce solo cuando una necesidad real lo exige.
-2. **Component-first.** Los patrones estables se implementan una vez y se reutilizan.
-3. **Content-driven.** El contenido aprobado se mantiene separado de la composición visual cuando aporta mantenibilidad y localización.
-4. **Domain-oriented.** El código específico se organiza alrededor de áreas funcionales, no en carpetas globales sin contexto.
-5. **Progressive complexity.** Se usa la solución más simple capaz de resolver la necesidad.
-6. **Local first, shared when proven reusable.** Un componente o helper permanece cerca de su módulo hasta demostrar reutilización real.
-7. **Dependency direction.** Las dependencias se mueven hacia capas inferiores y más genéricas.
-8. **Provider isolation.** Servicios externos se consumen detrás de una frontera pequeña cuando su sustitución futura es razonable.
-9. **Security by default.** Las protecciones del formulario, secrets, headers y capa Cloudflare son parte de V1, no mejoras posteriores.
-10. **No speculative infrastructure.** Estar preparado para R2, PostHog, base de datos o herramientas futuras no significa implementarlos ahora.
+### 1.1 Sources of truth
 
-### 2.2 Escalera de complejidad
+1. `01-copy-master.md` — positioning, content architecture, editorial SEO, approved localized copy.
+2. `02-design-system-signal-editorial.md` — visual identity, design tokens, component behavior, visual accessibility.
+3. `03-technical-architecture.md` — software architecture and infrastructure.
+4. `04-implementation-plan.md` — sequence, dependencies, gates, and launch.
 
-Cada nueva capacidad debe empezar en el nivel más simple posible:
+When a technical note conflicts with generic Skills, external examples, or older implementation notes, these project sources prevail.
+
+---
+
+## 2. Architectural definition
+
+Edhutech is:
+
+> **A modular, static-first, content-driven, component-driven web monolith built with Astro, with isolated serverless/edge capabilities and Cloudflare as the delivery and security layer.**
+
+### 2.1 Principles
+
+1. **Static-first, not static-only.**
+2. **Component-driven.**
+3. **Content-driven.**
+4. **Domain-oriented.**
+5. **Progressive complexity.**
+6. **Local first, shared when proven reusable.**
+7. **Dependencies point toward lower, more generic layers.**
+8. **Provider isolation where replacement is realistic.**
+9. **Security by default.**
+10. **No speculative infrastructure.**
+11. **English for development artifacts.**
+12. **Localized content remains in its target language.**
+
+### 2.2 Complexity ladder
 
 ```text
 1. Static content
-        ↓ si no alcanza
+        ↓ only if insufficient
 2. Client-side functionality
-        ↓ si no alcanza
+        ↓ only if insufficient
 3. Edge function
-        ↓ si no alcanza
+        ↓ only if insufficient
 4. External service / storage
-        ↓ si no alcanza
-5. Persistence / full application capability
+        ↓ only if insufficient
+5. Persistence / application capability
 ```
 
 ---
 
-## 3. Stack V1
+## 3. V1 stack
 
 ### 3.1 Core
 
 - Astro.
-- TypeScript.
+- TypeScript with `strict`.
 - Tailwind CSS 4.
-- Plugin oficial `@tailwindcss/vite`.
-- Generación estática para el sitio.
-- Componentes `.astro` como unidad principal de UI.
-- HTML semántico y CSS como base.
-- JavaScript/TypeScript nativo para interacciones pequeñas.
+- `@tailwindcss/vite`.
+- Static generation for public content.
+- `.astro` components as the primary UI unit.
+- Semantic HTML and CSS first.
+- Native JavaScript/TypeScript for small interactions.
+- Astro Content Collections for Projects and Blog.
 
 ### 3.2 React
 
-React **no se instalará inicialmente**.
+React is **not installed initially**.
 
-Solo podrá incorporarse cuando una interacción concreta justifique una isla de cliente cuya complejidad no pueda resolverse de forma razonable con Astro y JavaScript nativo. Añadir React no implica convertir el sitio en una SPA.
+It may only be introduced through an explicitly approved Work when a concrete client-side interaction cannot reasonably be implemented with Astro and native browser APIs.
 
-### 3.3 Dependencias deliberadamente excluidas de V1
+Adding React does not convert the site into an SPA.
+
+### 3.3 Deliberately excluded from V1
 
 - CMS.
-- Base de datos.
-- Autenticación o cuentas.
-- Backend Node persistente.
-- SSR general.
-- Microservicios.
+- Database.
+- Authentication/accounts.
+- Persistent Node backend.
+- General SSR.
+- Microservices.
 - Microfrontends.
 - Storybook.
-- Librería UI externa que imponga un lenguaje visual diferente a Signal Editorial.
+- Generic UI libraries that override Signal Editorial.
+- Blog comments.
+- Blog search.
+- User accounts.
+- Newsletter infrastructure owned by the site.
+- Dynamic category/tag systems unless a real editorial need emerges.
 
 ---
 
-## 4. Modelo de ejecución y despliegue
+## 4. Execution and deployment model
 
-### 4.1 Sitio estático
-
-Astro genera el sitio durante build:
+### 4.1 Static site
 
 ```text
 Astro source
@@ -106,86 +117,69 @@ dist/
 Cloudflare Workers Static Assets
 ```
 
-Las páginas públicas, CSS, JavaScript estático, fuentes e imágenes del build se sirven como assets estáticos.
+Public pages, Projects, Blog articles, CSS, static JS, and build assets are prerendered.
 
-### 4.2 Capacidades dinámicas
+### 4.2 Dynamic capability
 
-V1 tendrá una capacidad dinámica obligatoria:
+V1 requires one dynamic API:
 
 ```text
 POST /api/contact
 ```
 
-La API se ejecutará mediante Cloudflare Worker.
+It runs in a Cloudflare Worker.
 
-La intención es que únicamente las rutas dinámicas necesarias ejecuten Worker code; el tráfico normal del sitio debe seguir sirviéndose directamente como Static Assets.
+Static requests should not invoke Worker code.
 
-### 4.3 Configuración conceptual de routing
+Conceptual routing:
 
 ```text
-/static page or asset
-        ↓
-Workers Static Assets
+page / static asset
+    → Workers Static Assets
 
 /api/*
-        ↓
-Cloudflare Worker
+    → Cloudflare Worker
 ```
 
-La configuración final de Wrangler debe mantener esta separación, utilizando routing selectivo para `/api/*` en lugar de ejecutar el Worker para todas las solicitudes.
+Use selective worker-first routing for `/api/*`.
 
-### 4.4 Astro Cloudflare adapter
+### 4.3 Astro Cloudflare adapter
 
-No se instalará un adapter de renderizado Cloudflare mientras Astro permanezca completamente prerenderizado. Si en el futuro se incorpora on-demand rendering, server islands u otra capacidad server-rendered, esa decisión requerirá una revisión arquitectónica explícita.
+Do not install an Astro rendering adapter while the site remains fully prerendered.
+
+If future on-demand rendering, server islands, actions, sessions, or comparable capabilities become real requirements, make a separate architectural decision.
 
 ---
 
-## 5. Cloudflare como Edge & Security
+## 5. Cloudflare edge and security
 
-Cloudflare será la capa pública de entrada de Edhutech.
+V1:
 
-### 5.1 V1
+- proxied DNS;
+- Workers Static Assets/CDN;
+- TLS/HTTPS;
+- HTTP→HTTPS;
+- DDoS protection;
+- available managed WAF rules;
+- rate limiting for sensitive endpoints;
+- Turnstile;
+- static caching where appropriate;
+- Workers Logs for dynamic operations.
 
-- DNS proxied.
-- CDN / Static Assets.
-- TLS / HTTPS.
-- Redirección HTTP → HTTPS.
-- Protección DDoS.
-- WAF administrado disponible para el plan elegido.
-- Rate limiting del endpoint sensible.
-- Turnstile para el formulario de contacto.
-- Cache para contenido estático cuando corresponda.
-- Workers Logs para la operación dinámica.
+HSTS is enabled only after stable production HTTPS is verified. Do not use preload initially.
 
-### 5.2 HSTS
+Future-only unless required:
 
-HSTS no se activará antes de verificar producción sobre HTTPS de forma estable.
-
-Secuencia:
-
-```text
-HTTPS estable
-→ validación en producción
-→ HSTS conservador
-→ ampliar únicamente si existe motivo
-```
-
-No se utilizará preload inicialmente.
-
-### 5.3 Evolución prevista
-
-Cloudflare podrá incorporar posteriormente, sin ser parte obligatoria de V1:
-
-- R2 para object storage.
-- Cloudflare Images para transformaciones dinámicas.
-- Workers adicionales para Tools.
-- Persistencia compatible con las necesidades de futuras herramientas.
+- R2;
+- Cloudflare Images;
+- additional Workers for Tools;
+- persistence for future applications.
 
 ---
 
-## 6. Arquitectura lógica interna
+## 6. Internal architecture
 
-La aplicación se divide en cuatro niveles principales:
+Dependency direction:
 
 ```text
 pages
@@ -199,66 +193,68 @@ shared
 
 ### 6.1 `pages`
 
-Responsabilidad:
+Responsibilities:
 
-- Routing Astro.
-- Selección de locale.
-- Composición de módulos de alto nivel.
-- Paso de metadata específica de la ruta.
+- Astro routing;
+- locale selection;
+- high-level composition;
+- route-specific metadata.
 
-Las páginas deben permanecer ligeras. No deben convertirse en archivos donde se reimplemente el design system ni se concentre lógica de negocio.
+Pages remain thin.
 
 ### 6.2 `modules`
 
-Áreas funcionales iniciales:
+Initial domain modules:
 
 - `home`
 - `services`
 - `projects`
+- `blog`
 - `trajectory`
 - `contact`
 
-Un módulo contiene componentes y lógica específica de su área.
+A module may depend on entities and shared code.
 
-**Regla:** un módulo no debe importar directamente otro módulo hermano. Cuando ambos necesitan un concepto común, este debe extraerse a una capa inferior apropiada.
+A module must not directly import a sibling module.
 
 ### 6.3 `entities`
 
-Solo se crea una entidad cuando existe un concepto de dominio reutilizable real.
+Create only real reusable domain concepts.
 
-Entidad inicial prevista:
+Initial entities:
 
 - `project`
+- `article`
 
-No se crearán entidades artificiales para cada sustantivo del sitio.
+Do not create entities for every noun.
 
 ### 6.4 `shared`
 
-Contiene infraestructura realmente transversal y libre de conocimiento específico de negocio:
+Contains truly cross-cutting, business-agnostic infrastructure:
 
-- UI de Signal Editorial.
-- i18n compartido.
-- SEO.
-- Theme.
-- Configuración.
-- Helpers pequeños y focalizados.
+- Signal Editorial UI;
+- i18n;
+- SEO;
+- theme;
+- configuration;
+- focused helpers.
 
-`shared` no puede importar `entities`, `modules` ni `pages`.
+`shared` cannot import `entities`, `modules`, or `pages`.
 
 ---
 
-## 7. Reglas de dependencia
+## 7. Dependency rules
 
-### 7.1 Permitido
+Allowed:
 
 ```text
 pages    → modules, entities, shared
 modules  → entities, shared
 entities → shared
-shared   → dependencias externas genéricas
+shared   → generic external dependencies
 ```
 
-### 7.2 No permitido
+Forbidden:
 
 ```text
 shared   → entities/modules/pages
@@ -267,21 +263,24 @@ modules  → sibling modules
 frontend → worker secrets/provider SDKs
 ```
 
-### 7.3 Public APIs
+### 7.1 Imports and public APIs
 
-Los límites importantes pueden exponer una superficie pública mediante `index.ts` cuando aporte claridad.
+- Avoid deep imports that cross architectural boundaries.
+- Prefer configured aliases across layers.
+- Relative imports are acceptable inside the same local boundary when clearer.
+- Do not create `index.ts` everywhere.
+- Create a public API only when a boundary is genuinely consumed externally.
+- Avoid indiscriminate `export *`.
 
-No se usarán barrel files gigantes ni `export *` indiscriminados.
+### 7.2 Enforcement
 
-Dentro del mismo módulo se permiten imports relativos. Entre fronteras se prefieren aliases y APIs públicas estables.
+Use existing ESLint/TypeScript capabilities first.
 
-### 7.4 Enforcement
-
-ESLint deberá impedir patrones de imports que rompan las fronteras acordadas cuando sea razonable hacerlo automáticamente.
+Do not add a dedicated architecture dependency unless existing tooling is demonstrably insufficient.
 
 ---
 
-## 8. Estructura de carpetas propuesta
+## 8. Proposed V1 structure
 
 ```text
 /
@@ -296,6 +295,7 @@ ESLint deberá impedir patrones de imports que rompan las fronteras acordadas cu
 │   │   ├── index.astro
 │   │   ├── servicios/
 │   │   ├── proyectos/
+│   │   ├── blog/
 │   │   ├── trayectoria.astro
 │   │   ├── contacto.astro
 │   │   ├── en/
@@ -304,17 +304,20 @@ ESLint deberá impedir patrones de imports que rompan las fronteras acordadas cu
 │   │
 │   ├── layouts/
 │   │   ├── BaseLayout.astro
-│   │   └── ProjectLayout.astro
+│   │   ├── ProjectLayout.astro
+│   │   └── ArticleLayout.astro
 │   │
 │   ├── modules/
 │   │   ├── home/
 │   │   ├── services/
 │   │   ├── projects/
+│   │   ├── blog/
 │   │   ├── trajectory/
 │   │   └── contact/
 │   │
 │   ├── entities/
-│   │   └── project/
+│   │   ├── project/
+│   │   └── article/
 │   │
 │   ├── shared/
 │   │   ├── ui/
@@ -328,7 +331,10 @@ ESLint deberá impedir patrones de imports que rompan las fronteras acordadas cu
 │   │   ├── pages/
 │   │   │   ├── es/
 │   │   │   └── en/
-│   │   └── projects/
+│   │   ├── projects/
+│   │   │   ├── es/
+│   │   │   └── en/
+│   │   └── blog/
 │   │       ├── es/
 │   │       └── en/
 │   │
@@ -337,8 +343,8 @@ ESLint deberá impedir patrones de imports que rompan las fronteras acordadas cu
 │   │   ├── brand/
 │   │   ├── organizations/
 │   │   ├── projects/
+│   │   ├── blog/
 │   │   └── editorial/
-│   │
 │   └── styles/
 │       └── global.css
 │
@@ -352,24 +358,23 @@ ESLint deberá impedir patrones de imports que rompan las fronteras acordadas cu
 ├── tests/
 │   ├── unit/
 │   └── e2e/
-│
 ├── astro.config.mjs
 ├── wrangler.jsonc
 ├── tsconfig.json
 └── package.json
 ```
 
-Esta estructura es una guía de V1. Ajustes menores de naming están permitidos durante la implementación si preservan las fronteras y simplifican el sistema.
+This is a V1 guide, not a requirement to create empty folders ahead of real work.
 
 ---
 
-## 9. Arquitectura de componentes
+## 9. Component architecture
 
 ### 9.1 Shared UI
 
-Signal Editorial vive principalmente en `src/shared/ui/`.
+Signal Editorial primarily lives in `src/shared/ui/`.
 
-Organización recomendada:
+Possible organization:
 
 ```text
 shared/ui/
@@ -378,7 +383,7 @@ shared/ui/
 └── layout/
 ```
 
-Ejemplos de primitives:
+Shared patterns may include:
 
 - Button.
 - Tag.
@@ -386,184 +391,168 @@ Ejemplos de primitives:
 - IconLink.
 - ThemeToggle.
 - LanguageSwitcher.
-
-Ejemplos de patterns:
-
 - Header.
 - Footer.
 - CTASection.
 - LogoStrip.
 - CornerLine.
-
-Ejemplos de layout:
-
 - Container.
 - Section.
 
-### 9.2 Componentes de dominio
+### 9.2 Domain UI
 
-Un componente específico de Projects, Contact o cualquier otro módulo permanece dentro de ese módulo o entidad.
-
-Ejemplo:
+Examples:
 
 ```text
 entities/project/ui/ProjectCard.astro
+entities/article/ui/ArticleCard.astro
+modules/blog/ui/ArticleHeader.astro
 modules/contact/ui/ContactForm.astro
 ```
 
-### 9.3 Regla de extracción
+### 9.3 Extraction rule
 
-Se crea o promueve un componente cuando:
+Extract/promote when a component:
 
-- se repite;
-- tiene comportamiento;
-- tiene reglas propias de accesibilidad;
-- representa un patrón estable del design system;
-- o simplifica significativamente el mantenimiento.
+- repeats;
+- has behavior;
+- owns accessibility rules;
+- represents a stable design pattern;
+- materially reduces maintenance.
 
-No se componentiza cada fragmento de HTML por defecto.
-
-### 9.4 Catálogo `/ui`
-
-`/ui` debe renderizar los componentes reales de producción. No tendrá copias de HTML o CSS exclusivas para documentación.
-
-Puede permanecer excluido de indexación y, si se decide, de producción pública.
+Do not componentize every markup fragment.
 
 ---
 
-## 10. Design tokens y estilos
+## 10. Tailwind and tokens
 
-La fuente técnica de tokens será:
+Tailwind CSS 4 is CSS-first.
 
-```text
-src/styles/global.css
-```
+- `src/styles/global.css` + `@theme` are the token foundation.
+- Do not add Tailwind 3 patterns.
+- Do not create `tailwind.config.*` unless a concrete future requirement needs it.
+- Do not hardcode a value when an approved semantic token exists.
+- Avoid arbitrary values when a system token already solves the need.
 
-utilizando Tailwind CSS 4 y `@theme`.
-
-Reglas:
-
-- No repetir HEX arbitrarios en componentes cuando exista token.
-- No introducir spacing, radios o curvas nuevas sin necesidad.
-- Los componentes usan nombres semánticos cuando el valor dependa del Theme o Tone.
-- Las páginas ensamblan componentes; no reconstruyen Signal Editorial localmente.
-
-`02-design-system-signal-editorial.md` es la fuente de verdad de los valores visuales.
+`02-design-system-signal-editorial.md` is the visual source of truth.
 
 ---
 
 ## 11. Theme system
 
-### 11.1 Default
-
-La primera visita utiliza:
+First visit:
 
 ```text
-Light Theme
+light
 ```
 
-No se cambia automáticamente a Dark según el sistema operativo.
+Do not automatically switch to Dark based on OS preference.
 
-### 11.2 Selección y persistencia
+User selection persists locally.
 
-El usuario puede elegir Light o Dark. La preferencia se persiste localmente y debe conservarse durante la navegación y futuras visitas.
+Apply stored preference early enough to avoid visible theme flashing.
 
-### 11.3 Evitar flash incorrecto
-
-La preferencia almacenada debe aplicarse lo suficientemente temprano como para evitar un cambio visible Light → Dark durante carga.
-
-### 11.4 Theme vs Tone
-
-Son conceptos independientes:
+Theme and tone are independent:
 
 ```text
 theme = light | dark
 tone  = default | inverse
 ```
 
-No existen componentes `LightButton` / `DarkButton`. Un único componente responde a tokens semánticos.
+No `LightButton` / `DarkButton` duplication.
 
 ---
 
-## 12. Internacionalización
+## 12. Internationalization
 
 ### 12.1 Locales
 
-- `es`: predeterminado.
-- `en`: secundario.
+- `es`: default.
+- `en`: secondary.
 
-### 12.2 Rutas
+### 12.2 Routes
 
-Español no utiliza prefijo:
+Spanish has no prefix:
 
 ```text
 /
 /servicios
 /proyectos
+/blog
 /trayectoria
 /contacto
 ```
 
-Inglés utiliza `/en/` y slugs traducidos:
+English:
 
 ```text
 /en/
 /en/services
 /en/projects
+/en/blog
 /en/trajectory
 /en/contact
 ```
 
-### 12.3 No detección automática inicial
+Individual service/project slugs may be localized.
 
-La URL principal sirve español. No se redirige automáticamente por idioma del navegador.
+Blog uses `blog` in both locales.
+
+### 12.3 No automatic language redirect
+
+`/` serves Spanish.
+
+Do not redirect based on browser language.
 
 ### 12.4 Route registry
 
-Las equivalencias entre idiomas deben vivir en una fuente central tipada basada en IDs semánticos de ruta.
+Locale equivalents live in a central typed semantic route registry.
 
-El registro alimenta:
+It drives:
 
-- navegación;
-- Language Switcher;
+- navigation;
+- LanguageSwitcher;
 - canonical;
-- `hreflang`;
+- hreflang;
 - breadcrumbs;
-- links internos cuando corresponda.
+- internal links where appropriate.
 
-No se generan rutas inglesas mediante reemplazos frágiles de strings.
+Do not build English routes through fragile string replacement.
 
-### 12.5 SEO internacional
+### 12.5 International SEO
 
-- `hreflang="es"` y `hreflang="en"`.
-- Canonical autorreferencial en cada locale.
-- No usar `es-419` como `hreflang`.
-- No se requiere `x-default` en V1 porque español es la experiencia principal, no una página selectora neutral.
+- `hreflang="es"`.
+- `hreflang="en"`.
+- self-referencing canonical per localized page.
+- no `es-419` hreflang.
+- no `x-default` in V1.
+
+### 12.6 Content pairing
+
+Project and Blog entries use stable semantic IDs independent of localized slug.
 
 ---
 
-## 13. Arquitectura de contenido
+## 13. Content architecture
 
-### 13.1 Copy aprobado
+### 13.1 Approved Spanish copy
 
-El español definido en `01-copy-master.md` se considera aprobado para V1 y no debe ser reescrito por el agente salvo instrucción explícita posterior.
+Approved Spanish content in `01-copy-master.md` must not be rewritten by agents unless an active Work authorizes editorial changes/localization.
 
-### 13.2 Copy editorial por páginas
+### 13.2 Page content
 
-El copy largo de Home, Servicios, Trayectoria, Contacto y páginas relacionadas debe mantenerse fuera de componentes visuales cuando eso evite duplicación y facilite ES/EN.
-
-Propuesta:
+Long-form page copy may live outside presentation components:
 
 ```text
 src/content/pages/es/
 src/content/pages/en/
 ```
 
-Los objetos de ambos idiomas deben satisfacer contratos TypeScript equivalentes para detectar secciones incompletas durante build.
+Locale variants should satisfy equivalent typed contracts.
 
-### 13.3 Strings globales de interfaz
+### 13.3 Shared UI strings
 
-Navegación, estados, labels comunes, mensajes de sistema y nombres accesibles reutilizados viven en:
+Reusable labels/navigation/system messages live in:
 
 ```text
 src/shared/i18n/
@@ -571,9 +560,9 @@ src/shared/i18n/
 
 ### 13.4 Projects
 
-Los proyectos se implementarán con Astro Content Collections.
+Use Astro Content Collections.
 
-Modelo orientativo:
+Indicative model:
 
 ```text
 Project
@@ -593,77 +582,133 @@ Project
 └── body
 ```
 
-`projectId` relaciona las versiones ES y EN aunque sus slugs sean diferentes.
+`projectId` pairs ES and EN entries.
 
-El mismo proyecto puede alimentar Home, portafolios, relacionados y página individual sin duplicar datos estructurados.
+### 13.5 Blog
+
+Use a separate Astro Content Collection.
+
+Initial authoring format: local Markdown.
+
+Do not install MDX by default. Add MDX only through an explicit Work if real articles require embedded interactive components.
+
+Indicative model:
+
+```text
+Article
+├── articleId
+├── locale
+├── slug
+├── title
+├── description
+├── publishedAt
+├── updatedAt?
+├── tags
+├── cover?
+├── draft
+└── body
+```
+
+Rules:
+
+- `articleId` pairs localized versions.
+- `slug` may differ by locale.
+- draft articles are excluded from production index, RSS, and sitemap.
+- `publishedAt` is required for published entries.
+- `updatedAt` is optional and used only for meaningful updates.
+- tags are metadata in V1; they do not require dedicated tag pages.
+- do not create a database/CMS for Blog V1.
+
+### 13.6 Blog publishing
+
+V1 must not expose a primary-nav Blog link that leads to an empty published index.
+
+At least one approved published article is required before production navigation exposes Blog.
 
 ---
 
-## 14. SEO técnico
+## 14. Technical SEO
 
-La infraestructura SEO debe centralizarse en layouts/helpers, no copiarse manualmente en cada página.
+Centralize SEO in layouts/helpers.
 
-V1 incluirá:
+V1 includes:
 
-- Titles y descriptions según Copy Master.
-- Canonical.
-- `hreflang` ES/EN.
-- Open Graph.
-- Social metadata necesaria.
-- Sitemap.
-- `robots.txt`.
-- Breadcrumbs cuando corresponda.
-- Structured data definido editorialmente:
-  - `WebSite`.
-  - `Person`.
-  - `ProfilePage`.
-  - `BreadcrumbList`.
-  - `Service` cuando represente contenido visible y útil.
-- 301 desde URLs antiguas con equivalente nuevo.
+- titles/descriptions;
+- canonical;
+- hreflang;
+- Open Graph;
+- social metadata;
+- sitemap;
+- robots;
+- breadcrumbs;
+- redirects;
+- structured data.
 
-El route registry será fuente única para URLs canónicas y equivalencias de idioma.
+Structured-data types:
+
+- `WebSite`;
+- `Person`;
+- `ProfilePage`;
+- `BreadcrumbList`;
+- `Service` when valid;
+- `Blog`;
+- `BlogPosting`.
+
+Do not add `Organization` unless the source-of-truth decision changes.
+
+### 14.1 Blog SEO
+
+Blog index:
+
+- canonical;
+- ES/EN hreflang where counterpart exists;
+- `Blog` structured data;
+- visible index content.
+
+Article:
+
+- canonical;
+- reciprocal hreflang only when localized counterpart exists;
+- `BlogPosting`;
+- Open Graph article metadata;
+- publication/update dates;
+- article cover metadata when available.
+
+### 14.2 RSS
+
+V1 includes an RSS feed for published Blog content.
+
+The implementation may choose one feed per locale if that produces clearer localized output.
+
+RSS must exclude drafts.
 
 ---
 
 ## 15. Assets
 
-### 15.1 En el repositorio / build
+Keep in repo/build initially:
 
-Inicialmente permanecen con Astro:
-
-- logo e isotipo;
+- logo/isotipo;
 - favicon;
-- iconos;
-- elementos de Signal Editorial;
-- assets pequeños y estables;
-- imágenes de proyecto que no generen un coste de repositorio o build relevante.
+- icons;
+- Signal Editorial assets;
+- stable small images;
+- project/blog media that does not create problematic repository/build weight.
 
-### 15.2 Cloudflare R2 — evolución prevista
+R2 is future-ready, not required.
 
-R2 será el almacenamiento preferido cuando exista una necesidad real de:
-
-- capturas o renders pesados;
-- PDFs y descargas;
-- gran volumen de media;
-- archivos generados;
-- uploads futuros.
-
-R2 **no es requisito de V1**.
-
-### 15.3 Cloudflare Images — evolución prevista
-
-Se evaluará cuando el volumen o variedad de imágenes justifique resize/optimización dinámica. No se activará solo por disponibilidad del servicio.
+Cloudflare Images is future-ready, not required.
 
 ---
 
-## 16. Contacto — primera capacidad dinámica
+## 16. Contact — first dynamic capability
 
-### 16.1 Flujo
+Flow:
 
 ```text
 ContactForm.astro
     ↓
-client-side UX validation
+client UX validation
     ↓
 Cloudflare Turnstile
     ↓
@@ -680,7 +725,7 @@ ResendAdapter
 Resend
 ```
 
-### 16.2 Contrato orientativo
+Indicative contract:
 
 ```ts
 type ContactNeed =
@@ -697,418 +742,185 @@ interface ContactSubmission {
   message?: string;
   locale: "es" | "en";
   turnstileToken: string;
-  website?: string; // honeypot opcional
+  website?: string;
 }
 ```
 
-### 16.3 Límites iniciales
+Reference limits:
 
-Como referencia inicial, sin impedir ajustes operativos durante implementación:
+- name: 100 chars;
+- email: 254 chars;
+- message: 3000 chars;
+- small explicit request-body limit.
 
-- Nombre: máximo 100 caracteres.
-- Email: máximo 254 caracteres.
-- Mensaje: máximo 3000 caracteres.
-- Request body: límite pequeño y explícito.
+Server validation is mandatory.
 
-### 16.4 Validación
-
-- Client-side para UX.
-- Server-side obligatoria para seguridad.
-- `need` y `locale` mediante allowlist.
-- Turnstile validado server-side.
-- Verificación de hostname/action cuando aplique.
-- Tokens de Turnstile no se consideran válidos por el simple hecho de llegar desde el cliente.
-
-### 16.5 Resend
-
-Resend será el proveedor inicial de email transaccional.
-
-Debe consumirse detrás de una frontera pequeña:
+Resend remains behind:
 
 ```text
-ContactService
-→ MailProvider
-→ ResendAdapter
+ContactService → MailProvider → ResendAdapter
 ```
 
-La UI nunca importa Resend ni conoce la API key.
+UI never imports Resend.
 
-Reglas:
-
-- `From` pertenece a un dominio/subdominio verificado de Edhutech.
-- El email del visitante se utiliza como `Reply-To`, no como `From`.
-- La API key se restringe todo lo posible.
-- Se utiliza idempotencia con `submissionId` para evitar emails duplicados ante retries.
-
-El naming exacto del subdominio de envío se puede definir durante configuración; `mail.edhutech.com` es la opción inicial recomendada.
-
-### 16.6 Persistencia
-
-No existe base de datos de contactos en V1.
-
-```text
-Form → Worker → Resend
-```
-
-Una integración futura de CRM se añadiría detrás del servicio sin modificar el formulario.
+No contact database in V1.
 
 ---
 
-## 17. Seguridad de aplicación
+## 17. Security
 
 ### 17.1 Secrets
 
-Como mínimo:
+At minimum:
 
 ```text
 RESEND_API_KEY
 TURNSTILE_SECRET_KEY
 ```
 
-- Nunca se exponen al frontend.
-- Nunca se commitean.
-- En Cloudflare se gestionan como Secrets, no variables públicas.
-- Localmente se utiliza un único mecanismo ignorado por Git (`.dev.vars` o equivalente elegido por el runtime actual).
+Never expose them to frontend or Git.
+
+Use Cloudflare Secrets in deployed environments.
 
 ### 17.2 Rate limiting
 
-`/api/contact` tendrá rate limiting desde V1.
+`/api/contact` has rate limiting from V1.
 
-La cifra exacta se calibrará durante implementación y staging. La arquitectura exige la protección, no un número arbitrario congelado antes de observar el flujo real.
+Calibrate thresholds during implementation/staging.
 
-### 17.3 Security headers
+### 17.3 Headers
 
-Como mínimo se definirá una política para:
+Policy includes:
 
-- `X-Content-Type-Options`.
-- `Referrer-Policy`.
-- `Permissions-Policy`.
+- `X-Content-Type-Options`;
+- `Referrer-Policy`;
+- `Permissions-Policy`;
 - `Content-Security-Policy`.
-
-Los assets estáticos y las respuestas Worker deben recibir headers apropiados según su mecanismo de respuesta.
 
 ### 17.4 CSP
 
-CSP se introduce progresivamente:
+Progression:
 
 ```text
 Report-Only
-→ validar Theme, Turnstile, analytics, fuentes e imágenes
+→ validate theme, Turnstile, analytics, fonts, images
 → enforcement
 ```
 
-La policy final debe contemplar las dependencias reales de Turnstile, Cloudflare Web Analytics y Clarity sin abrir orígenes innecesarios.
+Final CSP must permit only real dependencies.
 
-### 17.5 Errores
+### 17.5 Errors/logging
 
-Los mensajes públicos no deben revelar stack, secrets, provider responses internas ni información operativa sensible.
+Public errors never expose stack, secrets, provider internals, or operational detail.
 
----
-
-## 18. Analytics y observabilidad
-
-### 18.1 V1
-
-- **Cloudflare Web Analytics:** tráfico, performance y Core Web Vitals.
-- **Microsoft Clarity:** heatmaps y session recordings/comportamiento.
-- **Google Search Console:** indexación, consultas y salud SEO.
-
-### 18.2 Consentimiento
-
-La carga y configuración de Clarity debe respetar los requisitos de consentimiento aplicables a las regiones donde sea necesario. La solución final se definirá durante implementación sin convertir V1 en una plataforma de consent management innecesariamente compleja.
-
-### 18.3 PostHog
-
-PostHog queda **previsto pero no instalado en V1**.
-
-Se evaluará cuando existan Tools, cotizadores, funnels comerciales, experimentación o product analytics que requieran eventos y funnels más ricos. Si se adopta, se reevaluará si Clarity sigue aportando suficiente valor para mantener ambas herramientas.
-
-### 18.4 Logs
-
-Workers Logs se usarán para operaciones dinámicas.
-
-Preferencia:
-
-- logs estructurados;
-- IDs de submission;
-- estado y duración;
-- sin registrar nombre, email, mensaje u otra PII salvo necesidad explícita y justificada.
+Do not log unnecessary PII.
 
 ---
 
-## 19. Testing y calidad técnica
+## 18. Analytics and observability
+
+V1:
+
+- Cloudflare Web Analytics.
+- Microsoft Clarity.
+- Google Search Console.
+- Workers Logs for dynamic operations.
+
+Clarity consent behavior must account for applicable regional requirements without overbuilding a consent platform.
+
+PostHog is deferred until real product analytics/funnel needs exist.
+
+---
+
+## 19. Testing and quality
 
 ### 19.1 TypeScript
 
-Usar configuración `strict`.
+`strict`.
 
-### 19.2 Formatting y lint
+Avoid `any` unless concretely justified.
+
+### 19.2 Formatting/lint
 
 - Prettier.
-- Plugin Astro.
-- Plugin Tailwind cuando corresponda.
-- ESLint para TS/JS/Astro y reglas de fronteras.
+- Astro formatting support.
+- Tailwind plugin when appropriate.
+- ESLint for JS/TS/Astro and dependency boundaries.
 
 ### 19.3 Unit tests
 
-Vitest se utilizará selectivamente para lógica real:
+Use Vitest selectively for real logic:
 
 - route registry;
 - locale mapping;
-- helpers de contenido;
-- validación del formulario;
-- futuras calculadoras o lógica determinística.
+- content helpers;
+- project/article schema helpers;
+- Blog filtering/sorting if logic exists;
+- contact validation;
+- future deterministic tools.
 
-No se persigue coverage artificial de markup estático.
+No artificial coverage target for static markup.
 
 ### 19.4 E2E
 
-Playwright cubrirá recorridos críticos:
+Playwright critical flows include:
 
-- navegación ES;
-- navegación EN;
-- Language Switcher;
-- Light default;
-- Dark persistence;
-- mobile navigation;
-- Project routes;
-- 404;
-- contact submission;
-- canonical/hreflang en páginas representativas.
+- ES navigation.
+- EN navigation.
+- LanguageSwitcher.
+- Light first visit.
+- Dark persistence.
+- mobile navigation.
+- Project routes.
+- Blog index and article route.
+- draft exclusion expectations where testable.
+- RSS availability.
+- 404.
+- contact submission.
+- canonical/hreflang representative checks.
 
-Los E2E que validen `/api/*` deben ejecutarse contra una build servida mediante el runtime local de Cloudflare cuando sea posible, no únicamente contra un preview estático.
+### 19.5 Accessibility
 
-### 19.5 Accesibilidad automática
-
-`axe` se integra con Playwright para detectar problemas automatizables.
-
-No reemplaza la revisión manual de:
+Use axe with Playwright plus manual review:
 
 - keyboard;
 - focus;
 - headings;
 - alt;
 - reduced motion;
-- contraste;
-- orden de lectura.
+- contrast;
+- reading order;
+- article code/table overflow.
 
 ### 19.6 Visual regression
 
-Se utilizará de manera focalizada una vez aprobada la implementación visual, comenzando por:
+Start with:
 
 - `/ui`;
 - Home;
-- vistas representativas desktop/mobile.
+- representative Blog index/article;
+- representative desktop/mobile states.
 
-No se crearán snapshots masivos sin valor.
-
----
-
-## 20. Quality tooling y CI
-
-Gate técnico recomendado en CI:
-
-```text
-format check
-→ lint
-→ astro check
-→ unit tests relevantes
-→ build
-→ Playwright critical suite
-```
-
-En PRs:
-
-- Chromium: suite crítica completa.
-- Firefox/WebKit: smoke tests cuando aporten cobertura útil.
-
-Antes de release:
-
-- Chromium.
-- Firefox.
-- WebKit.
-- perfiles móviles representativos.
-
-Lighthouse y Core Web Vitals son objetivos de calidad, no gates absolutos basados en una puntuación perfecta.
+Avoid mass snapshots without value.
 
 ---
 
-## 21. Performance
+## 20. Development language policy
 
-Principios:
+The repository uses English for:
 
-- JavaScript mínimo.
-- Cero hydration donde no sea necesaria.
-- Assets responsive.
-- Carga de fuentes limitada a familias/pesos utilizados.
-- Evitar dependencias pesadas para interacciones triviales.
-- Priorizar HTML estático y CSS.
-- Lazy loading solo donde corresponda.
-- Medir antes de optimizar de forma compleja.
+- technical Markdown documentation;
+- AGENTS instructions;
+- OpenCode/Nerv prompts;
+- Work proposals;
+- Task descriptions;
+- Review/Close summaries;
+- code and identifiers;
+- comments;
+- tests;
+- configuration;
+- commit messages.
 
-Objetivos de lanzamiento:
+Localized website copy remains in its approved target language.
 
-- Lighthouse Performance alrededor de 90 o superior en condiciones razonables.
-- Accessibility / SEO / Best Practices idealmente 95 o superior.
-- Core Web Vitals en verde como objetivo operativo.
-
-Estas métricas son señales de calidad; un punto aislado de score no reemplaza la revisión de problemas reales.
-
----
-
-## 22. Redirecciones y migración
-
-Las URLs actuales de WordPress con equivalente nuevo deben mapearse a 301.
-
-El mapa se implementará mediante el mecanismo de redirects compatible con Workers Static Assets mientras el volumen permanezca simple.
-
-No se crean redirects sin inventario previo de URLs actuales.
-
----
-
-## 23. Evolución hacia Tools
-
-Edhutech debe poder incorporar en el futuro herramientas pequeñas orientadas a SEO, utilidad o conversión comercial.
-
-`Tools` es una **capacidad prevista**, no un módulo vacío de V1.
-
-### 23.1 Tool client-only
-
-```text
-Browser → calculation → result
-```
-
-### 23.2 Cotizador + lead
-
-```text
-Browser calculation
-→ result
-→ lead submission
-→ Worker
-→ Resend / future CRM
-```
-
-### 23.3 Tool con API o IA
-
-```text
-Browser
-→ Worker
-→ external provider
-```
-
-### 23.4 Tool con persistencia
-
-```text
-Browser
-→ Worker
-→ storage/database
-```
-
-La incorporación de persistencia, autenticación o nuevos providers debe responder a un caso real y no anticiparse en V1.
-
----
-
-## 24. Assets y almacenamiento futuro
-
-Regla general:
-
-> Los assets propios del build viven con la aplicación; los assets de contenido grandes, dinámicos o generados pueden migrar a object storage cuando exista una razón operacional.
-
-Camino previsto:
-
-```text
-Astro assets
-→ si volumen/peso lo justifica
-Cloudflare R2
-→ si transformaciones dinámicas lo justifican
-Cloudflare Images
-```
-
----
-
-## 25. Decisiones actuales, previstas y diferidas
-
-### 25.1 V1 obligatoria
-
-- Astro + TypeScript + Tailwind CSS 4.
-- Static build.
-- Workers Static Assets.
-- Worker `/api/contact`.
-- Component architecture.
-- Signal Editorial.
-- `/ui`.
-- ES + EN.
-- Light default + Dark persistente.
-- Content Collections para Projects.
-- Turnstile.
-- Resend.
-- WAF / DDoS / rate limiting / HTTPS.
-- Security headers y CSP progresiva.
-- Cloudflare Web Analytics.
-- Clarity.
-- Search Console.
-- Testing y release gates definidos.
-
-### 25.2 Previsto, no implementar todavía
-
-- R2.
-- Cloudflare Images.
-- Tools.
-- PostHog.
-- CRM adapter.
-- APIs de IA.
-
-### 25.3 Diferido hasta necesidad real
-
-- Base de datos.
-- Autenticación.
-- CMS.
-- SSR general.
-- React.
-- Sistema de usuarios.
-- Backend persistente.
-
----
-
-## 26. Guardrails para coding agents
-
-Durante V1 el agente no debe, salvo aprobación explícita:
-
-- reescribir el Copy Maestro;
-- cambiar la dirección de Signal Editorial;
-- introducir un framework UI externo;
-- instalar React preventivamente;
-- introducir CMS, DB o autenticación;
-- convertir Astro a SSR general;
-- añadir R2, Images o PostHog solo porque estén contemplados como evolución;
-- romper las fronteras de dependencia para resolver imports rápidamente;
-- duplicar componentes Light/Dark;
-- hardcodear secrets;
-- acoplar el formulario directamente a Resend desde la UI;
-- crear capas, entidades o adapters vacíos para usos hipotéticos.
-
-Cuando una decisión no esté definida, debe preferirse la solución más simple que respete esta arquitectura y elevar únicamente las decisiones que cambien el contrato del sistema.
-
----
-
-## 27. Decisiones operativas que pueden cerrarse durante implementación
-
-No bloquean la arquitectura:
-
-- versión exacta de paquetes al inicializar el repositorio;
-- naming final del subdominio de Resend;
-- umbral exacto de rate limiting;
-- CSP final después de observar integraciones reales;
-- `max-age` de HSTS después de estabilizar producción;
-- detalle de consentimiento de Clarity;
-- qué asset concreto permanece en repo o pasa a R2;
-- pequeños ajustes de naming interno de folders;
-- baselines finales de visual regression.
-
-Estas decisiones no pueden usarse como excusa para modificar los principios arquitectónicos aprobados.
-
----
-
-## 28. Definición final
-
-Edhutech V1 se implementa como un **monolito modular Astro, static-first, orientado a contenido y componentes, con ES/EN, Light/Dark, Signal Editorial como UI System, pequeñas capacidades dinámicas mediante Cloudflare Workers, Cloudflare como capa de edge y seguridad, y una ruta de evolución explícita hacia herramientas y almacenamiento adicional sin introducir esa complejidad antes de necesitarla.**
+External Skills never override this policy or the project sources of truth.

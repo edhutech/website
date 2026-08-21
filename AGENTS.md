@@ -19,6 +19,21 @@ Do not rewrite approved Spanish copy during implementation unless the active Wor
 
 Do not implement React, a CMS, a database, general SSR, authentication, R2, Cloudflare Images, PostHog, or other future capabilities unless the active Work explicitly authorizes them. Keep Resend, Turnstile, Worker runtime, secrets, and all other server-side infrastructure outside frontend code.
 
+## Repository language policy
+
+English is the default language for all development work and agent interaction in this repository.
+
+Use English for:
+
+- prompts sent to OpenCode, Nerv, or other coding agents;
+- Work proposals, Tasks, Reviews, implementation notes, and technical decisions;
+- technical documentation and repository instructions;
+- code, identifiers, types, interfaces, comments, tests, configuration, and scripts;
+- commit messages;
+- architecture, infrastructure, security, and validation artifacts.
+
+Localized user-facing content is the exception. Approved Spanish website copy remains in Spanish and must not be translated, rewritten, summarized, or stylistically adjusted unless the active Work explicitly authorizes localization or copy changes. When English website content is implemented, treat it as a separate localized content variant rather than replacing the approved Spanish source.
+
 ## Architecture
 
 Use Astro as the first choice. Prefer static HTML, CSS, and native browser APIs; keep client JavaScript to the minimum required by a real interaction. TypeScript uses `strict`; avoid `any` and require explicit justification when it is unavoidable.
@@ -65,7 +80,9 @@ Accessibility is part of implementing every component, not a later cleanup task.
 - Do not detect the initial locale automatically or create English routes by fragile string replacement.
 - Route equivalences use a typed semantic route registry that feeds navigation, language switching, canonical URLs, `hreflang`, breadcrumbs, and internal links.
 - Do not invent metrics, testimonials, clients, outcomes, or other factual claims. Use only verifiable project evidence.
-- Use Content Collections for projects when that approved phase is implemented; do not create complete project collections in unrelated Works.
+- Projects and Blog Articles use their own content models and Content Collections when their approved phases are implemented; do not create complete collections for either content type in unrelated Works.
+- Localized Project and Blog Article entries may use translated slugs. Stable IDs should relate equivalent ES/EN content when required by the technical architecture.
+- Blog Article body content and metadata are editorial content and must remain outside visual components.
 
 ## Security
 

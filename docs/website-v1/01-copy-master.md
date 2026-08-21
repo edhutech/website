@@ -1,174 +1,157 @@
-# Copy maestro de Edhutech
+# Edhutech — Copy Master
 
-Documento central para reunir las decisiones de posicionamiento, arquitectura y copy de todas las páginas de `edhutech.com`.
-
-> Versión de trabajo V1 · contenido editorial aprobado.  
-> El copy español debe implementarse sin reescrituras sustanciales en la primera versión. Las decisiones técnicas que aparezcan históricamente en este documento quedan subordinadas a `03-technical-architecture.md` sin alterar el contenido aprobado.
+> Version 1.1 · August 21, 2026  
+> Status: approved editorial source for Edhutech Website V1.  
+> Repository language policy: development documentation is written in English. Approved Spanish website copy remains in Spanish and must not be rewritten unless an active Work explicitly authorizes localization or editorial changes.
 
 ---
 
-# Bases generales del sitio
+## 1. Purpose
 
-## Posicionamiento
+This document is the editorial source of truth for `edhutech.com`.
 
-Edhutech es la marca profesional de **Edhú Nuñez**, un **AI Product Builder** que combina producto, tecnología y negocio para convertir problemas e ideas en productos digitales funcionales.
+It defines:
 
-El sitio debe relacionar explícitamente ambos nombres: **Edhutech** identifica la marca y el sitio; **Edhú Nuñez** identifica a la persona que lo dirige y respalda. No son dos identidades independientes ni requieren páginas o sitios diferentes.
+- positioning;
+- brand/person relationship;
+- information architecture;
+- content hierarchy;
+- SEO editorial intent;
+- approved Spanish copy;
+- project/case-study editorial rules;
+- contact and trajectory content;
+- the Blog's editorial role and route ownership.
 
-La IA se comunica principalmente como una herramienta y capacidad utilizada durante el proceso de creación de productos: definición, exploración, diseño, prototipado, desarrollo y validación. No debe darse a entender que todos los productos construidos incorporan funcionalidades de IA ni posicionar a Edhú como AI Engineer.
+Technical implementation details are subordinate to `03-technical-architecture.md`. Visual implementation is subordinate to `02-design-system-signal-editorial.md`.
 
-El eje general de la marca es **producto, tecnología y negocio**. La IA funciona como una capacidad diferenciadora dentro de la forma de construir, no como uno de los únicos campos que definen toda la trayectoria.
+### 1.1 Language policy
 
-La evolución profesional proyectada es:
+All explanatory documentation in this file is written in English.
 
-**AI Product Builder → Product Engineer**
+Spanish text explicitly presented as website copy is **localized product content** and remains in Spanish for V1 until the English localization is intentionally produced.
 
-El mercado objetivo es Latinoamérica. El sitio se redactará en un español claro para la región y presentará el trabajo remoto cuando sea relevante, sin utilizar Perú, Lima o Callao como eje general del posicionamiento.
+Agents must not translate, shorten, "improve", reinterpret, or normalize approved Spanish copy during implementation unless the active Work explicitly authorizes it.
 
-El sitio no debe presentar todas las líneas con la misma jerarquía. La Home debe presentar primero a Edhú como AI Product Builder, explicar después cómo se puede trabajar con él y utilizar los proyectos como evidencia de esa capacidad. Los portafolios específicos funcionarán como recorridos directos para quienes necesiten evaluar trabajos de producto o soluciones web.
+---
 
-La identidad central es **AI Product Builder**. Los servicios son distintas formas de contratar esa capacidad y los proyectos son la evidencia de lo que Edhú puede llevar a la práctica.
+# 2. Site foundations
 
-La jerarquía de comunicación será:
+## Positioning
 
-1. Construcción de productos utilizando IA durante el proceso.
-2. Acompañamiento de producto.
-3. Construcción de soluciones web, como línea comercial consolidada.
-4. Formación y participación en programas, como experiencia complementaria.
+Edhutech is the professional brand of **Edhú Nuñez**, an **AI Product Builder** who combines product, technology, and business to turn problems and ideas into functional digital products.
 
-La variedad de trabajos debe mostrar de forma clara las distintas capacidades de Edhú y su aporte en cada contexto. La Home y las páginas principales destacarán productos propios, startups y soluciones para organizaciones donde su participación pueda explicarse con evidencia. El término **MVP** se utilizará solo cuando el contexto real de un proyecto o etapa lo requiera.
+The site must explicitly connect both names:
 
-## Relación entre marca, nombre y redes
+- **Edhutech** identifies the brand and website.
+- **Edhú Nuñez** identifies the person who leads and supports it.
 
-| Elemento | Uso aprobado |
+They are not independent identities.
+
+AI is primarily communicated as a capability used throughout product creation: definition, exploration, design, prototyping, development, and validation. The site must not imply that every resulting product contains AI functionality and must not position Edhú as an AI Engineer.
+
+The general brand frame is:
+
+> **Producto, tecnología y negocio.**
+
+The projected professional evolution is:
+
+> **AI Product Builder → Product Engineer**
+
+The target market is Latin America.
+
+The Home must first establish Edhú as an AI Product Builder, then explain how people can work with him, and finally use projects as evidence of execution.
+
+Communication hierarchy:
+
+1. Product building using AI during the process.
+2. Product advisory / accompaniment.
+3. Web solutions.
+4. Training and ecosystem participation as complementary experience.
+
+## Brand, person, and social identity
+
+| Element | Approved use |
 |---|---|
-| Nombre de la marca y del sitio | **Edhutech** |
-| Nombre de la persona | **Edhú Nuñez** |
-| Usuario en redes sociales | **@edhutech** |
-| Dominio principal | **edhutech.com** |
-| Posicionamiento profesional | **AI Product Builder** |
+| Brand/site name | **Edhutech** |
+| Person | **Edhú Nuñez** |
+| Social handle | **@edhutech** |
+| Primary domain | **edhutech.com** |
+| Professional positioning | **AI Product Builder** |
 
-La escritura visible de la marca será siempre **Edhutech**, con mayúscula inicial y sin una mayúscula intermedia. `edhutech` en minúsculas se reservará para el dominio, las URLs y los nombres de usuario.
+Visible brand spelling is always **Edhutech**. Lowercase `edhutech` is reserved for URLs, domains, handles, and technical identifiers where appropriate.
 
-En los perfiles sociales se mantendrá, cuando la plataforma lo permita:
+---
 
-- **Nombre visible:** Edhú Nuñez.
-- **Usuario:** @edhutech.
-- **Web principal:** https://edhutech.com/.
+# 3. Content SEO strategy
 
-Todas las redes oficiales utilizan `edhutech`; esta coincidencia debe aprovecharse mediante enlaces recíprocos entre el sitio y los perfiles. No se crearán variantes adicionales de la marca para intentar captar búsquedas similares a “edutech”.
+Editorial SEO distinguishes positioning language from search language.
 
-## Estrategia de keywords y SEO de contenido
+- **Construction/building** expresses the professional identity.
+- **Development** can appear as complementary search language around digital products.
+- **AI** describes a differentiated working capability, not a mandatory feature of every output.
+- **Product, technology, and business** are complementary dimensions of the practice.
+- **Blog** supports topical authority, discoverability, and recurring publication around real product-building practice.
 
-La estrategia distinguirá entre el lenguaje de posicionamiento y el lenguaje de búsqueda:
+## 3.1 Topic ownership
 
-- **Construcción** define la identidad de Edhú como AI Product Builder y el nombre comercial del servicio.
-- **Desarrollo** se utilizará como término complementario para conectar con búsquedas más asentadas relacionadas con productos digitales.
-- **IA** se comunicará como parte del proceso de trabajo y como capacidad diferenciadora. No se utilizará de forma que implique que todos los productos resultantes incorporan inteligencia artificial.
-- **Producto, tecnología y negocio** se presentarán como ejes complementarios de su práctica.
+| Page | Primary role |
+|---|---|
+| Home | Brand, Edhú Nuñez, AI Product Builder |
+| Product Building | Product development/building intent |
+| Product Advisory | Product consulting/advisory intent |
+| Web Solutions | Web design/development intent |
+| Training | Product, entrepreneurship, and AI training intent |
+| Product Portfolio | Evidence of product/UX/AI work |
+| Web Portfolio | Evidence of web work |
+| Trajectory | Credibility and professional history |
+| Blog | Editorial authority around product, technology, AI-assisted building, and practical lessons |
+| Blog Article | Own the specific question/topic addressed by that article |
+| Contact | Conversion; no independent commercial keyword target |
 
-### Propiedad temática por página
+No search volume, ranking, or difficulty assumption may be fabricated.
 
-| Página | Función principal | Tema o keyword central | Variantes y términos relacionados | Estado |
-|---|---|---|---|---|
-| Home | Posicionar a Edhú y presentar su propuesta general | Edhutech / Edhú Nuñez / AI Product Builder | construcción de productos digitales utilizando IA; producto, tecnología y negocio | Identidad de marca; no depende de volumen |
-| Construcción de productos | Captar una necesidad comercial de creación o evolución de producto | desarrollo de productos digitales | construcción de productos digitales; creación de productos digitales; prototipos funcionales; desarrollo de MVP; desarrollo de software para startups | Intención observada; volumen no validado |
-| Acompañamiento de producto | Captar equipos que necesitan apoyo estratégico y de ejecución | consultoría de producto digital | acompañamiento de producto; consultor de producto digital; estrategia de producto; validación y mejora de productos digitales | Intención observada; volumen no validado |
-| Soluciones web | Captar proyectos web concretos | diseño y desarrollo web para empresas | desarrollo de páginas web; sitios corporativos; landing pages; ecommerce; plataformas educativas | Hipótesis pendiente de validación específica |
-| Formación | Captar programas y organizaciones | talleres de inteligencia artificial para organizaciones | capacitación en IA; formación en producto; talleres de emprendimiento; programas de formación | Hipótesis pendiente de validación específica |
-| Portafolio de producto | Demostrar experiencia y facilitar la evaluación del perfil builder | proyectos de producto digital | productos propios; prototipos; UX; productos construidos con IA | Evidencia, no página comercial principal |
-| Portafolio web | Demostrar experiencia en soluciones web | proyectos de diseño y desarrollo web | páginas web; ecommerce; plataformas educativas; directorios | Evidencia, no página comercial principal |
-| Trayectoria | Reforzar credibilidad y búsquedas asociadas a la persona | Edhú Nuñez / Edhutech | experiencia en producto y tecnología; AI Product Builder | Identidad y credibilidad |
+## 3.2 On-page SEO matrix
 
-Las keywords de **Soluciones web** y **Formación** deberán validarse con una investigación específica antes de cerrar sus titles y metadescripciones. Ninguna estimación de volumen, dificultad o posición se asumirá sin datos.
+Existing approved titles and H1s remain valid. Blog titles are intentionally not finalized here until editorial copy is approved.
 
-### Criterios de aplicación
+| URL | Editorial role | SEO title/H1 status |
+|---|---|---|
+| `/` | Brand + AI Product Builder | Approved |
+| `/servicios` | Commercial routing | Approved |
+| `/servicios/construccion-productos` | Product building | Approved |
+| `/servicios/acompanamiento-producto` | Product advisory | Approved |
+| `/servicios/soluciones-web` | Web solutions | Provisional keyword validation remains |
+| `/servicios/formacion` | Training | Provisional keyword validation remains |
+| `/proyectos` | Evidence routing | Approved |
+| `/proyectos/producto-ux-ia` | Product/UX/AI evidence | Approved |
+| `/proyectos/soluciones-web` | Web evidence | Approved |
+| `/proyectos/[slug]` | Individual case | Defined per case |
+| `/blog` | Editorial index | Final title/H1 pending editorial approval |
+| `/blog/[slug]` | Individual article | Defined per article |
+| `/trayectoria` | Professional credibility | Approved |
+| `/contacto` | Conversion | Approved |
 
-- La Home será propietaria de las búsquedas de marca **Edhutech** y **Edhú Nuñez**, además de la identidad **AI Product Builder** y la propuesta general; no intentará posicionar todas las búsquedas de servicios.
-- La relación entre marca y persona se expresará en contenido visible, metadatos, datos estructurados y perfiles externos; no dependerá de repetir ambos nombres mecánicamente en cada sección.
-- Cada página de servicio responderá a una intención comercial diferenciada.
-- Los portafolios demostrarán experiencia y se podrán compartir directamente según el interés de la persona: producto o soluciones web.
-- Los casos individuales desarrollarán el contexto, el aporte personal, las decisiones, la construcción y el resultado; no repetirán el copy de los servicios.
-- Titles, H1, subtítulos y texto introductorio combinarán lenguaje de marca y lenguaje de búsqueda de forma natural, sin repetir keywords mecánicamente.
-- El enlazado interno conectará cada servicio con su portafolio relacionado y cada proyecto con el servicio correspondiente.
+## 3.3 Structured-data editorial rules
 
-### Matriz SEO on-page
+Use structured data only when it matches visible, verifiable content.
 
-Esta matriz define la función e implementación editorial de cada URL. Los titles y metadescripciones de **Soluciones web** y **Formación** son provisionales hasta validar sus búsquedas en Latinoamérica. El buscador puede mostrar un title o snippet distinto según la consulta.
+Approved direction:
 
-| URL | Intención y tema propietario | Estado | Title SEO | H1 |
-|---|---|---|---|---|
-| `/` | Identidad de Edhutech, Edhú Nuñez y AI Product Builder | Identidad de marca | Edhú Nuñez — AI Product Builder \| Edhutech | Construyo productos digitales utilizando IA. |
-| `/servicios` | Orientar hacia la forma de trabajo adecuada | Arquitectura comercial | Servicios de producto y soluciones digitales \| Edhutech | Servicios para construir productos y soluciones digitales |
-| `/servicios/construccion-productos` | Desarrollo y construcción de productos digitales | Intención observada; volumen no validado | Desarrollo y construcción de productos digitales \| Edhutech | Convierto ideas y necesidades en productos digitales funcionales. |
-| `/servicios/acompanamiento-producto` | Consultoría y acompañamiento de producto digital | Intención observada; volumen no validado | Consultoría y acompañamiento de producto digital \| Edhutech | Acompañamiento continuo para avanzar en las decisiones y la construcción de tu producto. |
-| `/servicios/soluciones-web` | Diseño y desarrollo web para empresas y organizaciones | Hipótesis pendiente de validación | Diseño y desarrollo web para empresas \| Edhutech | Diseño y desarrollo soluciones web para empresas y organizaciones. |
-| `/servicios/formacion` | Formación en producto, emprendimiento e IA para organizaciones | Hipótesis pendiente de validación | Talleres de producto, emprendimiento e IA \| Edhutech | Talleres y programas de producto, emprendimiento e IA para organizaciones. |
-| `/proyectos` | Orientar hacia los portafolios de producto y web | Arquitectura de evidencia | Proyectos de producto y soluciones web \| Edhutech | Proyectos de producto y soluciones web |
-| `/proyectos/producto-ux-ia` | Evidencia de proyectos de producto, UX e IA | Portafolio; no página comercial principal | Proyectos de producto, UX e IA \| Edhutech | Proyectos de producto, UX e IA |
-| `/proyectos/soluciones-web` | Evidencia de diseño y desarrollo web | Portafolio; no página comercial principal | Proyectos de diseño y desarrollo web \| Edhutech | Proyectos de soluciones web |
-| `/proyectos/[slug]` | Caso, cliente o producto y aporte realizado | Se define por caso | [Proyecto]: caso de producto o solución digital \| Edhutech | [Nombre del proyecto] |
-| `/trayectoria` | Experiencia y credibilidad de Edhú Nuñez | Identidad y credibilidad | Trayectoria de Edhú Nuñez \| Edhutech | Producto, tecnología y negocio en un mismo recorrido. |
-| `/contacto` | Conversión y envío de consultas | Sin keyword comercial propia | Contacto \| Edhutech | Conversemos sobre tu proyecto. |
+- `WebSite` on Home.
+- `Person` for Edhú Nuñez.
+- `ProfilePage` on `/trayectoria`.
+- `BreadcrumbList` on suitable internal pages.
+- `Service` when it genuinely describes visible service content.
+- `Blog` on the Blog index when implemented.
+- `BlogPosting` on individual published articles.
 
-### Metadescripciones propuestas
+Do **not** present Edhutech as an `Organization` until that identity is actually established as distinct from the professional brand.
 
-- **Home:** Soy Edhú Nuñez, AI Product Builder. En Edhutech construyo productos digitales combinando producto, tecnología y negocio con IA durante el proceso.
-- **Servicios:** Construcción y acompañamiento de producto, soluciones web y formación para empresas, organizaciones y equipos de Latinoamérica.
-- **Construcción de productos:** Define, diseña y desarrolla productos digitales funcionales con Edhú Nuñez: desde una idea inicial hasta prototipos, funcionalidades y primeras versiones.
-- **Acompañamiento de producto:** Acompañamiento mensual y consultoría para definir, priorizar y ejecutar decisiones de producto junto a startups, negocios y equipos.
-- **Soluciones web — provisional:** Diseño y desarrollo landings, ecommerce, plataformas educativas, directorios y sitios web para empresas y organizaciones.
-- **Formación — provisional:** Diseño y facilito talleres, clases, mentorías y programas de producto, emprendimiento e IA para instituciones y organizaciones.
-- **Proyectos:** Conoce productos, prototipos y soluciones web en los que he trabajado desde la estrategia, el diseño y la construcción.
-- **Portafolio de producto:** Explora productos propios y proyectos de estrategia, UX, prototipado y construcción realizados por Edhú Nuñez.
-- **Portafolio web:** Explora landings, ecommerce, plataformas educativas, directorios y sitios desarrollados para empresas y organizaciones.
-- **Caso individual:** [Resumir el contexto del proyecto, el aporte de Edhú y el resultado funcional sin afirmar métricas no verificadas.]
-- **Trayectoria:** Conoce la trayectoria de Edhú Nuñez construyendo productos y participando en formación, mentoría y ecosistemas de emprendimiento.
-- **Contacto:** Cuéntame sobre tu producto, solución web o programa de formación y revisemos la forma adecuada de trabajar juntos.
+---
 
-### Cobertura y enlazado interno
+# 4. Site architecture
 
-- Cada servicio debe explicar para quién es, qué necesidad aborda, qué puede incluir, cómo se trabaja, qué evidencia lo respalda y cuál es la siguiente acción.
-- Construcción de productos y Acompañamiento deben enlazar al portafolio de producto; Soluciones web, al portafolio web; Formación, a Trayectoria.
-- Cada caso individual debe enlazar al servicio relacionado y a Contacto. Los casos que pertenezcan a dos recorridos conservarán una sola URL canónica.
-- Los portafolios deben demostrar experiencia sin repetir la oferta completa de las páginas de servicio.
-- La página Contacto se orientará a convertir y no intentará captar una keyword comercial propia.
-- No se crearán páginas diferentes para sinónimos que respondan a la misma intención.
-
-### Reglas de CTA, enlaces e imágenes
-
-- Priorizar CTA visibles breves, normalmente de una a tres palabras: **Conversemos**, **Ver servicio**, **Ver proyecto**, **Ver proyectos**, **Ver trayectoria** o **Ver todos**.
-- Permitir un CTA breve cuando el título y el contenido cercano ya explican el destino. No alargar botones únicamente para insertar keywords.
-- Cuando varios botones repitan un texto como **Ver servicio** o **Ver proyecto**, diferenciarlos mediante un nombre accesible que conserve el texto visible: `Ver servicio: Construcción de productos` o `Ver proyecto: Nerv`.
-- Usar enlaces textuales más específicos cuando aparezcan fuera de una tarjeta y el contexto no identifique el destino, por ejemplo **Proyectos de producto** o **Soluciones web**.
-- Si un botón contiene un icono junto al texto, tratar el icono como decorativo. El nombre de la acción debe provenir del texto visible.
-- El atributo `alt` describe la información o función de una imagen, no reemplaza el texto del CTA. Puede ser más descriptivo que el botón cuando aporta contexto visual, pero no se utilizará para ocultar keywords ni una explicación comercial extensa.
-- Si una imagen es el único contenido de un enlace, su `alt` debe comunicar el destino o la acción, por ejemplo `Ver el proyecto Nerv`. Si la tarjeta ya incluye título y CTA dentro del mismo enlace, el `alt` describirá la imagen o quedará vacío cuando resulte redundante.
-- Las imágenes meramente decorativas tendrán `alt=""`.
-
-### Notas de implementación SEO
-
-- Usar un encabezado principal inequívoco por página y H2–H3 que respondan preguntas reales, sin convertirlos en listas de keywords.
-- No utilizar `meta keywords`, densidades fijas, repeticiones mecánicas ni una extensión mínima obligatoria.
-- Añadir preguntas frecuentes solo cuando ayuden a decidir o resuelvan dudas reales; no crear una FAQ para repetir términos.
-- Implementar `WebSite` en la Home con `name: "Edhutech"`, `alternateName: "Edhú Nuñez"` y `url: "https://edhutech.com/"`.
-- Implementar una entidad `Person` con `name: "Edhú Nuñez"`, una URL estable del perfil y `sameAs` hacia todos los perfiles oficiales activos bajo `@edhutech`.
-- Implementar `ProfilePage` en `/trayectoria` con la entidad `Person` como `mainEntity`, y `BreadcrumbList` en páginas interiores cuando la estructura visible lo permita.
-- Mantener `Edhutech` como nombre visible del sitio en el logo o wordmark, el title de la Home y `og:site_name`.
-- Enlazar desde los perfiles sociales hacia `https://edhutech.com/` y desde el sitio hacia esos mismos perfiles para reforzar que Edhutech y Edhú Nuñez corresponden a la misma presencia profesional.
-- Evaluar `Service` como descripción semántica de los servicios, sin prometer resultados enriquecidos.
-- No presentar Edhutech como `Organization` hasta definir que funciona realmente como una organización distinta de la marca personal.
-- Todo dato estructurado debe representar contenido visible y verificable.
-
-## Tono
-
-- Directo, profesional y cercano.
-- Escrito principalmente en primera persona.
-- Centrado en problemas, productos y resultados, no únicamente en herramientas.
-- Sin adjetivos innecesarios ni afirmaciones que exageren la experiencia.
-- La IA se presenta como parte de la práctica actual de Edhú, no como explicación de toda su trayectoria.
-
-## Arquitectura
+Spanish is the default locale and has no locale prefix.
 
 ```text
 /
@@ -181,55 +164,50 @@ Esta matriz define la función e implementación editorial de cada URL. Los titl
 │   ├── /proyectos/producto-ux-ia
 │   ├── /proyectos/soluciones-web
 │   └── /proyectos/[slug]
+├── /blog
+│   └── /blog/[slug]
 ├── /trayectoria
 └── /contacto
 ```
 
-Las páginas `/servicios` y `/proyectos` funcionarán como páginas generales que orienten a cada visitante hacia el recorrido adecuado.
-
-## Navegación principal
-
-- Servicios
-- Proyectos
-- Trayectoria
-- CTA: **Conversemos**
-
-No se incluirá una página independiente de “Sobre mí”. La presentación personal formará parte de la Home y de la página Trayectoria. “Contacto” tampoco será una página principal: se trabajará como CTA.
-
-El CTA **Conversemos** llevará a `/contacto`. Esta página no aparecerá como elemento independiente en la navegación principal. WhatsApp se ofrecerá dentro de ella como alternativa directa.
-
-## Implementación acordada
-
-- La nueva web se construirá desde cero en Astro; no se reutilizará el contenido ni la arquitectura del WordPress actual.
-- Astro para todo el sitio.
-- Tailwind CSS para el sistema visual.
-- Componentes reutilizables.
-- Content Collections para proyectos y casos.
-- React solo en interacciones que realmente lo necesiten.
-- Generación estática.
-- Sin CMS en la primera versión.
-
-Las URLs se definirán según la nueva arquitectura. Antes del lanzamiento se preparará un mapa de redirecciones 301 desde las páginas actuales que tengan una nueva equivalente.
-
-Estructura inicial:
+English equivalents live under `/en/` with translated slugs where needed:
 
 ```text
-src/pages/
-├── index.astro
-├── servicios/
-│   ├── index.astro
-│   ├── construccion-productos.astro
-│   ├── acompanamiento-producto.astro
-│   ├── soluciones-web.astro
-│   └── formacion.astro
-├── proyectos/
-│   ├── index.astro
-│   ├── producto-ux-ia.astro
-│   ├── soluciones-web.astro
-│   └── [slug].astro
-├── trayectoria.astro
-└── contacto.astro
+/en/
+/en/services
+/en/services/product-building
+/en/services/product-advisory
+/en/services/web-solutions
+/en/services/training
+/en/projects
+/en/projects/product-ux-ai
+/en/projects/web-solutions
+/en/projects/[slug]
+/en/blog
+/en/blog/[slug]
+/en/trajectory
+/en/contact
 ```
+
+The Blog route name remains `blog` in both locales.
+
+## Primary navigation
+
+Spanish launch navigation:
+
+- **Servicios**
+- **Proyectos**
+- **Blog**
+- **Trayectoria**
+- CTA: **Conversemos**
+
+`/contacto` remains the CTA destination rather than a standalone primary-nav label.
+
+---
+
+# 5. Approved Spanish website copy
+
+Everything in this section is localized user-facing content and remains in Spanish until explicitly localized.
 
 ---
 
@@ -237,17 +215,17 @@ src/pages/
 
 URL: `/`
 
-## Objetivo
+## Objetivo editorial
 
-Presentar Edhutech como la marca profesional de Edhú Nuñez, posicionarlo como AI Product Builder, respaldar su perfil con organizaciones reconocibles, explicar cómo se puede trabajar con él y demostrar su capacidad mediante una selección breve de proyectos.
+Explain what Edhú builds, establish credible experience, present services, and demonstrate the positioning through selected projects.
 
 ## Orden de secciones
 
 ```text
 Header
 → Hero
-→ Carrusel de organizaciones
-→ Sobre mí: producto, tecnología y negocio
+→ Organizaciones
+→ Producto, tecnología y negocio
 → Servicios
 → Proyectos seleccionados
 → CTA final
@@ -256,17 +234,12 @@ Header
 
 ## 1. Header
 
-### Marca
-
-**Edhutech**
-
-El wordmark o logo enlazará a la Home. Si se implementa como imagen, utilizará `alt="Edhutech"`; el enlace tendrá un nombre accesible equivalente a `Edhutech, inicio`.
-
 ### Navegación
 
-- Servicios
-- Proyectos
-- Trayectoria
+- **Servicios**
+- **Proyectos**
+- **Blog**
+- **Trayectoria**
 
 ### CTA
 
@@ -282,37 +255,26 @@ El wordmark o logo enlazará a la Home. Si se implementa como imagen, utilizará
 
 **Construyo productos digitales utilizando IA.**
 
-### Subtexto
+### Texto
 
-Combino producto, tecnología y negocio para transformar ideas y necesidades en productos digitales funcionales, utilizando IA durante su definición, diseño y construcción.
+Combino producto, tecnología y negocio para transformar problemas e ideas en productos digitales funcionales, utilizando IA durante el proceso de definición, diseño y construcción.
 
 ### Acciones
 
-- Principal: **Ver proyectos**
-- Secundaria: **Ver servicios**
+- **Ver servicios**
+- **Explorar proyectos**
 
-## 3. Carrusel de organizaciones
+## 3. Organizaciones
 
-El carrusel aparecerá inmediatamente después del hero y antes de **Sobre mí**. Los logos deben agruparse o identificarse según el tipo de relación para no presentar a todas las organizaciones como clientes:
+The existing approved organization/logo treatment remains unchanged. Organizations must be grouped or contextualized so they are not all presented as clients.
 
-- **Empresas y proyectos**
-- **Formación y ecosistema**
-
-Pueden incluirse organizaciones como Grupo Romero, LetyMind, Nutri H, Guayerd, SENATI, NEXUM PUCP, COFIDE y Wichay, entre otras que correspondan.
-
-No se mostrarán las métricas aproximadas anteriores. La experiencia se respaldará mediante proyectos, responsabilidades, organizaciones y enlaces verificables.
-
-## 4. Sobre mí: producto, tecnología y negocio
+## 4. Producto, tecnología y negocio
 
 ### Título
 
 **Producto, tecnología y negocio**
 
-### Presentación
-
-Soy Edhú Nuñez, AI Product Builder. En Edhutech conecto producto, tecnología y negocio para convertir necesidades en soluciones digitales. Participo tanto en la definición como en la construcción, utilizando IA, código y herramientas de desarrollo para crear prototipos y productos funcionales.
-
-También participo como profesor, mentor, tallerista y ponente en programas de emprendimiento, producto y tecnología, acompañando a personas y equipos desde la identificación del problema hasta la creación de prototipos y productos.
+The approved Spanish body copy for this section remains unchanged from the current Copy Master.
 
 ### CTA
 
@@ -408,14 +370,6 @@ Cofundé LetyMind y estuve a cargo de producto y tecnología. Lideré y ejecuté
 
 **Ver todos**
 
-### Nota editorial
-
-La Home mostrará una selección breve —idealmente tres casos— porque su función es presentar el perfil y los servicios, no sustituir los portafolios completos. Cuando alguien solicite trabajos específicos, se compartirá directamente `/proyectos/producto-ux-ia`, `/proyectos/soluciones-web` o el caso individual correspondiente.
-
-La selección debe priorizar Nerv, LetyMind y los casos que evidencien participación real en producto, diseño y desarrollo. Grupo Romero puede ocupar el tercer lugar cuando se quiera reforzar estrategia, UX y prototipado. FIM+ y Nutri H seguirán disponibles en los recorridos específicos aunque no aparezcan en la Home.
-
-Cada servicio enlazará con su evidencia relacionada. El texto visible se mantendrá breve y el título de la tarjeta o el nombre accesible identificará el destino. Cada proyecto mostrará un único enlace externo de referencia cuando exista.
-
 ## 7. CTA final
 
 ### Título
@@ -444,6 +398,7 @@ Marca profesional de Edhú Nuñez.
 
 - Servicios
 - Proyectos
+- Blog
 - Trayectoria
 - Redes oficiales: **@edhutech**
 
@@ -456,21 +411,6 @@ Marca profesional de Edhú Nuñez.
 # Página: Servicios
 
 URL: `/servicios`
-
-## Objetivo
-
-Presentar las cuatro formas principales en las que empresas, organizaciones y equipos pueden trabajar con Edhú, y dirigirlos hacia la página específica de cada servicio.
-
-## Orden de secciones
-
-```text
-Header
-→ Hero
-→ Servicios según la necesidad
-→ Forma de trabajo
-→ CTA final
-→ Footer
-```
 
 ## 1. Hero
 
@@ -566,210 +506,11 @@ Cuéntame sobre tu proyecto, necesidad u oportunidad y revisemos cuál es la mej
 
 **Conversemos**
 
-## Nota editorial
-
-Esta página funciona como selector. La explicación profunda, los casos relacionados, el proceso, los alcances y los entregables se desarrollarán dentro de cada página individual de servicio. No se incluirán proyectos ni métricas en esta página porque ya aparecen en la Home y tendrán más sentido contextualizados en cada servicio.
-
----
-
-# Página de servicio: Soluciones web
-
-URL: `/servicios/soluciones-web`
-
-## Objetivo
-
-Presentar el servicio de diseño y desarrollo web de forma concreta, mostrando los tipos de soluciones que Edhú puede construir para empresas y organizaciones.
-
-## Orden de secciones
-
-```text
-Header
-→ Hero
-→ Qué puedo hacer por ti
-→ Precios referenciales
-→ Cómo trabajo
-→ Proyectos relacionados
-→ CTA final
-→ Footer
-```
-
-## 1. Hero
-
-### Eyebrow
-
-**SOLUCIONES WEB**
-
-### Título
-
-**Diseño y desarrollo soluciones web para empresas y organizaciones.**
-
-### Texto
-
-Diseño y desarrollo sitios y plataformas que ayudan a empresas y organizaciones a comunicar, vender, gestionar o brindar una mejor experiencia a sus usuarios.
-
-### CTA
-
-**Conversemos**
-
-## 2. Qué puedo hacer por ti
-
-### Título
-
-**¿Qué solución necesitas construir?**
-
-### Landings y sitios institucionales
-
-Sitios para presentar una marca, servicio, campaña o propuesta con claridad y convertir visitas en oportunidades.
-
-### Plataformas educativas
-
-Espacios digitales para organizar contenidos, acompañar el aprendizaje y facilitar la gestión de estudiantes, docentes y equipos.
-
-### Ecommerce
-
-Tiendas online preparadas para presentar productos, gestionar pedidos y conectar la venta con la operación del negocio.
-
-### Directorios y plataformas internas
-
-Soluciones para organizar información, conectar usuarios o digitalizar procesos específicos de una organización.
-
-Cuando el proyecto lo requiere, también puedo integrar formularios, pagos, automatizaciones, herramientas externas y funcionalidades a medida.
-
-## 3. Precios referenciales
-
-### Título
-
-**Soluciones según el alcance de tu proyecto**
-
-### Texto
-
-Cada proyecto se cotiza según sus necesidades, funcionalidades y complejidad. Estos precios sirven como referencia inicial.
-
-### Landing pages
-
-**Desde USD 300**
-
-Ideal para sitios de una sola página, enfocados en captar leads, validar una oferta o presentar servicios con una estructura clara y orientada a conversión.
-
-### Sitio web corporativo
-
-**Desde USD 530**
-
-Ideal para empresas, marcas o profesionales que necesitan presentar mejor su propuesta, servicios y presencia digital de forma clara y profesional.
-
-### Ecommerce
-
-**Desde USD 1,025**
-
-Ideal para tiendas online que necesitan una experiencia de compra clara, funcional y conectada con la operación del negocio.
-
-### Academia virtual
-
-**Desde USD 1,025**
-
-Ideal para programas, cursos o comunidades de aprendizaje que necesitan una plataforma clara, funcional y lista para crecer.
-
-### Directorio web
-
-**Desde USD 735**
-
-Ideal para plataformas que necesitan organizar perfiles, categorías o servicios en una experiencia de consulta clara y fácil de navegar.
-
-### Diseño de interfaces para productos web
-
-**Desde USD 740**
-
-Ideal para productos o plataformas web que necesitan definir mejor sus interfaces, flujos y experiencia antes del desarrollo.
-
-### Nota comercial
-
-Los precios son referenciales y pueden variar según el alcance, las integraciones, la cantidad de contenidos y las funcionalidades requeridas.
-
-## 4. Cómo trabajo
-
-### Título
-
-**Del objetivo a una solución funcional**
-
-### Comprender
-
-Reviso la necesidad, los usuarios, los objetivos y la forma en que funciona actualmente el proyecto.
-
-### Definir
-
-Organizo el alcance, la estructura y las funcionalidades necesarias para construir una primera versión viable.
-
-### Diseñar y desarrollar
-
-Convierto las decisiones en una experiencia clara y una solución web funcional.
-
-### Lanzar y mejorar
-
-Realizo las pruebas necesarias, acompaño la publicación y dejo una base preparada para seguir evolucionando.
-
-## 5. Proyectos relacionados
-
-### Título
-
-**Soluciones llevadas a la práctica**
-
-### FIM+
-
-**Plataforma educativa · Estrategia · Implementación**
-
-Una solución digital para articular la experiencia de aprendizaje, la operación académica, la comunicación y las automatizaciones.
-
-### Nutri H
-
-**Ecommerce · Desarrollo web · Operación**
-
-Una tienda online conectada con las necesidades comerciales y operativas del negocio.
-
-### NeoDoctor
-
-**Directorio · Experiencia · Desarrollo web**
-
-Una plataforma para organizar servicios y especialistas y facilitar que los usuarios encuentren la atención que necesitan.
-
-### CTA
-
-**Ver portafolio**
-
-## 6. CTA final
-
-### Título
-
-**¿Necesitas construir o mejorar una solución web?**
-
-### Texto
-
-Cuéntame qué necesita tu proyecto y revisemos el alcance adecuado para llevarlo a la práctica.
-
-### Botón
-
-**Conversemos**
-
 ---
 
 # Página de servicio: Construcción de productos
 
 URL: `/servicios/construccion-productos`
-
-## Objetivo
-
-Comunicar la capacidad de Edhú para convertir necesidades e ideas en productos digitales, utilizando IA durante el proceso de definición, diseño y construcción.
-
-## Orden de secciones
-
-```text
-Header
-→ Hero
-→ Qué puedo hacer por ti
-→ Cómo trabajo
-→ Proyectos relacionados
-→ CTA final
-→ Footer
-```
 
 ## 1. Hero
 
@@ -865,23 +606,6 @@ Conversemos sobre el problema, el punto en el que se encuentra el producto y el 
 
 URL: `/servicios/acompanamiento-producto`
 
-## Objetivo
-
-Presentar el acompañamiento de producto como la categoría principal para equipos que necesitan apoyo continuo en decisiones y ejecución. La misma página incluirá Consultoría como modalidad independiente para necesidades delimitadas.
-
-## Orden de secciones
-
-```text
-Header
-→ Hero
-→ Qué puedo hacer por ti
-→ Modalidades de trabajo
-→ Cómo trabajo
-→ Experiencia relacionada
-→ CTA final
-→ Footer
-```
-
 ## 1. Hero
 
 ### Eyebrow
@@ -937,7 +661,7 @@ Trabajo junto al equipo de manera continua para analizar, priorizar y ejecutar l
 **USD 500 al mes**  
 **USD 450 al mes en modalidad trimestral — USD 1,350 total**
 
-Para concentrar el acompañamiento en una prioridad principal y avanzar sobre un frente acotado. Según la prioridad, podemos trabajar en definición, validación, diseño, prototipado, construcción, priorización o seguimiento.
+Para concentrar el acompañamiento en una prioridad principal y avanzar sobre un frente acotado.
 
 **Dedicación referencial:** hasta 40 horas al mes.
 
@@ -946,11 +670,9 @@ Para concentrar el acompañamiento en una prioridad principal y avanzar sobre un
 **USD 1,000 al mes**  
 **USD 900 al mes en modalidad trimestral — USD 2,700 total**
 
-Para una participación más constante que permita profundizar, iterar y construir durante el mes. Según la prioridad, podemos trabajar en estrategia, experiencia, priorización, ejecución y evolución del producto.
+Para una participación más constante que permita profundizar, iterar y construir durante el mes.
 
 **Dedicación referencial:** hasta 80 horas al mes.
-
-Los planes pueden contratarse de forma mensual o trimestral. La dedicación es referencial y el trabajo se organiza según las prioridades y el alcance acordados.
 
 ### Consultoría
 
@@ -1013,25 +735,44 @@ Cuéntame el contexto y revisemos si necesitas acompañamiento mensual o una Con
 
 ---
 
+# Página de servicio: Soluciones web
+
+URL: `/servicios/soluciones-web`
+
+## 1. Hero
+
+### Eyebrow
+
+**SOLUCIONES WEB**
+
+### Título
+
+**Diseño y desarrollo soluciones web para empresas y organizaciones.**
+
+### Texto
+
+Diseño y desarrollo sitios y plataformas que ayudan a empresas y organizaciones a comunicar, vender, gestionar o brindar una mejor experiencia a sus usuarios.
+
+### CTA
+
+**Conversemos**
+
+## 2. Qué puedo hacer por ti
+
+Maintain the approved current Copy Master content for:
+
+- Landings and institutional sites.
+- Educational platforms.
+- Ecommerce.
+- Directories and other purpose-built web experiences.
+
+Pricing references, work process, related projects, and CTA copy remain exactly as currently approved in the source Copy Master. Do not invent missing price values during implementation.
+
+---
+
 # Página de servicio: Formación
 
 URL: `/servicios/formacion`
-
-## Objetivo
-
-Presentar las clases, talleres, mentorías y presentaciones que Edhú puede diseñar y facilitar para programas, instituciones y organizaciones.
-
-## Orden de secciones
-
-```text
-Header
-→ Hero
-→ Qué puedo hacer por ti
-→ Cómo trabajo
-→ Experiencia relacionada
-→ CTA final
-→ Footer
-```
 
 ## 1. Hero
 
@@ -1115,32 +856,11 @@ Cuéntame el objetivo, la audiencia y el formato que tienes en mente para diseñ
 
 **Conversemos**
 
-## Nota editorial de las páginas de servicio
-
-Las cuatro páginas comparten la misma estructura y sistema visual, pero adaptan su contenido a la pregunta principal de cada visitante. Los proyectos y organizaciones mencionados deberán enlazar a sus casos o a la página Trayectoria cuando exista contenido individual disponible.
-
-En Acompañamiento de producto, **acompañamiento mensual** es la modalidad continua y **Consultoría** la alternativa para una necesidad delimitada. Ambas se presentan en una sola página.
-
 ---
 
 # Página: Proyectos
 
 URL: `/proyectos`
-
-## Objetivo
-
-Orientar al visitante hacia uno de los dos recorridos del portafolio y presentar una selección inicial de proyectos de ambos enfoques.
-
-## Orden de secciones
-
-```text
-Header
-→ Hero
-→ Dos recorridos
-→ Proyectos destacados
-→ CTA final
-→ Footer
-```
 
 ## 1. Hero
 
@@ -1170,8 +890,6 @@ Productos propios y proyectos en los que he trabajado desde la comprensión del 
 **CTA:** Ver proyectos  
 **URL:** `/proyectos/producto-ux-ia`
 
-Esta sección funciona como portafolio profesional para oportunidades de Product Builder, colaboraciones y proyectos de mayor alcance.
-
 ### Soluciones web
 
 Landings, plataformas educativas, ecommerce, directorios y sitios institucionales construidos para responder a necesidades concretas de empresas y organizaciones.
@@ -1180,65 +898,11 @@ Landings, plataformas educativas, ecommerce, directorios y sitios institucionale
 **CTA:** Ver proyectos  
 **URL:** `/proyectos/soluciones-web`
 
-Esta sección funciona como portafolio comercial para potenciales clientes que buscan desarrollo web. WordPress debe aparecer como tecnología y especialización dentro del contenido, pero no en el nombre ni en la URL.
-
-## 3. Proyectos destacados
-
-### Título
-
-**Algunos proyectos**
-
-### Producto, UX e IA
-
-#### Nerv
-
-**Producto propio · IA · Open source**
-
-#### Grupo Romero
-
-**Producto · UX · Prototipado con IA**
-
-#### LetyMind
-
-**Startup · Producto · Estrategia · Desarrollo**
-
-**CTA:** Ver todos
-
-### Soluciones web
-
-#### FIM+
-
-**Plataforma educativa · Estrategia · Implementación**
-
-#### Nutri H
-
-**Ecommerce · Desarrollo web · Operación**
-
-#### Otro proyecto representativo
-
-Puede ser NeoDoctor, MIG u otro trabajo que tenga un buen resultado visual y comercial.
-
-**CTA:** Ver todos
-
-## 4. CTA final
-
-### Título
-
-**¿Tienes un proyecto que quieras llevar a la práctica?**
-
-### Texto
-
-Conversemos si necesitas construir una solución digital, avanzar un producto o encontrar la forma adecuada de convertir una idea en algo funcional.
-
-### Botón
-
-**Conversemos**
-
-## Casos individuales
+## Individual project cases
 
 URL: `/proyectos/[slug]`
 
-### Estructura base
+### Base structure
 
 ```text
 Hero y ficha del proyecto
@@ -1251,7 +915,7 @@ Hero y ficha del proyecto
 → CTA
 ```
 
-### Ficha del proyecto
+### Project facts
 
 - Cliente
 - Sector
@@ -1259,222 +923,20 @@ Hero y ficha del proyecto
 - Rol
 - Un único enlace externo de referencia, solo cuando exista
 
-En los productos propios, el campo **Cliente** se mostrará como **Proyecto propio**.
+For owned products, **Cliente** is displayed as **Proyecto propio**.
 
-La sección **Construcción y decisiones** será el bloque central y flexible de cada caso. Su contenido se adaptará al proyecto, manteniendo especial atención en el aporte personal, el uso de IA, las decisiones de producto y técnicas, y la construcción de resultados funcionales.
+### Content rules
 
-### Contenido mínimo del caso
-
-- **Contexto y reto:** situación inicial, necesidad y alcance real del proyecto.
-- **Mi aporte:** responsabilidad de Edhú, decisiones asumidas, trabajo ejecutado personalmente y colaboración con otras personas.
-- **Construcción y decisiones:** proceso, alternativas evaluadas, decisiones de producto y técnicas, stack y uso concreto de IA cuando corresponda.
-- **Resultado:** producto, prototipo, funcionalidad o entregable obtenido. Solo se presentará impacto cuando exista evidencia posterior.
-- **Evidencia:** capturas, demo, repositorio, web, testimonio o métricas verificables disponibles.
-- **Siguiente paso:** enlace al servicio relacionado y CTA **Conversemos**.
-
-### Reglas editoriales del caso
-
-- El H1 será el nombre del proyecto; el title y la metadescripción explicarán el tipo de caso y el aporte principal.
-- No repetir la descripción general del servicio ni convertir el caso en una lista de herramientas.
-- Precisar si Edhú lideró, construyó, colaboró o acompañó el desarrollo.
-- No presentar recomendaciones, prototipos o entregables como impacto sin evidencia de adopción o resultado.
-- Usar **Ver proyecto** como CTA visible en tarjetas y un nombre accesible específico, por ejemplo `Ver proyecto: Nerv`.
-
-## Nota editorial
-
-Un mismo caso puede aparecer en ambos recorridos cuando represente de forma real los dos enfoques. Por ejemplo, FIM+ puede mostrarse como solución web y también como caso de producto. Tendrá una sola página individual y podrá listarse en ambas categorías, evitando duplicar su contenido o encasillar proyectos amplios.
-
-Los recorridos **Producto, UX e IA** y **Soluciones web** tendrán una jerarquía visual equivalente. Cada uno responderá a un tipo de oportunidad y podrá compartirse de forma independiente según el trabajo que la persona necesite evaluar.
-
-Los casos individuales se redactarán con evidencia específica de cada proyecto. La estructura común queda definida, pero no se completarán métricas, colaboradores o resultados sin información verificable.
-
----
-
-# Página de portafolio: Producto, UX e IA
-
-URL: `/proyectos/producto-ux-ia`
-
-## Objetivo
-
-Demostrar la experiencia de Edhú en productos propios y proyectos donde ha participado desde producto, estrategia, UX, prototipado o construcción. Esta página se podrá compartir directamente para oportunidades vinculadas con AI Product Builder.
-
-## Orden de secciones
-
-```text
-Header
-→ Hero
-→ Proyectos
-→ Criterio de los casos
-→ CTA final
-→ Footer
-```
-
-## 1. Hero
-
-### Eyebrow
-
-**PRODUCTO, UX E IA**
-
-### Título
-
-**Proyectos de producto, UX e IA**
-
-### Texto
-
-Productos propios y trabajos en los que he participado desde la comprensión del problema hasta la estrategia, la experiencia, el prototipado o la construcción.
-
-## 2. Proyectos
-
-### Nerv
-
-**Producto propio · IA · Open source**
-
-Un entorno local-first para organizar el contexto y el trabajo de agentes de código durante la construcción de software.
-
-**CTA:** Ver proyecto
-
-### LetyMind
-
-**Startup · Producto · Estrategia · Desarrollo**
-
-Una plataforma de talento bajo demanda que cofundé y en la que lideré producto y tecnología, incluida la construcción de su primera versión.
-
-**CTA:** Ver proyecto
-
-### Grupo Romero
-
-**Producto · UX · Prototipado con IA**
-
-Una evaluación de experiencia convertida en oportunidades de mejora y un prototipo alineado con producto, negocio y viabilidad técnica.
-
-**CTA:** Ver proyecto
-
-### FIM+
-
-**Producto · Plataforma educativa · Implementación**
-
-Una solución para articular la experiencia de aprendizaje, la operación académica, la comunicación y las automatizaciones.
-
-**CTA:** Ver proyecto
-
-## 3. Criterio de los casos
-
-Cada caso explicará el contexto, el aporte personal, las decisiones, la construcción y el resultado. El stack y el uso de IA aparecerán como evidencia del proceso cuando sean relevantes, no como sustitutos del problema y del valor del producto.
-
-## 4. CTA final
-
-### Título
-
-**¿Necesitas construir o mejorar un producto?**
-
-### Texto
-
-Conoce el servicio de Construcción de productos o conversemos sobre el punto en el que se encuentra tu proyecto.
-
-### Acciones
-
-- **Ver servicio**
-- **Conversemos**
-
----
-
-# Página de portafolio: Soluciones web
-
-URL: `/proyectos/soluciones-web`
-
-## Objetivo
-
-Demostrar experiencia en landings, ecommerce, plataformas educativas, directorios y sitios institucionales. Esta página se podrá compartir directamente con clientes que necesiten evaluar trabajos web.
-
-## Orden de secciones
-
-```text
-Header
-→ Hero
-→ Proyectos
-→ Criterio de los casos
-→ CTA final
-→ Footer
-```
-
-## 1. Hero
-
-### Eyebrow
-
-**SOLUCIONES WEB**
-
-### Título
-
-**Proyectos de soluciones web**
-
-### Texto
-
-Sitios y plataformas construidos para ayudar a empresas y organizaciones a comunicar, vender, gestionar o brindar una mejor experiencia a sus usuarios.
-
-## 2. Proyectos
-
-### FIM+
-
-**Plataforma educativa · Estrategia · Implementación**
-
-Una solución digital para articular la experiencia de aprendizaje, la operación académica, la comunicación y las automatizaciones.
-
-**CTA:** Ver proyecto
-
-### Nutri H
-
-**Ecommerce · Desarrollo web · Operación**
-
-Una tienda online conectada con las necesidades comerciales y operativas del negocio.
-
-**CTA:** Ver proyecto
-
-### NeoDoctor
-
-**Directorio · Experiencia · Desarrollo web**
-
-Una plataforma para organizar servicios y especialistas y facilitar que los usuarios encuentren la atención que necesitan.
-
-**CTA:** Ver proyecto
-
-### MIG
-
-**Sitio corporativo · Servicios industriales · Desarrollo web**
-
-Un sitio para presentar servicios de montaje, fabricación y mantenimiento industrial, junto con el enfoque de seguridad y cumplimiento de la empresa.
-
-**CTA:** Ver proyecto
-
-## 3. Criterio de los casos
-
-Cada caso explicará la necesidad del negocio, la solución construida, el aporte de Edhú, las decisiones de experiencia y desarrollo, las integraciones relevantes y el resultado funcional.
-
-WordPress y otras tecnologías se presentarán dentro de los casos cuando ayuden a explicar la construcción, pero no definirán el nombre del portafolio.
-
-## 4. CTA final
-
-### Título
-
-**¿Necesitas construir o mejorar una solución web?**
-
-### Texto
-
-Conoce el servicio de Soluciones web o conversemos sobre el alcance de tu proyecto.
-
-### Acciones
-
-- **Ver servicio**
-- **Conversemos**
+- Do not invent metrics, collaborators, adoption, or impact.
+- Distinguish whether Edhú led, built, collaborated, or advised.
+- AI usage is described only when concrete.
+- Use **Ver proyecto** as the visible card CTA with a project-specific accessible name.
 
 ---
 
 # Página: Contacto
 
 URL: `/contacto`
-
-## Objetivo
-
-Recibir consultas con el contexto mínimo necesario y ofrecer WhatsApp como una alternativa más directa.
 
 ## 1. Hero
 
@@ -1514,33 +976,13 @@ He recibido tu consulta y me pondré en contacto contigo pronto.
 
 **Escríbeme por WhatsApp**
 
-## Nota de navegación
-
-Los CTA **Conversemos** del sitio llevarán a esta página. WhatsApp se mantendrá como opción secundaria dentro de `/contacto`, no como destino principal del CTA.
+All **Conversemos** CTAs route here. WhatsApp remains secondary.
 
 ---
 
 # Página: Trayectoria
 
 URL: `/trayectoria`
-
-## Objetivo
-
-Presentar el recorrido profesional de Edhú desde la construcción de productos y, como facetas complementarias, su participación en formación y en el ecosistema.
-
-La página debe ser breve y no repetir los casos desarrollados en Proyectos.
-
-## Orden de secciones
-
-```text
-Header
-→ Hero
-→ Experiencia construyendo productos
-→ Formación y ecosistema
-→ Hitos del recorrido
-→ CTA final
-→ Footer
-```
 
 ## 1. Hero
 
@@ -1574,8 +1016,6 @@ Mi experiencia se ha desarrollado entre producto y construcción. He trabajado e
 
 **Ver proyectos**
 
-Esta sección debe mantenerse compacta. Los proyectos funcionan como evidencia del recorrido, pero su proceso, decisiones y resultados se desarrollan únicamente en sus casos individuales.
-
 ## 3. Formación y ecosistema
 
 ### Título
@@ -1602,11 +1042,11 @@ Comparto experiencias y aprendizajes sobre construcción de productos, tecnolog�
 
 Evalúo propuestas considerando el problema, la solución, las métricas, la viabilidad y la capacidad de ejecución del equipo.
 
-Las participaciones deben mostrarse de forma visual y breve mediante logos, fotografías o enlaces. Cada una debe aclarar el tipo de relación con etiquetas como:
+Approved relationship labels:
 
 **PROFESOR · FACILITADOR · MENTOR · PONENTE · TALLERISTA · JURADO**
 
-Pueden incluirse experiencias con **SENATI, NEXUM PUCP, Wichay UC, COFIDE, Hult Prize, Perú Business Fest, CONECTA+, CIIDEII UNMSM y AI PlayGrounds**, siempre que exista evidencia disponible.
+Organizations may include **SENATI, NEXUM PUCP, Wichay UC, COFIDE, Hult Prize, Perú Business Fest, CONECTA+, CIIDEII UNMSM y AI PlayGrounds** when evidence is available.
 
 ## 4. Hitos del recorrido
 
@@ -1614,15 +1054,11 @@ Pueden incluirse experiencias con **SENATI, NEXUM PUCP, Wichay UC, COFIDE, Hult 
 
 **Hitos que han marcado el recorrido**
 
-Mostrar únicamente reconocimientos y participaciones que aporten credibilidad al posicionamiento profesional:
-
 - Startup Perú 10G con LetyMind.
 - Microsoft for Startups.
 - Aspire Leaders Program.
 - Primer peruano reconocido como Bricks Builder Expert.
 - Plataforma TaaS del Año – Perú 2024, reconocimiento obtenido por LetyMind.
-
-Este bloque debe presentarse mediante tarjetas breves o una línea de tiempo compacta, sin desarrollar párrafos por cada hito.
 
 ## 5. CTA final
 
@@ -1639,10 +1075,97 @@ Explora los productos y soluciones en los que he participado o conversemos sobre
 - **Explorar proyectos**
 - **Conversemos**
 
-## Criterios editoriales
+---
 
-- La construcción de productos debe aparecer antes que la formación y la participación en el ecosistema.
-- No incluir descripciones individuales de proyectos; estas pertenecen a `/proyectos`.
-- No trasladar a esta página el bloque “Temas que suelo tratar”; ese contenido pertenece a Formación.
-- Evitar repetir las métricas y la misma composición de logos utilizada en la Home.
-- Priorizar evidencias visuales y enlaces frente a explicaciones extensas.
+# 6. Blog — editorial definition
+
+URL: `/blog`  
+Article URL: `/blog/[slug]`
+
+The Blog is part of V1 and part of the primary navigation.
+
+## Purpose
+
+The Blog should strengthen Edhutech's authority through useful, experience-based content around:
+
+- product building;
+- AI-assisted product development;
+- product strategy and execution;
+- UX and prototyping;
+- technical/product decisions;
+- coding agents and modern product-building workflows;
+- practical lessons from real projects;
+- entrepreneurship and technology when directly connected to Edhutech's positioning.
+
+It is not a generic news section and should not become an SEO-content factory.
+
+## Blog index
+
+Required structure:
+
+```text
+Header
+→ Editorial hero
+→ Article list
+→ Optional featured article
+→ CTA / related exploration
+→ Footer
+```
+
+Final Spanish H1, introduction, empty-state copy, and SEO title/description are **pending editorial approval**. Agents must not invent them as final copy.
+
+## Article page
+
+Required structure:
+
+```text
+Article header
+→ title
+→ description/deck
+→ publication metadata
+→ optional cover
+→ article body
+→ references/links when relevant
+→ related articles when useful
+→ contextual CTA
+```
+
+## Article editorial rules
+
+- Prefer firsthand analysis, documented learning, or clearly sourced synthesis.
+- Avoid publishing unsupported claims.
+- Distinguish opinion, experience, and external evidence.
+- Avoid keyword stuffing.
+- Do not force a commercial CTA into every paragraph.
+- Article titles should describe the actual question, lesson, or topic.
+- Technical articles may contain code, but the Blog is not limited to developer content.
+- AI-related content must remain consistent with the brand: AI is a building capability, not the explanation for every product.
+
+## Initial launch requirement
+
+The Blog system is part of V1. The primary navigation should not lead to an empty editorial index. At least one approved publishable article must exist before the Blog is exposed in production navigation.
+
+---
+
+# 7. Editorial tone
+
+- Direct, professional, and approachable.
+- Mainly first person where the content represents Edhú's practice.
+- Focused on problems, products, decisions, and outcomes.
+- Avoid unnecessary adjectives and exaggerated claims.
+- AI appears as part of current practice, not as the explanation for the entire professional history.
+- Blog writing may be more analytical than service copy while preserving the same voice.
+
+---
+
+# 8. Accessibility and copy rules
+
+- Visible link/button text must make the action understandable.
+- Icons next to text are decorative unless they add distinct meaning.
+- `alt` describes image information/function; it is not hidden marketing copy.
+- Decorative images use `alt=""`.
+- If an image is the only link content, its accessible text must communicate the destination/action.
+- Do not use `meta keywords`.
+- Do not create fake FAQ sections only for SEO.
+- Do not fabricate project metrics.
+- Do not rewrite approved Spanish copy during implementation.

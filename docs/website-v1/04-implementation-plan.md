@@ -1,69 +1,94 @@
 # Edhutech — Implementation Plan
 
-> Versión 1.0 · 21 de agosto de 2026  
-> Estado: plan de implementación V1 para ejecución gobernada con Nerv 0.3.1.
+> Version 1.1 · August 21, 2026  
+> Status: V1 implementation plan for execution governed with Nerv 0.3.1.  
+> Development language: English. Approved localized website copy keeps its target language.
 
-## 1. Propósito
+---
 
-Este documento define **en qué orden se construye Edhutech V1, qué dependencias existen y qué debe ser verdadero antes de avanzar o publicar**.
+## 1. Purpose
 
-No sustituye los Work Items de Nerv y no intenta predefinir todos los Tasks. El plan trabaja un nivel por encima:
+This document defines **the order in which Edhutech V1 is built, the dependencies between outcomes, and what must be true before moving forward or publishing**.
+
+It is not a list of pre-created Nerv Work Items.
 
 ```text
-Objetivo V1
-→ fases
-→ resultados esperados
-→ dependencias
+V1 objective
+→ phases
+→ expected outcomes
+→ dependencies
 → exit gates
 → release gate
-→ lanzamiento
+→ launch
 ```
 
-Nerv utiliza este plan como fuente de dirección para proponer y materializar unidades de trabajo coherentes durante la ejecución.
+Nerv uses the plan to propose the next coherent Work from the real repository state.
 
 ---
 
-## 2. Fuentes de verdad
+## 2. Sources of truth
 
-La implementación utiliza cuatro documentos:
+1. `01-copy-master.md` — content and editorial architecture.
+2. `02-design-system-signal-editorial.md` — visual system.
+3. `03-technical-architecture.md` — technical architecture.
+4. `04-implementation-plan.md` — execution sequence.
 
-1. `01-copy-master.md` — contenido y arquitectura editorial.
-2. `02-design-system-signal-editorial.md` — sistema visual.
-3. `03-technical-architecture.md` — arquitectura técnica.
-4. `04-implementation-plan.md` — secuencia de ejecución.
+The plan does not authorize rewriting approved copy, redesigning Signal Editorial, or changing architecture for local convenience.
 
-### 2.1 Regla de autoridad
+If implementation discovers a persistent product/design/architecture decision:
 
-- El plan no autoriza a modificar el copy aprobado.
-- El plan no autoriza a rediseñar Signal Editorial.
-- El plan no autoriza a cambiar la arquitectura técnica por conveniencia local.
-- Si durante la implementación aparece una decisión que modifica una fuente de verdad, primero debe actualizarse el documento correspondiente y luego continuar la ejecución.
-
----
-
-## 3. Objetivo de V1
-
-Construir, validar y publicar la nueva web de **Edhutech** como presencia profesional de **Edhú Nuñez — AI Product Builder**, utilizando todo el alcance editorial aprobado, Signal Editorial, Astro y la arquitectura técnica definida.
-
-V1 se considera completada cuando:
-
-- todo el contenido aprobado en `01-copy-master.md` tiene una representación funcional en el sitio;
-- español e inglés están disponibles en el lanzamiento;
-- Light Theme es la experiencia predeterminada y Dark Theme funciona de forma persistente;
-- los principales proyectos cuentan con evidencia y casos navegables suficientes para sostener el posicionamiento;
-- el formulario de contacto funciona de extremo a extremo;
-- el sitio supera el Release Gate definido en este documento;
-- staging ha sido aprobado antes de producción;
-- las URLs antiguas relevantes están migradas mediante 301;
-- producción queda accesible en `edhutech.com` con observabilidad básica activa.
+```text
+update the correct source of truth
+→ review consistency
+→ continue execution
+```
 
 ---
 
-## 4. Alcance V1
+## 3. Repository and agent language
 
-### 4.1 Páginas
+All development work is performed in English:
 
-Se implementa **todo el alcance del Copy Maestro**, incluyendo:
+- prompts sent to OpenCode/Nerv;
+- Work proposals;
+- Tasks;
+- Reviews;
+- AGENTS rules;
+- technical documentation;
+- code/comments/tests/config;
+- commit messages.
+
+Spanish remains valid only where it is approved localized website content.
+
+Agents must not translate or rewrite approved Spanish copy unless the active Work explicitly authorizes localization.
+
+---
+
+## 4. V1 objective
+
+Build, validate, and publish the new **Edhutech** website as the professional presence of **Edhú Nuñez — AI Product Builder**, using the approved editorial scope, Signal Editorial, Astro, the Blog, and the defined technical architecture.
+
+V1 is complete when:
+
+- approved content has functional representation;
+- Spanish and English launch experiences exist;
+- Light is the first-visit default and Dark persists when selected;
+- core project cases are navigable and evidence-based;
+- Blog index/article architecture is live and at least one approved article is published before Blog is exposed in production navigation;
+- contact works end to end;
+- Release Gate is passed;
+- staging is approved before production;
+- relevant legacy URLs have 301 mappings;
+- production is available at `edhutech.com`;
+- basic observability is active.
+
+---
+
+## 5. V1 scope
+
+### 5.1 Public routes
+
+Spanish:
 
 ```text
 /
@@ -76,114 +101,124 @@ Se implementa **todo el alcance del Copy Maestro**, incluyendo:
 │   ├── /proyectos/producto-ux-ia
 │   ├── /proyectos/soluciones-web
 │   └── /proyectos/[slug]
+├── /blog
+│   └── /blog/[slug]
 ├── /trayectoria
 └── /contacto
 ```
 
-Y sus equivalentes en inglés bajo `/en/` con slugs traducidos.
+English equivalents live under `/en/`.
 
-También se incluye:
+Internal/support routes:
 
 ```text
 /ui
 /404
 ```
 
-### 4.2 Capacidades
+Also included:
 
-- Signal Editorial implementado como sistema reutilizable.
-- Responsive.
-- Light/Dark.
-- ES/EN.
-- SEO técnico.
-- Structured data acordado.
-- Formulario Contacto.
-- Cloudflare Turnstile.
-- Worker `/api/contact`.
-- Resend.
-- Cloudflare edge/security.
-- Cloudflare Web Analytics.
-- Microsoft Clarity.
-- Google Search Console.
-- Testing y QA definidos.
-- Staging/preview.
-- Redirects 301.
-- Producción.
+- RSS for published Blog content.
 
-### 4.3 Fuera de alcance V1
+### 5.2 Capabilities
+
+- reusable Signal Editorial system;
+- responsive;
+- Light/Dark;
+- ES/EN;
+- typed semantic route registry;
+- technical SEO;
+- agreed structured data;
+- Projects Content Collection;
+- Blog Content Collection;
+- RSS;
+- Contact form;
+- Turnstile;
+- `/api/contact` Worker;
+- Resend;
+- Cloudflare edge/security;
+- Cloudflare Web Analytics;
+- Microsoft Clarity;
+- Search Console;
+- testing/QA;
+- staging/preview;
+- 301 migration;
+- production launch.
+
+### 5.3 Out of V1
 
 - CMS.
-- Base de datos.
-- Autenticación.
-- Login o cuentas.
-- Tools públicos nuevos.
-- Cotizadores/calculadoras.
+- Database.
+- Authentication/accounts.
+- Public Tools.
+- Quote/calculator tools.
 - PostHog.
-- Cloudflare R2 salvo necesidad real descubierta durante media integration.
-- Cloudflare Images salvo necesidad real.
-- React salvo aprobación explícita por una interacción concreta.
-- SSR general.
+- R2 unless real media needs emerge.
+- Cloudflare Images unless real need emerges.
+- React unless explicitly approved for a concrete interaction.
+- General SSR.
 - Storybook.
+- Blog comments.
+- Blog search.
+- Newsletter infrastructure.
+- Blog tag/category archive pages unless a real need is approved.
 
 ---
 
-## 5. Contenido V1
+## 6. V1 content
 
-### 5.1 Copy
+### 6.1 Copy
 
-El español de `01-copy-master.md` se implementa como contenido aprobado. La ejecución no debe reescribirlo ni “mejorarlo” automáticamente.
+Approved Spanish copy from `01-copy-master.md` is implemented without automatic rewriting.
 
-La versión inglesa se produce como localización equivalente, conservando:
+English is a deliberate localization preserving:
 
-- intención;
-- jerarquía;
-- significado;
-- tono profesional y directo;
-- estructura de cada página.
+- intent;
+- hierarchy;
+- meaning;
+- direct professional tone;
+- page structure.
 
-La traducción inglesa no debe retroalimentar cambios al copy español salvo decisión editorial explícita.
+English localization must not silently change the Spanish source.
 
-### 5.2 Proyectos requeridos
+### 6.2 Required projects
 
-La V1 debe cubrir como mínimo los proyectos ya presentes en el Copy Maestro y los casos adicionales acordados que fortalecen el posicionamiento.
+Product / UX / AI:
 
-#### Producto / UX / IA
+- Nerv.
+- Grupo Romero.
+- LetyMind.
+- FIM+.
+- Nutri H — Inventory.
 
-- **Nerv** — producto propio, IA, open source.
-- **Grupo Romero** — producto, UX y prototipado con IA.
-- **LetyMind** — startup, producto, estrategia y desarrollo.
-- **FIM+** — producto / plataforma educativa / implementación.
-- **Nutri H — Inventario** — sistema de inventario construido con coding agents/OpenCode como caso de construcción asistida por IA.
+Web:
 
-#### Soluciones web
+- FIM+.
+- Nutri H — Ecommerce.
+- NeoDoctor.
+- MIG.
 
-- **FIM+** — LMS / plataforma educativa.
-- **Nutri H — Ecommerce** — WooCommerce y operación comercial.
-- **NeoDoctor** — directorio.
-- **MIG** — sitio corporativo.
+One or two additional cases may be added only when evidence and portfolio value justify them.
 
-### 5.3 Casos adicionales
+Nutri H Ecommerce and Nutri H Inventory are separate cases.
 
-Edhutech cuenta con más ecommerce y proyectos web. Antes de cerrar la fase de Projects se podrá añadir **1–2 casos adicionales** cuando:
+### 6.3 Blog launch content
 
-- mejoren claramente la diversidad o calidad del portafolio;
-- existan imágenes/evidencia suficientes;
-- el aporte de Edhú pueda explicarse con precisión;
-- no retrasen el Release Gate.
+Blog system is a V1 feature.
 
-No son bloqueantes si el conjunto mínimo anterior ya cumple la función del portafolio.
+The exact initial editorial set is not predetermined here.
 
-### 5.4 Nutri H como dos casos
+Production requirements:
 
-`Nutri H — Ecommerce` y `Nutri H — Inventario` se consideran casos distintos porque resuelven problemas diferentes y representan capacidades diferentes.
-
-Si el Copy Maestro necesita una **adición mínima** para distinguir ambos casos, se actualiza de forma controlada antes de materializar el contenido de Projects. No se reescribe el copy validado existente por este motivo.
+- no empty published Blog index in primary navigation;
+- at least one approved published article before Blog is exposed in production navigation;
+- draft content remains excluded;
+- article claims must be supportable;
+- final Blog index copy and first article copy require editorial approval rather than agent invention.
 
 ---
 
-## 6. Estrategia general de implementación
-
-Orden principal:
+## 7. Implementation sequence
 
 ```text
 F0 Repository & Foundation
@@ -198,198 +233,179 @@ F4 Services
         ↓
 F5 Projects System & Cases
         ↓
-F6 Trajectory & Contact
+F6 Blog System & Editorial Reading Experience
         ↓
-F7 English Localization
+F7 Trajectory & Contact
         ↓
-F8 Quality, SEO & Security
+F8 English Localization
         ↓
-F9 Production Infrastructure & Staging
+F9 Quality, SEO & Security
         ↓
-F10 Migration & Launch
+F10 Production Infrastructure & Staging
+        ↓
+F11 Migration & Launch
 ```
 
-La secuencia define dependencias lógicas, no obliga a que cada fase sea exactamente un Work Item.
+A phase may produce one or several Works.
+
+Do not pre-materialize the full roadmap.
 
 ---
 
 # F0 — Repository & Foundation
 
-## Objetivo
+## Objective
 
-Establecer un repositorio Astro limpio y una base técnica capaz de soportar el resto de V1 sin reestructuraciones grandes posteriores.
+Establish the Astro repository and technical foundation.
 
-## Alcance
+## Status
 
-- Inicializar Astro + TypeScript.
-- Tailwind CSS 4 + `@tailwindcss/vite`.
-- TypeScript `strict`.
-- Estructura base definida en Technical Architecture.
-- Aliases.
-- `global.css`.
-- Fuentes necesarias.
-- Configuración básica de formatter/lint.
-- Test tooling base.
-- `content.config.ts` base.
-- Configuración Cloudflare/Wrangler mínima necesaria para build local y futura publicación.
-- Scripts npm/pnpm definidos por el package manager elegido en el repo.
-- `.gitignore` y manejo de variables locales.
+Completed before this revision.
 
-## Dependencias
+Foundation includes:
 
-Ninguna fase anterior.
+- Astro + TypeScript strict;
+- Tailwind CSS 4 with `@tailwindcss/vite`;
+- modular structure;
+- formatting/lint/test tooling;
+- initial Content Collection configuration;
+- minimal Wrangler Static Assets setup.
 
-## Exit Gate
-
-- Dependencias instaladas sin errores.
-- `astro check` pasa.
-- lint/format base operativo.
-- `astro build` pasa.
-- estructura del proyecto refleja las fronteras aprobadas.
-- no se ha incorporado React, CMS, DB ni otra infraestructura fuera de alcance.
-- repositorio queda limpio y preparado para construir UI.
+A separate completed Work also established repository development guardrails.
 
 ---
 
 # F1 — Signal Editorial UI System
 
-## Objetivo
+## Objective
 
-Convertir Signal Editorial en componentes y tokens reales antes de utilizarlo masivamente en las páginas.
+Turn Signal Editorial into real reusable tokens/components before page-scale implementation.
 
-## Alcance
+## Scope
 
-- Paleta y tokens semánticos.
-- Tipografías y escala.
-- Theme Light/Dark.
-- Tone `default` / `inverse`.
-- Logo/isotipo.
-- Button.
-- Links.
-- Tag/metadatos.
-- Container.
-- Section.
-- Header.
-- Footer.
-- LanguageSwitcher.
-- ThemeToggle.
-- CTA pattern.
-- CornerLine.
-- tarjetas/patrones necesarios para servicios y proyectos.
-- `/ui`.
-- responsive fundamental de componentes.
-- estados hover/focus/disabled donde corresponda.
+- semantic color tokens;
+- typography;
+- Light/Dark;
+- default/inverse tone;
+- logo;
+- Button;
+- links;
+- tags/metadata;
+- Container;
+- Section;
+- Header;
+- Footer;
+- LanguageSwitcher;
+- ThemeToggle;
+- CTA pattern;
+- CornerLine;
+- service/project cards;
+- Blog `ArticleCard`;
+- representative `ArticleHeader`/long-form primitives needed to validate the system;
+- `/ui`;
+- responsive;
+- interactive states;
 - reduced motion.
 
-## Dependencias
+## Dependencies
 
-F0 completada.
+F0 complete.
 
-## Exit Gate
+## Exit gate
 
-- `/ui` muestra componentes reales, no mocks duplicados.
-- Light y Dark funcionan en los componentes representativos.
-- Tone default/inverse funciona sin duplicar componentes.
-- teclado y focus son utilizables.
-- Signal Editorial es reconocible sin depender de adornos no definidos.
-- el sistema puede soportar Home sin crear una segunda capa de estilos ad hoc.
-- aprobación visual inicial contra `02-design-system-signal-editorial.md`.
+- `/ui` renders real components.
+- Light/Dark work.
+- default/inverse work without duplication.
+- keyboard/focus behavior is usable.
+- Home patterns are supportable.
+- Blog long-form patterns are represented sufficiently to avoid later visual redesign.
+- initial visual approval against Signal Editorial.
 
 ---
 
 # F2 — Application Shell
 
-## Objetivo
+## Objective
 
-Implementar las capacidades transversales que todas las páginas necesitan.
+Implement cross-cutting capabilities used by every route.
 
-## Alcance
+## Scope
 
 - `BaseLayout`.
-- Header/Footer globales.
-- routing ES y EN base.
-- route registry tipado.
-- LanguageSwitcher funcional entre rutas equivalentes.
-- Theme persistence.
-- aplicación temprana del theme para evitar flash incorrecto.
-- SEO helper/layout.
+- global Header/Footer.
+- base ES/EN routing.
+- typed semantic route registry.
+- LanguageSwitcher.
+- theme persistence and early bootstrap.
+- SEO helpers/layout.
 - canonical.
 - hreflang foundation.
-- global Open Graph defaults.
+- Open Graph defaults.
 - 404.
 - sitemap foundation.
 - robots foundation.
-- structured data foundation.
+- structured-data foundation.
+- Blog route IDs in route registry.
 
-## Dependencias
+## Exit gate
 
-F1 completada.
-
-## Exit Gate
-
-- existe una página de prueba ES y su equivalente EN usando el mismo shell.
-- Light es default en primera visita.
-- Dark persiste al navegar y recargar.
-- LanguageSwitcher no depende de reemplazos manuales de strings.
-- canonical/hreflang se generan desde la misma fuente de rutas.
-- 404 funciona localmente.
+- ES and EN test routes use the same shell.
+- Light is first-visit default.
+- Dark persists.
+- route switching uses semantic registry.
+- canonical/hreflang share route data.
+- Blog routes are represented without hardcoded URL replacement.
+- 404 works.
 
 ---
 
 # F3 — Home
 
-## Objetivo
+## Objective
 
-Construir la experiencia principal de Edhutech y validar por primera vez contenido, diseño y arquitectura trabajando juntos.
+Build the main Spanish experience and validate content + design + architecture together.
 
-## Alcance
+## Scope
 
-Todo el contenido Home de `01-copy-master.md`:
+Approved Home order:
 
 ```text
 Header
 → Hero
-→ Organizaciones
+→ Organizations
 → Producto, tecnología y negocio
-→ Servicios
-→ Proyectos seleccionados
-→ CTA final
+→ Services
+→ Selected Projects
+→ CTA
 → Footer
 ```
 
-La versión española se implementa primero en esta fase.
+Primary navigation now includes **Blog**.
 
-## Proyectos Home
-
-Se mantiene la selección aprobada del Copy Maestro:
+Selected projects remain:
 
 - Nerv.
 - Grupo Romero.
 - LetyMind.
 
-## Dependencias
+## Exit gate
 
-F2 completada.
-
-## Exit Gate
-
-- copy español implementado sin reescrituras sustanciales.
-- composición responsive aprobable en mobile y desktop.
-- Light y Dark mantienen identidad.
-- CTAs y navegación funcionan.
-- proyectos consumen modelo/componentes reutilizables, no contenido duplicado cuando el sistema ya exista.
-- no aparecen colores/tokens arbitrarios fuera de Signal Editorial.
-- revisión visual de Home aprobada como referencia de calidad para las páginas siguientes.
+- approved Spanish copy is not materially rewritten;
+- responsive desktop/mobile;
+- Light/Dark;
+- CTA/navigation work;
+- Blog nav target may remain non-production/hidden only until Blog publishing gate is satisfied;
+- visual quality becomes reference for later pages.
 
 ---
 
 # F4 — Services
 
-## Objetivo
+## Objective
 
-Completar el recorrido comercial de Edhutech en español.
+Complete the Spanish commercial journey.
 
-## Alcance
+Routes:
 
 ```text
 /servicios
@@ -399,104 +415,149 @@ Completar el recorrido comercial de Edhutech en español.
 /servicios/formacion
 ```
 
-Incluye:
+## Exit gate
 
-- copy completo aprobado;
-- precios referenciales donde corresponden;
-- modos de trabajo;
-- proyectos/experiencia relacionada;
-- CTA hacia Contacto;
-- estructura accesible y responsive.
-
-## Dependencias
-
-F3 completada y UI estable.
-
-## Exit Gate
-
-- todas las rutas de servicios existen.
-- no hay duplicación innecesaria de patrones.
-- copy coincide con fuente aprobada.
-- precios y modalidades se presentan correctamente.
-- navegación entre Servicios, Projects y Contacto funciona.
-- Light/Dark y responsive completos en el recorrido.
+- all routes exist;
+- approved copy preserved;
+- relevant prices/modalities are correctly represented;
+- project/contact linking works;
+- responsive and themes complete.
 
 ---
 
 # F5 — Projects System & Cases
 
-## Objetivo
+## Objective
 
-Construir un sistema de proyectos escalable y poblar el portafolio V1 con evidencia suficiente.
+Build the reusable Project content system and populate the V1 portfolio.
 
-## Parte A — Sistema
+## System
 
 - Project Content Collection.
-- schema validado.
-- `projectId` estable entre locales.
+- validated schema.
+- stable `projectId`.
 - Project entity.
 - ProjectCard.
 - ProjectLayout.
-- metadata de proyecto.
-- media/gallery pattern según necesidad real.
-- related projects cuando aporte valor.
-- portafolio Producto/UX/IA.
-- portafolio Soluciones web.
-- página individual `[slug]`.
+- media/gallery pattern as needed.
+- two portfolio routes.
+- individual `[slug]`.
 
-## Parte B — Contenido mínimo
-
-Casos requeridos:
+## Minimum cases
 
 - Nerv.
 - Grupo Romero.
 - LetyMind.
 - FIM+.
-- Nutri H — Ecommerce.
-- Nutri H — Inventario.
+- Nutri H Ecommerce.
+- Nutri H Inventory.
 - NeoDoctor.
 - MIG.
 
-Se pueden añadir 1–2 casos adicionales si cumplen los criterios definidos en la sección 5.3.
+## Exit gate
 
-## Dependencias
-
-- F4 completada.
-- assets/evidencia mínima disponible.
-- cualquier ajuste editorial necesario para Nutri H Inventory aprobado antes de materializar ese caso.
-
-## Exit Gate
-
-- los proyectos se generan desde Content Collections.
-- los casos no hardcodean metadata duplicada en varias páginas.
-- Home y portafolios pueden consumir la misma fuente estructurada.
-- cada CTA `Ver proyecto` de V1 tiene un destino válido.
-- cada caso distingue contexto, aporte, construcción, resultado y evidencia sin inventar impacto.
-- media funciona responsive.
-- rutas y slugs son estables.
+- Project data comes from Content Collections.
+- no duplicated metadata across routes.
+- Home/portfolios consume the same structured source.
+- no invented impact.
+- stable routes/slugs.
+- responsive media.
 
 ---
 
-# F6 — Trajectory & Contact
+# F6 — Blog System & Editorial Reading Experience
 
-## Objetivo
+## Objective
 
-Completar el recorrido de credibilidad personal y la conversión comercial en español.
+Build a static, scalable Blog that supports Edhutech's editorial/SEO positioning without introducing CMS or application complexity.
 
-## Parte A — Trayectoria
+## Part A — Content model
 
-Implementar `/trayectoria` según Copy Maestro:
+- `Article` entity.
+- Blog Content Collection.
+- validated schema.
+- stable `articleId`.
+- locale.
+- localized slug.
+- title.
+- description.
+- `publishedAt`.
+- optional `updatedAt`.
+- tags as metadata.
+- optional cover.
+- `draft`.
+- Markdown body.
 
-- Hero.
-- experiencia construyendo productos.
-- formación y ecosistema.
-- hitos.
-- CTA final.
-- structured data `ProfilePage` / `Person` cuando corresponda.
+Do not install MDX unless a separate approved Work demonstrates a real need.
 
-## Parte B — Contacto
+## Part B — Routes and UI
 
-Implementar `/contacto` y la capacidad dinámica completa:
+```text
+/blog
+/blog/[slug]
+/en/blog
+/en/blog/[slug]
+```
+
+- Blog index.
+- ArticleLayout.
+- ArticleCard.
+- ArticleHeader.
+- long-form prose.
+- code blocks.
+- figures/captions.
+- responsive tables.
+- related articles only if simple and useful.
+- contextual CTA where appropriate.
+
+## Part C — SEO/distribution
+
+- canonical.
+- reciprocal hreflang when a localized counterpart exists.
+- Open Graph article metadata.
+- `Blog`.
+- `BlogPosting`.
+- sitemap inclusion.
+- draft exclusion.
+- RSS.
+
+## Part D — Initial content gate
+
+The system must support approved content, but the agent must not invent final Blog editorial copy.
+
+Before Blog is exposed in production primary navigation:
+
+- at least one article is approved and published;
+- `/blog` is not an empty page;
+- Blog index visible copy is approved.
+
+## Dependencies
+
+F2 shell is required. F1 long-form patterns should be stable. F5 may run before Blog to preserve the main portfolio sequence, but Blog must not duplicate Project domain concepts.
+
+## Exit gate
+
+- published articles generate statically;
+- drafts do not appear in index/RSS/sitemap;
+- article page is accessible and readable in Light/Dark;
+- long-form responsive behavior works;
+- RSS is valid/available;
+- SEO metadata and BlogPosting data reflect visible content;
+- no CMS/DB/comments/search were added.
+
+---
+
+# F7 — Trajectory & Contact
+
+## Objective
+
+Complete Spanish credibility and conversion flows.
+
+### Trajectory
+
+`/trayectoria` according to Copy Master.
+
+### Contact
 
 ```text
 ContactForm
@@ -507,268 +568,249 @@ ContactForm
 → Resend
 ```
 
-Incluye:
+## Exit gate
 
-- estados loading/success/error;
-- ES inicialmente;
-- honeypot si se mantiene;
-- idempotencia;
-- secrets;
-- logging sin PII innecesaria;
-- rate limiting básico en entorno adecuado.
-
-## Dependencias
-
-F5 completada.
-
-Para pruebas reales de Resend/Turnstile puede requerirse configuración Cloudflare parcial antes de F9; esto no cambia el orden conceptual de fases.
-
-## Exit Gate
-
-- Trayectoria coincide con contenido aprobado.
-- Contacto valida client y server.
-- Turnstile se verifica server-side.
-- Resend no se importa desde frontend.
-- email real llega al destinatario esperado en entorno de prueba/staging.
-- `Reply-To` usa el email enviado por la persona.
-- retries no provocan duplicados previsibles.
-- errores públicos no filtran información interna.
+- trajectory content matches source;
+- Contact works client/server;
+- Turnstile server verification;
+- Resend server-only;
+- real staging/test email received;
+- Reply-To uses visitor email;
+- retries are handled predictably;
+- public errors leak no sensitive information.
 
 ---
 
-# F7 — English Localization
+# F8 — English Localization
 
-## Objetivo
+## Objective
 
-Completar la versión inglesa de **todo V1** sin duplicar UI ni crear una segunda aplicación.
+Complete English V1 without duplicating UI/application structure.
 
-## Alcance
+## Scope
 
 - Home.
-- Services y cuatro servicios.
-- Projects general.
-- dos portafolios.
-- todos los casos V1.
+- Services.
+- Projects and all launch cases.
+- Blog index UI.
+- each Blog article that has an approved English counterpart.
 - Trajectory.
 - Contact.
-- metadata SEO.
-- navegación/global UI.
-- estados del formulario.
-- alt text y labels accesibles.
+- navigation/global UI.
+- metadata.
+- form states.
+- alt/accessibility labels.
 
-## Dependencias
+### Blog localization rule
 
-Las estructuras españolas deben estar estabilizadas para evitar traducir contenido todavía cambiante.
+A Spanish article does not need a fake English page merely to satisfy routing symmetry.
 
-## Exit Gate
+If an English counterpart is not approved:
 
-- cada ruta V1 española tiene contraparte inglesa cuando corresponde.
-- LanguageSwitcher lleva a la contraparte semántica correcta.
-- ningún contenido inglés significativo depende de traducción runtime.
-- canonical y hreflang son recíprocos.
-- todos los casos V1 tienen representación inglesa.
-- Contact funciona también desde `/en/contact`.
+- no fabricated translation;
+- no reciprocal hreflang to a nonexistent article.
+
+The Blog index itself exists in both locales.
+
+## Exit gate
+
+- all required site routes have correct English counterparts;
+- LanguageSwitcher is semantic;
+- no runtime machine translation;
+- reciprocal hreflang where counterpart exists;
+- Contact works from `/en/contact`;
+- Blog locale behavior is correct.
 
 ---
 
-# F8 — Quality, SEO & Security
+# F9 — Quality, SEO & Security
 
-## Objetivo
+## Objective
 
-Ejecutar una validación integral del sistema completo. La calidad se trabaja desde cada Work; esta fase es el gate transversal final antes de staging público aprobado.
+Run the integrated final quality gate before production-like staging approval.
 
-## 8.1 Código
+### Code
 
 - format check.
 - lint.
-- `astro check`.
-- unit tests relevantes.
+- Astro check.
+- relevant unit tests.
 - production build.
 - dependency-boundary checks.
 
-## 8.2 Funcional
+### Functional
 
-- navegación completa ES.
-- navegación completa EN.
+- ES navigation.
+- EN navigation.
+- Blog navigation/index/article.
 - LanguageSwitcher.
 - Light default.
 - Dark persistence.
 - mobile navigation.
 - Projects.
+- RSS.
 - 404.
 - Contact.
-- external links importantes.
+- critical links.
 
-## 8.3 Accesibilidad
+### Accessibility
 
-- axe sobre páginas representativas.
-- ningún issue `critical` o `serious` conocido sin justificación aprobada.
-- keyboard review.
-- focus visible.
-- headings.
-- alt text.
-- reduced motion.
-- contraste.
-- áreas táctiles.
+- axe representative pages;
+- no unresolved critical/serious issues without explicit approval;
+- keyboard;
+- focus;
+- headings;
+- alt;
+- reduced motion;
+- contrast;
+- touch targets;
+- article code/table behavior.
 
-## 8.4 SEO
+### SEO
 
-- titles/descriptions.
-- canonical.
-- hreflang.
-- sitemap.
-- robots.
-- Open Graph.
-- structured data.
-- breadcrumbs donde corresponde.
-- links internos.
+- title/description;
+- canonical;
+- hreflang;
+- sitemap;
+- robots;
+- Open Graph;
+- structured data;
+- Blog/BlogPosting;
+- breadcrumbs;
+- internal links;
+- RSS;
+- draft exclusion.
 
-## 8.5 Seguridad
+### Security
 
-- secrets fuera de Git/frontend.
-- Turnstile.
-- rate limit.
-- WAF/edge rules preparadas.
-- security headers.
-- CSP validada inicialmente en Report-Only o modo acordado.
-- HTTPS requirements definidos para staging/production.
+- secrets;
+- Turnstile;
+- rate limiting;
+- WAF preparation;
+- headers;
+- CSP validation;
+- HTTPS requirements.
 
-## 8.6 Visual
+### Visual
 
-- `/ui` aprobado.
-- Home desktop/mobile.
-- páginas representativas de servicios y proyectos.
+- `/ui`;
+- Home;
+- representative service/project;
+- Blog index/article;
+- desktop/mobile;
 - Light/Dark.
-- visual regression baseline donde ya exista diseño aprobado.
-
-## Exit Gate
-
-Cumplir el **Release Gate B** descrito en la sección 12, excepto configuraciones que solo pueden confirmarse sobre infraestructura production-like y que se completan en F9.
 
 ---
 
-# F9 — Production Infrastructure & Staging
+# F10 — Production Infrastructure & Staging
 
-## Objetivo
+## Objective
 
-Desplegar una versión production-like en staging/preview y validar la infraestructura real antes de tocar el dominio de producción.
-
-## Alcance
+Deploy a production-like candidate and validate real infrastructure.
 
 ### Cloudflare
 
 - Workers Static Assets.
-- routing selectivo `/api/*`.
+- selective `/api/*`.
 - custom 404.
 - secrets.
-- DNS/hostname de staging según estrategia elegida.
+- staging hostname.
 - TLS.
 - WAF.
 - rate limiting.
-- logging.
+- logs.
 
-### Resend
+### Resend / Turnstile
 
-- dominio/subdominio verificado.
-- API key restringida.
-- sender real.
-- prueba end-to-end.
-
-### Turnstile
-
-- site key/secret correctos por entorno.
-- Siteverify funcionando.
+- verified sender/domain.
+- restricted key.
+- real end-to-end contact.
+- correct Turnstile environment.
 
 ### Analytics
 
 - Cloudflare Web Analytics.
-- Microsoft Clarity con configuración/consentimiento correspondiente.
+- Clarity with appropriate consent behavior.
 
 ### SEO
 
-Staging debe evitar indexación accidental cuando sea necesario.
+- prevent accidental staging indexation.
+- verify Blog pages/RSS from real deployment.
 
-## Dependencias
+## Exit gate
 
-F8 suficientemente estable para desplegar candidato real.
-
-## Exit Gate
-
-- staging/preview accesible.
-- experiencia completa revisada en URL real.
-- formulario real funciona.
-- no existen secrets filtrados.
-- logs operativos útiles y sin PII innecesaria.
-- seguridad básica activa.
-- analytics se verifica sin degradación evidente.
-- CSP se ajusta con dependencias reales.
-- revisión humana de staging aprobada.
+- staging URL works;
+- complete experience reviewed;
+- contact works;
+- Blog works;
+- RSS works;
+- no secret leakage;
+- security basics active;
+- logs are useful without unnecessary PII;
+- CSP reflects actual dependencies;
+- human staging approval.
 
 ---
 
-# F10 — Migration & Launch
+# F11 — Migration & Launch
 
-## Objetivo
+## Objective
 
-Migrar `edhutech.com` desde el sitio anterior a Edhutech V1 sin perder URLs relevantes ni publicar un sistema no verificado.
+Move `edhutech.com` from the previous site to V1 safely.
 
-## Parte A — Inventario y redirects
+### A. URL inventory and redirects
 
-- inventariar URLs actuales de WordPress.
-- identificar equivalentes nuevos.
-- definir 301.
-- no redirigir indiscriminadamente URLs diferentes a Home.
-- validar redirects antes de producción.
+- inventory relevant WordPress URLs;
+- map equivalents;
+- define 301;
+- avoid redirecting unrelated pages blindly to Home.
 
-## Parte B — Pre-launch
+### B. Pre-launch
 
-- production build final.
-- suite crítica.
-- validación ES/EN.
-- validación Light/Dark.
-- validación Contact.
-- metadata final.
-- sitemap final.
-- robots final.
-- noindex retirado de producción.
-- DNS plan confirmado.
+- final build;
+- critical suite;
+- ES/EN;
+- Light/Dark;
+- Projects;
+- Blog;
+- RSS;
+- Contact;
+- metadata;
+- sitemap;
+- robots;
+- production indexing state;
+- DNS plan.
 
-## Parte C — Launch
+### C. Launch
 
-- desplegar producción.
-- asociar `edhutech.com`.
-- HTTPS confirmado.
-- smoke tests inmediatos.
-- 301 comprobados.
-- formulario real comprobado.
-- analytics comprobadas.
+- deploy production;
+- attach `edhutech.com`;
+- verify HTTPS;
+- smoke tests;
+- 301;
+- form;
+- Blog;
+- RSS;
+- analytics.
 
-## Parte D — Search
+### D. Search
 
-- Search Console.
-- sitemap submission.
-- revisión de indexación.
+- Search Console;
+- sitemap submission;
+- indexation review.
 
-## Parte E — Post-launch
+### E. Post-launch
 
-- revisar logs/errores.
-- revisar formularios.
-- revisar Core Web Vitals y tráfico.
-- activar HSTS solo después de confirmar estabilidad HTTPS.
-- resolver regresiones reales sin introducir cambios de alcance innecesarios.
-
-## Exit Gate
-
-- producción disponible y estable.
-- Release Gate completo.
-- redirecciones críticas correctas.
-- contacto funcional.
-- Search Console y sitemap listos.
-- no quedan blockers conocidos de seguridad, SEO, accesibilidad o navegación.
+- logs/errors;
+- contact delivery;
+- Blog crawl/indexation;
+- Core Web Vitals;
+- traffic;
+- HSTS only after HTTPS stability.
 
 ---
 
-## 7. Dependencias principales
+## 8. Main dependency chain
 
 ```text
 Foundation
@@ -783,6 +825,8 @@ Services
    ↓
 Projects
    ↓
+Blog
+   ↓
 Trajectory + Contact
    ↓
 English
@@ -794,342 +838,275 @@ Staging
 Migration + Production
 ```
 
-Reglas adicionales:
-
-- Projects System debe existir antes de poblar casos a escala.
-- i18n foundation existe temprano, pero la traducción completa espera a que el español se estabilice.
-- Contact necesita infraestructura parcial real para validación end-to-end, aunque el hardening final ocurra en F9.
-- Launch nunca precede staging aprobado.
+Some implementation overlap is allowed when a smaller coherent Work is technically better, but exit gates and dependencies still apply.
 
 ---
 
-## 8. Estrategia de contenido y assets
+## 9. Content and assets
 
-### 8.1 Copy
+### Copy
 
-- Español primero durante construcción de cada página.
-- Inglés completo antes del Release Gate.
-- No usar lorem ipsum en páginas que ya tienen copy aprobado salvo scaffolding temporal de muy corta duración.
+- Spanish approved content first where page copy already exists.
+- English complete before launch where required.
+- no automatic rewriting.
 
-### 8.2 Evidencia de proyectos
+### Projects
 
-Antes de cerrar un caso debe existir una carpeta/registro de assets suficiente para sostenerlo:
+A case requires sufficient evidence:
 
 - screenshots;
-- logos cuando se puedan usar;
-- links externos;
-- repositorios públicos cuando corresponda;
-- visuales/prototipos;
-- evidencia de resultado disponible.
+- logos when usable;
+- links;
+- public repos when relevant;
+- prototypes;
+- verifiable outcome evidence.
 
-No se inventan métricas para completar una tarjeta.
+No invented metrics.
 
-### 8.3 Media
+### Blog
 
-Empezar con assets del repo/Astro. Migrar un asset a R2 solo si peso, volumen o ciclo de vida lo justifican durante implementación.
+An article requires:
 
----
+- approved title/body;
+- publish date;
+- supportable claims;
+- relevant links/references when needed;
+- image/cover only when useful.
 
-## 9. Staging / preview
-
-Staging es obligatorio antes del cambio de producción.
-
-Objetivos:
-
-- probar dominio/HTTPS real;
-- comprobar Workers Static Assets;
-- comprobar `/api/contact`;
-- comprobar Resend y Turnstile;
-- verificar CSP;
-- revisar WAF/rate limiting sin falsos positivos graves;
-- probar analytics;
-- revisar mobile real;
-- permitir aprobación humana final.
-
-El mecanismo exacto de hostname puede resolverse durante implementación, pero debe representar razonablemente la configuración final de producción.
+Do not create filler articles simply to satisfy the route.
 
 ---
 
-## 10. Estrategia de testing durante ejecución
+## 10. Testing during execution
 
-Los tests no se reservan para F8.
+Quality is continuous.
 
-Cada Work debe añadir o actualizar las validaciones correspondientes a lo que modifica.
-
-### Durante desarrollo
+Typical Work validation:
 
 ```text
-format
-lint
-astro check
-relevant unit tests
-build
-focused E2E when applicable
+npm run format:check
+npm run lint
+npm run check
+npm test
+npm run build
 ```
 
-### Antes de Close de un Work
+Add focused E2E/visual/accessibility checks when the Work changes behavior that needs them.
 
-La validación debe comprobar el resultado funcional del Work, no solo que el código compile.
-
-### Antes de release
-
-Suite integrada completa según Release Gate.
+A Work is not complete merely because code compiles.
 
 ---
 
-## 11. Estrategia visual
-
-Signal Editorial no se valida solo al final.
-
-Secuencia:
+## 11. Visual validation sequence
 
 ```text
 /ui
 → Home
-→ patrones repetidos
-→ páginas restantes
+→ repeated patterns
+→ Blog long-form
+→ remaining pages
 → regression baseline
 ```
 
-La Home funciona como primera prueba de integración completa entre:
-
-- copy;
-- grid;
-- typography;
-- imagery;
-- Light/Dark;
-- CornerLine;
-- responsive;
-- components.
-
-Una vez aprobados los patrones principales, las páginas posteriores deben reutilizarlos en vez de inventar composiciones incompatibles.
+F1 must include enough Blog reading patterns that later Blog implementation does not require redesigning Signal Editorial.
 
 ---
 
-## 12. Release Gate V1 — Opción B equilibrada
+## 12. Release Gate V1 — Balanced
 
-La publicación está bloqueada por problemas objetivos. Las métricas de score son objetivos de calidad, no números absolutos que mantengan un Work abierto artificialmente.
+Blocking conditions are objective product/quality/security/design issues. Score metrics are targets, not artificial blockers.
 
-### 12.1 Código — obligatorio
+### 12.1 Code — blocking
 
-- format check correcto.
-- lint sin errores bloqueantes.
-- `astro check` correcto.
-- production build correcto.
-- tests relevantes correctos.
-- sin violaciones conocidas de fronteras arquitectónicas importantes.
+- format passes;
+- lint has no blocking errors;
+- Astro check passes;
+- production build passes;
+- relevant tests pass;
+- no known major architecture-boundary violations.
 
-### 12.2 Funcional — obligatorio
+### 12.2 Functional — blocking
 
-- todas las rutas V1 funcionan.
-- ES funciona.
-- EN funciona.
-- LanguageSwitcher funciona.
-- Light default funciona.
-- Dark persiste.
-- mobile navigation funciona.
-- formulario funciona end-to-end.
-- 404 funciona.
-- CTAs principales y enlaces críticos funcionan.
+- V1 routes work;
+- ES works;
+- EN works;
+- LanguageSwitcher works;
+- Light default works;
+- Dark persists;
+- mobile navigation works;
+- Projects work;
+- Blog works;
+- at least one approved article is published before Blog is exposed in primary production navigation;
+- drafts remain excluded;
+- RSS works;
+- Contact works end-to-end;
+- 404 works;
+- critical links/CTAs work.
 
-### 12.3 Accesibilidad — obligatorio
+### 12.3 Accessibility — blocking
 
-- sin issues axe `critical` o `serious` conocidos sin resolución/aprobación.
-- keyboard usable.
-- focus visible.
-- headings semánticos.
-- alt correcto.
-- reduced motion respetado.
-- contraste conforme al sistema.
+- no unresolved known axe `critical`/`serious` issue without approval;
+- keyboard usable;
+- focus visible;
+- semantic headings;
+- correct alt behavior;
+- reduced motion;
+- contrast;
+- readable Blog code/tables on small screens.
 
-### 12.4 SEO — obligatorio
+### 12.4 SEO — blocking
 
-- title/description.
-- canonical.
-- hreflang ES/EN.
-- sitemap.
-- robots.
-- Open Graph.
-- structured data previsto.
-- 301 relevantes.
-- noindex accidental ausente de producción.
+- title/description;
+- canonical;
+- hreflang;
+- sitemap;
+- robots;
+- Open Graph;
+- structured data;
+- Blog/BlogPosting where appropriate;
+- RSS;
+- 301;
+- no accidental production noindex;
+- no draft article indexed.
 
-### 12.5 Seguridad — obligatorio
+### 12.5 Security — blocking
 
-- secrets protegidos.
-- HTTPS.
-- Turnstile server-side.
-- rate limiting del formulario.
-- WAF/capa Cloudflare configurada.
-- security headers.
-- CSP validada y en el estado de enforcement acordado para launch.
-- errores públicos sin datos sensibles.
+- secrets protected;
+- HTTPS;
+- Turnstile server-side;
+- form rate limiting;
+- WAF/Cloudflare layer;
+- security headers;
+- CSP in agreed launch state;
+- no sensitive public errors.
 
-### 12.6 Diseño — obligatorio
+### 12.6 Design — blocking
 
-- `/ui` aprobado.
-- Signal Editorial respetado.
-- mobile y desktop revisados.
-- Light/Dark revisados.
-- no existen componentes claramente fuera del lenguaje visual aprobado.
+- `/ui` approved;
+- Signal Editorial respected;
+- desktop/mobile reviewed;
+- Light/Dark reviewed;
+- Blog long-form reviewed;
+- no clearly off-system components.
 
-### 12.7 Quality Targets — deseables, no blockers absolutos
+### 12.7 Quality targets — not absolute blockers
 
-- Lighthouse Performance alrededor de 90+.
-- Accessibility / SEO / Best Practices idealmente 95+.
-- Core Web Vitals en verde.
-- peso de imágenes y JS razonable.
-- no regresiones visuales relevantes.
-
-Una variación menor de score no justifica por sí sola bloquear el lanzamiento si no corresponde a un problema real.
-
----
-
-## 13. Definition of Done de una fase
-
-Una fase se considera completa cuando:
-
-1. su resultado esperado existe en el repositorio;
-2. las dependencias y fronteras arquitectónicas se respetan;
-3. las validaciones relevantes pasan;
-4. el resultado puede demostrarse, no solo inferirse por código;
-5. no quedan blockers conocidos dentro de su alcance;
-6. el siguiente bloque puede comenzar sin asumir trabajo incompleto oculto.
+- Lighthouse Performance around 90+.
+- Accessibility/SEO/Best Practices ideally 95+.
+- Core Web Vitals green.
+- reasonable image/JS weight.
+- no meaningful visual regressions.
 
 ---
 
-## 14. Uso con Nerv 0.3.1
+## 13. Phase Definition of Done
 
-### 14.1 Rol del plan
+A phase is complete when:
 
-Este documento es un **plan de implementación**, no un listado de Work Items.
+1. expected repository outcome exists;
+2. dependencies/boundaries are respected;
+3. relevant validation passes;
+4. outcome can be demonstrated;
+5. no known blockers remain inside scope;
+6. the next phase does not depend on hidden incomplete work.
 
-Nerv debe utilizarlo para identificar la siguiente unidad coherente pendiente y proponer el Work correspondiente.
+---
 
-### 14.2 No pre-materializar todo el roadmap
+## 14. Nerv usage
 
-No se deben crear de antemano todos los Works de F0–F10.
+The plan is not a pre-materialized Work list.
 
-Flujo esperado:
+Expected flow:
 
 ```text
-leer estado actual del repo
-→ identificar siguiente outcome pendiente
-→ propuesta de Work
-→ aprobación humana
-→ materialización
-→ Tasks
-→ ejecución
-→ validación
+inspect repository state
+→ identify next coherent pending outcome
+→ propose Work in English
+→ human approval
+→ materialize
+→ execute Tasks
+→ validate
 → Review
 → Close
-→ reevaluar plan y repo
+→ re-evaluate plan/repository
 ```
 
-### 14.3 Tamaño de Work
-
-Evitar un mega-Work como:
+Avoid mega-Works such as:
 
 ```text
 Build Edhutech V1
 ```
 
-con decenas de Tasks.
-
-Una buena unidad debe producir un estado del repositorio que pueda revisarse y cerrarse de forma significativa.
-
-El plan permite que una fase produzca uno o varios Works según lo que el agente encuentre realmente.
-
-### 14.4 Source-of-truth discipline
-
-Si un Work descubre una nueva decisión de producto, diseño o arquitectura que debe persistir:
-
-```text
-actualizar fuente de verdad correspondiente
-→ revisar consistencia
-→ continuar ejecución
-```
-
-No dejar decisiones estructurales únicamente enterradas dentro de la conversación o el Work.
-
-### 14.5 No implementar futuro por anticipación
-
-Nerv debe distinguir entre:
-
-```text
-V1 obligatory
-```
-
-y:
-
-```text
-future-ready / deferred
-```
-
-No crear R2, Tools, PostHog, DB, CMS o React porque el Technical Architecture explique cómo podrían incorporarse en el futuro.
+Do not implement deferred capabilities merely because architecture mentions them.
 
 ---
 
-## 15. Orden sugerido de los primeros outcomes
+## 15. Near-term outcomes
 
-Sin convertirlos todavía en IDs de Work:
+Without pre-assigning Work IDs:
 
-1. Repositorio Astro funcional y validado.
-2. Signal Editorial base + `/ui`.
-3. Application Shell + Theme + i18n routing.
-4. Home española completa.
-5. Recorrido de Services.
-6. Project system.
-7. Project content/cases.
-8. Trajectory.
-9. Contact end-to-end.
-10. English localization completa.
-11. Integrated quality.
-12. Staging infrastructure.
-13. Migration/launch.
+1. Resolve/commit the pre-existing agent Skills + Astro Docs MCP baseline cleanly.
+2. Update the four V1 sources of truth for English development documentation + Blog.
+3. Signal Editorial foundation + `/ui`, including representative Blog long-form patterns.
+4. Application shell + theme + i18n routing.
+5. Spanish Home.
+6. Services.
+7. Project system.
+8. Project content/cases.
+9. Blog system.
+10. First approved Blog article.
+11. Trajectory.
+12. Contact end-to-end.
+13. English localization.
+14. Integrated quality.
+15. Staging infrastructure.
+16. Migration/launch.
 
-El agente puede proponer fronteras diferentes cuando el estado real del repo muestre una unidad más coherente, siempre respetando dependencias y outcomes.
+The agent may propose different Work boundaries when the real repository state supports a more coherent unit.
 
 ---
 
-## 16. Post-launch inmediato
+## 16. Post-launch
 
-Después del lanzamiento se realiza una revisión corta basada en datos reales:
+Review:
 
-- formularios recibidos;
-- errores Worker;
-- broken links no detectados;
+- contact submissions;
+- Worker errors;
+- broken links;
 - Search Console;
+- Blog crawl/indexation;
+- RSS;
 - Core Web Vitals;
 - Clarity;
 - Cloudflare Web Analytics;
-- posibles falsos positivos de WAF/rate limit;
-- UX móvil observada.
+- WAF/rate-limit false positives;
+- observed mobile UX.
 
-Los ajustes derivados se convierten en nuevos Works; no forman parte retroactivamente del scope de V1 salvo defectos de lanzamiento.
+Convert real findings into new Works.
 
 ---
 
-## 17. Evolución posterior
+## 17. Future evolution
 
-Después de estabilizar V1 pueden evaluarse iniciativas independientes como:
+Possible later initiatives:
 
-- nuevas piezas de portafolio;
-- case study técnico público de la construcción de Edhutech;
-- starter/template Astro neutral derivado de aprendizajes del proyecto, sin publicar Signal Editorial ni activos distintivos de marca;
-- cotizador;
-- calculadoras/herramientas SEO/comerciales;
-- PostHog para funnels/product analytics;
+- additional portfolio cases;
+- more Blog formats/content series;
+- public technical case study of building Edhutech;
+- neutral Astro starter/template derived from architecture without Signal Editorial identity;
+- quote calculator;
+- SEO/commercial tools;
+- PostHog;
 - R2/Images;
 - CRM;
-- funcionalidades con IA.
+- AI-enabled tools.
 
-Estas iniciativas requieren su propio alcance y no se consideran deuda de V1.
+They require independent scope and are not V1 debt.
 
 ---
 
-## 18. Definición final del plan
+## 18. Final plan definition
 
-La implementación de Edhutech V1 avanzará **desde una base técnica pequeña y validable hacia el sitio completo**, estabilizando primero el sistema visual y las capacidades transversales, construyendo luego los recorridos de contenido, incorporando inglés antes del lanzamiento y usando staging como gate obligatorio antes de producción.
+Edhutech V1 progresses from a small validated technical foundation toward the complete site, stabilizing the visual system and cross-cutting capabilities first, then content journeys, Projects, Blog, conversion, English localization, production-like staging, and launch.
 
-Nerv gobierna las unidades de ejecución; este plan gobierna **la dirección, dependencias, resultados y condiciones de terminado**.
+Nerv governs execution units. This plan governs **direction, dependencies, outcomes, and release conditions**.
