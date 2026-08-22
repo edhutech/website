@@ -6,6 +6,7 @@ import CornerLine from '@shared/ui/CornerLine.astro';
 import Logo from '@shared/ui/Logo.astro';
 import Metadata from '@shared/ui/Metadata.astro';
 import Section from '@shared/ui/Section.astro';
+import SignalPattern from '@shared/ui/SignalPattern.astro';
 import TextLink from '@shared/ui/TextLink.astro';
 ---
 
@@ -20,20 +21,27 @@ import TextLink from '@shared/ui/TextLink.astro';
   <body>
     <main>
       <Section>
-        <Logo />
-        <div class="catalog-intro">
+        <div class="catalog-masthead">
+          <Logo />
+          <SignalPattern length="short" accent />
+        </div>
+        <div class="catalog-intro editorial-frame">
+          <CornerLine position="top-left" size="large" accent node />
+          <CornerLine position="bottom-right" size="large" />
           <Metadata>Development reference</Metadata>
           <h1 class="catalog-title">Signal Editorial UI</h1>
           <p class="editorial-copy">
             A visual reference surface for the reusable foundation. This catalog
             uses the production primitives and is not a public marketing page.
           </p>
+          <SignalPattern length="long" />
         </div>
       </Section>
 
       <Section eyebrow="Foundations" title="Type, signal, structure">
         <div class="foundation-grid">
-          <div class="type-specimen">
+          <div class="type-specimen constructed-surface">
+            <CornerLine position="top-right" node />
             <p class="specimen-label">Headings / Space Grotesk</p>
             <p class="display-specimen">Ideas into products.</p>
             <p class="body-specimen">
@@ -41,7 +49,11 @@ import TextLink from '@shared/ui/TextLink.astro';
               rhythm.
             </p>
           </div>
-          <div class="type-specimen type-specimen--dark" data-tone="inverse">
+          <div
+            class="type-specimen type-specimen--dark constructed-surface"
+            data-tone="inverse"
+          >
+            <CornerLine position="bottom-left" accent node />
             <p class="specimen-label">Metadata / IBM Plex Mono</p>
             <p class="mono-specimen">PRODUCT · TECHNOLOGY · BUSINESS</p>
             <p class="body-specimen">
@@ -57,14 +69,18 @@ import TextLink from '@shared/ui/TextLink.astro';
         title="Actions with clear hierarchy"
         tone="inverse"
       >
-        <div class="control-row">
-          <Button label="Primary action" href="#surfaces" />
-          <Button
-            label="Secondary action"
-            href="#surfaces"
-            variant="secondary"
-          />
-          <Button label="Disabled action" disabled />
+        <div class="control-stage">
+          <CornerLine position="top-left" accent node />
+          <SignalPattern length="long" />
+          <div class="control-row">
+            <Button label="Primary action" href="#surfaces" />
+            <Button
+              label="Secondary action"
+              href="#surfaces"
+              variant="secondary"
+            />
+            <Button label="Disabled action" disabled />
+          </div>
         </div>
         <p class="catalog-links">
           <TextLink href="#metadata" tone="inverse"
@@ -78,10 +94,15 @@ import TextLink from '@shared/ui/TextLink.astro';
           eyebrow="Dark theme"
           title="The same system, a different theme"
         >
-          <p class="editorial-copy">
-            Theme changes the global surface and text relationship. Editorial
-            tone remains an independent choice.
-          </p>
+          <div class="dark-stage">
+            <CornerLine position="top-right" size="large" node />
+            <CornerLine position="bottom-left" size="large" accent />
+            <SignalPattern length="long" />
+            <p class="editorial-copy">
+              Theme changes the global surface and text relationship. Editorial
+              tone remains an independent choice.
+            </p>
+          </div>
         </Section>
       </div>
 
@@ -95,8 +116,9 @@ import TextLink from '@shared/ui/TextLink.astro';
           <Metadata>Updated - August 2026</Metadata>
         </div>
         <div class="linework-stage">
-          <CornerLine position="top-left" accent />
-          <CornerLine position="bottom-right" />
+          <CornerLine position="top-left" accent node />
+          <CornerLine position="bottom-right" node />
+          <SignalPattern length="short" accent />
           <p class="linework-caption">
             Sparse linework guides entry and exit without enclosing every
             surface.
@@ -110,7 +132,8 @@ import TextLink from '@shared/ui/TextLink.astro';
         title="Neutral planes and fine borders"
       >
         <div class="surface-grid">
-          <article class="surface-panel">
+          <article class="surface-panel constructed-surface">
+            <CornerLine position="top-left" accent />
             <Metadata>Default tone</Metadata>
             <h3>Editorial surface</h3>
             <p>
@@ -119,9 +142,10 @@ import TextLink from '@shared/ui/TextLink.astro';
             </p>
           </article>
           <article
-            class="surface-panel surface-panel--inverse"
+            class="surface-panel surface-panel--inverse constructed-surface"
             data-tone="inverse"
           >
+            <CornerLine position="bottom-right" node />
             <Metadata tone="inverse">Inverse tone</Metadata>
             <h3>Signal in the dark</h3>
             <p>
@@ -161,7 +185,27 @@ import TextLink from '@shared/ui/TextLink.astro';
 <style>
   .catalog-intro {
     position: relative;
-    padding-block: clamp(4rem, 10vw, 9rem);
+    display: grid;
+    align-content: center;
+    min-height: clamp(28rem, 58vw, 40rem);
+    padding: clamp(5rem, 12vw, 10rem) clamp(1.5rem, 7vw, 7rem);
+  }
+
+  .catalog-masthead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .editorial-frame {
+    border-inline: 1px solid var(--border-subtle);
+  }
+
+  .catalog-intro > :last-child {
+    margin-top: 2.5rem;
   }
 
   .catalog-title {
@@ -185,8 +229,41 @@ import TextLink from '@shared/ui/TextLink.astro';
     position: relative;
     min-height: 16rem;
     padding: clamp(1.5rem, 4vw, 3rem);
-    border: 1px solid var(--border-subtle);
     background: var(--surface-raised);
+  }
+
+  .constructed-surface {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 1.5rem) 0,
+      100% 1.5rem,
+      100% 100%,
+      0 100%
+    );
+    border-bottom: 1px solid var(--border-subtle);
+    border-left: 1px solid var(--border-subtle);
+  }
+
+  .constructed-surface::before,
+  .constructed-surface::after {
+    position: absolute;
+    display: block;
+    background: var(--border-subtle);
+    content: '';
+  }
+
+  .constructed-surface::before {
+    top: 0;
+    left: 0;
+    width: calc(100% - 1.5rem);
+    height: 1px;
+  }
+
+  .constructed-surface::after {
+    top: 1.5rem;
+    right: 0;
+    width: 1px;
+    height: calc(100% - 1.5rem);
   }
 
   .type-specimen--dark,
@@ -240,12 +317,37 @@ import TextLink from '@shared/ui/TextLink.astro';
     margin: 2rem 0 0;
   }
 
+  .control-stage,
+  .dark-stage {
+    position: relative;
+    display: grid;
+    gap: 2.5rem;
+    min-height: 14rem;
+    padding: clamp(2rem, 6vw, 4rem);
+    border-inline: 1px solid var(--border-subtle);
+  }
+
+  .control-stage > :global(.signal-pattern) {
+    justify-self: end;
+  }
+
+  .dark-stage {
+    margin-top: 2rem;
+    padding-right: clamp(3rem, 10vw, 8rem);
+    border-block: 1px solid var(--border-subtle);
+  }
+
+  .dark-stage > :global(.signal-pattern) {
+    justify-self: start;
+  }
+
   .linework-stage {
     position: relative;
     min-height: 14rem;
     margin-top: 3rem;
     border-block: 1px solid var(--border-subtle);
     display: grid;
+    gap: 1.5rem;
     place-items: center;
   }
 
@@ -266,10 +368,32 @@ import TextLink from '@shared/ui/TextLink.astro';
     font-weight: 600;
   }
 
+  .surface-panel :global(.corner-line) {
+    opacity: 0.8;
+  }
+
   @media (min-width: 40rem) {
     .foundation-grid,
     .surface-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 39.999rem) {
+    .catalog-intro {
+      min-height: 26rem;
+      padding-inline: 2rem;
+    }
+
+    .editorial-frame {
+      border-inline: 0;
+      border-block: 1px solid var(--border-subtle);
+    }
+
+    .control-stage,
+    .dark-stage {
+      padding-inline: 1.5rem;
+      border-inline: 0;
     }
   }
 </style>
