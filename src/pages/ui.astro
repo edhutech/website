@@ -14,32 +14,21 @@ import LogoStrip from '@shared/ui/LogoStrip.astro';
 import Metadata from '@shared/ui/Metadata.astro';
 import ProjectCard from '@shared/ui/ProjectCard.astro';
 import Section from '@shared/ui/Section.astro';
-import SignalPattern from '@shared/ui/SignalPattern.astro';
 import ServiceCard from '@shared/ui/ServiceCard.astro';
-import ThemeToggle from '@shared/ui/ThemeToggle.astro';
+import SignalPattern from '@shared/ui/SignalPattern.astro';
 import TextLink from '@shared/ui/TextLink.astro';
+import ThemeToggle from '@shared/ui/ThemeToggle.astro';
 
-const ctaActions = [
-  { label: 'Conversemos', href: '/contacto', variant: 'primary' },
-  {
-    label: 'Explorar proyectos',
-    href: '/proyectos',
-    variant: 'secondary',
-  },
+const demoActions = [
+  { label: 'Primary action', href: '#actions', variant: 'primary' },
+  { label: 'Secondary action', href: '#actions', variant: 'secondary' },
 ];
 
-const serviceActions = [
-  { label: 'Ver servicio', href: '/servicios/construccion-productos' },
-  { label: 'Ver servicio', href: '/servicios/acompanamiento-producto' },
-];
-
-const projectAction = { label: 'Ver proyecto', href: '/proyectos/demo' };
-
-const logoItems = [
-  { name: 'Logo placeholder A', decorative: true },
-  { name: 'Logo placeholder B', decorative: true },
-  { name: 'Logo placeholder C', decorative: true },
-  { name: 'Logo placeholder D', decorative: true },
+const demoLogos = [
+  { name: 'Neutral mark A', decorative: true },
+  { name: 'Neutral mark B', decorative: true },
+  { name: 'Neutral mark C', decorative: true },
+  { name: 'Neutral mark D', decorative: true },
 ];
 ---
 
@@ -49,637 +38,836 @@ const logoItems = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Signal Editorial UI Reference | Edhutech</title>
+    <title>Signal Editorial UI Kit | Edhutech</title>
   </head>
   <body>
     <main>
-      <Header />
-
-      <Section>
-        <div class="catalog-masthead">
-          <Logo />
-          <SignalPattern length="short" accent />
-        </div>
-        <div class="catalog-intro editorial-frame">
-          <CornerLine position="top-left" size="large" accent node />
-          <CornerLine position="bottom-right" size="large" />
-          <Metadata>Development reference</Metadata>
-          <h1 class="catalog-title">Signal Editorial UI</h1>
-          <p class="editorial-copy">
-            A visual reference surface for the reusable foundation. This catalog
-            uses the production primitives and is not a public marketing page.
-          </p>
-          <SignalPattern length="long" />
-        </div>
-      </Section>
-
-      <Section eyebrow="Foundations" title="Type, signal, structure">
-        <div class="foundation-grid">
-          <div class="type-specimen constructed-surface">
-            <CornerLine position="top-right" node />
-            <p class="specimen-label">Headings / Space Grotesk</p>
-            <p class="display-specimen">Ideas into products.</p>
-            <p class="body-specimen">
-              Inter carries extended reading and interface copy with measured
-              rhythm.
-            </p>
+      <section class="catalog-hero" id="top">
+        <div class="layout-container">
+          <div class="catalog-hero__topline">
+            <Logo />
+            <Metadata>Internal visual reference</Metadata>
           </div>
-          <div
-            class="type-specimen type-specimen--dark constructed-surface"
-            data-tone="inverse"
-          >
-            <CornerLine position="bottom-left" accent node />
-            <p class="specimen-label">Metadata / IBM Plex Mono</p>
-            <p class="mono-specimen">PRODUCT · TECHNOLOGY · BUSINESS</p>
-            <p class="body-specimen">
-              A dark expression of the same system, not a separate component
-              family.
-            </p>
+          <div class="catalog-hero__body">
+            <div>
+              <p class="eyebrow">Signal Editorial / UI Kit</p>
+              <h1>Foundations, patterns, and signals.</h1>
+              <p class="editorial-copy">
+                A structured inspection surface for the reusable visual system.
+                This route is noindex, nofollow, and outside public navigation.
+              </p>
+            </div>
+            <div class="catalog-hero__control">
+              <Metadata>Global theme</Metadata>
+              <ThemeToggle />
+              <p>Switch the complete catalog. Tone remains independent.</p>
+            </div>
           </div>
+          <nav class="catalog-index" aria-label="UI Kit sections">
+            <a href="#foundations">Foundations</a>
+            <a href="#brand">Brand</a>
+            <a href="#actions">Actions</a>
+            <a href="#navigation">Navigation</a>
+            <a href="#content">Content</a>
+            <a href="#editorial">Editorial</a>
+          </nav>
         </div>
-      </Section>
+      </section>
 
-      <Section
-        eyebrow="Controls"
-        title="Actions with clear hierarchy"
-        tone="inverse"
-      >
-        <div class="control-stage">
-          <CornerLine position="top-left" accent node />
-          <SignalPattern length="long" />
-          <div class="control-row">
-            <Button label="Primary action" href="#surfaces" />
-            <Button
-              label="Secondary action"
-              href="#surfaces"
-              variant="secondary"
-            />
-            <Button label="Disabled action" disabled />
-          </div>
-        </div>
-        <p class="catalog-links">
-          <TextLink href="#metadata" tone="inverse"
-            >Explore the link treatment</TextLink
-          >
-        </p>
-      </Section>
+      <section class="catalog-section" id="foundations">
+        <div class="layout-container">
+          <p class="eyebrow">01 / Foundations</p>
+          <h2>Color, type, rhythm, and signal.</h2>
 
-      <div class="theme-sample" data-theme="dark">
-        <Section
-          eyebrow="Dark theme"
-          title="The same system, a different theme"
-        >
-          <div class="dark-stage">
-            <CornerLine position="top-right" size="large" node />
-            <CornerLine position="bottom-left" size="large" accent />
-            <SignalPattern length="long" />
-            <p class="editorial-copy">
-              Theme changes the global surface and text relationship. Editorial
-              tone remains an independent choice.
-            </p>
+          <div class="foundation-block" id="colors">
+            <div class="catalog-heading">
+              <Metadata>Colors</Metadata>
+              <p>Semantic roles before implementation details.</p>
+            </div>
+            <div class="color-grid">
+              <div class="color-swatch color-swatch--coral">
+                <strong>Signal</strong><span>Action / selection</span>
+              </div>
+              <div class="color-swatch color-swatch--ink">
+                <strong>Ink</strong><span>Structure / dark surface</span>
+              </div>
+              <div class="color-swatch color-swatch--paper">
+                <strong>Paper</strong><span>Light surface / text on dark</span>
+              </div>
+              <div class="color-swatch color-swatch--lavender">
+                <strong>Lavender</strong><span>Border / secondary detail</span>
+              </div>
+              <div class="color-swatch color-swatch--soft">
+                <strong>Soft surface</strong><span>Divider / raised plane</span>
+              </div>
+            </div>
           </div>
-        </Section>
-      </div>
 
-      <Section
-        id="metadata"
-        eyebrow="Metadata"
-        title="Editorial labels, not badges"
-      >
-        <div class="metadata-row">
-          <Metadata>Project - Open source</Metadata>
-          <Metadata>Updated - August 2026</Metadata>
-        </div>
-        <div class="linework-stage">
-          <CornerLine position="top-left" accent node />
-          <CornerLine position="bottom-right" node />
-          <SignalPattern length="short" accent />
-          <p class="linework-caption">
-            Sparse linework guides entry and exit without enclosing every
-            surface.
-          </p>
-        </div>
-      </Section>
+          <div class="foundation-block" id="typography">
+            <div class="catalog-heading">
+              <Metadata>Typography</Metadata>
+              <p>Approved roles shown without production page copy.</p>
+            </div>
+            <div class="type-grid">
+              <div class="type-role">
+                <span>Wordmark / Oxanium 600</span><strong class="type-logo"
+                  >Edhutech</strong
+                >
+              </div>
+              <div class="type-role">
+                <span>Headings / Space Grotesk 600</span><strong
+                  class="type-heading">Editorial structure</strong
+                >
+              </div>
+              <div class="type-role">
+                <span>Body and UI / Inter 400</span><p class="type-body">
+                  Readable interface and extended editorial text use a measured
+                  rhythm.
+                </p>
+              </div>
+              <div class="type-role">
+                <span>Metadata and code / IBM Plex Mono 600</span><strong
+                  class="type-mono">LABEL / 60-72CH / CODE</strong
+                >
+              </div>
+            </div>
+          </div>
 
-      <Section eyebrow="Site chrome" title="Controls that carry the system">
-        <div class="chrome-controls">
-          <div class="chrome-control-stage">
-            <Metadata>Theme control</Metadata>
-            <p>
-              Light is the first-visit state; this catalog control demonstrates
-              the alternate theme without persistence.
-            </p>
-            <ThemeToggle />
-          </div>
-          <div class="chrome-control-stage">
-            <Metadata>Language control</Metadata>
-            <p>
-              Locale presentation stays separate from production route
-              resolution.
-            </p>
-            <LanguageSwitcher />
-          </div>
-        </div>
-      </Section>
-
-      <Section
-        eyebrow="Content patterns"
-        title="Sections and cards with editorial intent"
-      >
-        <div class="content-pattern-stage">
-          <LogoStrip
-            label="Organization treatment / demo placeholders"
-            logos={logoItems}
-          />
-          <div class="service-card-grid">
-            <ServiceCard
-              metadata="Service / Product building"
-              title="Construcción de productos"
-              description="Convierto necesidades e ideas en productos digitales funcionales, utilizando IA durante su definición, diseño y construcción."
-              action={serviceActions[0]}
-            />
-            <ServiceCard
-              tone="inverse"
-              metadata="Service / Product advisory"
-              title="Acompañamiento de producto"
-              description="Acompaño a equipos de manera continua para definir, priorizar y ejecutar los frentes necesarios para que su producto avance."
-              action={serviceActions[1]}
-            />
-          </div>
-          <div class="project-card-grid">
-            <ProjectCard
-              metadata="Demo pattern / Evidence optional"
-              title="Demo project card"
-              description="A neutral catalog example showing where project evidence, metadata, description, and a localized action enter the pattern."
-              action={projectAction}
-            >
+          <div class="foundation-block" id="spacing-grid">
+            <div class="catalog-heading">
+              <Metadata>Spacing and grid</Metadata>
+              <p>
+                Representative relationships from the existing layout system.
+              </p>
+            </div>
+            <div class="grid-specimen">
+              <div class="grid-specimen__measure">
+                <span>Readable measure</span><strong>60-72ch</strong>
+              </div>
+              <div class="grid-specimen__columns">
+                <span>4</span><span>8</span><span>12</span>
+              </div>
               <div
-                slot="media"
-                class="catalog-media-placeholder"
-                aria-hidden="true"
+                class="spacing-scale"
+                aria-label="Representative spacing scale"
               >
-                Project media
+                <span style="--scale: 1">4</span><span style="--scale: 2"
+                  >8</span
+                ><span style="--scale: 4">16</span><span style="--scale: 6"
+                  >24</span
+                ><span style="--scale: 8">32</span>
               </div>
-            </ProjectCard>
-            <ProjectCard
+            </div>
+          </div>
+
+          <div class="foundation-block" id="geometry">
+            <div class="catalog-heading">
+              <Metadata>Borders and geometry</Metadata>
+              <p>Partial frames, cut corners, markers, and sparse linework.</p>
+            </div>
+            <div class="geometry-grid">
+              <div class="geometry-panel constructed-surface">
+                <CornerLine position="top-left" accent node /><span
+                  >Cut corner</span
+                >
+              </div>
+              <div class="geometry-panel">
+                <CornerLine position="bottom-right" node /><span
+                  >Partial frame</span
+                >
+              </div>
+              <div class="geometry-panel geometry-panel--signal">
+                <SignalPattern length="long" accent /><span
+                  >Diagonal signal motif</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="foundation-block foundation-notes" id="motion">
+            <div>
+              <Metadata>Motion</Metadata><p>
+                Current controls use restrained transitions. Global
+                reduced-motion rules disable transitions and animations.
+              </p>
+            </div>
+            <div>
+              <Metadata>Icons</Metadata><p>
+                No dedicated reusable icon system exists yet. Existing arrows
+                and marks remain local component treatments.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog-section" id="brand">
+        <div class="layout-container">
+          <p class="eyebrow">02 / Brand</p>
+          <h2>One identity, expressed across themes.</h2>
+          <div class="brand-grid">
+            <div class="brand-panel">
+              <Metadata>Default tone</Metadata><Logo /><p>
+                Approved horizontal lockup with Oxanium wordmark.
+              </p>
+            </div>
+            <div class="brand-panel" data-tone="inverse">
+              <Metadata tone="inverse">Inverse tone</Metadata><Logo
+                tone="inverse"
+              /><p>Same identity on the inverse surface.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog-section" id="actions">
+        <div class="layout-container">
+          <p class="eyebrow">03 / Actions and primitives</p>
+          <h2>Clear actions, labels, and structure.</h2>
+          <div class="primitive-stage">
+            <div class="primitive-group">
+              <Metadata>Button states</Metadata><div class="catalog-row">
+                <Button label="Primary action" href="#content" /><Button
+                  label="Secondary action"
+                  href="#content"
+                  variant="secondary"
+                /><Button label="Disabled action" disabled />
+              </div>
+            </div>
+            <div class="primitive-group">
+              <Metadata>Text link and metadata</Metadata><div
+                class="catalog-row"
+              >
+                <TextLink href="#editorial">Explore editorial</TextLink
+                ><Metadata>Technical label</Metadata>
+              </div>
+            </div>
+            <div
+              class="primitive-group primitive-group--inverse"
+              data-tone="inverse"
+            >
+              <Metadata tone="inverse">Inverse tone</Metadata><div
+                class="catalog-row"
+              >
+                <Button
+                  label="Inverse primary"
+                  href="#navigation"
+                  tone="inverse"
+                /><TextLink href="#top" tone="inverse">Return to top</TextLink>
+              </div>
+            </div>
+          </div>
+          <div class="primitive-structure">
+            <div>
+              <Metadata>Container</Metadata><p>
+                Shared width and responsive side margins.
+              </p>
+            </div><div>
+              <Metadata>Section</Metadata><p>
+                Consistent rhythm with independent tone.
+              </p>
+            </div>
+          </div>
+          <div class="section-specimen">
+            <Section
+              eyebrow="Section primitive"
+              title="A reusable rhythm boundary"
+            >
+              <p>
+                Sections establish spacing and tone without duplicating page
+                composition.
+              </p>
+            </Section>
+          </div>
+        </div>
+      </section>
+
+      <section class="catalog-section" id="navigation">
+        <div class="layout-container">
+          <p class="eyebrow">04 / Navigation and site chrome</p>
+          <h2>Production chrome carries the system.</h2>
+          <div class="catalog-note">
+            <Metadata>Mobile review</Metadata><p>
+              The real Header collapses to a keyboard-operable menu below the
+              desktop breakpoint.
+            </p>
+          </div>
+          <div class="chrome-stage"><Header /></div>
+          <div class="chrome-controls">
+            <div>
+              <Metadata>LanguageSwitcher</Metadata><LanguageSwitcher />
+            </div><div>
+              <Metadata>ThemeToggle</Metadata><p>
+                The real Header above includes this control; the catalog-level
+                control is at the top.
+              </p>
+            </div>
+          </div>
+          <div class="chrome-stage chrome-stage--footer"><Footer /></div>
+        </div>
+      </section>
+
+      <section class="catalog-section" id="content">
+        <div class="layout-container">
+          <p class="eyebrow">05 / Content patterns</p>
+          <h2>Reusable blocks with editorial intent.</h2>
+          <div class="content-stage">
+            <LogoStrip
+              label="Neutral organization treatment / demo"
+              logos={demoLogos}
+            />
+            <div class="card-grid">
+              <ServiceCard
+                metadata="Service pattern / demo"
+                title="Service card pattern"
+                description="A neutral service presentation with metadata, concise copy, and a supplied action."
+                action={{ label: 'Inspect pattern', href: '#content' }}
+              /><ServiceCard
+                tone="inverse"
+                metadata="Inverse tone / demo"
+                title="Inverse service pattern"
+                description="The same shared component contract on an inverse surface."
+                action={{ label: 'Inspect pattern', href: '#content' }}
+              />
+            </div>
+            <div class="card-grid">
+              <ProjectCard
+                metadata="Project pattern / demo"
+                title="Project card pattern"
+                description="A neutral project presentation with optional evidence, metadata, and a supplied action."
+                action={{ label: 'Inspect pattern', href: '#content' }}
+                ><div
+                  slot="media"
+                  class="catalog-media-placeholder"
+                  aria-hidden="true"
+                >
+                  Optional media
+                </div></ProjectCard
+              ><ProjectCard
+                tone="inverse"
+                metadata="Inverse tone / demo"
+                title="Inverse project pattern"
+                description="The same project contract with independent editorial tone."
+                action={{ label: 'Inspect pattern', href: '#content' }}
+              />
+            </div>
+            <CTASection
+              eyebrow="CTA pattern / demo"
+              title="A focused next step."
+              description="The shared CTA pattern accepts localized actions from its consumer."
+              actions={demoActions}
               tone="inverse"
-              metadata="Demo pattern / Inverse tone"
-              title="Signal in the dark"
-              description="The same project contract can carry a different editorial tone without becoming a separate component family."
-              action={{ label: 'Explore demo', href: '/proyectos/demo' }}
             />
           </div>
         </div>
-      </Section>
+      </section>
 
-      <CTASection
-        eyebrow="CTA pattern / demo"
-        title="A clear next step without a generic sales box."
-        description="The action labels and destinations are supplied by the consuming locale rather than embedded in the shared component."
-        actions={ctaActions}
-        tone="inverse"
-      />
-
-      <Section
-        id="surfaces"
-        eyebrow="Surfaces"
-        title="Neutral planes and fine borders"
-      >
-        <div class="surface-grid">
-          <article class="surface-panel constructed-surface">
-            <CornerLine position="top-left" accent />
-            <Metadata>Default tone</Metadata>
-            <h3>Editorial surface</h3>
-            <p>
-              Controlled whitespace, a fine border, and no diffuse shadow keep
-              the content in focus.
-            </p>
-          </article>
-          <article
-            class="surface-panel surface-panel--inverse constructed-surface"
-            data-tone="inverse"
-          >
-            <CornerLine position="bottom-right" node />
-            <Metadata tone="inverse">Inverse tone</Metadata>
-            <h3>Signal in the dark</h3>
-            <p>
-              The same geometry and hierarchy expressed against the dark
-              surface.
-            </p>
-          </article>
-        </div>
-      </Section>
-
-      <Section eyebrow="Reading pattern">
-        <article>
-          <ArticleHeader
-            eyebrow="Demo editorial pattern"
-            title="A neutral article header for sustained reading"
-            description="The title leads, metadata stays concise, and optional lead media remains independent from future article content infrastructure."
-            publicationLabel="Published"
-            publishedAt="Demo date"
-            updatedLabel="Updated"
-            updatedAt="Demo date"
-          >
-            <div
-              slot="lead-media"
-              class="catalog-lead-placeholder"
-              aria-hidden="true"
-            >
-              Lead media placeholder
-            </div>
-          </ArticleHeader>
-          <Container as="div">
-            <div id="article-body" class="prose">
-              <p>
-                Long-form content uses typography and whitespace before
-                decorative geometry. The reading column stays narrow enough to
-                support sustained attention.
-              </p>
-              <h2>Structure creates a signal</h2>
-              <p>
-                The body begins at H2 after the article header. Consuming
-                content remains responsible for preserving a valid heading
-                hierarchy.
-              </p>
-              <h3>Useful structure stays quiet</h3>
-              <p>
-                Inline <a href="#surfaces">links remain identifiable</a> without depending
-                on coral alone. Editorial patterns can support practical writing,
-                references, and technical decisions later.
-              </p>
-              <h4>Details support the argument</h4>
-              <ul>
-                <li>Unordered lists preserve a calm reading rhythm.</li>
-                <li>
-                  Nested information remains readable.
-                  <ul><li>Nested list item</li></ul>
-                </li>
-              </ul>
-              <ol>
-                <li>Define the question.</li>
-                <li>Explain the decision.</li>
-              </ol>
-              <blockquote>
-                Technology appears through structure, form, and behavior rather
-                than cliché.
-              </blockquote>
-              <figure>
-                <div class="catalog-figure-placeholder" aria-hidden="true">
-                  Figure placeholder
-                </div>
-                <figcaption>
-                  A neutral figure and caption treatment for future editorial
-                  media.
-                </figcaption>
-              </figure>
-              <div class="table-wrap">
-                <table>
-                  <caption>Demo comparison of editorial patterns</caption>
-                  <thead>
-                    <tr
-                      ><th scope="col">Pattern</th><th scope="col">Role</th></tr
-                    >
-                  </thead>
-                  <tbody>
-                    <tr
-                      ><th scope="row">Links</th><td
-                        >Persistent text affordance</td
-                      ></tr
-                    >
-                    <tr
-                      ><th scope="row">Code</th><td
-                        >Readable technical detail</td
-                      ></tr
-                    >
-                  </tbody>
-                </table>
-              </div>
-              <p>
-                Inline <code>signal</code> stays distinct from extended prose.
-              </p>
-              <pre><code>const signal = 'structure before decoration';
-const readingMeasure = '60-72ch';</code></pre>
-              <hr />
-              <p>End of the neutral catalog article body.</p>
-            </div>
-          </Container>
-          <div class="article-card-grid">
-            <ArticleCard
-              title="A neutral article listing pattern"
-              description="A restrained card for future editorial indexes, with supplied metadata, media, and action labels."
+      <section class="catalog-section" id="editorial">
+        <div class="layout-container">
+          <p class="eyebrow">06 / Editorial and Blog patterns</p>
+          <article class="editorial-demo">
+            <ArticleHeader
+              eyebrow="Demo editorial pattern"
+              title="A neutral article header for sustained reading"
+              description="The title leads, metadata stays concise, and optional lead media remains independent from future article infrastructure."
               publicationLabel="Published"
               publishedAt="Demo date"
               updatedLabel="Updated"
               updatedAt="Demo date"
-              action={{ label: 'Read demo', href: '#article-body' }}
-            />
-            <ArticleCard
-              tone="inverse"
-              title="The same article contract in inverse tone"
-              description="Tone changes the surface relationship without creating a second component family."
-              publicationLabel="Published"
-              publishedAt="Demo date"
-              action={{ label: 'Open demo', href: '#article-body' }}
-            />
-          </div>
-        </article>
-      </Section>
+              ><div
+                slot="lead-media"
+                class="catalog-lead-placeholder"
+                aria-hidden="true"
+              >
+                Lead media placeholder
+              </div></ArticleHeader
+            >
+            <Container as="div"
+              ><div class="prose">
+                <p>
+                  Long-form content uses typography and whitespace before
+                  decorative geometry. The reading column stays narrow enough to
+                  support sustained attention.
+                </p>
+                <h2>Structure creates a signal</h2>
+                <p>
+                  The body begins at H2 after the article header. Consuming
+                  content remains responsible for preserving a valid heading
+                  hierarchy.
+                </p>
+                <h3>Useful structure stays quiet</h3>
+                <p>
+                  Inline <a href="#actions">links remain identifiable</a> without
+                  depending on coral alone.
+                </p>
+                <h4>Details support the argument</h4>
+                <ul>
+                  <li>Unordered lists preserve a calm reading rhythm.</li><li>
+                    Nested information remains readable.<ul>
+                      <li>Nested list item</li>
+                    </ul>
+                  </li>
+                </ul>
+                <ol>
+                  <li>Define the question.</li><li>Explain the decision.</li>
+                </ol>
+                <blockquote>
+                  Technology appears through structure, form, and behavior
+                  rather than cliché.
+                </blockquote>
+                <figure>
+                  <div class="catalog-figure-placeholder" aria-hidden="true">
+                    Figure placeholder
+                  </div><figcaption>
+                    A neutral figure and caption treatment for future editorial
+                    media.
+                  </figcaption>
+                </figure>
+                <div class="table-wrap">
+                  <table>
+                    <caption>Demo comparison of editorial patterns</caption
+                    ><thead
+                      ><tr
+                        ><th scope="col">Pattern</th><th scope="col">Role</th
+                        ></tr
+                      ></thead
+                    ><tbody
+                      ><tr
+                        ><th scope="row">Links</th><td
+                          >Persistent text affordance</td
+                        ></tr
+                      ><tr
+                        ><th scope="row">Code</th><td
+                          >Readable technical detail</td
+                        ></tr
+                      ></tbody
+                    >
+                  </table>
+                </div>
+                <p>
+                  Inline <code>signal</code> stays distinct from extended prose.
+                </p>
+                <pre><code>const signal = 'structure before decoration';
+const readingMeasure = '60-72ch';</code></pre>
+                <hr /><p>End of the neutral catalog article body.</p>
+              </div></Container
+            >
+            <div class="card-grid">
+              <ArticleCard
+                title="Article card pattern"
+                description="A restrained listing card with supplied metadata, media, and action labels."
+                publicationLabel="Published"
+                publishedAt="Demo date"
+                updatedLabel="Updated"
+                updatedAt="Demo date"
+                action={{ label: 'Inspect pattern', href: '#editorial' }}
+              /><ArticleCard
+                tone="inverse"
+                title="Inverse article card"
+                description="The same article contract with independent tone."
+                publicationLabel="Published"
+                publishedAt="Demo date"
+                action={{ label: 'Inspect pattern', href: '#editorial' }}
+              />
+            </div>
+          </article>
+        </div>
+      </section>
     </main>
-    <Footer />
   </body>
 </html>
 
 <style>
-  .catalog-intro {
-    position: relative;
-    display: grid;
-    align-content: center;
-    min-height: clamp(28rem, 58vw, 40rem);
-    padding: clamp(5rem, 12vw, 10rem) clamp(1.5rem, 7vw, 7rem);
-  }
-
-  .catalog-masthead {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-bottom: 1.25rem;
-    border-bottom: 1px solid var(--border-subtle);
-  }
-
-  .editorial-frame {
-    border-inline: 1px solid var(--border-subtle);
-  }
-
-  .catalog-intro > :last-child {
-    margin-top: 2.5rem;
-  }
-
-  .catalog-title {
-    max-width: 10ch;
-    margin: 1rem 0 1.5rem;
-    font-family: var(--font-heading);
-    font-size: clamp(3rem, 9vw, 7rem);
-    font-weight: 600;
-    letter-spacing: -0.07em;
-    line-height: 0.94;
-  }
-
-  .foundation-grid,
-  .surface-grid {
-    display: grid;
-    gap: 1rem;
-  }
-
-  .type-specimen,
-  .surface-panel {
-    position: relative;
-    min-height: 16rem;
-    padding: clamp(1.5rem, 4vw, 3rem);
-    background: var(--surface-raised);
-  }
-
-  .constructed-surface {
-    clip-path: polygon(
-      0 0,
-      calc(100% - 1.5rem) 0,
-      100% 1.5rem,
-      100% 100%,
-      0 100%
-    );
-    border-bottom: 1px solid var(--border-subtle);
-    border-left: 1px solid var(--border-subtle);
-  }
-
-  .constructed-surface::before,
-  .constructed-surface::after {
-    position: absolute;
-    display: block;
-    background: var(--border-subtle);
-    content: '';
-  }
-
-  .constructed-surface::before {
-    top: 0;
-    left: 0;
-    width: calc(100% - 1.5rem);
-    height: 1px;
-  }
-
-  .constructed-surface::after {
-    top: 1.5rem;
-    right: 0;
-    width: 1px;
-    height: calc(100% - 1.5rem);
-  }
-
-  .type-specimen--dark,
-  .surface-panel--inverse {
-    background: var(--surface-strong);
+  .catalog-hero,
+  .catalog-section {
+    background: var(--surface-page);
     color: var(--text-primary);
   }
-
-  .specimen-label {
-    margin: 0;
-    color: var(--signal);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    text-transform: uppercase;
+  .catalog-hero {
+    padding-block: 2rem 0;
   }
-
-  .display-specimen {
-    max-width: 8ch;
-    margin: 2rem 0 1rem;
+  .catalog-hero__topline,
+  .catalog-hero__body,
+  .catalog-index,
+  .catalog-row,
+  .chrome-controls {
+    display: flex;
+    align-items: center;
+  }
+  .catalog-hero__topline {
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .catalog-hero__body {
+    justify-content: space-between;
+    gap: 3rem;
+    padding-block: clamp(4rem, 10vw, 8rem);
+  }
+  .catalog-hero h1,
+  .catalog-section > .layout-container > h2 {
+    max-width: 14ch;
+    margin: 1rem 0 1.5rem;
     font-family: var(--font-heading);
-    font-size: clamp(2rem, 5vw, 4rem);
     font-weight: 600;
     letter-spacing: -0.06em;
     line-height: 0.98;
   }
-
-  .body-specimen,
-  .surface-panel p {
-    max-width: 42ch;
-    margin: 0;
-    color: var(--text-secondary);
-    line-height: 1.6;
+  .catalog-hero h1 {
+    font-size: clamp(3rem, 7vw, 6.5rem);
   }
-
-  .mono-specimen {
-    margin: 2rem 0 1rem;
-    font-family: var(--font-mono);
-    font-size: clamp(1rem, 2vw, 1.5rem);
-    line-height: 1.4;
+  .catalog-section > .layout-container > h2 {
+    font-size: clamp(2.25rem, 5vw, 4.75rem);
   }
-
-  .control-row,
-  .metadata-row,
-  .chrome-controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem;
-  }
-
-  .chrome-controls {
-    align-items: stretch;
-  }
-
-  .chrome-control-stage {
+  .catalog-hero__control {
     display: grid;
-    flex: 1 1 18rem;
-    gap: 1rem;
-    min-height: 12rem;
-    align-content: start;
+    flex: 0 1 14rem;
+    gap: 0.75rem;
     padding: 1.5rem;
     border: 1px solid var(--border-subtle);
     background: var(--surface-raised);
   }
-
-  .chrome-control-stage p {
-    max-width: 35ch;
+  .catalog-hero__control p,
+  .catalog-note p,
+  .foundation-block p,
+  .primitive-structure p,
+  .brand-panel p {
     margin: 0;
     color: var(--text-secondary);
     line-height: 1.6;
   }
-
-  .content-pattern-stage {
-    display: grid;
-    gap: clamp(3rem, 7vw, 6rem);
+  .catalog-index {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    padding-block: 1rem;
+    border-block: 1px solid var(--border-subtle);
+    background: color-mix(in srgb, var(--surface-page) 94%, transparent);
   }
-
-  .service-card-grid,
-  .project-card-grid,
-  .article-card-grid {
+  .catalog-index a {
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .catalog-index a:hover {
+    color: var(--signal);
+  }
+  .catalog-section {
+    padding-block: clamp(4rem, 8vw, 8rem);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .foundation-block {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: clamp(3rem, 6vw, 5rem);
+  }
+  .catalog-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+  .catalog-heading p {
+    max-width: 36ch;
+    text-align: right;
+  }
+  .color-grid,
+  .type-grid,
+  .geometry-grid,
+  .brand-grid,
+  .card-grid,
+  .primitive-structure {
     display: grid;
     gap: 1rem;
   }
-
-  .article-card-grid {
-    margin-block: clamp(3rem, 7vw, 6rem);
+  .color-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
-
+  .color-swatch {
+    display: grid;
+    min-height: 9rem;
+    align-content: end;
+    gap: 0.25rem;
+    padding: 1rem;
+    border: 1px solid var(--border-subtle);
+  }
+  .color-swatch strong {
+    font-family: var(--font-heading);
+  }
+  .color-swatch span,
+  .type-role > span {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+  }
+  .color-swatch--coral {
+    background: var(--color-signal-coral);
+    color: var(--color-ink-950);
+  }
+  .color-swatch--ink {
+    background: var(--color-ink-950);
+    color: var(--color-paper-50);
+  }
+  .color-swatch--paper {
+    background: var(--color-paper-50);
+    color: var(--color-ink-950);
+  }
+  .color-swatch--lavender {
+    background: var(--color-lavender-400);
+    color: var(--color-ink-950);
+  }
+  .color-swatch--soft {
+    background: var(--surface-soft);
+    color: var(--text-primary);
+  }
+  .type-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .type-role {
+    display: grid;
+    min-height: 9rem;
+    align-content: space-between;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    border-block: 1px solid var(--border-subtle);
+  }
+  .type-role > span {
+    color: var(--signal);
+    text-transform: uppercase;
+  }
+  .type-logo {
+    font-family: var(--font-logo);
+    font-size: 2rem;
+  }
+  .type-heading {
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 4vw, 3.5rem);
+    letter-spacing: -0.05em;
+  }
+  .type-body {
+    font-size: 1.125rem;
+  }
+  .type-mono {
+    font-family: var(--font-mono);
+    font-size: clamp(1rem, 2vw, 1.5rem);
+  }
+  .grid-specimen {
+    display: grid;
+    gap: 1rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-raised);
+  }
+  .grid-specimen__measure,
+  .grid-specimen__columns {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+  }
+  .spacing-scale {
+    display: flex;
+    align-items: end;
+    gap: 1rem;
+    min-height: 5rem;
+  }
+  .spacing-scale span {
+    display: grid;
+    width: calc(var(--scale) * 0.25rem);
+    height: calc(var(--scale) * 0.25rem);
+    min-width: 1.5rem;
+    min-height: 1.5rem;
+    place-items: end center;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+  }
+  .geometry-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .geometry-panel {
+    position: relative;
+    display: grid;
+    min-height: 9rem;
+    align-content: end;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-block: 1px solid var(--border-subtle);
+  }
+  .geometry-panel--signal {
+    place-items: center;
+    align-content: center;
+  }
+  .geometry-panel span {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+  }
+  .foundation-notes,
+  .primitive-structure {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .foundation-notes > div,
+  .primitive-structure > div {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border-block: 1px solid var(--border-subtle);
+  }
+  .brand-grid,
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .brand-panel {
+    display: grid;
+    min-height: 15rem;
+    align-content: space-between;
+    gap: 2rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-raised);
+  }
+  .brand-panel[data-tone='inverse'],
+  .primitive-group--inverse {
+    background: var(--surface-strong);
+    color: var(--text-primary);
+  }
+  .primitive-stage {
+    display: grid;
+    gap: 1rem;
+  }
+  .primitive-group {
+    display: grid;
+    gap: 1.5rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border-block: 1px solid var(--border-subtle);
+  }
+  .catalog-row {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .primitive-structure {
+    margin-top: 1rem;
+  }
+  .catalog-note {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-block: 2rem;
+    padding: 1rem 0;
+    border-block: 1px solid var(--border-subtle);
+  }
+  .catalog-note p {
+    max-width: 45ch;
+  }
+  .chrome-stage {
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+  }
+  .chrome-stage--footer {
+    margin-top: 2rem;
+  }
+  .chrome-controls {
+    justify-content: space-between;
+    gap: 2rem;
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border-subtle);
+  }
+  .chrome-controls > div {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .content-stage,
+  .editorial-demo {
+    display: grid;
+    gap: clamp(3rem, 7vw, 6rem);
+  }
+  .catalog-media-placeholder,
   .catalog-lead-placeholder,
   .catalog-figure-placeholder {
     display: grid;
     min-height: 12rem;
     place-items: center;
-    border: 1px solid var(--border-subtle);
-    background: var(--surface-soft);
     color: var(--text-secondary);
     font-family: var(--font-mono);
     font-size: 0.6875rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
-
   .catalog-figure-placeholder {
     min-height: 16rem;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-soft);
   }
-
+  .catalog-lead-placeholder {
+    min-height: 14rem;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-soft);
+  }
   .prose table caption {
     margin-bottom: 0.75rem;
     color: var(--text-secondary);
     font-size: 0.875rem;
     text-align: left;
   }
-
-  .catalog-media-placeholder {
-    display: grid;
-    min-height: 12rem;
-    place-items: center;
-    color: var(--text-secondary);
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+  .editorial-demo > .layout-container {
+    width: 100%;
   }
-
-  .catalog-links {
-    margin: 2rem 0 0;
-  }
-
-  .control-stage,
-  .dark-stage {
-    position: relative;
-    display: grid;
-    gap: 2.5rem;
-    min-height: 14rem;
-    padding: clamp(2rem, 6vw, 4rem);
-    border-inline: 1px solid var(--border-subtle);
-  }
-
-  .control-stage > :global(.signal-pattern) {
-    justify-self: end;
-  }
-
-  .dark-stage {
-    margin-top: 2rem;
-    padding-right: clamp(3rem, 10vw, 8rem);
-    border-block: 1px solid var(--border-subtle);
-  }
-
-  .dark-stage > :global(.signal-pattern) {
-    justify-self: start;
-  }
-
-  .linework-stage {
-    position: relative;
-    min-height: 14rem;
-    margin-top: 3rem;
-    border-block: 1px solid var(--border-subtle);
-    display: grid;
-    gap: 1.5rem;
-    place-items: center;
-  }
-
-  .linework-caption {
-    max-width: 28ch;
-    margin: 0;
-    font-family: var(--font-heading);
-    font-size: clamp(1.5rem, 3vw, 2.5rem);
-    letter-spacing: -0.04em;
-    line-height: 1.08;
-    text-align: center;
-  }
-
-  .surface-panel h3 {
-    margin: 3rem 0 1rem;
-    font-family: var(--font-heading);
-    font-size: 1.5rem;
-    font-weight: 600;
-  }
-
-  .surface-panel :global(.corner-line) {
-    opacity: 0.8;
-  }
-
-  @media (min-width: 40rem) {
-    .foundation-grid,
-    .surface-grid,
-    .service-card-grid,
-    .project-card-grid,
-    .article-card-grid {
+  @media (max-width: 50rem) {
+    .catalog-hero__body,
+    .catalog-heading,
+    .catalog-note {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+    .catalog-heading p {
+      text-align: left;
+    }
+    .color-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    .color-swatch:last-child {
+      grid-column: 1 / -1;
+    }
+    .geometry-grid {
+      grid-template-columns: 1fr;
+    }
   }
-
   @media (max-width: 39.999rem) {
-    .catalog-intro {
-      min-height: 26rem;
-      padding-inline: 2rem;
+    .catalog-hero__topline,
+    .catalog-hero__body {
+      align-items: flex-start;
+      flex-direction: column;
     }
-
-    .editorial-frame {
-      border-inline: 0;
-      border-block: 1px solid var(--border-subtle);
+    .catalog-hero__control {
+      width: 100%;
     }
-
-    .control-stage,
-    .dark-stage {
-      padding-inline: 1.5rem;
-      border-inline: 0;
+    .catalog-index {
+      position: static;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .type-grid,
+    .brand-grid,
+    .card-grid,
+    .foundation-notes,
+    .primitive-structure {
+      grid-template-columns: 1fr;
+    }
+    .chrome-controls {
+      align-items: stretch;
+      flex-direction: column;
+    }
+    .chrome-controls > div {
+      width: 100%;
     }
   }
 </style>
