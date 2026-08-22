@@ -1,0 +1,107 @@
+---
+import Button from './Button.astro';
+import CornerLine from './CornerLine.astro';
+
+/** @type {{ eyebrow?: string; title: string; description: string; actions: import('./types.js').Action[]; tone?: 'default' | 'inverse' }} */
+const { eyebrow, title, description, tone = 'default' } = Astro.props;
+/** @type {Array<{ label: string; href: string; variant?: 'primary' | 'secondary' }>} */
+const typedActions = Astro.props.actions;
+---
+
+<section class="cta-section" data-tone={tone}>
+  <div class="layout-container cta-section__inner">
+    <CornerLine position="top-right" accent node />
+    <div class="cta-section__content">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h2>{title}</h2>
+      <p class="cta-section__description">{description}</p>
+      <div class="cta-section__actions">
+        {
+          typedActions.map(
+            // Astro's JSX transform does not preserve the JSDoc array type here.
+            // @ts-expect-error The array is typed above; the callback is a template expression.
+            (action) => (
+              <Button
+                label={action.label}
+                href={action.href}
+                variant={action.variant}
+                tone={tone}
+              />
+            ),
+          )
+        }
+      </div>
+    </div>
+    <span class="cta-section__signal" aria-hidden="true">///</span>
+  </div>
+</section>
+
+<style>
+  .cta-section {
+    background: var(--surface-page);
+    color: var(--text-primary);
+  }
+
+  .cta-section__inner {
+    position: relative;
+    display: grid;
+    min-height: clamp(24rem, 42vw, 34rem);
+    align-content: center;
+    padding-block: clamp(4rem, 8vw, 7rem);
+    border-block: 1px solid var(--border-subtle);
+  }
+
+  .cta-section__content {
+    max-width: 48rem;
+    padding-right: clamp(2rem, 12vw, 12rem);
+  }
+
+  .cta-section h2 {
+    max-width: 14ch;
+    margin: 1rem 0 1.25rem;
+    font-family: var(--font-heading);
+    font-size: clamp(2.25rem, 5vw, 4.75rem);
+    font-weight: 600;
+    letter-spacing: -0.06em;
+    line-height: 0.98;
+  }
+
+  .cta-section__description {
+    max-width: 55ch;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .cta-section__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .cta-section__signal {
+    position: absolute;
+    right: 1rem;
+    bottom: 1.5rem;
+    color: var(--signal);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+  }
+
+  @media (max-width: 39.999rem) {
+    .cta-section__inner {
+      min-height: 28rem;
+    }
+
+    .cta-section__content {
+      padding-right: 1rem;
+    }
+
+    .cta-section__actions :global(.signal-button) {
+      width: 100%;
+    }
+  }
+</style>

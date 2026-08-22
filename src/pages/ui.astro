@@ -3,15 +3,42 @@ import '../styles/global.css';
 import Button from '@shared/ui/Button.astro';
 import Container from '@shared/ui/Container.astro';
 import CornerLine from '@shared/ui/CornerLine.astro';
+import CTASection from '@shared/ui/CTASection.astro';
 import Footer from '@shared/ui/Footer.astro';
 import Header from '@shared/ui/Header.astro';
 import LanguageSwitcher from '@shared/ui/LanguageSwitcher.astro';
 import Logo from '@shared/ui/Logo.astro';
+import LogoStrip from '@shared/ui/LogoStrip.astro';
 import Metadata from '@shared/ui/Metadata.astro';
+import ProjectCard from '@shared/ui/ProjectCard.astro';
 import Section from '@shared/ui/Section.astro';
 import SignalPattern from '@shared/ui/SignalPattern.astro';
+import ServiceCard from '@shared/ui/ServiceCard.astro';
 import ThemeToggle from '@shared/ui/ThemeToggle.astro';
 import TextLink from '@shared/ui/TextLink.astro';
+
+const ctaActions = [
+  { label: 'Conversemos', href: '/contacto', variant: 'primary' },
+  {
+    label: 'Explorar proyectos',
+    href: '/proyectos',
+    variant: 'secondary',
+  },
+];
+
+const serviceActions = [
+  { label: 'Ver servicio', href: '/servicios/construccion-productos' },
+  { label: 'Ver servicio', href: '/servicios/acompanamiento-producto' },
+];
+
+const projectAction = { label: 'Ver proyecto', href: '/proyectos/demo' };
+
+const logoItems = [
+  { name: 'Logo placeholder A', decorative: true },
+  { name: 'Logo placeholder B', decorative: true },
+  { name: 'Logo placeholder C', decorative: true },
+  { name: 'Logo placeholder D', decorative: true },
+];
 ---
 
 <!doctype html>
@@ -152,6 +179,64 @@ import TextLink from '@shared/ui/TextLink.astro';
           </div>
         </div>
       </Section>
+
+      <Section
+        eyebrow="Content patterns"
+        title="Sections and cards with editorial intent"
+      >
+        <div class="content-pattern-stage">
+          <LogoStrip
+            label="Organization treatment / demo placeholders"
+            logos={logoItems}
+          />
+          <div class="service-card-grid">
+            <ServiceCard
+              metadata="Service / Product building"
+              title="Construcción de productos"
+              description="Convierto necesidades e ideas en productos digitales funcionales, utilizando IA durante su definición, diseño y construcción."
+              action={serviceActions[0]}
+            />
+            <ServiceCard
+              tone="inverse"
+              metadata="Service / Product advisory"
+              title="Acompañamiento de producto"
+              description="Acompaño a equipos de manera continua para definir, priorizar y ejecutar los frentes necesarios para que su producto avance."
+              action={serviceActions[1]}
+            />
+          </div>
+          <div class="project-card-grid">
+            <ProjectCard
+              metadata="Demo pattern / Evidence optional"
+              title="Demo project card"
+              description="A neutral catalog example showing where project evidence, metadata, description, and a localized action enter the pattern."
+              action={projectAction}
+            >
+              <div
+                slot="media"
+                class="catalog-media-placeholder"
+                aria-hidden="true"
+              >
+                Project media
+              </div>
+            </ProjectCard>
+            <ProjectCard
+              tone="inverse"
+              metadata="Demo pattern / Inverse tone"
+              title="Signal in the dark"
+              description="The same project contract can carry a different editorial tone without becoming a separate component family."
+              action={{ label: 'Explore demo', href: '/proyectos/demo' }}
+            />
+          </div>
+        </div>
+      </Section>
+
+      <CTASection
+        eyebrow="CTA pattern / demo"
+        title="A clear next step without a generic sales box."
+        description="The action labels and destinations are supplied by the consuming locale rather than embedded in the shared component."
+        actions={ctaActions}
+        tone="inverse"
+      />
 
       <Section
         id="surfaces"
@@ -364,6 +449,28 @@ import TextLink from '@shared/ui/TextLink.astro';
     line-height: 1.6;
   }
 
+  .content-pattern-stage {
+    display: grid;
+    gap: clamp(3rem, 7vw, 6rem);
+  }
+
+  .service-card-grid,
+  .project-card-grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .catalog-media-placeholder {
+    display: grid;
+    min-height: 12rem;
+    place-items: center;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
   .catalog-links {
     margin: 2rem 0 0;
   }
@@ -425,7 +532,9 @@ import TextLink from '@shared/ui/TextLink.astro';
 
   @media (min-width: 40rem) {
     .foundation-grid,
-    .surface-grid {
+    .surface-grid,
+    .service-card-grid,
+    .project-card-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
