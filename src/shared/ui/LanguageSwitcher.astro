@@ -1,0 +1,49 @@
+---
+const {
+  current = 'es',
+  englishHref = '/en/',
+  spanishHref = '/',
+  tone = 'default',
+} = Astro.props;
+---
+
+<nav class="language-switcher" data-tone={tone} aria-label="Language">
+  <a
+    class:list={{ 'language-switcher__current': current === 'es' }}
+    href={spanishHref}
+    lang="es"
+    aria-current={current === 'es' ? 'page' : undefined}>ES</a
+  >
+  <span aria-hidden="true">/</span>
+  <a
+    class:list={{ 'language-switcher__current': current === 'en' }}
+    href={englishHref}
+    lang="en"
+    aria-current={current === 'en' ? 'page' : undefined}>EN</a
+  >
+</nav>
+
+<style>
+  .language-switcher {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+
+  .language-switcher a {
+    padding: 0.5rem 0.25rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .language-switcher a:hover,
+  .language-switcher__current {
+    color: var(--signal);
+  }
+</style>

@@ -1,0 +1,205 @@
+---
+import Button from './Button.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import Logo from './Logo.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+const {
+  tone = 'default',
+  currentLocale = 'es',
+  menuId = 'site-navigation',
+} = Astro.props;
+
+const navigation = [
+  { label: 'Servicios', href: '/servicios' },
+  { label: 'Proyectos', href: '/proyectos' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Trayectoria', href: '/trayectoria' },
+];
+---
+
+<header class="site-header" data-tone={tone}>
+  <div class="layout-container site-header__inner">
+    <Logo tone={tone} />
+    <button
+      class="site-header__menu-button"
+      type="button"
+      aria-expanded="false"
+      aria-controls={menuId}
+      data-menu-toggle
+    >
+      <span>Menu</span>
+      <span class="site-header__menu-icon" aria-hidden="true">+</span>
+    </button>
+    <div class="site-header__navigation" id={menuId} data-menu-panel>
+      <nav aria-label="Primary navigation">
+        <ul>
+          {
+            navigation.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <div class="site-header__utilities">
+        <LanguageSwitcher current={currentLocale} tone={tone} />
+        <ThemeToggle tone={tone} />
+        <Button label="Conversemos" href="/contacto" tone={tone} />
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  document.querySelectorAll('[data-menu-toggle]').forEach((button) => {
+    const panel = document.getElementById(
+      button.getAttribute('aria-controls') ?? '',
+    );
+    if (!panel) return;
+
+    button.addEventListener('click', () => {
+      const isOpen = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!isOpen));
+      panel.toggleAttribute('data-open', !isOpen);
+      const icon = button.querySelector('.site-header__menu-icon');
+      if (icon) icon.textContent = isOpen ? '+' : 'x';
+    });
+  });
+</script>
+
+<style>
+  .site-header {
+    position: relative;
+    z-index: 2;
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--surface-page);
+    color: var(--text-primary);
+  }
+
+  .site-header__inner {
+    display: flex;
+    min-height: 5.5rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .site-header__navigation,
+  .site-header__utilities,
+  .site-header nav ul {
+    display: flex;
+    align-items: center;
+  }
+
+  .site-header__navigation {
+    flex: 1;
+    justify-content: flex-end;
+    gap: clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .site-header nav ul {
+    flex-wrap: wrap;
+    gap: clamp(1rem, 2.5vw, 2rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-header nav a {
+    color: var(--text-primary);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .site-header nav a:hover {
+    color: var(--signal);
+  }
+
+  .site-header__utilities {
+    gap: 0.75rem;
+  }
+
+  .site-header__menu-button {
+    display: none;
+  }
+
+  @media (max-width: 63.999rem) {
+    .site-header__inner {
+      min-height: 4.75rem;
+    }
+
+    .site-header__menu-button {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .site-header__menu-button:hover {
+      border-color: var(--signal);
+      color: var(--signal);
+    }
+
+    .site-header__navigation {
+      position: absolute;
+      top: 100%;
+      right: 1.25rem;
+      left: 1.25rem;
+      display: none;
+      padding: 1.25rem;
+      border: 1px solid var(--border-subtle);
+      border-top: 0;
+      background: var(--surface-page);
+    }
+
+    .site-header__navigation[data-open] {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .site-header nav ul {
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    .site-header nav a {
+      display: block;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+    }
+
+    .site-header__utilities {
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+  }
+
+  @media (max-width: 39.999rem) {
+    .site-header__inner {
+      width: min(100% - 2.5rem, 80rem);
+    }
+
+    .site-header__navigation {
+      right: 1.25rem;
+      left: 1.25rem;
+    }
+
+    .site-header__utilities :global(.signal-button) {
+      flex: 1 1 100%;
+    }
+  }
+</style>

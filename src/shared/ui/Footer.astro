@@ -1,0 +1,137 @@
+---
+import Logo from './Logo.astro';
+
+const { tone = 'inverse' } = Astro.props;
+
+const navigation = [
+  { label: 'Servicios', href: '/servicios' },
+  { label: 'Proyectos', href: '/proyectos' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Trayectoria', href: '/trayectoria' },
+];
+---
+
+<footer class="site-footer" data-tone={tone}>
+  <div class="layout-container">
+    <div class="site-footer__main">
+      <div class="site-footer__identity">
+        <Logo tone={tone} />
+        <p>Producto, tecnología y negocio.</p>
+        <p>Marca profesional de Edhú Nuñez.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <p class="site-footer__label">Explorar</p>
+        <ul>
+          {
+            navigation.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))
+          }
+          <li><a href="/contacto">Conversemos</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p class="site-footer__label">Redes oficiales</p>
+        <span class="site-footer__social">@edhutech</span>
+      </div>
+    </div>
+    <div class="site-footer__legal">
+      <span>© {new Date().getFullYear()} Edhú Nuñez.</span>
+      <span class="site-footer__signal" aria-hidden="true">///</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: clamp(3.5rem, 8vw, 6rem) 1.5rem;
+    background: var(--surface-strong);
+    color: var(--text-primary);
+  }
+
+  .site-footer__main {
+    display: grid;
+    gap: 3rem;
+    padding-bottom: 4rem;
+  }
+
+  .site-footer__identity {
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+  }
+
+  .site-footer__identity p {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+
+  .site-footer__identity p:first-of-type {
+    margin-top: 1.25rem;
+    color: var(--text-primary);
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+  }
+
+  .site-footer__label {
+    margin: 0 0 1rem;
+    color: var(--signal);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .site-footer ul {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer a {
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .site-footer a:hover {
+    color: var(--signal);
+  }
+
+  .site-footer__social {
+    font-family: var(--font-mono);
+  }
+
+  .site-footer__legal {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+  }
+
+  .site-footer__signal {
+    color: var(--signal);
+    letter-spacing: 0.15em;
+  }
+
+  @media (min-width: 40rem) {
+    .site-footer__main {
+      grid-template-columns: 2fr 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 39.999rem) {
+    .site-footer__legal {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+</style>

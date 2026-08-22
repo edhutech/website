@@ -3,10 +3,14 @@ import '../styles/global.css';
 import Button from '@shared/ui/Button.astro';
 import Container from '@shared/ui/Container.astro';
 import CornerLine from '@shared/ui/CornerLine.astro';
+import Footer from '@shared/ui/Footer.astro';
+import Header from '@shared/ui/Header.astro';
+import LanguageSwitcher from '@shared/ui/LanguageSwitcher.astro';
 import Logo from '@shared/ui/Logo.astro';
 import Metadata from '@shared/ui/Metadata.astro';
 import Section from '@shared/ui/Section.astro';
 import SignalPattern from '@shared/ui/SignalPattern.astro';
+import ThemeToggle from '@shared/ui/ThemeToggle.astro';
 import TextLink from '@shared/ui/TextLink.astro';
 ---
 
@@ -20,6 +24,8 @@ import TextLink from '@shared/ui/TextLink.astro';
   </head>
   <body>
     <main>
+      <Header />
+
       <Section>
         <div class="catalog-masthead">
           <Logo />
@@ -126,6 +132,27 @@ import TextLink from '@shared/ui/TextLink.astro';
         </div>
       </Section>
 
+      <Section eyebrow="Site chrome" title="Controls that carry the system">
+        <div class="chrome-controls">
+          <div class="chrome-control-stage">
+            <Metadata>Theme control</Metadata>
+            <p>
+              Light is the first-visit state; this catalog control demonstrates
+              the alternate theme without persistence.
+            </p>
+            <ThemeToggle />
+          </div>
+          <div class="chrome-control-stage">
+            <Metadata>Language control</Metadata>
+            <p>
+              Locale presentation stays separate from production route
+              resolution.
+            </p>
+            <LanguageSwitcher />
+          </div>
+        </div>
+      </Section>
+
       <Section
         id="surfaces"
         eyebrow="Surfaces"
@@ -179,6 +206,7 @@ import TextLink from '@shared/ui/TextLink.astro';
         </Container>
       </Section>
     </main>
+    <Footer />
   </body>
 </html>
 
@@ -306,11 +334,34 @@ import TextLink from '@shared/ui/TextLink.astro';
   }
 
   .control-row,
-  .metadata-row {
+  .metadata-row,
+  .chrome-controls {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 1rem;
+  }
+
+  .chrome-controls {
+    align-items: stretch;
+  }
+
+  .chrome-control-stage {
+    display: grid;
+    flex: 1 1 18rem;
+    gap: 1rem;
+    min-height: 12rem;
+    align-content: start;
+    padding: 1.5rem;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-raised);
+  }
+
+  .chrome-control-stage p {
+    max-width: 35ch;
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 1.6;
   }
 
   .catalog-links {
