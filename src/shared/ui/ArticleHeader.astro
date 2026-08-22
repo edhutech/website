@@ -1,0 +1,131 @@
+---
+/** @typedef {{ eyebrow?: string; title: string; description?: string; publishedAt: string; publicationLabel: string; updatedAt?: string; updatedLabel?: string; tone?: 'default' | 'inverse' }} Props */
+/** @type {Props} */
+const props = Astro.props;
+const {
+  eyebrow,
+  title,
+  description,
+  publishedAt,
+  publicationLabel,
+  updatedAt,
+  updatedLabel,
+  tone = 'default',
+} = props;
+---
+
+<header class="article-header" data-tone={tone}>
+  <div class="article-header__content">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}</h1>
+    {description && <p class="article-header__description">{description}</p>}
+    <dl class="article-header__metadata">
+      <div>
+        <dt>{publicationLabel}</dt>
+        <dd>{publishedAt}</dd>
+      </div>
+      {
+        updatedAt && updatedLabel && (
+          <div>
+            <dt>{updatedLabel}</dt>
+            <dd>{updatedAt}</dd>
+          </div>
+        )
+      }
+    </dl>
+  </div>
+  {
+    Astro.slots.has('lead-media') && (
+      <figure class="article-header__media">
+        <slot name="lead-media" />
+      </figure>
+    )
+  }
+</header>
+
+<style>
+  .article-header {
+    display: grid;
+    gap: clamp(2rem, 6vw, 5rem);
+    padding-block: clamp(4rem, 10vw, 8rem);
+    border-block: 1px solid var(--border-subtle);
+    background: var(--surface-page);
+    color: var(--text-primary);
+  }
+
+  .article-header__content,
+  .article-header__media {
+    width: min(100% - 2.5rem, 68rem);
+    margin-inline: auto;
+  }
+
+  .article-header h1 {
+    max-width: 15ch;
+    margin: 1rem 0 1.5rem;
+    font-family: var(--font-heading);
+    font-size: clamp(2.75rem, 7vw, 6.5rem);
+    font-weight: 600;
+    letter-spacing: -0.07em;
+    line-height: 0.94;
+  }
+
+  .article-header__description {
+    max-width: 62ch;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
+    line-height: 1.55;
+  }
+
+  .article-header__metadata {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 3rem;
+    margin: 2rem 0 0;
+  }
+
+  .article-header__metadata div {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .article-header__metadata dt {
+    color: var(--signal);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .article-header__metadata dd {
+    margin: 0;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+
+  .article-header__media {
+    margin-block: 0;
+  }
+
+  .article-header__media :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (min-width: 40rem) {
+    .article-header__content,
+    .article-header__media {
+      width: min(100% - 4rem, 80rem);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .article-header__content,
+    .article-header__media {
+      width: min(100% - 8rem, 80rem);
+    }
+  }
+</style>

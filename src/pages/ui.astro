@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import ArticleCard from '@shared/ui/ArticleCard.astro';
+import ArticleHeader from '@shared/ui/ArticleHeader.astro';
 import Button from '@shared/ui/Button.astro';
 import Container from '@shared/ui/Container.astro';
 import CornerLine from '@shared/ui/CornerLine.astro';
@@ -268,27 +270,120 @@ const logoItems = [
         </div>
       </Section>
 
-      <Section eyebrow="Reading pattern" title="Long-form remains comfortable">
-        <Container as="article">
-          <div class="prose">
-            <p>
-              Long-form content uses typography and whitespace before decorative
-              geometry. The reading column stays narrow enough to support
-              sustained attention.
-            </p>
-            <h2>Structure creates a signal</h2>
-            <p>
-              Inline <a href="#surfaces">links remain identifiable</a> without depending
-              on coral alone. Editorial patterns can support practical writing, references,
-              and technical decisions later.
-            </p>
-            <blockquote>
-              Technology appears through structure, form, and behavior rather
-              than cliché.
-            </blockquote>
-            <pre><code>const signal = 'structure before decoration';</code></pre>
+      <Section eyebrow="Reading pattern">
+        <article>
+          <ArticleHeader
+            eyebrow="Demo editorial pattern"
+            title="A neutral article header for sustained reading"
+            description="The title leads, metadata stays concise, and optional lead media remains independent from future article content infrastructure."
+            publicationLabel="Published"
+            publishedAt="Demo date"
+            updatedLabel="Updated"
+            updatedAt="Demo date"
+          >
+            <div
+              slot="lead-media"
+              class="catalog-lead-placeholder"
+              aria-hidden="true"
+            >
+              Lead media placeholder
+            </div>
+          </ArticleHeader>
+          <Container as="div">
+            <div id="article-body" class="prose">
+              <p>
+                Long-form content uses typography and whitespace before
+                decorative geometry. The reading column stays narrow enough to
+                support sustained attention.
+              </p>
+              <h2>Structure creates a signal</h2>
+              <p>
+                The body begins at H2 after the article header. Consuming
+                content remains responsible for preserving a valid heading
+                hierarchy.
+              </p>
+              <h3>Useful structure stays quiet</h3>
+              <p>
+                Inline <a href="#surfaces">links remain identifiable</a> without depending
+                on coral alone. Editorial patterns can support practical writing,
+                references, and technical decisions later.
+              </p>
+              <h4>Details support the argument</h4>
+              <ul>
+                <li>Unordered lists preserve a calm reading rhythm.</li>
+                <li>
+                  Nested information remains readable.
+                  <ul><li>Nested list item</li></ul>
+                </li>
+              </ul>
+              <ol>
+                <li>Define the question.</li>
+                <li>Explain the decision.</li>
+              </ol>
+              <blockquote>
+                Technology appears through structure, form, and behavior rather
+                than cliché.
+              </blockquote>
+              <figure>
+                <div class="catalog-figure-placeholder" aria-hidden="true">
+                  Figure placeholder
+                </div>
+                <figcaption>
+                  A neutral figure and caption treatment for future editorial
+                  media.
+                </figcaption>
+              </figure>
+              <div class="table-wrap">
+                <table>
+                  <caption>Demo comparison of editorial patterns</caption>
+                  <thead>
+                    <tr
+                      ><th scope="col">Pattern</th><th scope="col">Role</th></tr
+                    >
+                  </thead>
+                  <tbody>
+                    <tr
+                      ><th scope="row">Links</th><td
+                        >Persistent text affordance</td
+                      ></tr
+                    >
+                    <tr
+                      ><th scope="row">Code</th><td
+                        >Readable technical detail</td
+                      ></tr
+                    >
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                Inline <code>signal</code> stays distinct from extended prose.
+              </p>
+              <pre><code>const signal = 'structure before decoration';
+const readingMeasure = '60-72ch';</code></pre>
+              <hr />
+              <p>End of the neutral catalog article body.</p>
+            </div>
+          </Container>
+          <div class="article-card-grid">
+            <ArticleCard
+              title="A neutral article listing pattern"
+              description="A restrained card for future editorial indexes, with supplied metadata, media, and action labels."
+              publicationLabel="Published"
+              publishedAt="Demo date"
+              updatedLabel="Updated"
+              updatedAt="Demo date"
+              action={{ label: 'Read demo', href: '#article-body' }}
+            />
+            <ArticleCard
+              tone="inverse"
+              title="The same article contract in inverse tone"
+              description="Tone changes the surface relationship without creating a second component family."
+              publicationLabel="Published"
+              publishedAt="Demo date"
+              action={{ label: 'Open demo', href: '#article-body' }}
+            />
           </div>
-        </Container>
+        </article>
       </Section>
     </main>
     <Footer />
@@ -455,9 +550,39 @@ const logoItems = [
   }
 
   .service-card-grid,
-  .project-card-grid {
+  .project-card-grid,
+  .article-card-grid {
     display: grid;
     gap: 1rem;
+  }
+
+  .article-card-grid {
+    margin-block: clamp(3rem, 7vw, 6rem);
+  }
+
+  .catalog-lead-placeholder,
+  .catalog-figure-placeholder {
+    display: grid;
+    min-height: 12rem;
+    place-items: center;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-soft);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .catalog-figure-placeholder {
+    min-height: 16rem;
+  }
+
+  .prose table caption {
+    margin-bottom: 0.75rem;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    text-align: left;
   }
 
   .catalog-media-placeholder {
@@ -534,7 +659,8 @@ const logoItems = [
     .foundation-grid,
     .surface-grid,
     .service-card-grid,
-    .project-card-grid {
+    .project-card-grid,
+    .article-card-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
