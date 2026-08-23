@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Abstract project pattern</title>
+  <desc id="desc">A restrained abstract composition of coral lines and lavender planes.</desc>
+  <rect width="1200" height="800" fill="#0d1020"/>
+  <path d="M96 112h520v24H120v360H96z" fill="#f04f3d"/>
+  <path d="M720 96h360v24H744v520h-24z" fill="#b7b3c7" opacity=".8"/>
+  <path d="m144 600 320-320 18 18-320 320z" fill="#f6f4fa" opacity=".9"/>
+  <circle cx="1010" cy="620" r="12" fill="#f04f3d"/>
+</svg>

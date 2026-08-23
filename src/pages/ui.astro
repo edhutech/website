@@ -18,6 +18,8 @@ import ServiceCard from '@shared/ui/ServiceCard.astro';
 import SignalPattern from '@shared/ui/SignalPattern.astro';
 import TextLink from '@shared/ui/TextLink.astro';
 import ThemeToggle from '@shared/ui/ThemeToggle.astro';
+import projectPatternDemo from '../assets/projects/project-pattern-demo.svg';
+import articleLeadDemo from '../assets/editorial/article-lead-demo.svg';
 
 const demoActions = [
   { label: 'Primary action', href: '#actions', variant: 'primary' },
@@ -336,12 +338,11 @@ const demoLogos = [
                 title="Project card pattern"
                 description="A neutral project presentation with optional evidence, metadata, and a supplied action."
                 action={{ label: 'Inspect pattern', href: '#content' }}
-                ><div
-                  slot="media"
-                  class="catalog-media-placeholder"
-                  aria-hidden="true"
-                >
-                  Optional media
+                ><div slot="media" class="catalog-media">
+                  <img
+                    src={projectPatternDemo.src}
+                    alt="Abstract project pattern demo"
+                  />
                 </div></ProjectCard
               ><ProjectCard
                 tone="inverse"
@@ -374,12 +375,11 @@ const demoLogos = [
               publishedAt="Demo date"
               updatedLabel="Updated"
               updatedAt="Demo date"
-              ><div
-                slot="lead-media"
-                class="catalog-lead-placeholder"
-                aria-hidden="true"
-              >
-                Lead media placeholder
+              ><div slot="lead-media" class="catalog-lead-media">
+                <img
+                  src={articleLeadDemo.src}
+                  alt="Abstract editorial lead pattern demo"
+                />
               </div></ArticleHeader
             >
             <Container as="div"
@@ -801,6 +801,25 @@ const readingMeasure = '60-72ch';</code></pre>
     font-size: 0.6875rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+  }
+  .catalog-media,
+  .catalog-lead-media {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .catalog-media img,
+  .catalog-lead-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .catalog-media img {
+    aspect-ratio: 4 / 3;
+  }
+  .catalog-lead-media img {
+    aspect-ratio: 16 / 9;
   }
   .catalog-figure-placeholder {
     min-height: 16rem;

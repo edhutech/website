@@ -106,13 +106,39 @@ const {
   }
 
   .article-header__media {
+    position: relative;
     margin-block: 0;
+    padding: clamp(0.75rem, 2vw, 1.5rem) 0 0 clamp(0.75rem, 2vw, 1.5rem);
+    border-block-start: 1px solid var(--border-subtle);
+  }
+
+  .article-header__media::before,
+  .article-header__media::after {
+    position: absolute;
+    background: var(--signal);
+    content: '';
+  }
+
+  .article-header__media::before {
+    top: -1px;
+    left: 0;
+    width: 5rem;
+    height: 1px;
+  }
+
+  .article-header__media::after {
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 4rem;
   }
 
   .article-header__media :global(img) {
     display: block;
+    aspect-ratio: 16 / 9;
     width: 100%;
     height: auto;
+    object-fit: cover;
   }
 
   @media (min-width: 40rem) {
