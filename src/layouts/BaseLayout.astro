@@ -1,0 +1,26 @@
+---
+import Header from '@shared/ui/Header.astro';
+import Footer from '@shared/ui/Footer.astro';
+import '../styles/global.css';
+
+/** @typedef {{ locale: import('@shared/i18n/routes').Locale; routeId: import('@shared/i18n/routes').FixedRouteId; title?: string; description?: string }} Props */
+
+const { locale, routeId, title = 'Edhutech', description } = Astro.props;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    {description && <meta name="description" content={description} />}
+    <title>{title}</title>
+  </head>
+  <body>
+    <Header currentLocale={locale} currentRoute={routeId} />
+    <main>
+      <slot />
+    </main>
+    <Footer currentLocale={locale} />
+  </body>
+</html>

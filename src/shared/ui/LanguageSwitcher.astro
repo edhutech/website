@@ -1,10 +1,12 @@
 ---
-const {
-  current = 'es',
-  englishHref = '/en/',
-  spanishHref = '/',
-  tone = 'default',
-} = Astro.props;
+import { getRoutePath } from '@shared/i18n/routes';
+
+/** @typedef {{ current?: import('@shared/i18n/routes').Locale; currentRoute?: import('@shared/i18n/routes').FixedRouteId; tone?: 'default' | 'inverse' }} Props */
+
+const { current = 'es', currentRoute = 'home', tone = 'default' } = Astro.props;
+
+const spanishHref = getRoutePath(currentRoute, 'es');
+const englishHref = getRoutePath(currentRoute, 'en');
 ---
 
 <nav class="language-switcher" data-tone={tone} aria-label="Language">

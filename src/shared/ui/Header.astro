@@ -3,24 +3,24 @@ import Button from './Button.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import Logo from './Logo.astro';
 import ThemeToggle from './ThemeToggle.astro';
+import { getNavigationItems, getRoutePath } from '@shared/i18n/routes';
+
+/** @typedef {{ tone?: 'default' | 'inverse'; currentLocale?: import('@shared/i18n/routes').Locale; currentRoute?: import('@shared/i18n/routes').FixedRouteId; menuId?: string }} Props */
 
 const {
   tone = 'default',
   currentLocale = 'es',
+  currentRoute = 'home',
   menuId = 'site-navigation',
 } = Astro.props;
 
-const navigation = [
-  { label: 'Servicios', href: '/servicios' },
-  { label: 'Proyectos', href: '/proyectos' },
-  { label: 'Blog', href: '/blog' },
-  { label: 'Trayectoria', href: '/trayectoria' },
-];
+const navigation = getNavigationItems(currentLocale);
+const contactLabel = currentLocale === 'es' ? 'Conversemos' : 'Contact';
 ---
 
 <header class="site-header" data-tone={tone}>
   <div class="layout-container site-header__inner">
-    <Logo tone={tone} />
+    <Logo tone={tone} href={getRoutePath('home', currentLocale)} />
     <button
       class="site-header__menu-button"
       type="button"
@@ -44,9 +44,17 @@ const navigation = [
         </ul>
       </nav>
       <div class="site-header__utilities">
-        <LanguageSwitcher current={currentLocale} tone={tone} />
+        <LanguageSwitcher
+          current={currentLocale}
+          currentRoute={currentRoute}
+          tone={tone}
+        />
         <ThemeToggle tone={tone} />
-        <Button label="Conversemos" href="/contacto" tone={tone} />
+        <Button
+          label={contactLabel}
+          href={getRoutePath('contact', currentLocale)}
+          tone={tone}
+        />
       </div>
     </div>
   </div>

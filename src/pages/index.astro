@@ -1,17 +1,12 @@
 ---
-import '../styles/global.css';
+import BaseLayout from '@layouts/BaseLayout.astro';
 ---
 
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Edhutech</title>
-  </head>
-  <body>
-    <main>
-      <h1>Edhutech</h1>
-    </main>
-  </body>
-</html>
+<BaseLayout locale="es" routeId="home">
+  <section class="section-block">
+    <div class="layout-container">
+      <p class="eyebrow">F2 / Aplicación</p>
+      <h1 class="editorial-heading">Edhutech</h1>
+    </div>
+  </section>
+</BaseLayout>

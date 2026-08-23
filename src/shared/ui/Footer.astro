@@ -1,26 +1,40 @@
 ---
 import Logo from './Logo.astro';
+import { getNavigationItems, getRoutePath } from '@shared/i18n/routes';
 
-const { tone = 'inverse' } = Astro.props;
+/** @typedef {{ tone?: 'default' | 'inverse'; currentLocale?: import('@shared/i18n/routes').Locale }} Props */
 
-const navigation = [
-  { label: 'Servicios', href: '/servicios' },
-  { label: 'Proyectos', href: '/proyectos' },
-  { label: 'Blog', href: '/blog' },
-  { label: 'Trayectoria', href: '/trayectoria' },
-];
+const { tone = 'inverse', currentLocale = 'es' } = Astro.props;
+
+const navigation = getNavigationItems(currentLocale);
+const exploreLabel = currentLocale === 'es' ? 'Explorar' : 'Explore';
+const socialLabel =
+  currentLocale === 'es' ? 'Redes oficiales' : 'Official social';
+const contactLabel = currentLocale === 'es' ? 'Conversemos' : 'Contact';
 ---
 
 <footer class="site-footer" data-tone={tone}>
   <div class="layout-container">
     <div class="site-footer__main">
       <div class="site-footer__identity">
-        <Logo tone={tone} />
-        <p>Producto, tecnología y negocio.</p>
-        <p>Marca profesional de Edhú Nuñez.</p>
+        <Logo tone={tone} href={getRoutePath('home', currentLocale)} />
+        <p>
+          {
+            currentLocale === 'es'
+              ? 'Producto, tecnología y negocio.'
+              : 'Edhutech.'
+          }
+        </p>
+        <p>
+          {
+            currentLocale === 'es'
+              ? 'Marca profesional de Edhú Nuñez.'
+              : 'Application shell.'
+          }
+        </p>
       </div>
       <nav aria-label="Footer navigation">
-        <p class="site-footer__label">Explorar</p>
+        <p class="site-footer__label">{exploreLabel}</p>
         <ul>
           {
             navigation.map((item) => (
@@ -29,11 +43,13 @@ const navigation = [
               </li>
             ))
           }
-          <li><a href="/contacto">Conversemos</a></li>
+          <li>
+            <a href={getRoutePath('contact', currentLocale)}>{contactLabel}</a>
+          </li>
         </ul>
       </nav>
       <div>
-        <p class="site-footer__label">Redes oficiales</p>
+        <p class="site-footer__label">{socialLabel}</p>
         <span class="site-footer__social">@edhutech</span>
       </div>
     </div>
