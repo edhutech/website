@@ -33,7 +33,16 @@ const { tone = 'default' } = Astro.props;
     button.addEventListener('click', () => {
       const nextTheme =
         document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.theme = nextTheme;
+      if (nextTheme === 'dark') {
+        document.documentElement.dataset.theme = nextTheme;
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      try {
+        localStorage.setItem('edhutech-theme', nextTheme);
+      } catch {
+        // Theme changes still apply when storage is unavailable.
+      }
       syncThemeToggles();
     });
   });

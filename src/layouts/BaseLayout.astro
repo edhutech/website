@@ -1,11 +1,35 @@
 ---
 import Header from '@shared/ui/Header.astro';
 import Footer from '@shared/ui/Footer.astro';
+import {
+  getCanonicalUrl,
+  getOpenGraphTags,
+  getRouteHreflangLinks,
+} from '@shared/seo/metadata';
+import StructuredData from '@shared/seo/StructuredData.astro';
+import { getWebsiteJsonLd } from '@shared/seo/structuredData';
 import '../styles/global.css';
 
-/** @typedef {{ locale: import('@shared/i18n/routes').Locale; routeId: import('@shared/i18n/routes').FixedRouteId; title?: string; description?: string }} Props */
+/** @typedef {{ locale: import('@shared/i18n/routes').Locale; routeId: import('@shared/i18n/routes').FixedRouteId; title?: string; description?: string; indexable?: boolean }} Props */
 
-const { locale, routeId, title = 'Edhutech', description } = Astro.props;
+const {
+  locale,
+  routeId,
+  title = 'Edhutech',
+  description,
+  indexable = true,
+} = Astro.props;
+
+const canonicalUrl =
+  indexable && Astro.site
+    ? getCanonicalUrl(routeId, locale, Astro.site)
+    : undefined;
+const hreflangLinks =
+  indexable && Astro.site ? getRouteHreflangLinks(routeId, Astro.site) : [];
+const openGraphTags =
+  indexable && canonicalUrl
+    ? getOpenGraphTags({ title, description, canonicalUrl })
+    : [];
 ---
 
 <!doctype html>
@@ -13,7 +37,40 @@ const { locale, routeId, title = 'Edhutech', description } = Astro.props;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
+    <script is:inline>
+      (() => {
+        try {
+          const storedTheme = localStorage.getItem('edhutech-theme');
+          if (storedTheme === 'dark') {
+            document.documentElement.dataset.theme = 'dark';
+          }
+        } catch {
+          // Storage may be unavailable; CSS light mode remains the default.
+        }
+      })();
+    </script>
+    <meta
+      name="robots"
+      content={indexable ? 'index, follow' : 'noindex, nofollow'}
+    />
     {description && <meta name="description" content={description} />}
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    {
+      hreflangLinks.map((link) => (
+        <link rel="alternate" hreflang={link.hreflang} href={link.href} />
+      ))
+    }
+    {canonicalUrl && <link rel="sitemap" href="/sitemap-index.xml" />}
+    {
+      openGraphTags.map((tag) => (
+        <meta property={tag.property} content={tag.content} />
+      ))
+    }
+    {
+      indexable && routeId === 'home' && Astro.site && (
+        <StructuredData data={getWebsiteJsonLd(Astro.site, locale)} />
+      )
+    }
     <title>{title}</title>
   </head>
   <body>
