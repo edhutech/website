@@ -16,7 +16,7 @@ const { title, description, metadata, action, tone = 'default' } = props;
   <p>{description}</p>
   {
     action && (
-      <TextLink href={action.href} tone={tone}>
+      <TextLink href={action.href} tone={tone} ariaLabel={action.ariaLabel}>
         {action.label}
       </TextLink>
     )

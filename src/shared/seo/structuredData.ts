@@ -19,3 +19,10 @@ export const getWebsiteJsonLd = (site: URL, locale: string): JsonLdObject => ({
   url: site.href,
   inLanguage: locale,
 });
+
+export const getPersonJsonLd = (): JsonLdObject => ({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Edhú Nuñez',
+  jobTitle: 'AI Product Builder',
+});

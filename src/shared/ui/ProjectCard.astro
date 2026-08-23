@@ -20,7 +20,9 @@ const { title, description, metadata, action, tone = 'default' } = props;
     {metadata && <Metadata>{metadata}</Metadata>}
     <h3>{title}</h3>
     <p>{description}</p>
-    <TextLink href={action.href} tone={tone}>{action.label}</TextLink>
+    <TextLink href={action.href} tone={tone} ariaLabel={action.ariaLabel}
+      >{action.label}</TextLink
+    >
   </div>
 </article>
 

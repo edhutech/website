@@ -1,8 +1,8 @@
 ---
-const { href, tone = 'default' } = Astro.props;
+const { href, tone = 'default', ariaLabel } = Astro.props;
 ---
 
-<a class="signal-link" data-tone={tone} href={href}>
+<a class="signal-link" data-tone={tone} href={href} aria-label={ariaLabel}>
   <span><slot /></span>
   <span aria-hidden="true">-&gt;</span>
 </a>

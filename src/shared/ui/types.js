@@ -5,6 +5,7 @@
  * @property {string} label
  * @property {string} href
  * @property {ActionVariant} [variant]
+ * @property {string} [ariaLabel]
  */
 
 /**

@@ -1,0 +1,106 @@
+<div class="home-hero-visual" aria-hidden="true">
+  <div class="home-hero-visual__frame home-hero-visual__frame--outer"></div>
+  <div class="home-hero-visual__frame home-hero-visual__frame--inner"></div>
+  <div class="home-hero-visual__plane home-hero-visual__plane--base"></div>
+  <div class="home-hero-visual__plane home-hero-visual__plane--signal"></div>
+  <div class="home-hero-visual__plane home-hero-visual__plane--lift"></div>
+  <span class="home-hero-visual__node home-hero-visual__node--top"></span>
+  <span class="home-hero-visual__node home-hero-visual__node--bottom"></span>
+</div>
+
+<style>
+  .home-hero-visual {
+    position: relative;
+    min-height: clamp(22rem, 48vw, 38rem);
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-soft);
+    clip-path: polygon(
+      4% 0,
+      96% 0,
+      100% 8%,
+      100% 92%,
+      96% 100%,
+      4% 100%,
+      0 92%,
+      0 8%
+    );
+  }
+
+  .home-hero-visual__frame {
+    position: absolute;
+    inset: 10%;
+    border: 1px solid var(--border-subtle);
+    transform: skewY(-4deg);
+  }
+
+  .home-hero-visual__frame--inner {
+    inset: 23% 12% 20% 20%;
+    border-color: color-mix(in srgb, var(--signal) 72%, transparent);
+    transform: skewY(5deg);
+  }
+
+  .home-hero-visual__plane {
+    position: absolute;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-page);
+    transform: skewY(-7deg) rotate(-3deg);
+  }
+
+  .home-hero-visual__plane--base {
+    right: 8%;
+    bottom: 15%;
+    width: 64%;
+    height: 38%;
+  }
+
+  .home-hero-visual__plane--signal {
+    right: 25%;
+    bottom: 24%;
+    width: 24%;
+    height: 25%;
+    border-color: var(--signal);
+    background: var(--signal);
+    transform: skewY(-7deg) rotate(-3deg) translateZ(1px);
+  }
+
+  .home-hero-visual__plane--lift {
+    top: 18%;
+    left: 19%;
+    width: 34%;
+    height: 26%;
+    background: var(--surface-raised);
+    transform: skewY(-7deg) rotate(-3deg) translateZ(1px);
+  }
+
+  .home-hero-visual__node {
+    position: absolute;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--signal);
+  }
+
+  .home-hero-visual__node--top {
+    top: 12%;
+    right: 10%;
+  }
+
+  .home-hero-visual__node--bottom {
+    right: 7%;
+    bottom: 13%;
+  }
+
+  @media (max-width: 39.999rem) {
+    .home-hero-visual {
+      min-height: 18rem;
+    }
+
+    .home-hero-visual__frame--outer {
+      inset: 8%;
+    }
+
+    .home-hero-visual__frame--inner {
+      inset: 18% 10% 18% 18%;
+    }
+  }
+</style>

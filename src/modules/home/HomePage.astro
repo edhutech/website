@@ -1,0 +1,479 @@
+---
+import Button from '@shared/ui/Button.astro';
+import CTASection from '@shared/ui/CTASection.astro';
+import CornerLine from '@shared/ui/CornerLine.astro';
+import Metadata from '@shared/ui/Metadata.astro';
+import ProjectCard from '@shared/ui/ProjectCard.astro';
+import ServiceCard from '@shared/ui/ServiceCard.astro';
+import TextLink from '@shared/ui/TextLink.astro';
+import { getRoutePath } from '@shared/i18n/routes';
+import HomeHeroVisual from './HomeHeroVisual.astro';
+import HomeProjectVisual from './HomeProjectVisual.astro';
+
+const serviceAction = {
+  label: 'Ver servicio',
+  href: getRoutePath('services', 'es'),
+};
+
+const services = [
+  {
+    title: 'Construcción de productos',
+    description:
+      'Convierto necesidades e ideas en productos digitales funcionales, utilizando IA durante su definición, diseño y construcción.',
+  },
+  {
+    title: 'Acompañamiento de producto',
+    description:
+      'Acompaño a equipos de manera continua para definir, priorizar y ejecutar los frentes necesarios para que su producto avance. Dentro de esta página también se ofrece Consultoría para necesidades delimitadas.',
+  },
+  {
+    title: 'Soluciones web',
+    description:
+      'Diseño y desarrollo soluciones web alineadas con los objetivos de cada proyecto: landings, plataformas educativas, ecommerce y directorios.',
+  },
+  {
+    title: 'Formación',
+    description:
+      'Diseño y facilito clases, talleres, mentorías y presentaciones sobre producto, emprendimiento y tecnología para programas y organizaciones.',
+  },
+];
+
+const projects = [
+  {
+    name: 'Nerv',
+    metadata: 'Producto propio · IA · Open source',
+    title: 'Un entorno para construir software con agentes de IA',
+    description:
+      'Construí un entorno local-first que conecta el contexto del producto, las tareas, las decisiones y el repositorio para ayudar a los agentes de IA a trabajar con mayor claridad.',
+    variant: 'signal',
+  },
+  {
+    name: 'Grupo Romero',
+    metadata: 'Producto · UX · Prototipado con IA',
+    title: 'Auditoría de experiencia y oportunidades de producto',
+    description:
+      'Evalué la experiencia digital, identifiqué fricciones y convertí oportunidades de mejora en un prototipo alineado con producto, negocio y viabilidad técnica.',
+    variant: 'romero',
+  },
+  {
+    name: 'LetyMind',
+    metadata: 'Startup · Producto · Estrategia · Desarrollo',
+    title: 'Construcción y evolución de una startup digital',
+    description:
+      'Cofundé LetyMind y estuve a cargo de producto y tecnología. Lideré y ejecuté la construcción de la primera versión de la plataforma, además de sus landings, automatizaciones e integraciones.',
+    variant: 'letymind',
+  },
+];
+
+const organizationGroups = [
+  {
+    label: 'Empresas y proyectos',
+    organizations: ['Grupo Romero', 'LetyMind', 'Nutri H'],
+  },
+  {
+    label: 'Formación y ecosistema',
+    organizations: ['Guayerd', 'SENATI', 'NEXUM PUCP', 'COFIDE', 'Wichay'],
+  },
+];
+---
+
+<div class="home-page">
+  <section class="home-hero" aria-labelledby="home-title">
+    <div class="layout-container home-hero__grid">
+      <div class="home-hero__content">
+        <CornerLine position="top-left" size="large" accent node />
+        <Metadata>Edhú Nuñez · AI Product Builder</Metadata>
+        <h1 id="home-title">Construyo productos digitales utilizando IA.</h1>
+        <p class="home-hero__description">
+          Combino producto, tecnología y negocio para transformar problemas e
+          ideas en productos digitales funcionales, utilizando IA durante el
+          proceso de definición, diseño y construcción.
+        </p>
+        <div class="home-hero__actions">
+          <Button label="Ver servicios" href={getRoutePath('services', 'es')} />
+          <Button
+            label="Explorar proyectos"
+            href={getRoutePath('projects', 'es')}
+            variant="secondary"
+          />
+        </div>
+      </div>
+      <HomeHeroVisual />
+    </div>
+  </section>
+
+  <section class="home-organizations" aria-labelledby="organizations-title">
+    <div class="layout-container">
+      <div class="home-section-heading">
+        <Metadata>Organizaciones</Metadata>
+        <h2 id="organizations-title">Organizaciones</h2>
+      </div>
+      <div class="home-organizations__groups">
+        {
+          organizationGroups.map((group) => (
+            <div class="home-organizations__group">
+              <h3>{group.label}</h3>
+              <ul>
+                {group.organizations.map((organization) => (
+                  <li>{organization}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="home-capability"
+    data-tone="inverse"
+    aria-labelledby="capability-title"
+  >
+    <div class="layout-container home-capability__grid">
+      <div>
+        <h2 id="capability-title">Producto, tecnología y negocio</h2>
+      </div>
+      <div class="home-capability__copy">
+        <p>
+          Soy Edhú Nuñez, AI Product Builder. Mi principal fortaleza está en
+          producto: comprender problemas, definir prioridades y convertir
+          necesidades en soluciones digitales. También participo directamente en
+          la construcción, utilizando IA, código y herramientas de desarrollo
+          para crear prototipos y productos funcionales. Complemento este
+          trabajo con una mirada de negocio para que lo construido responda a
+          objetivos reales.
+        </p>
+        <p>
+          También participo como profesor, mentor, tallerista y ponente en
+          programas de emprendimiento, producto y tecnología, acompañando a
+          personas y equipos desde la identificación del problema hasta la
+          creación de prototipos y productos.
+        </p>
+        <TextLink href={getRoutePath('trajectory', 'es')} tone="inverse">
+          Ver trayectoria
+        </TextLink>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-services" aria-labelledby="services-title">
+    <div class="layout-container">
+      <div class="home-section-heading home-section-heading--wide">
+        <Metadata>SERVICIOS</Metadata>
+        <h2 id="services-title">¿Cómo puedo ayudarte?</h2>
+        <p>
+          Trabajo con empresas, organizaciones y equipos de Latinoamérica para
+          definir, construir y mejorar productos, soluciones digitales y
+          experiencias de aprendizaje.
+        </p>
+      </div>
+      <div class="home-services__grid">
+        {
+          services.map((service) => (
+            <ServiceCard
+              title={service.title}
+              description={service.description}
+              action={{
+                ...serviceAction,
+                ariaLabel: `Ver servicio: ${service.title}`,
+              }}
+            />
+          ))
+        }
+      </div>
+      <TextLink href={getRoutePath('services', 'es')}>Ver todos</TextLink>
+    </div>
+  </section>
+
+  <section
+    class="home-projects"
+    data-tone="inverse"
+    aria-labelledby="projects-title"
+  >
+    <div class="layout-container">
+      <div class="home-section-heading home-section-heading--wide">
+        <Metadata tone="inverse">PROYECTOS</Metadata>
+        <h2 id="projects-title">Proyectos seleccionados</h2>
+        <p>
+          Una selección breve de productos y soluciones que respaldan mi trabajo
+          en producto, tecnología y construcción.
+        </p>
+      </div>
+      <div class="home-projects__grid">
+        {
+          projects.map((project) => (
+            <ProjectCard
+              metadata={project.metadata}
+              title={project.title}
+              description={project.description}
+              action={{
+                label: 'Ver proyecto',
+                href: getRoutePath('projects', 'es'),
+                ariaLabel: `Ver proyecto: ${project.name}`,
+              }}
+              tone="inverse"
+            >
+              <HomeProjectVisual slot="media" variant={project.variant} />
+            </ProjectCard>
+          ))
+        }
+      </div>
+      <TextLink href={getRoutePath('projects', 'es')} tone="inverse">
+        Ver todos
+      </TextLink>
+    </div>
+  </section>
+
+  <CTASection
+    title="¿Tienes un proyecto o una oportunidad en mente?"
+    description="Conversemos si necesitas construir un producto, acompañar su evolución, desarrollar una solución web o diseñar una experiencia de formación."
+    actions={[{ label: 'Conversemos', href: getRoutePath('contact', 'es') }]}
+  />
+</div>
+
+<style>
+  .home-page {
+    overflow: hidden;
+  }
+
+  .home-hero,
+  .home-organizations,
+  .home-capability,
+  .home-services,
+  .home-projects {
+    position: relative;
+  }
+
+  .home-hero {
+    padding-block: clamp(4rem, 9vw, 8rem);
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--surface-page);
+  }
+
+  .home-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(20rem, 1.1fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+  }
+
+  .home-hero__content {
+    position: relative;
+    padding-block: 2rem;
+  }
+
+  .home-hero h1 {
+    max-width: 9ch;
+    margin: 1.5rem 0;
+    font-family: var(--font-heading);
+    font-size: clamp(3.25rem, 7vw, 6.5rem);
+    font-weight: 600;
+    letter-spacing: -0.07em;
+    line-height: 0.92;
+  }
+
+  .home-hero__description {
+    max-width: 50ch;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .home-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .home-organizations {
+    padding-block: clamp(3rem, 6vw, 5rem);
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--surface-page);
+  }
+
+  .home-section-heading {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .home-section-heading h2 {
+    max-width: 15ch;
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3.75rem);
+    font-weight: 600;
+    letter-spacing: -0.06em;
+    line-height: 0.98;
+  }
+
+  .home-section-heading--wide p {
+    max-width: 58ch;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .home-organizations__groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .home-organizations__group {
+    position: relative;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border-block: 1px solid var(--border-subtle);
+  }
+
+  .home-organizations__group:first-child {
+    border-inline-start: 1px solid var(--border-subtle);
+  }
+
+  .home-organizations__group:last-child {
+    border-inline-end: 1px solid var(--border-subtle);
+  }
+
+  .home-organizations__group h3 {
+    margin: 0 0 1.5rem;
+    color: var(--signal);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .home-organizations__group ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .home-organizations__group li {
+    color: var(--text-primary);
+    font-family: var(--font-heading);
+    font-size: clamp(1.25rem, 2.5vw, 2rem);
+    letter-spacing: -0.04em;
+  }
+
+  .home-capability {
+    padding-block: clamp(5rem, 10vw, 9rem);
+    background: var(--surface-strong);
+    color: var(--text-primary);
+  }
+
+  .home-capability__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(2rem, 8vw, 9rem);
+  }
+
+  .home-capability h2 {
+    max-width: 9ch;
+    margin: 1rem 0 0;
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    font-weight: 600;
+    letter-spacing: -0.07em;
+    line-height: 0.96;
+  }
+
+  .home-capability__copy {
+    max-width: 60ch;
+  }
+
+  .home-capability__copy p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 1.125rem;
+    line-height: 1.7;
+  }
+
+  .home-capability__copy p + p {
+    margin-top: 1.5rem;
+  }
+
+  .home-capability__copy .signal-link {
+    margin-top: 2rem;
+  }
+
+  .home-services,
+  .home-projects {
+    padding-block: clamp(5rem, 9vw, 8rem);
+  }
+
+  .home-services {
+    background: var(--surface-page);
+  }
+
+  .home-projects {
+    background: var(--surface-strong);
+    color: var(--text-primary);
+  }
+
+  .home-services__grid,
+  .home-projects__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-block: 3rem;
+  }
+
+  .home-projects__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @media (max-width: 63.999rem) {
+    .home-hero__grid,
+    .home-capability__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .home-hero__content {
+      max-width: 45rem;
+    }
+
+    .home-hero h1 {
+      max-width: 12ch;
+    }
+
+    .home-projects__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 39.999rem) {
+    .home-hero__grid {
+      gap: 2rem;
+    }
+
+    .home-hero h1 {
+      font-size: clamp(3rem, 15vw, 4.5rem);
+    }
+
+    .home-hero__actions :global(.signal-button) {
+      width: 100%;
+    }
+
+    .home-organizations__groups,
+    .home-services__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .home-organizations__group:first-child,
+    .home-organizations__group:last-child {
+      border-inline: 0;
+    }
+
+    .home-capability__grid {
+      gap: 3rem;
+    }
+  }
+</style>

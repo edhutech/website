@@ -6,6 +6,7 @@ import {
   getRouteHreflangLinks,
 } from '../../src/shared/seo/metadata';
 import {
+  getPersonJsonLd,
   getWebsiteJsonLd,
   serializeJsonLd,
 } from '../../src/shared/seo/structuredData';
@@ -53,6 +54,17 @@ describe('JSON-LD foundation', () => {
     expect(data['@type']).toBe('WebSite');
     expect(serialized).not.toContain('Organization');
     expect(serialized).not.toContain('Person');
+  });
+
+  it('supports visible Edhú Nuñez Person data for the Spanish Home', () => {
+    const data = getPersonJsonLd();
+
+    expect(data).toMatchObject({
+      '@type': 'Person',
+      name: 'Edhú Nuñez',
+      jobTitle: 'AI Product Builder',
+    });
+    expect(serializeJsonLd(data)).not.toContain('Organization');
   });
 
   it('escapes HTML-sensitive JSON-LD content', () => {
