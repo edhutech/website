@@ -3,10 +3,10 @@ import CornerLine from './CornerLine.astro';
 import Metadata from './Metadata.astro';
 import TextLink from './TextLink.astro';
 
-/** @typedef {{ title: string; description: string; metadata?: string; action: import('./types.js').Action; tone?: 'default' | 'inverse' }} Props */
+/** @typedef {{ name?: string; title: string; description: string; metadata?: string; action: import('./types.js').Action; tone?: 'default' | 'inverse' }} Props */
 /** @type {Props} */
 const props = Astro.props;
-const { title, description, metadata, action, tone = 'default' } = props;
+const { name, title, description, metadata, action, tone = 'default' } = props;
 ---
 
 <article class="project-card" data-tone={tone}>
@@ -17,6 +17,7 @@ const { title, description, metadata, action, tone = 'default' } = props;
   </div>
   <div class="project-card__body">
     <CornerLine position="top-left" size="small" accent />
+    {name && <p class="project-card__name">{name}</p>}
     {metadata && <Metadata>{metadata}</Metadata>}
     <h3>{title}</h3>
     <p>{description}</p>
@@ -84,6 +85,16 @@ const { title, description, metadata, action, tone = 'default' } = props;
     font-weight: 600;
     letter-spacing: -0.05em;
     line-height: 1;
+  }
+
+  .project-card__name {
+    margin: 0.25rem 0 0;
+    color: var(--text-primary);
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
   }
 
   .project-card p {

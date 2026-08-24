@@ -82,7 +82,7 @@ const organizationGroups = [
     <div class="layout-container home-hero__grid">
       <div class="home-hero__content">
         <CornerLine position="top-left" size="large" accent node />
-        <Metadata>Edhú Nuñez · AI Product Builder</Metadata>
+        <Metadata uppercase={false}>Edhú Nuñez · AI Product Builder</Metadata>
         <h1 id="home-title">Construyo productos digitales utilizando IA.</h1>
         <p class="home-hero__description">
           Combino producto, tecnología y negocio para transformar problemas e
@@ -204,6 +204,7 @@ const organizationGroups = [
         {
           projects.map((project) => (
             <ProjectCard
+              name={project.name}
               metadata={project.metadata}
               title={project.title}
               description={project.description}

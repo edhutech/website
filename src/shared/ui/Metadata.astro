@@ -1,8 +1,8 @@
 ---
-const { tone = 'default' } = Astro.props;
+const { tone = 'default', uppercase = true } = Astro.props;
 ---
 
-<p class="metadata" data-tone={tone}><slot /></p>
+<p class="metadata" data-tone={tone} data-uppercase={uppercase}><slot /></p>
 
 <style>
   .metadata {
@@ -16,6 +16,9 @@ const { tone = 'default' } = Astro.props;
     font-weight: 600;
     letter-spacing: 0.08em;
     line-height: 1.3;
+  }
+
+  .metadata[data-uppercase='true'] {
     text-transform: uppercase;
   }
 
