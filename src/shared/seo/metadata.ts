@@ -21,7 +21,10 @@ export const getCanonicalUrl = (
   routeId: FixedRouteId,
   locale: Locale,
   site: URL,
-): string => new URL(getRoutePath(routeId, locale), site).href;
+): string | undefined => {
+  const path = getRoutePath(routeId, locale);
+  return path ? new URL(path, site).href : undefined;
+};
 
 export const getLocalizedUrls = (
   paths: LocalizedPaths,

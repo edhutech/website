@@ -8,9 +8,10 @@ import {
 } from '@shared/seo/metadata';
 import StructuredData from '@shared/seo/StructuredData.astro';
 import { getPersonJsonLd, getWebsiteJsonLd } from '@shared/seo/structuredData';
+import type { JsonLdObject } from '@shared/seo/structuredData';
 import '../styles/global.css';
 
-/** @typedef {{ locale: import('@shared/i18n/routes').Locale; routeId: import('@shared/i18n/routes').FixedRouteId; title?: string; description?: string; indexable?: boolean; includePerson?: boolean }} Props */
+/** @typedef {{ locale: import('@shared/i18n/routes').Locale; routeId: import('@shared/i18n/routes').FixedRouteId; title?: string; description?: string; indexable?: boolean; includePerson?: boolean; structuredData?: import('@shared/seo/structuredData').JsonLdObject[] }} Props */
 
 const {
   locale,
@@ -19,7 +20,9 @@ const {
   description,
   indexable = true,
   includePerson = false,
+  structuredData = [],
 } = Astro.props;
+const typedStructuredData = structuredData as JsonLdObject[];
 
 const canonicalUrl =
   indexable && Astro.site
@@ -75,6 +78,7 @@ const openGraphTags =
         </>
       )
     }
+    {typedStructuredData.map((data) => <StructuredData data={data} />)}
     <title>{title}</title>
   </head>
   <body>

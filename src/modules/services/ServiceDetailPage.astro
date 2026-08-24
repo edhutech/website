@@ -1,0 +1,641 @@
+---
+import Button from '@shared/ui/Button.astro';
+import CTASection from '@shared/ui/CTASection.astro';
+import CornerLine from '@shared/ui/CornerLine.astro';
+import Metadata from '@shared/ui/Metadata.astro';
+import TextLink from '@shared/ui/TextLink.astro';
+import { getRoutePath } from '@shared/i18n/routes';
+import type { ServiceDefinition } from './serviceContent';
+
+const service = Astro.props.service as ServiceDefinition;
+const { experience, finalCta } = service;
+---
+
+<div
+  class:list={['service-detail-page', `service-detail-page--${service.kind}`]}
+>
+  <section class="service-detail-hero" aria-labelledby="service-detail-title">
+    <div class="layout-container service-detail-hero__grid">
+      <div class="service-detail-hero__content">
+        <CornerLine position="top-left" size="large" accent node />
+        <Metadata uppercase={false}>{service.eyebrow}</Metadata>
+        <h1 id="service-detail-title">{service.title}</h1>
+        <p>{service.description}</p>
+        <Button
+          label={service.heroAction.label}
+          href={getRoutePath(service.heroAction.routeId, 'es')}
+        />
+      </div>
+      <div class="service-detail-hero__marker" aria-hidden="true">
+        <span class="service-detail-hero__marker-frame"></span>
+        <span class="service-detail-hero__marker-node"></span>
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="service-detail-capabilities"
+    aria-labelledby="capabilities-title"
+  >
+    <div class="layout-container">
+      <div class="service-detail-section-heading">
+        {service.kind !== 'web' && <Metadata>Qué puedo hacer por ti</Metadata>}
+        <h2 id="capabilities-title">{service.capabilitiesTitle}</h2>
+      </div>
+      {
+        service.capabilities && (
+          <div class="service-detail-capabilities__grid">
+            {service.capabilities.map((capability, index) => (
+              <article class="service-detail-capability">
+                <span class="service-detail-capability__index">
+                  0{index + 1}
+                </span>
+                <h3>{capability.title}</h3>
+                <p>{capability.description}</p>
+              </article>
+            ))}
+          </div>
+        )
+      }
+      {
+        service.capabilityItems && (
+          <ul class="service-detail-capability-list">
+            {service.capabilityItems.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        )
+      }
+      {
+        service.capabilityNote && (
+          <p class="service-detail-capability-note">{service.capabilityNote}</p>
+        )
+      }
+    </div>
+  </section>
+
+  {
+    service.pricing && (
+      <section class="service-detail-pricing" aria-labelledby="pricing-title">
+        <div class="layout-container">
+          <div class="service-detail-section-heading">
+            <Metadata>Precios referenciales</Metadata>
+            <h2 id="pricing-title">{service.pricing.title}</h2>
+            <p class="service-detail-section-description">
+              {service.pricing.description}
+            </p>
+          </div>
+          <div class="service-detail-pricing__grid">
+            {service.pricing.items.map((item) => (
+              <article class="service-price">
+                <h3>{item.title}</h3>
+                <p class="service-price__amount">{item.price}</p>
+                <p>{item.description}</p>
+              </article>
+            ))}
+          </div>
+          <p class="service-detail-pricing__note">{service.pricing.note}</p>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    service.modalities && (
+      <section
+        class="service-detail-modalities"
+        data-tone="inverse"
+        aria-labelledby="modalities-title"
+      >
+        <div class="layout-container">
+          <div class="service-detail-section-heading">
+            <Metadata tone="inverse">Modalidades de trabajo</Metadata>
+            <h2 id="modalities-title">
+              El nivel de participación que tu producto necesita
+            </h2>
+          </div>
+          <div class="service-detail-modalities__grid">
+            {service.modalities.map((modality) => (
+              <article class="service-modality">
+                <h3>{modality.title}</h3>
+                <p class="service-modality__description">
+                  {modality.description}
+                </p>
+                <div class="service-modality__terms">
+                  <p>{modality.price}</p>
+                  <p>{modality.quarterlyPrice}</p>
+                  <p>{modality.dedication}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          {service.consultation && (
+            <div class="service-consultation">
+              <h3>{service.consultation.title}</h3>
+              <p>{service.consultation.description}</p>
+              <ul>
+                {service.consultation.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+              <p>
+                La Consultoría puede incluir análisis, recomendaciones,
+                prototipos u otros entregables delimitados, pero no el
+                desarrollo completo del producto.
+              </p>
+            </div>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    service.approach && (
+      <section class="service-detail-approach" aria-labelledby="approach-title">
+        <div class="layout-container service-detail-approach__grid">
+          <div class="service-detail-section-heading">
+            <Metadata>Cómo trabajo</Metadata>
+            <h2 id="approach-title">{service.approach.title}</h2>
+          </div>
+          <div class="service-detail-approach__copy">
+            {service.approach.steps && (
+              <div class="service-detail-approach__steps">
+                {service.approach.steps.map((step) => (
+                  <article class="service-approach-step">
+                    <h3>{step.title}</h3>
+                    <p>{step.description}</p>
+                  </article>
+                ))}
+              </div>
+            )}
+            {service.approach.paragraphs.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    experience && (
+      <section
+        class="service-detail-experience"
+        data-tone="inverse"
+        aria-labelledby="experience-title"
+      >
+        <div class="layout-container">
+          <div class="service-detail-section-heading">
+            <Metadata tone="inverse">
+              {service.kind === 'product' || service.kind === 'web'
+                ? 'Proyectos relacionados'
+                : 'Experiencia relacionada'}
+            </Metadata>
+            <h2 id="experience-title">{experience.title}</h2>
+          </div>
+          {experience.introduction && (
+            <p class="service-detail-experience__intro">
+              {experience.introduction}
+            </p>
+          )}
+          {experience.organizations && (
+            <p class="service-detail-experience__organizations">
+              {experience.organizations}
+            </p>
+          )}
+          {experience.items && (
+            <div class="service-detail-experience__grid">
+              {experience.items.map((item) => (
+                <article class="service-experience">
+                  <h3>{item.name}</h3>
+                  {item.metadata && (
+                    <Metadata tone="inverse">{item.metadata}</Metadata>
+                  )}
+                  <p>{item.description}</p>
+                </article>
+              ))}
+            </div>
+          )}
+          {experience.cta && (
+            <TextLink
+              href={getRoutePath(experience.cta.routeId, 'es')}
+              tone="inverse"
+            >
+              {experience.cta.label}
+            </TextLink>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    finalCta && (
+      <CTASection
+        title={finalCta.title}
+        description={finalCta.description}
+        actions={[
+          { label: 'Conversemos', href: getRoutePath('contact', 'es') },
+        ]}
+      />
+    )
+  }
+</div>
+
+<style>
+  .service-detail-page {
+    overflow: hidden;
+  }
+
+  .service-detail-hero,
+  .service-detail-capabilities,
+  .service-detail-approach,
+  .service-detail-experience,
+  .service-detail-modalities {
+    position: relative;
+  }
+
+  .service-detail-hero {
+    padding-block: clamp(4rem, 9vw, 8rem);
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--surface-page);
+  }
+
+  .service-detail-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.75fr);
+    gap: clamp(3rem, 9vw, 9rem);
+    align-items: center;
+  }
+
+  .service-detail-hero__content {
+    position: relative;
+    max-width: 62rem;
+    padding-block: 2rem;
+  }
+
+  .service-detail-hero h1 {
+    max-width: 14ch;
+    margin: 1.5rem 0;
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 6vw, 6rem);
+    font-weight: 600;
+    letter-spacing: -0.07em;
+    line-height: 0.94;
+  }
+
+  .service-detail-hero__content > p {
+    max-width: 58ch;
+    margin: 0 0 2rem;
+    color: var(--text-secondary);
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .service-detail-hero__marker {
+    position: relative;
+    min-height: clamp(18rem, 34vw, 28rem);
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-soft);
+    clip-path: polygon(0 0, 92% 0, 100% 9%, 100% 100%, 8% 100%, 0 91%);
+  }
+
+  .service-detail-hero__marker-frame {
+    position: absolute;
+    inset: 12%;
+    border: 1px solid var(--border-subtle);
+    clip-path: polygon(0 0, 86% 0, 100% 14%, 100% 100%, 14% 100%, 0 86%);
+  }
+
+  .service-detail-hero__marker-node {
+    position: absolute;
+    top: 22%;
+    right: 20%;
+    width: 3.5rem;
+    height: 3.5rem;
+    background: var(--signal);
+  }
+
+  .service-detail-capabilities,
+  .service-detail-approach {
+    padding-block: clamp(4.5rem, 9vw, 8rem);
+    background: var(--surface-page);
+  }
+
+  .service-detail-section-heading {
+    display: grid;
+    gap: 1rem;
+    max-width: 48rem;
+  }
+
+  .service-detail-section-heading h2 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(2.25rem, 4vw, 4.5rem);
+    font-weight: 600;
+    letter-spacing: -0.06em;
+    line-height: 0.98;
+  }
+
+  .service-detail-capabilities__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: clamp(3rem, 6vw, 5rem);
+    border-block-start: 1px solid var(--border-subtle);
+  }
+
+  .service-detail-capability {
+    min-height: 18rem;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  .service-detail-capability:nth-child(odd) {
+    border-inline-end: 1px solid var(--border-subtle);
+  }
+
+  .service-detail-capability__index {
+    color: var(--signal);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .service-detail-capability h3,
+  .service-modality h3,
+  .service-consultation h3,
+  .service-experience h3 {
+    margin: 2.5rem 0 1rem;
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.02;
+  }
+
+  .service-detail-capability p,
+  .service-detail-approach__copy p,
+  .service-experience p,
+  .service-consultation p,
+  .service-modality p {
+    max-width: 52ch;
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+
+  .service-detail-capability-list {
+    display: grid;
+    gap: 0;
+    max-width: 58rem;
+    margin: clamp(3rem, 6vw, 5rem) 0 0;
+    padding: 0;
+    border-block: 1px solid var(--border-subtle);
+    list-style: none;
+  }
+
+  .service-detail-capability-list li {
+    padding: 1.5rem 0;
+    border-block-end: 1px solid var(--border-subtle);
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+  }
+
+  .service-detail-capability-list li:last-child {
+    border-block-end: 0;
+  }
+
+  .service-detail-capability-note,
+  .service-detail-section-description {
+    max-width: 62ch;
+    margin: 2rem 0 0;
+    color: var(--text-secondary);
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .service-detail-pricing {
+    padding-block: clamp(4.5rem, 9vw, 8rem);
+    background: var(--surface-soft);
+  }
+
+  .service-detail-pricing__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: clamp(3rem, 6vw, 5rem);
+    border-block-start: 1px solid var(--border-subtle);
+  }
+
+  .service-price {
+    min-height: 18rem;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  .service-price:nth-child(odd) {
+    border-inline-end: 1px solid var(--border-subtle);
+  }
+
+  .service-price h3 {
+    max-width: 18ch;
+    margin: 0 0 1rem;
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.02;
+  }
+
+  .service-price p {
+    max-width: 48ch;
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+
+  .service-price__amount {
+    margin-bottom: 1rem !important;
+    color: var(--text-primary) !important;
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .service-detail-pricing__note {
+    max-width: 70ch;
+    margin: 2rem 0 0;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  .service-detail-modalities,
+  .service-detail-experience {
+    padding-block: clamp(4.5rem, 9vw, 8rem);
+    background: var(--surface-strong);
+    color: var(--text-on-strong);
+  }
+
+  .service-detail-modalities__grid,
+  .service-detail-experience__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: clamp(3rem, 6vw, 5rem);
+    border-block-start: 1px solid var(--border-subtle);
+  }
+
+  .service-modality,
+  .service-experience {
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  .service-modality:first-child,
+  .service-experience:first-child {
+    border-inline-end: 1px solid var(--border-subtle);
+  }
+
+  .service-modality h3,
+  .service-experience h3 {
+    margin-top: 0;
+  }
+
+  .service-modality__description {
+    min-height: 5.5rem;
+  }
+
+  .service-modality__terms {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .service-modality__terms p {
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .service-consultation {
+    max-width: 58rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .service-consultation h3 {
+    margin-top: 0;
+  }
+
+  .service-consultation ul {
+    display: grid;
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+    padding-inline-start: 1.25rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .service-detail-approach__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(3rem, 9vw, 9rem);
+  }
+
+  .service-detail-approach__copy {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .service-detail-approach__steps {
+    display: grid;
+    gap: 0;
+    border-block-start: 1px solid var(--border-subtle);
+  }
+
+  .service-approach-step {
+    padding-block: 1.5rem;
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  .service-approach-step h3 {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  .service-approach-step p {
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+
+  .service-detail-experience__intro,
+  .service-detail-experience__organizations {
+    max-width: 62ch;
+    margin: 3rem 0 0;
+    color: var(--text-secondary);
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .service-detail-experience__organizations {
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .service-detail-experience__grid {
+    margin-top: 3rem;
+  }
+
+  .service-experience :global(.metadata) {
+    margin-bottom: 1.5rem;
+  }
+
+  .service-detail-experience :global(.signal-link) {
+    display: inline-flex;
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 63.999rem) {
+    .service-detail-hero__grid,
+    .service-detail-approach__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .service-detail-hero__marker {
+      min-height: 18rem;
+    }
+  }
+
+  @media (max-width: 39.999rem) {
+    .service-detail-capabilities__grid,
+    .service-detail-pricing__grid,
+    .service-detail-modalities__grid,
+    .service-detail-experience__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .service-detail-capability:nth-child(odd),
+    .service-price:nth-child(odd),
+    .service-modality:first-child,
+    .service-experience:first-child {
+      border-inline-end: 0;
+    }
+
+    .service-detail-hero__content :global(.signal-button) {
+      width: 100%;
+    }
+  }
+</style>

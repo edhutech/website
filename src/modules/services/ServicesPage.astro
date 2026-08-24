@@ -1,0 +1,385 @@
+---
+import CTASection from '@shared/ui/CTASection.astro';
+import CornerLine from '@shared/ui/CornerLine.astro';
+import Metadata from '@shared/ui/Metadata.astro';
+import TextLink from '@shared/ui/TextLink.astro';
+import { getRoutePath } from '@shared/i18n/routes';
+
+const servicePaths = [
+  {
+    need: 'Quieres convertir una idea en un producto',
+    description:
+      'Transformo una necesidad o idea en un producto digital funcional, utilizando IA durante su definición, diseño, prototipado y desarrollo.',
+    service: 'Construcción de productos',
+    routeId: 'serviceProductBuilding',
+  },
+  {
+    need: 'Necesitas apoyo continuo para avanzar un producto',
+    description:
+      'Acompaño al equipo en decisiones y ejecución de producto según sus prioridades. Para necesidades delimitadas, también se puede contratar una Consultoría dentro de la misma página.',
+    service: 'Acompañamiento de producto',
+    routeId: 'serviceProductAdvisory',
+  },
+  {
+    need: 'Necesitas construir una solución web',
+    description:
+      'Diseño y desarrollo landings, plataformas educativas, ecommerce y directorios alineados con los objetivos y procesos de tu organización.',
+    service: 'Soluciones web',
+    routeId: 'serviceWebSolutions',
+  },
+  {
+    need: 'Buscas una experiencia de formación',
+    description:
+      'Diseño y facilito clases, talleres, mentorías y presentaciones sobre producto, emprendimiento y tecnología para programas y organizaciones.',
+    service: 'Formación',
+    routeId: 'serviceTraining',
+  },
+] as const;
+
+const principles = [
+  {
+    title: 'Comprender antes de construir',
+    description:
+      'Partir del problema, los usuarios y los objetivos del proyecto.',
+  },
+  {
+    title: 'Definir un alcance viable',
+    description:
+      'Priorizar lo necesario para avanzar sin agregar complejidad innecesaria.',
+  },
+  {
+    title: 'Llevarlo a la práctica',
+    description:
+      'Convertir las decisiones en una solución, producto o experiencia concreta.',
+  },
+];
+---
+
+<div class="services-page">
+  <section class="services-hero" aria-labelledby="services-title">
+    <div class="layout-container services-hero__grid">
+      <div class="services-hero__content">
+        <CornerLine position="top-left" size="large" accent node />
+        <h1 id="services-title">
+          Servicios para construir productos y soluciones digitales
+        </h1>
+        <p>
+          Trabajo con empresas, organizaciones y equipos que necesitan construir
+          una solución digital, avanzar un producto o desarrollar una
+          experiencia de formación.
+        </p>
+      </div>
+      <div class="services-hero__signal" aria-hidden="true">
+        <span class="services-hero__signal-frame"></span>
+        <span class="services-hero__signal-node"></span>
+        <span class="services-hero__signal-lines">///</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="services-paths" aria-labelledby="services-paths-title">
+    <div class="layout-container">
+      <div class="services-section-heading">
+        <Metadata>Servicios según la necesidad</Metadata>
+        <h2 id="services-paths-title">¿En qué puedo ayudarte?</h2>
+      </div>
+      <div class="services-paths__grid">
+        {
+          servicePaths.map((path, index) => (
+            <article class="service-path">
+              <span class="service-path__index">0{index + 1}</span>
+              <h3>{path.need}</h3>
+              <p>{path.description}</p>
+              <p class="service-path__service">Servicio: {path.service}</p>
+              <TextLink href={getRoutePath(path.routeId, 'es')}>
+                Ver servicio
+              </TextLink>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="services-approach"
+    data-tone="inverse"
+    aria-labelledby="approach-title"
+  >
+    <div class="layout-container">
+      <div class="services-approach__heading">
+        <Metadata tone="inverse">Enfoque</Metadata>
+        <h2 id="approach-title">
+          Producto, tecnología y negocio en un mismo proceso
+        </h2>
+      </div>
+      <div class="services-approach__content">
+        <p>
+          Cada proyecto parte de comprender la necesidad, definir el alcance
+          adecuado y encontrar una forma viable de llevarlo a la práctica. Según
+          el servicio, puedo asumir un resultado definido, acompañar al equipo
+          de forma continua o intervenir mediante una consultoría.
+        </p>
+        <div class="services-principles">
+          {
+            principles.map((principle) => (
+              <article class="services-principle">
+                <h3>{principle.title}</h3>
+                <p>{principle.description}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    title="¿No tienes claro qué servicio necesitas?"
+    description="Cuéntame sobre tu proyecto, necesidad u oportunidad y revisemos cuál es la mejor forma de abordarlo."
+    actions={[{ label: 'Conversemos', href: getRoutePath('contact', 'es') }]}
+  />
+</div>
+
+<style>
+  .services-page {
+    overflow: hidden;
+  }
+
+  .services-hero,
+  .services-paths,
+  .services-approach {
+    position: relative;
+  }
+
+  .services-hero {
+    padding-block: clamp(4rem, 9vw, 8rem);
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--surface-page);
+  }
+
+  .services-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.8fr);
+    gap: clamp(3rem, 9vw, 9rem);
+    align-items: center;
+  }
+
+  .services-hero__content {
+    position: relative;
+    max-width: 58rem;
+    padding-block: 2rem;
+  }
+
+  .services-hero h1 {
+    max-width: 12ch;
+    margin: 1.5rem 0;
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 6vw, 6rem);
+    font-weight: 600;
+    letter-spacing: -0.07em;
+    line-height: 0.94;
+  }
+
+  .services-hero__content > p {
+    max-width: 52ch;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .services-hero__signal {
+    position: relative;
+    min-height: clamp(18rem, 36vw, 30rem);
+    border: 1px solid var(--border-subtle);
+    background:
+      linear-gradient(
+        135deg,
+        transparent 49.8%,
+        var(--border-subtle) 50%,
+        transparent 50.2%
+      ),
+      var(--surface-soft);
+    clip-path: polygon(0 0, 92% 0, 100% 9%, 100% 100%, 8% 100%, 0 91%);
+  }
+
+  .services-hero__signal-frame {
+    position: absolute;
+    inset: 12% 10%;
+    border: 1px solid var(--border-subtle);
+    clip-path: polygon(0 0, 86% 0, 100% 14%, 100% 100%, 14% 100%, 0 86%);
+  }
+
+  .services-hero__signal-node {
+    position: absolute;
+    top: 24%;
+    right: 22%;
+    width: 3.5rem;
+    height: 3.5rem;
+    background: var(--signal);
+  }
+
+  .services-hero__signal-lines {
+    position: absolute;
+    right: 12%;
+    bottom: 12%;
+    color: var(--signal);
+    font-family: var(--font-mono);
+    letter-spacing: 0.2em;
+  }
+
+  .services-paths {
+    padding-block: clamp(4.5rem, 9vw, 8rem);
+    background: var(--surface-page);
+  }
+
+  .services-section-heading {
+    display: grid;
+    gap: 1rem;
+    max-width: 44rem;
+  }
+
+  .services-section-heading h2,
+  .services-approach h2 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(2.25rem, 4vw, 4.5rem);
+    font-weight: 600;
+    letter-spacing: -0.06em;
+    line-height: 0.98;
+  }
+
+  .services-paths__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: clamp(3rem, 6vw, 5rem);
+    border-block-start: 1px solid var(--border-subtle);
+  }
+
+  .service-path {
+    position: relative;
+    display: grid;
+    align-content: start;
+    min-height: 22rem;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  .service-path:nth-child(odd) {
+    border-inline-end: 1px solid var(--border-subtle);
+  }
+
+  .service-path__index {
+    color: var(--signal);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+
+  .service-path h3 {
+    max-width: 18ch;
+    margin: 3rem 0 1rem;
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.02;
+  }
+
+  .service-path p {
+    max-width: 46ch;
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .service-path__service {
+    margin-top: 1.25rem !important;
+    color: var(--text-primary) !important;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .service-path :global(.signal-link) {
+    margin-top: 1.5rem;
+  }
+
+  .services-approach {
+    padding-block: clamp(4.5rem, 9vw, 8rem);
+    background: var(--surface-strong);
+    color: var(--text-on-strong);
+  }
+
+  .services-approach > .layout-container {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(3rem, 9vw, 9rem);
+  }
+
+  .services-approach__heading {
+    max-width: 32rem;
+  }
+
+  .services-approach h2 {
+    margin-top: 1rem;
+  }
+
+  .services-approach__content > p {
+    max-width: 58ch;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .services-principles {
+    display: grid;
+    margin-top: 3rem;
+    border-block-start: 1px solid var(--border-subtle);
+  }
+
+  .services-principle {
+    padding-block: 1.5rem;
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  .services-principle h3 {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  .services-principle p {
+    max-width: 48ch;
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 63.999rem) {
+    .services-hero__grid,
+    .services-approach > .layout-container {
+      grid-template-columns: 1fr;
+    }
+
+    .services-hero__signal {
+      min-height: 18rem;
+    }
+  }
+
+  @media (max-width: 39.999rem) {
+    .services-paths__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .service-path:nth-child(odd) {
+      border-inline-end: 0;
+    }
+  }
+</style>

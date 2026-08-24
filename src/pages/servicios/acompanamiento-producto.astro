@@ -1,0 +1,21 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ServiceDetailPage from '@modules/services/ServiceDetailPage.astro';
+import { serviceDefinitions } from '@modules/services/serviceContent';
+import { getServiceStructuredData } from '@modules/services/serviceSeo';
+
+const service = serviceDefinitions.advisory;
+const structuredData = Astro.site
+  ? getServiceStructuredData(service, Astro.site)
+  : [];
+---
+
+<BaseLayout
+  locale="es"
+  routeId={service.routeId}
+  title={`${service.title} | Edhutech`}
+  description={service.description}
+  structuredData={structuredData}
+>
+  <ServiceDetailPage service={service} />
+</BaseLayout>

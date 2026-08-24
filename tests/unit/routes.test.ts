@@ -21,6 +21,21 @@ describe('semantic route registry', () => {
     expect(getRouteIdFromPath('/en/services', 'en')).toBe('services');
   });
 
+  it('represents Spanish-only service detail routes without English paths', () => {
+    expect(getRoutePath('serviceProductBuilding', 'es')).toBe(
+      '/servicios/construccion-productos',
+    );
+    expect(getRoutePath('serviceProductAdvisory', 'es')).toBe(
+      '/servicios/acompanamiento-producto',
+    );
+    expect(getRoutePath('serviceWebSolutions', 'es')).toBe(
+      '/servicios/soluciones-web',
+    );
+    expect(getRoutePath('serviceTraining', 'es')).toBe('/servicios/formacion');
+    expect(routeRegistry.serviceProductBuilding.paths.en).toBeUndefined();
+    expect(routeRegistry.serviceTraining.paths.en).toBeUndefined();
+  });
+
   it('represents Blog articles as a routing contract without article data', () => {
     expect(routeRegistry.blogArticle.kind).toBe('blog-article');
     expect(getBlogArticlePrefix('es')).toBe('/blog/');

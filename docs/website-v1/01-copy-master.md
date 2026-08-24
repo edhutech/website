@@ -759,14 +759,141 @@ Diseño y desarrollo sitios y plataformas que ayudan a empresas y organizaciones
 
 ## 2. Qué puedo hacer por ti
 
-Maintain the approved current Copy Master content for:
+### Título
 
-- Landings and institutional sites.
-- Educational platforms.
-- Ecommerce.
-- Directories and other purpose-built web experiences.
+**¿Qué solución necesitas construir?**
 
-Pricing references, work process, related projects, and CTA copy remain exactly as currently approved in the source Copy Master. Do not invent missing price values during implementation.
+### Landings y sitios institucionales
+
+Sitios para presentar una marca, servicio, campaña o propuesta con claridad y convertir visitas en oportunidades.
+
+### Plataformas educativas
+
+Espacios digitales para organizar contenidos, acompañar el aprendizaje y facilitar la gestión de estudiantes, docentes y equipos.
+
+### Ecommerce
+
+Tiendas online preparadas para presentar productos, gestionar pedidos y conectar la venta con la operación del negocio.
+
+### Directorios y plataformas internas
+
+Soluciones para organizar información, conectar usuarios o digitalizar procesos específicos de una organización.
+
+Cuando el proyecto lo requiere, también puedo integrar formularios, pagos, automatizaciones, herramientas externas y funcionalidades a medida.
+
+## 3. Precios referenciales
+
+### Título
+
+**Soluciones según el alcance de tu proyecto**
+
+### Texto
+
+Cada proyecto se cotiza según sus necesidades, funcionalidades y complejidad. Estos precios sirven como referencia inicial.
+
+### Landing pages
+
+**Desde USD 300**
+
+Ideal para sitios de una sola página, enfocados en captar leads, validar una oferta o presentar servicios con una estructura clara y orientada a conversión.
+
+### Sitio web corporativo
+
+**Desde USD 530**
+
+Ideal para empresas, marcas o profesionales que necesitan presentar mejor su propuesta, servicios y presencia digital de forma clara y profesional.
+
+### Ecommerce
+
+**Desde USD 1,025**
+
+Ideal para tiendas online que necesitan una experiencia de compra clara, funcional y conectada con la operación del negocio.
+
+### Academia virtual
+
+**Desde USD 1,025**
+
+Ideal para programas, cursos o comunidades de aprendizaje que necesitan una plataforma clara, funcional y lista para crecer.
+
+### Directorio web
+
+**Desde USD 735**
+
+Ideal para plataformas que necesitan organizar perfiles, categorías o servicios en una experiencia de consulta clara y fácil de navegar.
+
+### Diseño de interfaces para productos web
+
+**Desde USD 740**
+
+Ideal para productos o plataformas web que necesitan definir mejor sus interfaces, flujos y experiencia antes del desarrollo.
+
+### Nota comercial
+
+Los precios son referenciales y pueden variar según el alcance, las integraciones, la cantidad de contenidos y las funcionalidades requeridas.
+
+## 4. Cómo trabajo
+
+### Título
+
+**Del objetivo a una solución funcional**
+
+### Comprender
+
+Reviso la necesidad, los usuarios, los objetivos y la forma en que funciona actualmente el proyecto.
+
+### Definir
+
+Organizo el alcance, la estructura y las funcionalidades necesarias para construir una primera versión viable.
+
+### Diseñar y desarrollar
+
+Convierto las decisiones en una experiencia clara y una solución web funcional.
+
+### Lanzar y mejorar
+
+Realizo las pruebas necesarias, acompaño la publicación y dejo una base preparada para seguir evolucionando.
+
+## 5. Proyectos relacionados
+
+### Título
+
+**Soluciones llevadas a la práctica**
+
+### FIM+
+
+**Plataforma educativa · Estrategia · Implementación**
+
+Una solución digital para articular la experiencia de aprendizaje, la operación académica, la comunicación y las automatizaciones.
+
+### Nutri H
+
+**Ecommerce · Desarrollo web · Operación**
+
+Una tienda online conectada con las necesidades comerciales y operativas del negocio.
+
+### NeoDoctor
+
+**Directorio · Experiencia · Desarrollo web**
+
+Una plataforma para organizar servicios y especialistas y facilitar que los usuarios encuentren la atención que necesitan.
+
+### CTA
+
+**Ver portafolio**
+
+## 6. CTA final
+
+### Título
+
+**¿Necesitas construir o mejorar una solución web?**
+
+### Texto
+
+Cuéntame qué necesita tu proyecto y revisemos el alcance adecuado para llevarlo a la práctica.
+
+### Botón
+
+**Conversemos**
 
 ---
 

@@ -5,6 +5,10 @@ export type Locale = (typeof locales)[number];
 export type RouteId =
   | 'home'
   | 'services'
+  | 'serviceProductBuilding'
+  | 'serviceProductAdvisory'
+  | 'serviceWebSolutions'
+  | 'serviceTraining'
   | 'projects'
   | 'blog'
   | 'blogArticle'
@@ -12,11 +16,17 @@ export type RouteId =
   | 'contact';
 
 export type FixedRouteId = Exclude<RouteId, 'blogArticle'>;
+export type ServiceDetailRouteId =
+  | 'serviceProductBuilding'
+  | 'serviceProductAdvisory'
+  | 'serviceWebSolutions'
+  | 'serviceTraining';
+export type PairedRouteId = Exclude<FixedRouteId, ServiceDetailRouteId>;
 
 type FixedRoute = {
   kind: 'page';
-  paths: Record<Locale, string>;
-  labels: Record<Locale, string>;
+  paths: Partial<Record<Locale, string>> & { es: string };
+  labels: Partial<Record<Locale, string>> & { es: string };
 };
 
 type BlogArticleRoute = {
@@ -36,6 +46,26 @@ export const routeRegistry: Record<FixedRouteId, FixedRoute> & {
     kind: 'page',
     paths: { es: '/servicios', en: '/en/services' },
     labels: { es: 'Servicios', en: 'Services' },
+  },
+  serviceProductBuilding: {
+    kind: 'page',
+    paths: { es: '/servicios/construccion-productos' },
+    labels: { es: 'Construcción de productos' },
+  },
+  serviceProductAdvisory: {
+    kind: 'page',
+    paths: { es: '/servicios/acompanamiento-producto' },
+    labels: { es: 'Acompañamiento de producto' },
+  },
+  serviceWebSolutions: {
+    kind: 'page',
+    paths: { es: '/servicios/soluciones-web' },
+    labels: { es: 'Soluciones web' },
+  },
+  serviceTraining: {
+    kind: 'page',
+    paths: { es: '/servicios/formacion' },
+    labels: { es: 'Formación' },
   },
   projects: {
     kind: 'page',
@@ -64,7 +94,7 @@ export const routeRegistry: Record<FixedRouteId, FixedRoute> & {
 };
 
 export type NavigationItem = {
-  id: Exclude<FixedRouteId, 'home' | 'contact'>;
+  id: Exclude<PairedRouteId, 'home' | 'contact'>;
   label: string;
   href: string;
 };
@@ -79,8 +109,25 @@ const navigationRouteIds: NavigationItem['id'][] = [
 export const isLocale = (value: string): value is Locale =>
   locales.includes(value as Locale);
 
-export const getRoutePath = (routeId: FixedRouteId, locale: Locale): string =>
-  routeRegistry[routeId].paths[locale];
+export function getRoutePath(routeId: PairedRouteId, locale: Locale): string;
+export function getRoutePath(
+  routeId: ServiceDetailRouteId,
+  locale: 'es',
+): string;
+export function getRoutePath(
+  routeId: ServiceDetailRouteId,
+  locale: 'en',
+): undefined;
+export function getRoutePath(
+  routeId: FixedRouteId,
+  locale: Locale,
+): string | undefined;
+export function getRoutePath(
+  routeId: FixedRouteId,
+  locale: Locale,
+): string | undefined {
+  return routeRegistry[routeId].paths[locale];
+}
 
 export const getBlogArticlePrefix = (locale: Locale): string =>
   routeRegistry.blogArticle.prefixes[locale];
@@ -88,7 +135,7 @@ export const getBlogArticlePrefix = (locale: Locale): string =>
 export const getNavigationItems = (locale: Locale): NavigationItem[] =>
   navigationRouteIds.map((id) => ({
     id,
-    label: routeRegistry[id].labels[locale],
+    label: routeRegistry[id].labels[locale] ?? routeRegistry[id].labels.es,
     href: getRoutePath(id, locale),
   }));
 

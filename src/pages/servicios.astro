@@ -1,11 +1,13 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import ServicesPage from '@modules/services/ServicesPage.astro';
 ---
 
-<BaseLayout locale="es" routeId="services">
-  <section class="section-block">
-    <div class="layout-container">
-      <h1 class="editorial-heading">Servicios</h1>
-    </div>
-  </section>
+<BaseLayout
+  locale="es"
+  routeId="services"
+  title="Servicios para construir productos y soluciones digitales | Edhutech"
+  description="Trabajo con empresas, organizaciones y equipos que necesitan construir una solución digital, avanzar un producto o desarrollar una experiencia de formación."
+>
+  <ServicesPage />
 </BaseLayout>

@@ -26,3 +26,36 @@ export const getPersonJsonLd = (): JsonLdObject => ({
   name: 'Edhú Nuñez',
   jobTitle: 'AI Product Builder',
 });
+
+export const getServiceJsonLd = ({
+  name,
+  description,
+  url,
+}: {
+  name: string;
+  description: string;
+  url: string;
+}): JsonLdObject => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name,
+  description,
+  url,
+  provider: {
+    '@type': 'Person',
+    name: 'Edhú Nuñez',
+  },
+});
+
+export const getBreadcrumbListJsonLd = (
+  items: Array<{ name: string; url: string }>,
+): JsonLdObject => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.name,
+    item: item.url,
+  })),
+});
