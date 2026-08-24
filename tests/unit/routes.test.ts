@@ -36,6 +36,17 @@ describe('semantic route registry', () => {
     expect(routeRegistry.serviceTraining.paths.en).toBeUndefined();
   });
 
+  it('represents Spanish-only project category routes without English paths', () => {
+    expect(getRoutePath('projectsProductUxAi', 'es')).toBe(
+      '/proyectos/producto-ux-ia',
+    );
+    expect(getRoutePath('projectsWebSolutions', 'es')).toBe(
+      '/proyectos/soluciones-web',
+    );
+    expect(routeRegistry.projectsProductUxAi.paths.en).toBeUndefined();
+    expect(routeRegistry.projectsWebSolutions.paths.en).toBeUndefined();
+  });
+
   it('represents Blog articles as a routing contract without article data', () => {
     expect(routeRegistry.blogArticle.kind).toBe('blog-article');
     expect(getBlogArticlePrefix('es')).toBe('/blog/');

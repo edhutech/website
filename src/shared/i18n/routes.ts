@@ -10,6 +10,8 @@ export type RouteId =
   | 'serviceWebSolutions'
   | 'serviceTraining'
   | 'projects'
+  | 'projectsProductUxAi'
+  | 'projectsWebSolutions'
   | 'blog'
   | 'blogArticle'
   | 'trajectory'
@@ -21,7 +23,12 @@ export type ServiceDetailRouteId =
   | 'serviceProductAdvisory'
   | 'serviceWebSolutions'
   | 'serviceTraining';
-export type PairedRouteId = Exclude<FixedRouteId, ServiceDetailRouteId>;
+export type ProjectCategoryRouteId =
+  'projectsProductUxAi' | 'projectsWebSolutions';
+export type PairedRouteId = Exclude<
+  FixedRouteId,
+  ServiceDetailRouteId | ProjectCategoryRouteId
+>;
 
 type FixedRoute = {
   kind: 'page';
@@ -72,6 +79,16 @@ export const routeRegistry: Record<FixedRouteId, FixedRoute> & {
     paths: { es: '/proyectos', en: '/en/projects' },
     labels: { es: 'Proyectos', en: 'Projects' },
   },
+  projectsProductUxAi: {
+    kind: 'page',
+    paths: { es: '/proyectos/producto-ux-ia' },
+    labels: { es: 'Producto, UX e IA' },
+  },
+  projectsWebSolutions: {
+    kind: 'page',
+    paths: { es: '/proyectos/soluciones-web' },
+    labels: { es: 'Soluciones web' },
+  },
   blog: {
     kind: 'page',
     paths: { es: '/blog', en: '/en/blog' },
@@ -116,6 +133,14 @@ export function getRoutePath(
 ): string;
 export function getRoutePath(
   routeId: ServiceDetailRouteId,
+  locale: 'en',
+): undefined;
+export function getRoutePath(
+  routeId: ProjectCategoryRouteId,
+  locale: 'es',
+): string;
+export function getRoutePath(
+  routeId: ProjectCategoryRouteId,
   locale: 'en',
 ): undefined;
 export function getRoutePath(

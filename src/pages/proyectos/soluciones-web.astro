@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ProjectsPage from '@modules/projects/ProjectsPage.astro';
+import { getProjectSummaries } from '@entities/project/types';
+import { getRoutePath } from '@shared/i18n/routes';
+import { getBreadcrumbListJsonLd } from '@shared/seo/structuredData';
+
+const projects = getProjectSummaries(
+  await getCollection('projects'),
+  'soluciones-web',
+);
+const breadcrumbs = Astro.site
+  ? [
+      {
+        name: 'Proyectos',
+        url: new URL(getRoutePath('projects', 'es'), Astro.site).href,
+      },
+      {
+        name: 'Soluciones web',
+        url: new URL(getRoutePath('projectsWebSolutions', 'es'), Astro.site)
+          .href,
+      },
+    ]
+  : [];
+---
+
+<BaseLayout
+  locale="es"
+  routeId="projectsWebSolutions"
+  title="Soluciones web | Proyectos | Edhutech"
+  description="Landings, plataformas educativas, ecommerce, directorios y sitios institucionales construidos para responder a necesidades concretas de empresas y organizaciones."
+  structuredData={breadcrumbs.length
+    ? [getBreadcrumbListJsonLd(breadcrumbs)]
+    : []}
+>
+  <ProjectsPage category="soluciones-web" projects={projects} />
+</BaseLayout>

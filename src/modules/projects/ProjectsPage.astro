@@ -1,0 +1,274 @@
+---
+import Metadata from '@shared/ui/Metadata.astro';
+import TextLink from '@shared/ui/TextLink.astro';
+import { getRoutePath } from '@shared/i18n/routes';
+import type { ProjectCategory, ProjectEntry } from '@entities/project/types';
+
+type Props = {
+  category?: ProjectCategory;
+  projects: ProjectEntry[];
+};
+
+const { category, projects } = Astro.props as Props;
+const isProductCategory = category === 'producto-ux-ia';
+const categoryLabel = isProductCategory
+  ? 'Producto, UX e IA'
+  : 'Soluciones web';
+const categoryDescription = isProductCategory
+  ? 'Productos propios y proyectos en los que he trabajado desde la comprensión del problema hasta la estrategia, experiencia, prototipado o construcción del producto.'
+  : 'Landings, plataformas educativas, ecommerce, directorios y sitios institucionales construidos para responder a necesidades concretas de empresas y organizaciones.';
+---
+
+<div class="projects-page">
+  <section class="projects-hero section-block" aria-labelledby="projects-title">
+    <div class="layout-container projects-hero__layout">
+      <div>
+        <Metadata>PROYECTOS</Metadata>
+        <h1 id="projects-title" class="editorial-heading">
+          {category ? categoryLabel : 'Proyectos de producto y soluciones web'}
+        </h1>
+      </div>
+      <div class="projects-hero__copy">
+        <p class="editorial-copy">
+          {
+            category
+              ? categoryDescription
+              : 'Explora proyectos en los que he participado desde la estrategia, el diseño y la construcción, organizados según el tipo de trabajo que quieras conocer.'
+          }
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {
+    !category ? (
+      <section
+        class="projects-routes section-block"
+        aria-labelledby="routes-title"
+      >
+        <div class="layout-container">
+          <div class="projects-section-heading">
+            <Metadata>RECORRIDOS</Metadata>
+            <h2 id="routes-title">¿Qué tipo de proyectos quieres explorar?</h2>
+          </div>
+          <div class="projects-route-grid">
+            <article class="projects-route">
+              <Metadata>PRODUCTO · UX · IA</Metadata>
+              <h3>Producto, UX e IA</h3>
+              <p>
+                Productos propios y proyectos en los que he trabajado desde la
+                comprensión del problema hasta la estrategia, experiencia,
+                prototipado o construcción del producto.
+              </p>
+              <p class="projects-route__includes">
+                <strong>Incluye:</strong> Productos propios · Auditoría UX ·
+                Estrategia · Prototipos · Primeras versiones · Construcción con
+                IA
+              </p>
+              <TextLink href={getRoutePath('projectsProductUxAi', 'es')}>
+                Ver proyectos
+              </TextLink>
+            </article>
+            <article class="projects-route">
+              <Metadata>SOLUCIONES WEB</Metadata>
+              <h3>Soluciones web</h3>
+              <p>
+                Landings, plataformas educativas, ecommerce, directorios y
+                sitios institucionales construidos para responder a necesidades
+                concretas de empresas y organizaciones.
+              </p>
+              <p class="projects-route__includes">
+                <strong>Incluye:</strong> Plataformas educativas · Ecommerce ·
+                Landings · Directorios · Sitios institucionales
+              </p>
+              <TextLink href={getRoutePath('projectsWebSolutions', 'es')}>
+                Ver proyectos
+              </TextLink>
+            </article>
+          </div>
+        </div>
+      </section>
+    ) : null
+  }
+
+  <section class="projects-list section-block" aria-labelledby="list-title">
+    <div class="layout-container">
+      <div class="projects-section-heading">
+        <Metadata>{category ? categoryLabel : 'SELECCIÓN'}</Metadata>
+        <h2 id="list-title">
+          {category ? 'Proyectos seleccionados' : 'Una selección de proyectos'}
+        </h2>
+      </div>
+      <div class="projects-list__items">
+        {
+          projects.map((project) => (
+            <article class="project-summary">
+              <div class="project-summary__identity">
+                <span class="project-summary__index" aria-hidden="true">
+                  ///
+                </span>
+                <h3>{project.data.name}</h3>
+              </div>
+              <div class="project-summary__content">
+                <Metadata>{project.data.metadata}</Metadata>
+                <p class="project-summary__title">{project.data.title}</p>
+                <p>{project.data.shortDescription}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .projects-page {
+    overflow: hidden;
+  }
+
+  .projects-hero__layout {
+    display: grid;
+    gap: clamp(2rem, 8vw, 8rem);
+    grid-template-columns: minmax(0, 1.1fr) minmax(16rem, 0.9fr);
+    align-items: end;
+  }
+
+  .projects-hero h1 {
+    max-width: 12ch;
+    margin-top: 1.5rem;
+    font-size: clamp(3.25rem, 8vw, 7rem);
+    font-weight: 600;
+    letter-spacing: -0.06em;
+    line-height: 0.95;
+  }
+
+  .projects-hero__copy {
+    padding-bottom: 0.5rem;
+  }
+
+  .projects-section-heading {
+    max-width: 50rem;
+    margin-bottom: clamp(2rem, 5vw, 4rem);
+  }
+
+  .projects-section-heading h2 {
+    margin: 1rem 0 0;
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+
+  .projects-routes {
+    border-block: 1px solid var(--border-subtle);
+    background: var(--surface-soft);
+  }
+
+  .projects-route-grid {
+    display: grid;
+    gap: 1px;
+    border: 1px solid var(--border-subtle);
+    background: var(--border-subtle);
+  }
+
+  .projects-route {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+    min-height: 100%;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    background: var(--surface-page);
+  }
+
+  .projects-route h3 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+  }
+
+  .projects-route p {
+    max-width: 48ch;
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .projects-route__includes {
+    margin-top: auto !important;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.9rem;
+  }
+
+  .projects-route .signal-link {
+    margin-top: 0.5rem;
+  }
+
+  .projects-list__items {
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .project-summary {
+    display: grid;
+    gap: 2rem;
+    padding-block: clamp(1.75rem, 4vw, 3rem);
+    border-bottom: 1px solid var(--border-subtle);
+    grid-template-columns: minmax(12rem, 0.7fr) minmax(0, 1.3fr);
+  }
+
+  .project-summary__identity {
+    display: flex;
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .project-summary__index {
+    color: var(--signal);
+    font-family: var(--font-mono);
+    letter-spacing: 0.15em;
+  }
+
+  .project-summary h3 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 3vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+
+  .project-summary__content {
+    max-width: 52ch;
+  }
+
+  .project-summary__title {
+    margin: 1.25rem 0 0.5rem;
+    color: var(--text-primary);
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .project-summary__content > p:last-child {
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  @media (min-width: 48rem) {
+    .projects-route-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    .projects-hero__layout,
+    .project-summary {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

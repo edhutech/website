@@ -26,6 +26,9 @@ export const getCanonicalUrl = (
   return path ? new URL(path, site).href : undefined;
 };
 
+export const getCanonicalUrlFromPath = (path: string, site: URL): string =>
+  new URL(path, site).href;
+
 export const getLocalizedUrls = (
   paths: LocalizedPaths,
   site: URL,

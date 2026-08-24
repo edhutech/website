@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   getCanonicalUrl,
+  getCanonicalUrlFromPath,
   getLocalizedUrls,
   getOpenGraphTags,
   getRouteHreflangLinks,
@@ -18,6 +19,12 @@ describe('SEO helpers', () => {
     expect(getCanonicalUrl('home', 'es', site)).toBe('https://edhutech.com/');
     expect(getCanonicalUrl('services', 'en', site)).toBe(
       'https://edhutech.com/en/services',
+    );
+  });
+
+  it('resolves canonical URLs from content-driven paths', () => {
+    expect(getCanonicalUrlFromPath('/proyectos/nerv', site)).toBe(
+      'https://edhutech.com/proyectos/nerv',
     );
   });
 

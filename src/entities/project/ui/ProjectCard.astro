@@ -1,9 +1,9 @@
 ---
-import CornerLine from './CornerLine.astro';
-import Metadata from './Metadata.astro';
-import TextLink from './TextLink.astro';
+import CornerLine from '@shared/ui/CornerLine.astro';
+import Metadata from '@shared/ui/Metadata.astro';
+import TextLink from '@shared/ui/TextLink.astro';
 
-/** @typedef {{ name?: string; title: string; description: string; metadata?: string; action: import('./types.js').Action; tone?: 'default' | 'inverse' }} Props */
+/** @typedef {{ name?: string; title: string; description: string; metadata?: string; action: import('@shared/ui/types.js').Action; tone?: 'default' | 'inverse' }} Props */
 /** @type {Props} */
 const props = Astro.props;
 const { name, title, description, metadata, action, tone = 'default' } = props;

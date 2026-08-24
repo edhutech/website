@@ -1,11 +1,30 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '@layouts/BaseLayout.astro';
+import ProjectsPage from '@modules/projects/ProjectsPage.astro';
+import { getProjectSummaries } from '@entities/project/types';
+import { getRoutePath } from '@shared/i18n/routes';
+import { getBreadcrumbListJsonLd } from '@shared/seo/structuredData';
+
+const projects = getProjectSummaries(await getCollection('projects'));
+const breadcrumbs = Astro.site
+  ? [
+      {
+        name: 'Proyectos',
+        url: new URL(getRoutePath('projects', 'es'), Astro.site).href,
+      },
+    ]
+  : [];
 ---
 
-<BaseLayout locale="es" routeId="projects">
-  <section class="section-block">
-    <div class="layout-container">
-      <h1 class="editorial-heading">Proyectos</h1>
-    </div>
-  </section>
+<BaseLayout
+  locale="es"
+  routeId="projects"
+  title="Proyectos de producto y soluciones web | Edhutech"
+  description="Explora proyectos en los que he participado desde la estrategia, el diseño y la construcción, organizados según el tipo de trabajo que quieras conocer."
+  structuredData={breadcrumbs.length
+    ? [getBreadcrumbListJsonLd(breadcrumbs)]
+    : []}
+>
+  <ProjectsPage projects={projects} />
 </BaseLayout>

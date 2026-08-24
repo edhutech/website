@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ProjectsPage from '@modules/projects/ProjectsPage.astro';
+import { getProjectSummaries } from '@entities/project/types';
+import { getRoutePath } from '@shared/i18n/routes';
+import { getBreadcrumbListJsonLd } from '@shared/seo/structuredData';
+
+const projects = getProjectSummaries(
+  await getCollection('projects'),
+  'producto-ux-ia',
+);
+const breadcrumbs = Astro.site
+  ? [
+      {
+        name: 'Proyectos',
+        url: new URL(getRoutePath('projects', 'es'), Astro.site).href,
+      },
+      {
+        name: 'Producto, UX e IA',
+        url: new URL(getRoutePath('projectsProductUxAi', 'es'), Astro.site)
+          .href,
+      },
+    ]
+  : [];
+---
+
+<BaseLayout
+  locale="es"
+  routeId="projectsProductUxAi"
+  title="Producto, UX e IA | Proyectos | Edhutech"
+  description="Productos propios y proyectos en los que he trabajado desde la comprensión del problema hasta la estrategia, experiencia, prototipado o construcción del producto."
+  structuredData={breadcrumbs.length
+    ? [getBreadcrumbListJsonLd(breadcrumbs)]
+    : []}
+>
+  <ProjectsPage category="producto-ux-ia" projects={projects} />
+</BaseLayout>

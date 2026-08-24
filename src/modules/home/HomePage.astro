@@ -1,12 +1,14 @@
 ---
+import { getCollection } from 'astro:content';
 import Button from '@shared/ui/Button.astro';
 import CTASection from '@shared/ui/CTASection.astro';
 import CornerLine from '@shared/ui/CornerLine.astro';
 import Metadata from '@shared/ui/Metadata.astro';
-import ProjectCard from '@shared/ui/ProjectCard.astro';
+import ProjectCard from '@entities/project/ui/ProjectCard.astro';
 import ServiceCard from '@shared/ui/ServiceCard.astro';
 import TextLink from '@shared/ui/TextLink.astro';
 import { getRoutePath } from '@shared/i18n/routes';
+import { getHomeProjects } from '@entities/project/types';
 import HomeHeroVisual from './HomeHeroVisual.astro';
 import HomeProjectVisual from './HomeProjectVisual.astro';
 
@@ -38,32 +40,13 @@ const services = [
   },
 ];
 
-const projects = [
-  {
-    name: 'Nerv',
-    metadata: 'Producto propio · IA · Open source',
-    title: 'Un entorno para construir software con agentes de IA',
-    description:
-      'Construí un entorno local-first que conecta el contexto del producto, las tareas, las decisiones y el repositorio para ayudar a los agentes de IA a trabajar con mayor claridad.',
-    variant: 'signal',
-  },
-  {
-    name: 'Grupo Romero',
-    metadata: 'Producto · UX · Prototipado con IA',
-    title: 'Auditoría de experiencia y oportunidades de producto',
-    description:
-      'Evalué la experiencia digital, identifiqué fricciones y convertí oportunidades de mejora en un prototipo alineado con producto, negocio y viabilidad técnica.',
-    variant: 'romero',
-  },
-  {
-    name: 'LetyMind',
-    metadata: 'Startup · Producto · Estrategia · Desarrollo',
-    title: 'Construcción y evolución de una startup digital',
-    description:
-      'Cofundé LetyMind y estuve a cargo de producto y tecnología. Lideré y ejecuté la construcción de la primera versión de la plataforma, además de sus landings, automatizaciones e integraciones.',
-    variant: 'letymind',
-  },
-];
+const allProjects = await getCollection('projects');
+const projects = getHomeProjects(allProjects);
+const visualVariants = {
+  nerv: 'signal',
+  'grupo-romero': 'romero',
+  letymind: 'letymind',
+} as const;
 
 const organizationGroups = [
   {
@@ -204,18 +187,25 @@ const organizationGroups = [
         {
           projects.map((project) => (
             <ProjectCard
-              name={project.name}
-              metadata={project.metadata}
-              title={project.title}
-              description={project.description}
+              name={project.data.name}
+              metadata={project.data.metadata}
+              title={project.data.title}
+              description={project.data.shortDescription}
               action={{
                 label: 'Ver proyecto',
                 href: getRoutePath('projects', 'es'),
-                ariaLabel: `Ver proyecto: ${project.name}`,
+                ariaLabel: `Ver proyecto: ${project.data.name}`,
               }}
               tone="inverse"
             >
-              <HomeProjectVisual slot="media" variant={project.variant} />
+              <HomeProjectVisual
+                slot="media"
+                variant={
+                  visualVariants[
+                    project.data.projectId as keyof typeof visualVariants
+                  ]
+                }
+              />
             </ProjectCard>
           ))
         }
