@@ -1,0 +1,61 @@
+---
+import ArticleHeader from '@shared/ui/ArticleHeader.astro';
+import type { BlogEntry } from './blog';
+
+type Props = {
+  article: BlogEntry;
+};
+
+const { article } = Astro.props as Props;
+const publishedAt = article.data.publishedAt;
+
+if (!publishedAt) {
+  throw new Error(
+    `Published article is missing publishedAt: ${article.data.slug}`,
+  );
+}
+
+const formatDate = (date: Date): string =>
+  new Intl.DateTimeFormat('es-PE', {
+    day: 'numeric',
+    month: 'long',
+    timeZone: 'UTC',
+    year: 'numeric',
+  }).format(date);
+---
+
+<div class="blog-article">
+  <ArticleHeader
+    title={article.data.title}
+    description={article.data.description}
+    publicationLabel="Publicado"
+    publishedAt={formatDate(publishedAt)}
+    publishedDateTime={publishedAt.toISOString()}
+    updatedLabel={article.data.updatedAt ? 'Actualizado' : undefined}
+    updatedAt={article.data.updatedAt
+      ? formatDate(article.data.updatedAt)
+      : undefined}
+    updatedDateTime={article.data.updatedAt?.toISOString()}
+  />
+  <section class="blog-article__body section-block">
+    <div class="layout-container">
+      <article class="blog-article__content prose">
+        <slot />
+      </article>
+    </div>
+  </section>
+</div>
+
+<style>
+  .blog-article {
+    overflow: hidden;
+  }
+
+  .blog-article__body {
+    padding-block: clamp(4rem, 9vw, 8rem);
+  }
+
+  .blog-article__content {
+    margin-inline: auto;
+  }
+</style>

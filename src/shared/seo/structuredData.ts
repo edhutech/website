@@ -9,6 +9,8 @@ export type JsonLdObject = {
   [key: string]: JsonLdValue;
 };
 
+const personName = 'Edhú Nuñez';
+
 export const serializeJsonLd = (data: JsonLdObject): string =>
   JSON.stringify(data).replace(/</g, '\\u003c');
 
@@ -23,9 +25,11 @@ export const getWebsiteJsonLd = (site: URL, locale: string): JsonLdObject => ({
 export const getPersonJsonLd = (): JsonLdObject => ({
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: 'Edhú Nuñez',
+  name: personName,
   jobTitle: 'AI Product Builder',
 });
+
+export const getPersonName = (): string => personName;
 
 export const getServiceJsonLd = ({
   name,
@@ -58,4 +62,45 @@ export const getBreadcrumbListJsonLd = (
     name: item.name,
     item: item.url,
   })),
+});
+
+export const getBlogJsonLd = ({
+  url,
+  inLanguage,
+}: {
+  url: string;
+  inLanguage: string;
+}): JsonLdObject => ({
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: 'Blog',
+  url,
+  inLanguage,
+});
+
+export const getBlogPostingJsonLd = ({
+  canonicalUrl,
+  description,
+  publishedAt,
+  title,
+  updatedAt,
+}: {
+  canonicalUrl: string;
+  description: string;
+  publishedAt: Date;
+  title: string;
+  updatedAt?: Date;
+}): JsonLdObject => ({
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: publishedAt.toISOString(),
+  ...(updatedAt ? { dateModified: updatedAt.toISOString() } : {}),
+  inLanguage: 'es',
+  mainEntityOfPage: canonicalUrl,
+  author: {
+    '@type': 'Person',
+    name: getPersonName(),
+  },
 });

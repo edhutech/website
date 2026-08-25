@@ -1,5 +1,5 @@
 ---
-/** @typedef {{ eyebrow?: string; title: string; description?: string; publishedAt: string; publicationLabel: string; updatedAt?: string; updatedLabel?: string; tone?: 'default' | 'inverse' }} Props */
+/** @typedef {{ eyebrow?: string; title: string; description?: string; publishedAt: string; publishedDateTime?: string; publicationLabel: string; updatedAt?: string; updatedDateTime?: string; updatedLabel?: string; tone?: 'default' | 'inverse' }} Props */
 /** @type {Props} */
 const props = Astro.props;
 const {
@@ -7,8 +7,10 @@ const {
   title,
   description,
   publishedAt,
+  publishedDateTime,
   publicationLabel,
   updatedAt,
+  updatedDateTime,
   updatedLabel,
   tone = 'default',
 } = props;
@@ -22,13 +24,15 @@ const {
     <dl class="article-header__metadata">
       <div>
         <dt>{publicationLabel}</dt>
-        <dd>{publishedAt}</dd>
+        <dd><time datetime={publishedDateTime}>{publishedAt}</time></dd>
       </div>
       {
         updatedAt && updatedLabel && (
           <div>
             <dt>{updatedLabel}</dt>
-            <dd>{updatedAt}</dd>
+            <dd>
+              <time datetime={updatedDateTime}>{updatedAt}</time>
+            </dd>
           </div>
         )
       }

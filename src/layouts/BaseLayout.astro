@@ -8,12 +8,13 @@ import {
   getLocalizedUrls,
   getRouteHreflangLinks,
 } from '@shared/seo/metadata';
+import type { OpenGraphType } from '@shared/seo/metadata';
 import StructuredData from '@shared/seo/StructuredData.astro';
 import { getPersonJsonLd, getWebsiteJsonLd } from '@shared/seo/structuredData';
 import type { JsonLdObject } from '@shared/seo/structuredData';
 import '../styles/global.css';
 
-/** @typedef {{ locale: import('@shared/i18n/routes').Locale; routeId: import('@shared/i18n/routes').FixedRouteId; title?: string; description?: string; indexable?: boolean; includePerson?: boolean; structuredData?: import('@shared/seo/structuredData').JsonLdObject[]; canonicalPath?: string; localizedPaths?: Partial<Record<import('@shared/i18n/routes').Locale, string>> }} Props */
+/** @typedef {{ locale: import('@shared/i18n/routes').Locale; routeId: import('@shared/i18n/routes').FixedRouteId; title?: string; description?: string; indexable?: boolean; includePerson?: boolean; structuredData?: import('@shared/seo/structuredData').JsonLdObject[]; canonicalPath?: string; localizedPaths?: Partial<Record<import('@shared/i18n/routes').Locale, string>>; openGraphType?: import('@shared/seo/metadata').OpenGraphType }} Props */
 
 const {
   locale,
@@ -25,6 +26,7 @@ const {
   structuredData = [],
   canonicalPath,
   localizedPaths,
+  openGraphType = 'website',
 } = Astro.props;
 const typedStructuredData = structuredData as JsonLdObject[];
 
@@ -42,7 +44,12 @@ const hreflangLinks =
     : [];
 const openGraphTags =
   indexable && canonicalUrl
-    ? getOpenGraphTags({ title, description, canonicalUrl })
+    ? getOpenGraphTags({
+        title,
+        description,
+        canonicalUrl,
+        type: openGraphType as OpenGraphType,
+      })
     : [];
 ---
 

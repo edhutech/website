@@ -1,0 +1,77 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BlogArticlePage from '@modules/blog/BlogArticlePage.astro';
+import {
+  assertUniqueBlogIdentities,
+  getBlogArticlePath,
+  getBlogArticleLocalizedPaths,
+  getPublishedSpanishArticles,
+  type BlogEntry,
+} from '@modules/blog/blog';
+import {
+  getBlogPostingJsonLd,
+  getBreadcrumbListJsonLd,
+} from '@shared/seo/structuredData';
+
+type Props = {
+  article: BlogEntry;
+};
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const entries = await getCollection('blog');
+  assertUniqueBlogIdentities(entries);
+
+  return getPublishedSpanishArticles(entries).map((article) => ({
+    params: { slug: article.data.slug },
+    props: { article },
+  }));
+};
+
+const { article } = Astro.props as Props;
+const { Content } = await render(article);
+const articlePath = getBlogArticlePath(article.data.slug);
+const publishedAt = article.data.publishedAt;
+
+if (!publishedAt) {
+  throw new Error(
+    `Published article is missing publishedAt: ${article.data.slug}`,
+  );
+}
+
+const structuredData = Astro.site
+  ? [
+      getBlogPostingJsonLd({
+        canonicalUrl: new URL(articlePath, Astro.site).href,
+        description: article.data.description,
+        publishedAt,
+        title: article.data.title,
+        updatedAt: article.data.updatedAt,
+      }),
+      getBreadcrumbListJsonLd([
+        { name: 'Inicio', url: new URL('/', Astro.site).href },
+        { name: 'Blog', url: new URL('/blog', Astro.site).href },
+        {
+          name: article.data.title,
+          url: new URL(articlePath, Astro.site).href,
+        },
+      ]),
+    ]
+  : [];
+---
+
+<BaseLayout
+  locale="es"
+  routeId="blog"
+  canonicalPath={articlePath}
+  localizedPaths={getBlogArticleLocalizedPaths(article.data.slug)}
+  openGraphType="article"
+  title={article.data.title}
+  description={article.data.description}
+  structuredData={structuredData}
+>
+  <BlogArticlePage article={article}>
+    <Content />
+  </BlogArticlePage>
+</BaseLayout>

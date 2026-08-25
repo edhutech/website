@@ -1,9 +1,33 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '@layouts/BaseLayout.astro';
+import BlogIndexPage from '@modules/blog/BlogIndexPage.astro';
+import {
+  assertUniqueBlogIdentities,
+  getPublishedSpanishArticles,
+} from '@modules/blog/blog';
+import {
+  getBlogJsonLd,
+  getBreadcrumbListJsonLd,
+} from '@shared/seo/structuredData';
+
+const entries = await getCollection('blog');
+assertUniqueBlogIdentities(entries);
+const articles = getPublishedSpanishArticles(entries);
+const structuredData = Astro.site
+  ? [
+      getBlogJsonLd({
+        url: new URL('/blog', Astro.site).href,
+        inLanguage: 'es',
+      }),
+      getBreadcrumbListJsonLd([
+        { name: 'Inicio', url: new URL('/', Astro.site).href },
+        { name: 'Blog', url: new URL('/blog', Astro.site).href },
+      ]),
+    ]
+  : [];
 ---
 
-<BaseLayout locale="es" routeId="blog">
-  <section class="section-block">
-    <div class="layout-container"><h1 class="editorial-heading">Blog</h1></div>
-  </section>
+<BaseLayout locale="es" routeId="blog" structuredData={structuredData}>
+  <BlogIndexPage articles={articles} />
 </BaseLayout>

@@ -3,15 +3,17 @@ import Metadata from './Metadata.astro';
 import TextLink from './TextLink.astro';
 
 /** @typedef {{ label: string; href: string }} ArticleAction */
-/** @typedef {{ title: string; description?: string; publishedAt: string; publicationLabel: string; updatedAt?: string; updatedLabel?: string; action: ArticleAction; tone?: 'default' | 'inverse' }} Props */
+/** @typedef {{ title: string; description?: string; publishedAt: string; publishedDateTime?: string; publicationLabel: string; updatedAt?: string; updatedDateTime?: string; updatedLabel?: string; action: ArticleAction; tone?: 'default' | 'inverse' }} Props */
 /** @type {Props} */
 const props = Astro.props;
 const {
   title,
   description,
   publishedAt,
+  publishedDateTime,
   publicationLabel,
   updatedAt,
+  updatedDateTime,
   updatedLabel,
   action,
   tone = 'default',
@@ -25,11 +27,15 @@ const {
     </slot>
   </div>
   <div class="article-card__body">
-    <Metadata>{publicationLabel} · {publishedAt}</Metadata>
+    <Metadata>
+      {publicationLabel} · <time datetime={publishedDateTime}
+        >{publishedAt}</time
+      >
+    </Metadata>
     {
       updatedAt && updatedLabel && (
         <p class="article-card__updated">
-          {updatedLabel} · {updatedAt}
+          {updatedLabel} · <time datetime={updatedDateTime}>{updatedAt}</time>
         </p>
       )
     }

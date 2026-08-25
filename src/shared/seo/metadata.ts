@@ -17,6 +17,8 @@ export type OpenGraphTag = {
   content: string;
 };
 
+export type OpenGraphType = 'website' | 'article';
+
 export const getCanonicalUrl = (
   routeId: FixedRouteId,
   locale: Locale,
@@ -49,13 +51,15 @@ export const getOpenGraphTags = ({
   title,
   description,
   canonicalUrl,
+  type = 'website',
 }: {
   title: string;
   description?: string;
   canonicalUrl: string;
+  type?: OpenGraphType;
 }): OpenGraphTag[] => [
   { property: 'og:title', content: title },
-  { property: 'og:type', content: 'website' },
+  { property: 'og:type', content: type },
   { property: 'og:url', content: canonicalUrl },
   { property: 'og:site_name', content: 'Edhutech' },
   ...(description

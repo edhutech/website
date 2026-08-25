@@ -1,0 +1,80 @@
+---
+import ArticleCard from '@shared/ui/ArticleCard.astro';
+import type { BlogEntry } from './blog';
+import { getBlogArticlePath } from './blog';
+
+type Props = {
+  articles: BlogEntry[];
+};
+
+const { articles } = Astro.props as Props;
+
+const formatDate = (date: Date): string =>
+  new Intl.DateTimeFormat('es-PE', {
+    day: 'numeric',
+    month: 'long',
+    timeZone: 'UTC',
+    year: 'numeric',
+  }).format(date);
+---
+
+<div class="blog-index">
+  <section class="blog-index__hero section-block">
+    <div class="layout-container">
+      <h1 class="editorial-heading">Blog</h1>
+    </div>
+  </section>
+
+  <section class="blog-index__list section-block" aria-live="polite">
+    <div class="layout-container">
+      <div class="blog-index__items">
+        {
+          articles.map((article) => {
+            const publishedAt = article.data.publishedAt;
+            if (!publishedAt) return null;
+
+            const articlePath = getBlogArticlePath(article.data.slug);
+            return (
+              <ArticleCard
+                title={article.data.title}
+                description={article.data.description}
+                publicationLabel="Publicado"
+                publishedAt={formatDate(publishedAt)}
+                publishedDateTime={publishedAt.toISOString()}
+                updatedLabel={
+                  article.data.updatedAt ? 'Actualizado' : undefined
+                }
+                updatedAt={
+                  article.data.updatedAt
+                    ? formatDate(article.data.updatedAt)
+                    : undefined
+                }
+                updatedDateTime={article.data.updatedAt?.toISOString()}
+                action={{ label: article.data.title, href: articlePath }}
+              />
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .blog-index {
+    overflow: hidden;
+  }
+
+  .blog-index__hero {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .blog-index__list {
+    padding-block: clamp(3.5rem, 8vw, 8rem);
+  }
+
+  .blog-index__items {
+    display: grid;
+    gap: 1.5rem;
+  }
+</style>

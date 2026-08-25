@@ -1,5 +1,6 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { blogSchema } from '@modules/blog/schema';
 import { z } from 'astro/zod';
 
 const projects = defineCollection({
@@ -38,4 +39,9 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { projects };
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  schema: blogSchema,
+});
+
+export const collections = { projects, blog };
