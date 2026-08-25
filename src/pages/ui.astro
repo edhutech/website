@@ -17,7 +17,6 @@ import Section from '@shared/ui/Section.astro';
 import ServiceCard from '@shared/ui/ServiceCard.astro';
 import SignalPattern from '@shared/ui/SignalPattern.astro';
 import TextLink from '@shared/ui/TextLink.astro';
-import ThemeToggle from '@shared/ui/ThemeToggle.astro';
 import projectPatternDemo from '../assets/projects/project-pattern-demo.svg';
 import articleLeadDemo from '../assets/editorial/article-lead-demo.svg';
 
@@ -40,6 +39,12 @@ const demoLogos = [
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="robots" content="noindex, nofollow" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600&family=Oxanium:wght@600&display=swap"
+    />
     <title>Signal Editorial UI Kit | Edhutech</title>
   </head>
   <body>
@@ -58,11 +63,6 @@ const demoLogos = [
                 A structured inspection surface for the reusable visual system.
                 This route is noindex, nofollow, and outside public navigation.
               </p>
-            </div>
-            <div class="catalog-hero__control">
-              <Metadata>Global theme</Metadata>
-              <ThemeToggle />
-              <p>Switch the complete catalog. Tone remains independent.</p>
             </div>
           </div>
           <nav class="catalog-index" aria-label="UI Kit sections">
@@ -117,7 +117,7 @@ const demoLogos = [
                 >
               </div>
               <div class="type-role">
-                <span>Headings / Space Grotesk 600</span><strong
+                <span>Headings / Chakra Petch 600</span><strong
                   class="type-heading">Editorial structure</strong
                 >
               </div>
@@ -206,7 +206,7 @@ const demoLogos = [
       <section class="catalog-section" id="brand">
         <div class="layout-container">
           <p class="eyebrow">02 / Brand</p>
-          <h2>One identity, expressed across themes.</h2>
+          <h2>One identity, expressed through tone.</h2>
           <div class="brand-grid">
             <div class="brand-panel">
               <Metadata>Default tone</Metadata><Logo /><p>
@@ -298,11 +298,6 @@ const demoLogos = [
           <div class="chrome-controls">
             <div>
               <Metadata>LanguageSwitcher</Metadata><LanguageSwitcher />
-            </div><div>
-              <Metadata>ThemeToggle</Metadata><p>
-                The real Header above includes this control; the catalog-level
-                control is at the top.
-              </p>
             </div>
           </div>
           <div class="chrome-stage chrome-stage--footer"><Footer /></div>

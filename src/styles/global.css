@@ -1,10 +1,11 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-heading: 'Space Grotesk', sans-serif;
+  --font-heading: 'Chakra Petch', sans-serif;
   --font-body: Inter, sans-serif;
   --font-mono: 'IBM Plex Mono', monospace;
   --font-logo: Oxanium, sans-serif;
+  --color-coral-surface: #ffafa2;
   --color-signal-coral: #f04f3d;
   --color-ink-950: #0d1020;
   --color-lavender-400: #b7b3c7;
@@ -26,6 +27,11 @@
   --surface-raised: var(--color-paper-50);
   --surface-soft: var(--color-lavender-100);
   --surface-strong: var(--color-ink-950);
+  --surface-paper: var(--color-paper-50);
+  --surface-lavender-light: var(--color-lavender-100);
+  --surface-ink: var(--color-ink-950);
+  --surface-coral: var(--color-coral-surface);
+  --brand-coral: var(--color-signal-coral);
   --text-primary: var(--color-ink-950);
   --text-secondary: color-mix(in srgb, var(--text-primary) 72%, transparent);
   --text-on-strong: var(--color-paper-50);
@@ -38,32 +44,6 @@
   --signal: var(--color-signal-coral);
   --motion-standard: 180ms ease;
   --motion-emphasis: 260ms ease;
-}
-
-:root[data-theme='dark'],
-[data-theme='dark'] {
-  color-scheme: dark;
-  --surface-page: var(--color-ink-950);
-  --surface-raised: color-mix(
-    in srgb,
-    var(--color-paper-50) 6%,
-    var(--color-ink-950)
-  );
-  --surface-soft: color-mix(
-    in srgb,
-    var(--color-paper-50) 6%,
-    var(--color-ink-950)
-  );
-  --surface-strong: var(--color-paper-50);
-  --text-primary: var(--color-paper-50);
-  --text-secondary: color-mix(in srgb, var(--text-primary) 72%, transparent);
-  --text-on-strong: var(--color-ink-950);
-  --border-subtle: color-mix(
-    in srgb,
-    var(--color-lavender-400) 42%,
-    transparent
-  );
-  --border-strong: var(--color-paper-50);
 }
 
 [data-tone='inverse'] {
@@ -155,6 +135,14 @@ a {
   font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 1.02;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: 600;
 }
 
 .editorial-copy {
