@@ -4,7 +4,7 @@ import { getNavigationItems, getRoutePath } from '@shared/i18n/routes';
 
 /** @typedef {{ tone?: 'default' | 'inverse'; currentLocale?: import('@shared/i18n/routes').Locale }} Props */
 
-const { tone = 'inverse', currentLocale = 'es' } = Astro.props;
+const { tone = 'default', currentLocale = 'es' } = Astro.props;
 
 const navigation = getNavigationItems(currentLocale);
 const exploreLabel = currentLocale === 'es' ? 'Explorar' : 'Explore';
@@ -13,7 +13,10 @@ const socialLabel =
 const contactLabel = currentLocale === 'es' ? 'Conversemos' : 'Contact';
 ---
 
-<footer class="site-footer" data-tone={tone}>
+<footer
+  class="site-footer"
+  data-tone={tone === 'inverse' ? 'inverse' : undefined}
+>
   <div class="layout-container">
     <div class="site-footer__main">
       <div class="site-footer__identity">
@@ -63,7 +66,7 @@ const contactLabel = currentLocale === 'es' ? 'Conversemos' : 'Contact';
 <style>
   .site-footer {
     padding-block: clamp(3.5rem, 8vw, 6rem) 1.5rem;
-    background: var(--surface-strong);
+    background: var(--surface-page);
     color: var(--text-primary);
   }
 
