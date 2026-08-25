@@ -1,11 +1,26 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import ContactPage from '@modules/contact/ContactPage.astro';
+import { getBreadcrumbListJsonLd } from '@shared/seo/structuredData';
+
+const contactDescription =
+  'Cuéntame qué necesitas construir, mejorar o diseñar y revisaré la forma adecuada de trabajar juntos.';
+const structuredData = Astro.site
+  ? [
+      getBreadcrumbListJsonLd([
+        { name: 'Inicio', url: new URL('/', Astro.site).href },
+        { name: 'Conversemos', url: new URL('/contacto', Astro.site).href },
+      ]),
+    ]
+  : [];
 ---
 
-<BaseLayout locale="es" routeId="contact">
-  <section class="section-block">
-    <div class="layout-container">
-      <h1 class="editorial-heading">Conversemos</h1>
-    </div>
-  </section>
+<BaseLayout
+  locale="es"
+  routeId="contact"
+  title="Conversemos sobre tu proyecto. | Edhutech"
+  description={contactDescription}
+  structuredData={structuredData}
+>
+  <ContactPage />
 </BaseLayout>

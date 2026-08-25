@@ -1,0 +1,381 @@
+---
+import CTASection from '@shared/ui/CTASection.astro';
+import CornerLine from '@shared/ui/CornerLine.astro';
+import Metadata from '@shared/ui/Metadata.astro';
+import TextLink from '@shared/ui/TextLink.astro';
+import { getRoutePath } from '@shared/i18n/routes';
+
+const experience = ['Nerv', 'LetyMind', 'Grupo Romero', 'FIM+'];
+const roles = [
+  {
+    title: 'Profesor y facilitador',
+    description:
+      'Diseño y facilito experiencias de aprendizaje sobre producto, emprendimiento, tecnología e IA aplicada a la creación.',
+  },
+  {
+    title: 'Mentor',
+    description:
+      'Acompaño a equipos en la comprensión del problema, la definición del producto, la validación y la toma de decisiones.',
+  },
+  {
+    title: 'Ponente y tallerista',
+    description:
+      'Comparto experiencias y aprendizajes sobre construcción de productos, tecnología, IA y automatización desde una perspectiva práctica.',
+  },
+  {
+    title: 'Jurado',
+    description:
+      'Evalúo propuestas considerando el problema, la solución, las métricas, la viabilidad y la capacidad de ejecución del equipo.',
+  },
+];
+const milestones = [
+  'Startup Perú 10G con LetyMind.',
+  'Microsoft for Startups.',
+  'Aspire Leaders Program.',
+  'Primer peruano reconocido como Bricks Builder Expert.',
+  'Plataforma TaaS del Año – Perú 2024, reconocimiento obtenido por LetyMind.',
+];
+---
+
+<div class="trajectory-page">
+  <section class="trajectory-hero" aria-labelledby="trajectory-title">
+    <div class="layout-container trajectory-hero__grid">
+      <div class="trajectory-hero__content">
+        <CornerLine position="top-left" size="large" accent node />
+        <p class="eyebrow">TRAYECTORIA</p>
+        <h1 id="trajectory-title">
+          Producto, tecnología y negocio en un mismo recorrido.
+        </h1>
+        <div class="trajectory-hero__copy">
+          <p>
+            He creado productos propios y participado en startups y soluciones
+            para organizaciones, desde la comprensión del problema hasta el
+            prototipado, desarrollo y mejora del producto.
+          </p>
+          <p>
+            Hoy utilizo IA durante este proceso para ampliar mi capacidad de
+            explorar, decidir y construir.
+          </p>
+        </div>
+      </div>
+      <div class="trajectory-hero__signal" aria-hidden="true">
+        <span class="trajectory-hero__signal-frame"></span>
+        <span class="trajectory-hero__signal-node"></span>
+        <span class="trajectory-hero__signal-lines">///</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="trajectory-experience" aria-labelledby="experience-title">
+    <div class="layout-container trajectory-section-grid">
+      <div class="trajectory-section-heading">
+        <Metadata>Experiencia construyendo productos</Metadata>
+        <h2 id="experience-title">De las ideas a productos funcionales</h2>
+      </div>
+      <div class="trajectory-section-content">
+        <p>
+          Mi experiencia se ha desarrollado entre producto y construcción. He
+          trabajado en productos propios, startups y soluciones para
+          organizaciones, conectando las necesidades de las personas con las
+          posibilidades de la tecnología y los objetivos del negocio.
+        </p>
+        <div
+          class="trajectory-experience-list"
+          aria-label="Experiencia seleccionada"
+        >
+          {
+            experience.map((item, index) => (
+              <span class="trajectory-experience-item">
+                <span aria-hidden="true">0{index + 1}</span>
+                {item}
+              </span>
+            ))
+          }
+        </div>
+        <TextLink href={getRoutePath('projects', 'es')}>Ver proyectos</TextLink>
+      </div>
+    </div>
+  </section>
+
+  <section class="trajectory-ecosystem" aria-labelledby="ecosystem-title">
+    <div class="layout-container trajectory-section-grid">
+      <div class="trajectory-section-heading">
+        <Metadata>Formación y ecosistema</Metadata>
+        <h2 id="ecosystem-title">
+          Compartir y acompañar también es parte de mi práctica
+        </h2>
+      </div>
+      <div class="trajectory-section-content">
+        <p>
+          Participo en programas y comunidades donde comparto aprendizajes y
+          acompaño a personas y equipos a llevar sus ideas a la práctica.
+        </p>
+        <div class="trajectory-roles">
+          {
+            roles.map((role) => (
+              <article class="trajectory-role">
+                <h3>{role.title}</h3>
+                <p>{role.description}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trajectory-milestones" aria-labelledby="milestones-title">
+    <div class="layout-container">
+      <div class="trajectory-section-heading trajectory-section-heading--wide">
+        <Metadata>Hitos del recorrido</Metadata>
+        <h2 id="milestones-title">Hitos que han marcado el recorrido</h2>
+      </div>
+      <ol class="trajectory-milestone-list">
+        {
+          milestones.map((milestone, index) => (
+            <li>
+              <span aria-hidden="true">0{index + 1}</span>
+              <p>{milestone}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <CTASection
+    title="¿Quieres conocer mejor mi trabajo?"
+    description="Explora los productos y soluciones en los que he participado o conversemos sobre una oportunidad para construir juntos."
+    actions={[
+      { label: 'Explorar proyectos', href: getRoutePath('projects', 'es') },
+      {
+        label: 'Conversemos',
+        href: getRoutePath('contact', 'es'),
+        variant: 'secondary',
+      },
+    ]}
+  />
+</div>
+
+<style>
+  .trajectory-page {
+    overflow: hidden;
+  }
+
+  .trajectory-hero,
+  .trajectory-experience,
+  .trajectory-ecosystem,
+  .trajectory-milestones {
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--surface-page);
+    color: var(--text-primary);
+  }
+
+  .trajectory-hero {
+    padding-block: clamp(4rem, 9vw, 8rem);
+  }
+
+  .trajectory-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.8fr);
+    gap: clamp(3rem, 9vw, 9rem);
+    align-items: center;
+  }
+
+  .trajectory-hero__content {
+    position: relative;
+    max-width: 58rem;
+    padding-block: 2rem;
+  }
+
+  .trajectory-hero h1 {
+    max-width: 11ch;
+    margin: 1.5rem 0;
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 6vw, 6rem);
+    font-weight: 600;
+    letter-spacing: -0.07em;
+    line-height: 0.94;
+  }
+
+  .trajectory-hero__copy {
+    max-width: 58ch;
+    color: var(--text-secondary);
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .trajectory-hero__copy p {
+    margin: 0 0 1rem;
+  }
+
+  .trajectory-hero__copy p:last-child {
+    margin-bottom: 0;
+  }
+
+  .trajectory-hero__signal {
+    position: relative;
+    min-height: 22rem;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .trajectory-hero__signal-frame {
+    position: absolute;
+    inset: 15% 16%;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .trajectory-hero__signal-node {
+    position: absolute;
+    top: 28%;
+    left: 28%;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: var(--signal);
+    box-shadow: 12rem 7rem 0 var(--signal);
+  }
+
+  .trajectory-hero__signal-lines {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 1rem;
+    color: var(--signal);
+    font-family: var(--font-mono);
+    letter-spacing: 0.2em;
+  }
+
+  .trajectory-experience,
+  .trajectory-ecosystem,
+  .trajectory-milestones {
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .trajectory-section-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(3rem, 8vw, 9rem);
+  }
+
+  .trajectory-section-heading h2 {
+    max-width: 13ch;
+    margin: 1rem 0 0;
+    font-family: var(--font-heading);
+    font-size: clamp(2.25rem, 4vw, 4.5rem);
+    font-weight: 600;
+    letter-spacing: -0.06em;
+    line-height: 0.98;
+  }
+
+  .trajectory-section-heading--wide {
+    max-width: 52rem;
+    margin-bottom: 3rem;
+  }
+
+  .trajectory-section-content {
+    max-width: 62ch;
+  }
+
+  .trajectory-section-content > p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .trajectory-experience-list {
+    display: grid;
+    margin: 2.5rem 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .trajectory-experience-item {
+    display: flex;
+    gap: 1rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--border-subtle);
+    font-family: var(--font-heading);
+    font-size: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .trajectory-experience-item > span,
+  .trajectory-milestone-list li > span {
+    flex: 0 0 2rem;
+    color: var(--signal);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+  }
+
+  .trajectory-roles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    margin-top: 2.5rem;
+    border: 1px solid var(--border-subtle);
+    background: var(--border-subtle);
+  }
+
+  .trajectory-role {
+    min-height: 11rem;
+    padding: 1.5rem;
+    background: var(--surface-page);
+  }
+
+  .trajectory-role h3 {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+  }
+
+  .trajectory-role p {
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+
+  .trajectory-milestone-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .trajectory-milestone-list li {
+    display: flex;
+    gap: 1rem;
+    min-height: 7rem;
+    align-items: flex-start;
+    padding: 1.25rem;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .trajectory-milestone-list p {
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 48rem) {
+    .trajectory-hero__grid,
+    .trajectory-section-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .trajectory-hero__signal {
+      min-height: 14rem;
+    }
+  }
+
+  @media (max-width: 39.999rem) {
+    .trajectory-roles,
+    .trajectory-milestone-list {
+      grid-template-columns: 1fr;
+    }
+
+    .trajectory-hero h1 {
+      max-width: 13ch;
+    }
+  }
+</style>

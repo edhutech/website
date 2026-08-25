@@ -29,6 +29,25 @@ export const getPersonJsonLd = (): JsonLdObject => ({
   jobTitle: 'AI Product Builder',
 });
 
+export const getProfilePageJsonLd = ({
+  description,
+  url,
+}: {
+  description: string;
+  url: string;
+}): JsonLdObject => ({
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  name: 'Trayectoria',
+  url,
+  mainEntity: {
+    '@type': 'Person',
+    name: personName,
+    jobTitle: 'AI Product Builder',
+    description,
+  },
+});
+
 export const getPersonName = (): string => personName;
 
 export const getServiceJsonLd = ({

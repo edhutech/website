@@ -1,11 +1,37 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import TrajectoryPage from '@modules/trajectory/TrajectoryPage.astro';
+import { getRoutePath } from '@shared/i18n/routes';
+import {
+  getBreadcrumbListJsonLd,
+  getProfilePageJsonLd,
+} from '@shared/seo/structuredData';
+
+const trajectoryDescription =
+  'He creado productos propios y participado en startups y soluciones para organizaciones, desde la comprensión del problema hasta el prototipado, desarrollo y mejora del producto. Hoy utilizo IA durante este proceso para ampliar mi capacidad de explorar, decidir y construir.';
+const structuredData = Astro.site
+  ? [
+      getProfilePageJsonLd({
+        description: trajectoryDescription,
+        url: new URL(getRoutePath('trajectory', 'es'), Astro.site).href,
+      }),
+      getBreadcrumbListJsonLd([
+        { name: 'Inicio', url: new URL('/', Astro.site).href },
+        {
+          name: 'Trayectoria',
+          url: new URL(getRoutePath('trajectory', 'es'), Astro.site).href,
+        },
+      ]),
+    ]
+  : [];
 ---
 
-<BaseLayout locale="es" routeId="trajectory">
-  <section class="section-block">
-    <div class="layout-container">
-      <h1 class="editorial-heading">Trayectoria</h1>
-    </div>
-  </section>
+<BaseLayout
+  locale="es"
+  routeId="trajectory"
+  title="Producto, tecnología y negocio en un mismo recorrido. | Edhutech"
+  description={trajectoryDescription}
+  structuredData={structuredData}
+>
+  <TrajectoryPage />
 </BaseLayout>

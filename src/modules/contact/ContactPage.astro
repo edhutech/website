@@ -1,0 +1,127 @@
+---
+import ContactForm from './ContactForm.astro';
+import CornerLine from '@shared/ui/CornerLine.astro';
+---
+
+<div class="contact-page">
+  <section class="contact-hero" aria-labelledby="contact-title">
+    <div class="layout-container contact-hero__grid">
+      <div class="contact-hero__content">
+        <CornerLine position="top-left" size="large" accent node />
+        <p class="eyebrow">CONVERSEMOS</p>
+        <h1 id="contact-title">Conversemos sobre tu proyecto.</h1>
+        <p>
+          Cuéntame qué necesitas construir, mejorar o diseñar y revisaré la
+          forma adecuada de trabajar juntos.
+        </p>
+      </div>
+      <div class="contact-hero__signal" aria-hidden="true">
+        <span class="contact-hero__signal-frame"></span>
+        <span class="contact-hero__signal-node"></span>
+        <span class="contact-hero__signal-lines">///</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-form-section" aria-labelledby="contact-title">
+    <div class="layout-container contact-form-section__grid">
+      <ContactForm />
+    </div>
+  </section>
+</div>
+
+<style>
+  .contact-page {
+    overflow: hidden;
+  }
+
+  .contact-hero,
+  .contact-form-section {
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--surface-page);
+    color: var(--text-primary);
+  }
+
+  .contact-hero {
+    padding-block: clamp(4rem, 9vw, 8rem);
+  }
+
+  .contact-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.8fr);
+    gap: clamp(3rem, 9vw, 9rem);
+    align-items: center;
+  }
+
+  .contact-hero__content {
+    position: relative;
+    max-width: 58rem;
+    padding-block: 2rem;
+  }
+
+  .contact-hero h1 {
+    max-width: 12ch;
+    margin: 1.5rem 0;
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 6vw, 6rem);
+    font-weight: 600;
+    letter-spacing: -0.07em;
+    line-height: 0.94;
+  }
+
+  .contact-hero__content > p:last-child {
+    max-width: 55ch;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+
+  .contact-hero__signal {
+    position: relative;
+    min-height: 22rem;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .contact-hero__signal-frame {
+    position: absolute;
+    inset: 15% 16%;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .contact-hero__signal-node {
+    position: absolute;
+    top: 28%;
+    left: 28%;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: var(--signal);
+    box-shadow: 12rem 7rem 0 var(--signal);
+  }
+
+  .contact-hero__signal-lines {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 1rem;
+    color: var(--signal);
+    font-family: var(--font-mono);
+    letter-spacing: 0.2em;
+  }
+
+  .contact-form-section {
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .contact-form-section__grid {
+    display: flex;
+    justify-content: center;
+  }
+
+  @media (max-width: 48rem) {
+    .contact-hero__grid,
+    .contact-hero__signal {
+      min-height: 14rem;
+    }
+  }
+</style>
