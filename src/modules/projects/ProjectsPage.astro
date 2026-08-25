@@ -2,21 +2,28 @@
 import Metadata from '@shared/ui/Metadata.astro';
 import TextLink from '@shared/ui/TextLink.astro';
 import { getRoutePath } from '@shared/i18n/routes';
-import type { ProjectCategory, ProjectEntry } from '@entities/project/types';
+import {
+  getProjectContextGroups,
+  type ProjectPortfolio,
+} from '@entities/project/portfolio';
+import { type ProjectEntry } from '@entities/project/types';
 
 type Props = {
-  category?: ProjectCategory;
+  category?: ProjectPortfolio;
   projects: ProjectEntry[];
 };
 
 const { category, projects } = Astro.props as Props;
-const isProductCategory = category === 'producto-ux-ia';
-const categoryLabel = isProductCategory
-  ? 'Producto, UX e IA'
+const isAiProductBuilder = category === 'ai-product-builder';
+const categoryLabel = isAiProductBuilder
+  ? 'AI Product Builder'
   : 'Soluciones web';
-const categoryDescription = isProductCategory
-  ? 'Productos propios y proyectos en los que he trabajado desde la comprensión del problema hasta la estrategia, experiencia, prototipado o construcción del producto.'
+const categoryDescription = isAiProductBuilder
+  ? 'Casos que muestran productos construidos con IA y experiencia de producto aplicada a problemas, recorridos, decisiones y ejecución.'
   : 'Landings, plataformas educativas, ecommerce, directorios y sitios institucionales construidos para responder a necesidades concretas de empresas y organizaciones.';
+const contextGroups = isAiProductBuilder
+  ? getProjectContextGroups(projects)
+  : [];
 ---
 
 <div class="projects-page">
@@ -53,19 +60,18 @@ const categoryDescription = isProductCategory
           </div>
           <div class="projects-route-grid">
             <article class="projects-route">
-              <Metadata>PRODUCTO · UX · IA</Metadata>
-              <h3>Producto, UX e IA</h3>
+              <Metadata>AI PRODUCT BUILDER</Metadata>
+              <h3>AI Product Builder</h3>
               <p>
-                Productos propios y proyectos en los que he trabajado desde la
-                comprensión del problema hasta la estrategia, experiencia,
-                prototipado o construcción del producto.
+                Casos que muestran productos construidos con IA y experiencia de
+                producto aplicada a problemas, recorridos, decisiones y
+                ejecución.
               </p>
               <p class="projects-route__includes">
-                <strong>Incluye:</strong> Productos propios · Auditoría UX ·
-                Estrategia · Prototipos · Primeras versiones · Construcción con
-                IA
+                <strong>Incluye:</strong> Construidos con IA · Experiencia de
+                producto
               </p>
-              <TextLink href={getRoutePath('projectsProductUxAi', 'es')}>
+              <TextLink href={getRoutePath('projectsAiProductBuilder', 'es')}>
                 Ver proyectos
               </TextLink>
             </article>
@@ -101,21 +107,56 @@ const categoryDescription = isProductCategory
       </div>
       <div class="projects-list__items">
         {
-          projects.map((project) => (
-            <article class="project-summary">
-              <div class="project-summary__identity">
-                <span class="project-summary__index" aria-hidden="true">
-                  ///
-                </span>
-                <h3>{project.data.name}</h3>
-              </div>
-              <div class="project-summary__content">
-                <Metadata>{project.data.metadata}</Metadata>
-                <p class="project-summary__title">{project.data.title}</p>
-                <p>{project.data.shortDescription}</p>
-              </div>
-            </article>
-          ))
+          category === 'ai-product-builder'
+            ? contextGroups.map((group) => (
+                <section
+                  class="projects-context"
+                  aria-labelledby={`context-${group.context}`}
+                >
+                  <h3 id={`context-${group.context}`}>
+                    {group.context === 'construidos-con-ia'
+                      ? 'Construidos con IA'
+                      : 'Experiencia de producto'}
+                  </h3>
+                  <div class="projects-context__items">
+                    {group.projects.map((project) => (
+                      <article class="project-summary">
+                        <div class="project-summary__identity">
+                          <span
+                            class="project-summary__index"
+                            aria-hidden="true"
+                          >
+                            ///
+                          </span>
+                          <h4>{project.data.name}</h4>
+                        </div>
+                        <div class="project-summary__content">
+                          <Metadata>{project.data.metadata}</Metadata>
+                          <p class="project-summary__title">
+                            {project.data.title}
+                          </p>
+                          <p>{project.data.shortDescription}</p>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              ))
+            : projects.map((project) => (
+                <article class="project-summary">
+                  <div class="project-summary__identity">
+                    <span class="project-summary__index" aria-hidden="true">
+                      ///
+                    </span>
+                    <h3>{project.data.name}</h3>
+                  </div>
+                  <div class="project-summary__content">
+                    <Metadata>{project.data.metadata}</Metadata>
+                    <p class="project-summary__title">{project.data.title}</p>
+                    <p>{project.data.shortDescription}</p>
+                  </div>
+                </article>
+              ))
         }
       </div>
     </div>

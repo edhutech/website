@@ -3,7 +3,11 @@ import Button from './Button.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import Logo from './Logo.astro';
 import ThemeToggle from './ThemeToggle.astro';
-import { getNavigationItems, getRoutePath } from '@shared/i18n/routes';
+import {
+  getNavigationGroups,
+  getNavigationItems,
+  getRoutePath,
+} from '@shared/i18n/routes';
 
 /** @typedef {{ tone?: 'default' | 'inverse'; currentLocale?: import('@shared/i18n/routes').Locale; currentRoute?: import('@shared/i18n/routes').FixedRouteId; menuId?: string }} Props */
 
@@ -14,7 +18,10 @@ const {
   menuId = 'site-navigation',
 } = Astro.props;
 
-const navigation = getNavigationItems(currentLocale);
+const navigation = getNavigationItems(currentLocale).filter(
+  (item) => item.id !== 'services' && item.id !== 'projects',
+);
+const navigationGroups = getNavigationGroups(currentLocale);
 const contactLabel = currentLocale === 'es' ? 'Conversemos' : 'Contact';
 ---
 
@@ -35,9 +42,38 @@ const contactLabel = currentLocale === 'es' ? 'Conversemos' : 'Contact';
       <nav aria-label="Primary navigation">
         <ul>
           {
+            navigationGroups.map((group) => (
+              <li class="site-header__group">
+                <details data-header-disclosure>
+                  <summary
+                    aria-controls={`${menuId}-${group.id}`}
+                    class="site-header__group-trigger"
+                  >
+                    <span>{group.label}</span>
+                    <span aria-hidden="true">+</span>
+                  </summary>
+                  <ul
+                    id={`${menuId}-${group.id}`}
+                    class="site-header__group-menu"
+                  >
+                    {group.items.map((item) => (
+                      <li>
+                        <a href={item.href} data-menu-link>
+                          {item.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              </li>
+            ))
+          }
+          {
             navigation.map((item) => (
               <li>
-                <a href={item.href}>{item.label}</a>
+                <a href={item.href} data-menu-link>
+                  {item.label}
+                </a>
               </li>
             ))
           }
@@ -61,7 +97,15 @@ const contactLabel = currentLocale === 'es' ? 'Conversemos' : 'Contact';
 </header>
 
 <script>
-  document.querySelectorAll('[data-menu-toggle]').forEach((button) => {
+  const menuToggles = document.querySelectorAll('[data-menu-toggle]');
+  const disclosures = document.querySelectorAll('[data-header-disclosure]');
+
+  const closeMenu = (panel: Element | null, toggle: Element | null) => {
+    if (panel) panel.removeAttribute('data-open');
+    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+  };
+
+  menuToggles.forEach((button) => {
     const panel = document.getElementById(
       button.getAttribute('aria-controls') ?? '',
     );
@@ -73,6 +117,57 @@ const contactLabel = currentLocale === 'es' ? 'Conversemos' : 'Contact';
       panel.toggleAttribute('data-open', !isOpen);
       const icon = button.querySelector('.site-header__menu-icon');
       if (icon) icon.textContent = isOpen ? '+' : 'x';
+    });
+  });
+
+  disclosures.forEach((disclosure) => {
+    disclosure.addEventListener('toggle', () => {
+      if (!disclosure.hasAttribute('open')) return;
+      disclosures.forEach((other) => {
+        if (other !== disclosure) other.removeAttribute('open');
+      });
+    });
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+
+    const openDisclosure = Array.from(disclosures).find((disclosure) =>
+      disclosure.hasAttribute('open'),
+    );
+    if (openDisclosure) {
+      openDisclosure.removeAttribute('open');
+      openDisclosure.querySelector('summary')?.focus();
+      return;
+    }
+
+    menuToggles.forEach((toggle) => {
+      const panel = document.getElementById(
+        toggle.getAttribute('aria-controls') ?? '',
+      );
+      if (toggle.getAttribute('aria-expanded') === 'true') {
+        closeMenu(panel, toggle);
+        if (toggle instanceof HTMLElement) toggle.focus();
+      }
+    });
+  });
+
+  document.addEventListener('pointerdown', (event) => {
+    const target = event.target;
+    if (!(target instanceof Node)) return;
+    disclosures.forEach((disclosure) => {
+      if (!disclosure.contains(target)) disclosure.removeAttribute('open');
+    });
+  });
+
+  document.querySelectorAll('[data-menu-link]').forEach((link) => {
+    link.addEventListener('click', () => {
+      menuToggles.forEach((toggle) => {
+        const panel = document.getElementById(
+          toggle.getAttribute('aria-controls') ?? '',
+        );
+        closeMenu(panel, toggle);
+      });
     });
   });
 </script>
@@ -96,7 +191,7 @@ const contactLabel = currentLocale === 'es' ? 'Conversemos' : 'Contact';
 
   .site-header__navigation,
   .site-header__utilities,
-  .site-header nav ul {
+  .site-header nav > ul {
     display: flex;
     align-items: center;
   }
@@ -107,7 +202,7 @@ const contactLabel = currentLocale === 'es' ? 'Conversemos' : 'Contact';
     gap: clamp(1.5rem, 3vw, 3rem);
   }
 
-  .site-header nav ul {
+  .site-header nav > ul {
     flex-wrap: wrap;
     gap: clamp(1rem, 2.5vw, 2rem);
     margin: 0;
@@ -124,6 +219,53 @@ const contactLabel = currentLocale === 'es' ? 'Conversemos' : 'Contact';
 
   .site-header nav a:hover {
     color: var(--signal);
+  }
+
+  .site-header__group {
+    position: relative;
+  }
+
+  .site-header__group-trigger {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    list-style: none;
+  }
+
+  .site-header__group-trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .site-header__group-trigger:focus-visible,
+  .site-header__group-trigger:hover {
+    color: var(--signal);
+  }
+
+  .site-header__group-menu {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 50%;
+    z-index: 3;
+    display: grid;
+    min-width: 14rem;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0.65rem;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-page);
+    box-shadow: 0 0.75rem 2rem rgb(13 16 32 / 12%);
+    transform: translateX(-50%);
+  }
+
+  .site-header__group-menu a {
+    display: block;
+    padding: 0.7rem 0.75rem;
+    white-space: nowrap;
   }
 
   .site-header__utilities {
@@ -177,9 +319,28 @@ const contactLabel = currentLocale === 'es' ? 'Conversemos' : 'Contact';
       gap: 1.5rem;
     }
 
-    .site-header nav ul {
+    .site-header nav > ul {
       display: grid;
       gap: 0.25rem;
+    }
+
+    .site-header__group-menu {
+      position: static;
+      min-width: 0;
+      padding: 0 0 0 0.75rem;
+      border: 0;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .site-header__group-trigger {
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
     }
 
     .site-header nav a {
@@ -188,6 +349,10 @@ const contactLabel = currentLocale === 'es' ? 'Conversemos' : 'Contact';
       border-bottom: 1px solid var(--border-subtle);
       font-family: var(--font-heading);
       font-size: 1.25rem;
+    }
+
+    .site-header__group-menu a {
+      padding: 0.65rem 0;
     }
 
     .site-header__utilities {

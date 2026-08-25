@@ -12,7 +12,14 @@ const projects = defineCollection({
     title: z.string(),
     shortDescription: z.string(),
     metadata: z.string(),
-    categories: z.array(z.enum(['producto-ux-ia', 'soluciones-web'])),
+    // Temporary schema compatibility for the restored legacy entity helper.
+    categories: z
+      .array(z.enum(['producto-ux-ia', 'soluciones-web']))
+      .default([]),
+    portfolios: z.array(z.enum(['ai-product-builder', 'soluciones-web'])),
+    evidenceContexts: z
+      .array(z.enum(['construidos-con-ia', 'experiencia-de-producto']))
+      .default([]),
     featured: z.boolean().default(false),
     homeSelected: z.boolean().default(false),
     homeOrder: z.number().int().positive().optional(),

@@ -6,7 +6,7 @@ name: Nutri H
 title: Nutri H
 shortDescription: Una tienda online conectada con las necesidades comerciales y operativas del negocio.
 metadata: Ecommerce · Desarrollo web · Operación
-categories:
+portfolios:
   - soluciones-web
 relatedServices:
   - serviceWebSolutions

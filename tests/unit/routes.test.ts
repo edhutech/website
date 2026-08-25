@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   getBlogArticlePrefix,
+  getNavigationGroups,
   getNavigationItems,
   getRouteIdFromPath,
   getRoutePath,
@@ -36,14 +37,14 @@ describe('semantic route registry', () => {
     expect(routeRegistry.serviceTraining.paths.en).toBeUndefined();
   });
 
-  it('represents Spanish-only project category routes without English paths', () => {
-    expect(getRoutePath('projectsProductUxAi', 'es')).toBe(
-      '/proyectos/producto-ux-ia',
+  it('represents Spanish-only project portfolio routes without English paths', () => {
+    expect(getRoutePath('projectsAiProductBuilder', 'es')).toBe(
+      '/proyectos/ai-product-builder',
     );
     expect(getRoutePath('projectsWebSolutions', 'es')).toBe(
       '/proyectos/soluciones-web',
     );
-    expect(routeRegistry.projectsProductUxAi.paths.en).toBeUndefined();
+    expect(routeRegistry.projectsAiProductBuilder.paths.en).toBeUndefined();
     expect(routeRegistry.projectsWebSolutions.paths.en).toBeUndefined();
   });
 
@@ -66,5 +67,61 @@ describe('semantic route registry', () => {
       '/en/blog',
       '/en/trajectory',
     ]);
+  });
+
+  it('provides direct destinations through primary navigation groups', () => {
+    expect(getNavigationGroups('es')).toEqual([
+      {
+        id: 'services',
+        label: 'Servicios',
+        items: [
+          {
+            id: 'serviceProductBuilding',
+            label: 'Construcción de productos',
+            href: '/servicios/construccion-productos',
+          },
+          {
+            id: 'serviceProductAdvisory',
+            label: 'Acompañamiento de producto',
+            href: '/servicios/acompanamiento-producto',
+          },
+          {
+            id: 'serviceWebSolutions',
+            label: 'Soluciones web',
+            href: '/servicios/soluciones-web',
+          },
+          {
+            id: 'serviceTraining',
+            label: 'Formación',
+            href: '/servicios/formacion',
+          },
+        ],
+      },
+      {
+        id: 'projects',
+        label: 'Proyectos',
+        items: [
+          {
+            id: 'projectsAiProductBuilder',
+            label: 'AI Product Builder',
+            href: '/proyectos/ai-product-builder',
+          },
+          {
+            id: 'projectsWebSolutions',
+            label: 'Soluciones web',
+            href: '/proyectos/soluciones-web',
+          },
+        ],
+      },
+    ]);
+  });
+
+  it('omits groups without localized destinations instead of creating placeholders', () => {
+    expect(getNavigationGroups('en')).toEqual([]);
+    expect(
+      getNavigationGroups('en').flatMap((group) =>
+        group.items.map((item) => item.href),
+      ),
+    ).not.toContain('#');
   });
 });

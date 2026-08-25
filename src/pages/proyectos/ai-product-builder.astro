@@ -2,13 +2,13 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import ProjectsPage from '@modules/projects/ProjectsPage.astro';
-import { getProjectSummaries } from '@entities/project/types';
+import { getProjectSummaries } from '@entities/project/portfolio';
 import { getRoutePath } from '@shared/i18n/routes';
 import { getBreadcrumbListJsonLd } from '@shared/seo/structuredData';
 
 const projects = getProjectSummaries(
   await getCollection('projects'),
-  'producto-ux-ia',
+  'ai-product-builder',
 );
 const breadcrumbs = Astro.site
   ? [
@@ -17,8 +17,8 @@ const breadcrumbs = Astro.site
         url: new URL(getRoutePath('projects', 'es'), Astro.site).href,
       },
       {
-        name: 'Producto, UX e IA',
-        url: new URL(getRoutePath('projectsProductUxAi', 'es'), Astro.site)
+        name: 'AI Product Builder',
+        url: new URL(getRoutePath('projectsAiProductBuilder', 'es'), Astro.site)
           .href,
       },
     ]
@@ -27,12 +27,12 @@ const breadcrumbs = Astro.site
 
 <BaseLayout
   locale="es"
-  routeId="projectsProductUxAi"
-  title="Producto, UX e IA | Proyectos | Edhutech"
-  description="Productos propios y proyectos en los que he trabajado desde la comprensión del problema hasta la estrategia, experiencia, prototipado o construcción del producto."
+  routeId="projectsAiProductBuilder"
+  title="AI Product Builder | Proyectos | Edhutech"
+  description="Casos que muestran productos construidos con IA y experiencia de producto aplicada a problemas, recorridos, decisiones y ejecución."
   structuredData={breadcrumbs.length
     ? [getBreadcrumbListJsonLd(breadcrumbs)]
     : []}
 >
-  <ProjectsPage category="producto-ux-ia" projects={projects} />
+  <ProjectsPage category="ai-product-builder" projects={projects} />
 </BaseLayout>
