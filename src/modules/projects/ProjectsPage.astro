@@ -2,6 +2,7 @@
 import Metadata from '@shared/ui/Metadata.astro';
 import TextLink from '@shared/ui/TextLink.astro';
 import { getRoutePath } from '@shared/i18n/routes';
+import { getProjectDetailPath } from '@entities/project/cases';
 import {
   getProjectContextGroups,
   type ProjectPortfolio,
@@ -136,6 +137,12 @@ const contextGroups = isAiProductBuilder
                             {project.data.title}
                           </p>
                           <p>{project.data.shortDescription}</p>
+                          <TextLink
+                            href={getProjectDetailPath(project.data.slug)}
+                            ariaLabel={`Ver proyecto: ${project.data.name}`}
+                          >
+                            Ver proyecto
+                          </TextLink>
                         </div>
                       </article>
                     ))}
@@ -154,6 +161,12 @@ const contextGroups = isAiProductBuilder
                     <Metadata>{project.data.metadata}</Metadata>
                     <p class="project-summary__title">{project.data.title}</p>
                     <p>{project.data.shortDescription}</p>
+                    <TextLink
+                      href={getProjectDetailPath(project.data.slug)}
+                      ariaLabel={`Ver proyecto: ${project.data.name}`}
+                    >
+                      Ver proyecto
+                    </TextLink>
                   </div>
                 </article>
               ))

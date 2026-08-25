@@ -12,6 +12,9 @@ const projects = defineCollection({
     title: z.string(),
     shortDescription: z.string(),
     metadata: z.string(),
+    intro: z.string(),
+    projectType: z.string().optional(),
+    role: z.string().optional(),
     // Temporary schema compatibility for the restored legacy entity helper.
     categories: z
       .array(z.enum(['producto-ux-ia', 'soluciones-web']))

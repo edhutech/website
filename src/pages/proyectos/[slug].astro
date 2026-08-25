@@ -1,0 +1,57 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ProjectDetailPage from '@modules/projects/ProjectDetailPage.astro';
+import { getProjectDetailPath } from '@entities/project/cases';
+import type { ProjectEntry } from '@entities/project/types';
+import { getBreadcrumbListJsonLd } from '@shared/seo/structuredData';
+
+type Props = {
+  project: ProjectEntry;
+};
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const projects = await getCollection('projects');
+
+  return projects
+    .filter((project) => project.data.locale === 'es')
+    .map((project) => ({
+      params: { slug: project.data.slug },
+      props: { project },
+    }));
+};
+
+const { project } = Astro.props as Props;
+
+const { Content } = await render(project);
+const projectPath = getProjectDetailPath(project.data.slug);
+const breadcrumbs = Astro.site
+  ? [
+      {
+        name: 'Proyectos',
+        url: new URL('/proyectos', Astro.site).href,
+      },
+      {
+        name: project.data.name,
+        url: new URL(projectPath, Astro.site).href,
+      },
+    ]
+  : [];
+---
+
+<BaseLayout
+  locale="es"
+  routeId="projects"
+  canonicalPath={projectPath}
+  localizedPaths={{ es: projectPath }}
+  title={`${project.data.title} | Proyectos | Edhutech`}
+  description={project.data.intro}
+  structuredData={breadcrumbs.length
+    ? [getBreadcrumbListJsonLd(breadcrumbs)]
+    : []}
+>
+  <ProjectDetailPage project={project}>
+    <Content />
+  </ProjectDetailPage>
+</BaseLayout>

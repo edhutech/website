@@ -3,7 +3,9 @@ import Header from '@shared/ui/Header.astro';
 import Footer from '@shared/ui/Footer.astro';
 import {
   getCanonicalUrl,
+  getCanonicalUrlFromPath,
   getOpenGraphTags,
+  getLocalizedUrls,
   getRouteHreflangLinks,
 } from '@shared/seo/metadata';
 import StructuredData from '@shared/seo/StructuredData.astro';
@@ -11,7 +13,7 @@ import { getPersonJsonLd, getWebsiteJsonLd } from '@shared/seo/structuredData';
 import type { JsonLdObject } from '@shared/seo/structuredData';
 import '../styles/global.css';
 
-/** @typedef {{ locale: import('@shared/i18n/routes').Locale; routeId: import('@shared/i18n/routes').FixedRouteId; title?: string; description?: string; indexable?: boolean; includePerson?: boolean; structuredData?: import('@shared/seo/structuredData').JsonLdObject[] }} Props */
+/** @typedef {{ locale: import('@shared/i18n/routes').Locale; routeId: import('@shared/i18n/routes').FixedRouteId; title?: string; description?: string; indexable?: boolean; includePerson?: boolean; structuredData?: import('@shared/seo/structuredData').JsonLdObject[]; canonicalPath?: string; localizedPaths?: Partial<Record<import('@shared/i18n/routes').Locale, string>> }} Props */
 
 const {
   locale,
@@ -21,15 +23,23 @@ const {
   indexable = true,
   includePerson = false,
   structuredData = [],
+  canonicalPath,
+  localizedPaths,
 } = Astro.props;
 const typedStructuredData = structuredData as JsonLdObject[];
 
 const canonicalUrl =
   indexable && Astro.site
-    ? getCanonicalUrl(routeId, locale, Astro.site)
+    ? canonicalPath
+      ? getCanonicalUrlFromPath(canonicalPath, Astro.site)
+      : getCanonicalUrl(routeId, locale, Astro.site)
     : undefined;
 const hreflangLinks =
-  indexable && Astro.site ? getRouteHreflangLinks(routeId, Astro.site) : [];
+  indexable && Astro.site
+    ? localizedPaths
+      ? getLocalizedUrls(localizedPaths, Astro.site)
+      : getRouteHreflangLinks(routeId, Astro.site)
+    : [];
 const openGraphTags =
   indexable && canonicalUrl
     ? getOpenGraphTags({ title, description, canonicalUrl })

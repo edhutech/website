@@ -9,6 +9,7 @@ import ServiceCard from '@shared/ui/ServiceCard.astro';
 import TextLink from '@shared/ui/TextLink.astro';
 import { getRoutePath } from '@shared/i18n/routes';
 import { getHomeProjects } from '@entities/project/types';
+import { getProjectDetailPath } from '@entities/project/cases';
 import HomeHeroVisual from './HomeHeroVisual.astro';
 import HomeProjectVisual from './HomeProjectVisual.astro';
 
@@ -185,7 +186,7 @@ const organizationGroups = [
               description={project.data.shortDescription}
               action={{
                 label: 'Ver proyecto',
-                href: getRoutePath('projects', 'es'),
+                href: getProjectDetailPath(project.data.slug),
                 ariaLabel: `Ver proyecto: ${project.data.name}`,
               }}
             >
