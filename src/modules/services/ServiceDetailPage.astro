@@ -104,12 +104,11 @@ const { experience, finalCta } = service;
     service.modalities && (
       <section
         class="service-detail-modalities"
-        data-tone="inverse"
         aria-labelledby="modalities-title"
       >
         <div class="layout-container">
           <div class="service-detail-section-heading">
-            <Metadata tone="inverse">Modalidades de trabajo</Metadata>
+            <Metadata>Modalidades de trabajo</Metadata>
             <h2 id="modalities-title">
               El nivel de participación que tu producto necesita
             </h2>
@@ -182,12 +181,11 @@ const { experience, finalCta } = service;
     experience && (
       <section
         class="service-detail-experience"
-        data-tone="inverse"
         aria-labelledby="experience-title"
       >
         <div class="layout-container">
           <div class="service-detail-section-heading">
-            <Metadata tone="inverse">
+            <Metadata>
               {service.kind === 'product' || service.kind === 'web'
                 ? 'Proyectos relacionados'
                 : 'Experiencia relacionada'}
@@ -209,19 +207,14 @@ const { experience, finalCta } = service;
               {experience.items.map((item) => (
                 <article class="service-experience">
                   <h3>{item.name}</h3>
-                  {item.metadata && (
-                    <Metadata tone="inverse">{item.metadata}</Metadata>
-                  )}
+                  {item.metadata && <Metadata>{item.metadata}</Metadata>}
                   <p>{item.description}</p>
                 </article>
               ))}
             </div>
           )}
           {experience.cta && (
-            <TextLink
-              href={getRoutePath(experience.cta.routeId, 'es')}
-              tone="inverse"
-            >
+            <TextLink href={getRoutePath(experience.cta.routeId, 'es')}>
               {experience.cta.label}
             </TextLink>
           )}
@@ -475,8 +468,8 @@ const { experience, finalCta } = service;
   .service-detail-modalities,
   .service-detail-experience {
     padding-block: clamp(4.5rem, 9vw, 8rem);
-    background: var(--surface-strong);
-    color: var(--text-on-strong);
+    background: var(--surface-page);
+    color: var(--text-primary);
   }
 
   .service-detail-modalities__grid,

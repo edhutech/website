@@ -108,11 +108,7 @@ const organizationGroups = [
     </div>
   </section>
 
-  <section
-    class="home-capability"
-    data-tone="inverse"
-    aria-labelledby="capability-title"
-  >
+  <section class="home-capability" aria-labelledby="capability-title">
     <div class="layout-container home-capability__grid">
       <div>
         <h2 id="capability-title">Producto, tecnología y negocio</h2>
@@ -133,7 +129,7 @@ const organizationGroups = [
           personas y equipos desde la identificación del problema hasta la
           creación de prototipos y productos.
         </p>
-        <TextLink href={getRoutePath('trajectory', 'es')} tone="inverse">
+        <TextLink href={getRoutePath('trajectory', 'es')}>
           Ver trayectoria
         </TextLink>
       </div>
@@ -169,14 +165,10 @@ const organizationGroups = [
     </div>
   </section>
 
-  <section
-    class="home-projects"
-    data-tone="inverse"
-    aria-labelledby="projects-title"
-  >
+  <section class="home-projects" aria-labelledby="projects-title">
     <div class="layout-container">
       <div class="home-section-heading home-section-heading--wide">
-        <Metadata tone="inverse">PROYECTOS</Metadata>
+        <Metadata>PROYECTOS</Metadata>
         <h2 id="projects-title">Proyectos seleccionados</h2>
         <p>
           Una selección breve de productos y soluciones que respaldan mi trabajo
@@ -196,7 +188,6 @@ const organizationGroups = [
                 href: getRoutePath('projects', 'es'),
                 ariaLabel: `Ver proyecto: ${project.data.name}`,
               }}
-              tone="inverse"
             >
               <HomeProjectVisual
                 slot="media"
@@ -210,9 +201,7 @@ const organizationGroups = [
           ))
         }
       </div>
-      <TextLink href={getRoutePath('projects', 'es')} tone="inverse">
-        Ver todos
-      </TextLink>
+      <TextLink href={getRoutePath('projects', 'es')}> Ver todos </TextLink>
     </div>
   </section>
 
@@ -356,7 +345,7 @@ const organizationGroups = [
 
   .home-capability {
     padding-block: clamp(5rem, 10vw, 9rem);
-    background: var(--surface-strong);
+    background: var(--surface-page);
     color: var(--text-primary);
   }
 
@@ -405,7 +394,7 @@ const organizationGroups = [
   }
 
   .home-projects {
-    background: var(--surface-strong);
+    background: var(--surface-page);
     color: var(--text-primary);
   }
 
