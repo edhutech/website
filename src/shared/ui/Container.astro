@@ -4,36 +4,36 @@ export interface Props {
   class?: string;
 }
 
-const { as = 'div', class: className } = Astro.props as Props;
+const { as = 'div', class: className, ...rest } = Astro.props as Props;
 ---
 
 {
   as === 'main' ? (
-    <main class:list={['layout-container', className]}>
+    <main class:list={['layout-container', className]} {...rest}>
       <slot />
     </main>
   ) : as === 'article' ? (
-    <article class:list={['layout-container', className]}>
+    <article class:list={['layout-container', className]} {...rest}>
       <slot />
     </article>
   ) : as === 'section' ? (
-    <section class:list={['layout-container', className]}>
+    <section class:list={['layout-container', className]} {...rest}>
       <slot />
     </section>
   ) : as === 'header' ? (
-    <header class:list={['layout-container', className]}>
+    <header class:list={['layout-container', className]} {...rest}>
       <slot />
     </header>
   ) : as === 'footer' ? (
-    <footer class:list={['layout-container', className]}>
+    <footer class:list={['layout-container', className]} {...rest}>
       <slot />
     </footer>
   ) : as === 'figure' ? (
-    <figure class:list={['layout-container', className]}>
+    <figure class:list={['layout-container', className]} {...rest}>
       <slot />
     </figure>
   ) : (
-    <div class:list={['layout-container', className]}>
+    <div class:list={['layout-container', className]} {...rest}>
       <slot />
     </div>
   )

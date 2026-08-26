@@ -8,6 +8,7 @@ const {
   type = 'button',
   ariaLabel,
   class: customClass,
+  ...rest
 } = Astro.props;
 
 const className = ['signal-button', `signal-button--${variant}`, customClass]
@@ -17,7 +18,13 @@ const className = ['signal-button', `signal-button--${variant}`, customClass]
 
 {
   href && !disabled ? (
-    <a class={className} data-tone={tone} href={href} aria-label={ariaLabel}>
+    <a
+      {...rest}
+      class={className}
+      data-tone={tone}
+      href={href}
+      aria-label={ariaLabel}
+    >
       <span>{label}</span>
       <span class="signal-button__arrow" aria-hidden="true">
         -&gt;
@@ -25,6 +32,7 @@ const className = ['signal-button', `signal-button--${variant}`, customClass]
     </a>
   ) : (
     <button
+      {...rest}
       class={className}
       data-tone={tone}
       type={type}

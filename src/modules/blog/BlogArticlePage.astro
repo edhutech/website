@@ -38,10 +38,7 @@ const formatDate = (date: Date): string =>
       : undefined}
     updatedDateTime={article.data.updatedAt?.toISOString()}
   />
-  <Section
-    class="blog-article__body"
-    containerClass="blog-article__body-layout"
-  >
+  <Section class="blog-article__body">
     <article class="blog-article__content prose">
       <slot />
     </article>

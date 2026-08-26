@@ -31,6 +31,36 @@ describe('production component contracts', () => {
     expect(directMarkup).toEqual([]);
   });
 
+  it('keeps transparent component boundaries forwarding Astro scope attributes', () => {
+    const container = readFileSync(
+      join(sourceRoot, 'shared/ui/Container.astro'),
+      'utf8',
+    );
+    const button = readFileSync(
+      join(sourceRoot, 'shared/ui/Button.astro'),
+      'utf8',
+    );
+
+    expect(container).toContain('...rest');
+    expect(container).toMatch(/<div class:list=\{[^\n]+\} \{\.\.\.rest\}>/);
+    expect(button).toContain('...rest');
+    expect(button).toMatch(/<button\n\s+\{\.\.\.rest\}/);
+  });
+
+  it('keeps module-owned grid classes on module-authored elements', () => {
+    const sourceFiles = [
+      'modules/blog/BlogArticlePage.astro',
+      'modules/projects/ProjectDetailPage.astro',
+      'modules/services/ServicesPage.astro',
+    ].map((file) => readFileSync(join(sourceRoot, file), 'utf8'));
+
+    expect(sourceFiles.join('\n')).not.toContain('containerClass=');
+    expect(sourceFiles[1]).toContain(
+      '<div class="project-detail__body-layout">',
+    );
+    expect(sourceFiles[2]).toContain('<div class="services-approach__layout">');
+  });
+
   it('keeps canonical component consumers connected', () => {
     const contactForm = readFileSync(
       join(sourceRoot, 'modules/contact/ContactForm.astro'),

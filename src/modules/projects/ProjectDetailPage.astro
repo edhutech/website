@@ -60,39 +60,41 @@ const serviceLabels = {
     </Container>
   </header>
 
-  <Section
-    class="project-detail__body"
-    containerClass="project-detail__body-layout"
-  >
-    <article class="project-detail__content prose">
-      <slot />
-    </article>
-    <aside class="project-detail__aside" aria-label="Información del proyecto">
-      {
-        project.data.externalLink && (
-          <TextLink
-            href={project.data.externalLink}
-            ariaLabel={`Visitar ${project.data.name}`}
-          >
-            Ver proyecto
-          </TextLink>
-        )
-      }
-      <div class="project-detail__relationships">
-        <Metadata>Servicios relacionados</Metadata>
-        <ul>
-          {
-            project.data.relatedServices.map((service) => (
-              <li>
-                <a href={getRoutePath(service, 'es')}>
-                  {serviceLabels[service]}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </aside>
+  <Section class="project-detail__body">
+    <div class="project-detail__body-layout">
+      <article class="project-detail__content prose">
+        <slot />
+      </article>
+      <aside
+        class="project-detail__aside"
+        aria-label="Información del proyecto"
+      >
+        {
+          project.data.externalLink && (
+            <TextLink
+              href={project.data.externalLink}
+              ariaLabel={`Visitar ${project.data.name}`}
+            >
+              Ver proyecto
+            </TextLink>
+          )
+        }
+        <div class="project-detail__relationships">
+          <Metadata>Servicios relacionados</Metadata>
+          <ul>
+            {
+              project.data.relatedServices.map((service) => (
+                <li>
+                  <a href={getRoutePath(service, 'es')}>
+                    {serviceLabels[service]}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </aside>
+    </div>
   </Section>
 
   <CTASection

@@ -97,33 +97,31 @@ const principles = [
     </div>
   </Section>
 
-  <Section
-    labelledBy="approach-title"
-    class="services-approach"
-    containerClass="services-approach__layout"
-  >
-    <div>
-      <SectionHeader
-        id="approach-title"
-        eyebrow="Enfoque"
-        title="Producto, tecnología y negocio en un mismo proceso"
-      />
-      <div class="services-approach__content">
-        <p>
-          Cada proyecto parte de comprender la necesidad, definir el alcance
-          adecuado y encontrar una forma viable de llevarlo a la práctica. Según
-          el servicio, puedo asumir un resultado definido, acompañar al equipo
-          de forma continua o intervenir mediante una consultoría.
-        </p>
-        <div class="services-principles">
-          {
-            principles.map((principle) => (
-              <InfoCard
-                title={principle.title}
-                description={principle.description}
-              />
-            ))
-          }
+  <Section labelledBy="approach-title" class="services-approach">
+    <div class="services-approach__layout">
+      <div>
+        <SectionHeader
+          id="approach-title"
+          eyebrow="Enfoque"
+          title="Producto, tecnología y negocio en un mismo proceso"
+        />
+        <div class="services-approach__content">
+          <p>
+            Cada proyecto parte de comprender la necesidad, definir el alcance
+            adecuado y encontrar una forma viable de llevarlo a la práctica.
+            Según el servicio, puedo asumir un resultado definido, acompañar al
+            equipo de forma continua o intervenir mediante una consultoría.
+          </p>
+          <div class="services-principles">
+            {
+              principles.map((principle) => (
+                <InfoCard
+                  title={principle.title}
+                  description={principle.description}
+                />
+              ))
+            }
+          </div>
         </div>
       </div>
     </div>
