@@ -1,93 +1,161 @@
+---
+import SignalFrame from '@shared/ui/SignalFrame.astro';
+---
+
 <div class="home-hero-visual" aria-hidden="true">
-  <div class="home-hero-visual__frame home-hero-visual__frame--outer"></div>
-  <div class="home-hero-visual__frame home-hero-visual__frame--inner"></div>
-  <div class="home-hero-visual__plane home-hero-visual__plane--base"></div>
-  <div class="home-hero-visual__plane home-hero-visual__plane--signal"></div>
-  <div class="home-hero-visual__plane home-hero-visual__plane--lift"></div>
-  <span class="home-hero-visual__node home-hero-visual__node--top"></span>
-  <span class="home-hero-visual__node home-hero-visual__node--bottom"></span>
+  <SignalFrame accent node>
+    <div class="home-hero-visual__assembly">
+      <span class="home-hero-visual__rail home-hero-visual__rail--horizontal"
+      ></span>
+      <span class="home-hero-visual__rail home-hero-visual__rail--diagonal"
+      ></span>
+      <span class="home-hero-visual__connector home-hero-visual__connector--one"
+      ></span>
+      <span class="home-hero-visual__connector home-hero-visual__connector--two"
+      ></span>
+      <div
+        class="home-hero-visual__module home-hero-visual__module--foundation"
+      >
+        <span class="home-hero-visual__module-line"></span>
+        <span
+          class="home-hero-visual__module-line home-hero-visual__module-line--short"
+        ></span>
+      </div>
+      <div class="home-hero-visual__module home-hero-visual__module--core">
+        <span class="home-hero-visual__core-mark">///</span>
+      </div>
+      <div class="home-hero-visual__module home-hero-visual__module--cap">
+        <span class="home-hero-visual__module-line"></span>
+      </div>
+    </div>
+  </SignalFrame>
 </div>
 
 <style>
   .home-hero-visual {
-    position: relative;
     min-height: clamp(22rem, 48vw, 38rem);
-    overflow: hidden;
-    border: 1px solid var(--border-subtle);
     background: var(--surface-soft);
-    clip-path: polygon(
-      4% 0,
-      96% 0,
-      100% 8%,
-      100% 92%,
-      96% 100%,
-      4% 100%,
-      0 92%,
-      0 8%
-    );
   }
 
-  .home-hero-visual__frame {
-    position: absolute;
-    inset: 10%;
+  .home-hero-visual > :global(.signal-frame) {
+    display: grid;
+    height: 100%;
+    min-height: inherit;
+    place-items: center;
+  }
+
+  .home-hero-visual__assembly {
+    position: relative;
+    width: min(88%, 34rem);
+    height: clamp(16rem, 30vw, 25rem);
+    margin: auto;
     border: 1px solid var(--border-subtle);
-    transform: skewY(-4deg);
+    background: color-mix(in srgb, var(--surface-page) 72%, transparent);
+    clip-path: polygon(8% 0, 100% 0, 100% 84%, 92% 100%, 0 100%, 0 16%);
   }
 
-  .home-hero-visual__frame--inner {
-    inset: 23% 12% 20% 20%;
-    border-color: color-mix(in srgb, var(--signal) 72%, transparent);
-    transform: skewY(5deg);
-  }
-
-  .home-hero-visual__plane {
+  .home-hero-visual__rail,
+  .home-hero-visual__connector {
     position: absolute;
-    border: 1px solid var(--border-subtle);
-    background: var(--surface-page);
-    transform: skewY(-7deg) rotate(-3deg);
+    display: block;
+    background: var(--border-subtle);
   }
 
-  .home-hero-visual__plane--base {
+  .home-hero-visual__rail--horizontal {
+    top: 24%;
     right: 8%;
-    bottom: 15%;
-    width: 64%;
-    height: 38%;
+    left: 8%;
+    height: 1px;
   }
 
-  .home-hero-visual__plane--signal {
-    right: 25%;
-    bottom: 24%;
-    width: 24%;
-    height: 25%;
+  .home-hero-visual__rail--diagonal {
+    top: 8%;
+    right: 20%;
+    width: 1px;
+    height: 84%;
+    transform: rotate(24deg);
+    transform-origin: center;
+  }
+
+  .home-hero-visual__connector {
+    z-index: 1;
+    height: 1px;
+    background: var(--signal);
+    transform-origin: left;
+  }
+
+  .home-hero-visual__connector--one {
+    top: 32%;
+    left: 25%;
+    width: 30%;
+    transform: rotate(30deg);
+  }
+
+  .home-hero-visual__connector--two {
+    right: 20%;
+    bottom: 27%;
+    width: 28%;
+    transform: rotate(-26deg);
+  }
+
+  .home-hero-visual__module {
+    position: absolute;
+    z-index: 2;
+    display: grid;
+    align-content: center;
+    gap: 0.5rem;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .home-hero-visual__module--foundation {
+    top: 18%;
+    left: 12%;
+    width: 42%;
+    height: 42%;
+    padding: 1.25rem;
+    background: var(--surface-raised);
+    clip-path: polygon(0 0, 88% 0, 100% 16%, 100% 100%, 0 100%);
+  }
+
+  .home-hero-visual__module--core {
+    right: 12%;
+    bottom: 15%;
+    display: grid;
+    width: 32%;
+    height: 35%;
+    place-items: center;
     border-color: var(--signal);
     background: var(--signal);
-    transform: skewY(-7deg) rotate(-3deg) translateZ(1px);
+    clip-path: polygon(12% 0, 100% 0, 100% 84%, 88% 100%, 0 100%, 0 16%);
   }
 
-  .home-hero-visual__plane--lift {
-    top: 18%;
-    left: 19%;
-    width: 34%;
-    height: 26%;
-    background: var(--surface-raised);
-    transform: skewY(-7deg) rotate(-3deg) translateZ(1px);
+  .home-hero-visual__module--cap {
+    top: 10%;
+    right: 14%;
+    width: 22%;
+    height: 22%;
+    background: var(--surface-page);
+    clip-path: polygon(0 0, 100% 0, 100% 78%, 82% 100%, 0 100%);
   }
 
-  .home-hero-visual__node {
-    position: absolute;
-    width: 0.5rem;
-    height: 0.5rem;
+  .home-hero-visual__module-line {
+    display: block;
+    width: 70%;
+    height: 1px;
     background: var(--signal);
   }
 
-  .home-hero-visual__node--top {
-    top: 12%;
-    right: 10%;
+  .home-hero-visual__module-line--short {
+    width: 42%;
+    background: var(--border-subtle);
   }
 
-  .home-hero-visual__node--bottom {
-    right: 7%;
-    bottom: 13%;
+  .home-hero-visual__core-mark {
+    color: var(--color-ink-950);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
   }
 
   @media (max-width: 39.999rem) {
@@ -95,12 +163,22 @@
       min-height: 18rem;
     }
 
-    .home-hero-visual__frame--outer {
-      inset: 8%;
+    .home-hero-visual__assembly {
+      width: 86%;
+      height: 14rem;
     }
 
-    .home-hero-visual__frame--inner {
-      inset: 18% 10% 18% 18%;
+    .home-hero-visual__module--foundation {
+      padding: 0.75rem;
+    }
+
+    .home-hero-visual__rail--diagonal {
+      height: 76%;
+    }
+
+    .home-hero-visual__connector--one,
+    .home-hero-visual__connector--two {
+      width: 22%;
     }
   }
 </style>

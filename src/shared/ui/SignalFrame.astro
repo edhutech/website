@@ -1,0 +1,74 @@
+---
+type Props = {
+  accent?: boolean;
+  node?: boolean;
+};
+
+const { accent = false, node = false } = Astro.props as Props;
+---
+
+<div
+  class:list={['signal-frame', { 'signal-frame--accent': accent }]}
+  aria-hidden="true"
+>
+  {node && <span class="signal-frame__node" />}
+  <slot />
+</div>
+
+<style>
+  .signal-frame {
+    position: relative;
+    display: block;
+    overflow: hidden;
+  }
+
+  .signal-frame::before {
+    position: absolute;
+    z-index: 2;
+    inset: 0.75rem;
+    border: 1px solid var(--border-subtle);
+    clip-path: polygon(0 0, 94% 0, 100% 12%, 100% 100%, 6% 100%, 0 88%);
+    content: '';
+    pointer-events: none;
+  }
+
+  .signal-frame--accent::after {
+    position: absolute;
+    z-index: 3;
+    top: 0.75rem;
+    left: 0.75rem;
+    width: 3rem;
+    height: 1px;
+    background: var(--signal);
+    content: '';
+    pointer-events: none;
+  }
+
+  .signal-frame__node {
+    position: absolute;
+    z-index: 3;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: 0.4rem;
+    height: 0.4rem;
+    background: var(--signal);
+    content: '';
+  }
+
+  @media (max-width: 39.999rem) {
+    .signal-frame::before {
+      inset: 0.5rem;
+    }
+
+    .signal-frame--accent::after {
+      top: 0.5rem;
+      left: 0.5rem;
+      width: 2rem;
+    }
+
+    .signal-frame__node {
+      right: 0.5rem;
+      bottom: 0.5rem;
+    }
+  }
+</style>

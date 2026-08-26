@@ -8,6 +8,8 @@ import CornerLine from '@shared/ui/CornerLine.astro';
 import CTASection from '@shared/ui/CTASection.astro';
 import Footer from '@shared/ui/Footer.astro';
 import Header from '@shared/ui/Header.astro';
+import HomeHeroVisual from '@modules/home/HomeHeroVisual.astro';
+import HomeProjectVisual from '@modules/home/HomeProjectVisual.astro';
 import LanguageSwitcher from '@shared/ui/LanguageSwitcher.astro';
 import Logo from '@shared/ui/Logo.astro';
 import LogoStrip from '@shared/ui/LogoStrip.astro';
@@ -18,6 +20,7 @@ import RouteCard from '@shared/ui/RouteCard.astro';
 import Section from '@shared/ui/Section.astro';
 import SectionHeader from '@shared/ui/SectionHeader.astro';
 import ServiceCard from '@shared/ui/ServiceCard.astro';
+import SignalFrame from '@shared/ui/SignalFrame.astro';
 import SignalPattern from '@shared/ui/SignalPattern.astro';
 import TextLink from '@shared/ui/TextLink.astro';
 import projectPatternDemo from '../assets/projects/project-pattern-demo.svg';
@@ -70,6 +73,7 @@ const demoLogos = [
           </div>
           <nav class="catalog-index" aria-label="UI Kit sections">
             <a href="#foundations">Foundations</a>
+            <a href="#geometry">Geometry</a>
             <a href="#brand">Brand</a>
             <a href="#actions">Actions</a>
             <a href="#navigation">Navigation</a>
@@ -185,6 +189,22 @@ const demoLogos = [
                 <SignalPattern length="long" accent /><span
                   >Diagonal signal motif</span
                 >
+              </div>
+            </div>
+            <div class="geometry-production">
+              <div class="geometry-production__item">
+                <Metadata>Macro / production Hero</Metadata>
+                <HomeHeroVisual />
+              </div>
+              <div class="geometry-production__item">
+                <Metadata>Medium / production project</Metadata>
+                <HomeProjectVisual variant="signal" />
+              </div>
+              <div class="geometry-production__item">
+                <Metadata>Micro / production frame and signals</Metadata>
+                <SignalFrame accent node>
+                  <span class="geometry-production__micro-module">///</span>
+                </SignalFrame>
               </div>
             </div>
           </div>
@@ -723,6 +743,40 @@ const readingMeasure = '60-72ch';</code></pre>
   }
   .geometry-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .geometry-production {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .geometry-production__item {
+    display: grid;
+    gap: 1rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-raised);
+  }
+
+  .geometry-production :global(.home-hero-visual) {
+    min-height: 20rem;
+  }
+
+  .geometry-production :global(.home-project-visual),
+  .geometry-production :global(.home-project-visual > .signal-frame) {
+    min-height: 14rem;
+  }
+
+  .geometry-production__micro-module {
+    display: grid;
+    min-height: 8rem;
+    place-items: center;
+    margin: 2rem;
+    border: 1px solid var(--signal);
+    color: var(--signal);
+    font-family: var(--font-mono);
+    letter-spacing: 0.16em;
   }
   .geometry-panel {
     position: relative;
