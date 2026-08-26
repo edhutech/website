@@ -182,7 +182,7 @@ const contactLabel = currentLocale === 'es' ? 'Conversemos' : 'Contact';
 
   .site-header__inner {
     display: flex;
-    min-height: 5.5rem;
+    min-height: var(--header-height);
     align-items: center;
     justify-content: space-between;
     gap: 2rem;
@@ -277,7 +277,7 @@ const contactLabel = currentLocale === 'es' ? 'Conversemos' : 'Contact';
 
   @media (max-width: 63.999rem) {
     .site-header__inner {
-      min-height: 4.75rem;
+      min-height: var(--header-height);
     }
 
     .site-header__menu-button {

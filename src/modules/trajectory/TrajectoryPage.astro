@@ -38,7 +38,10 @@ const milestones = [
 ---
 
 <div class="trajectory-page">
-  <section class="trajectory-hero" aria-labelledby="trajectory-title">
+  <section
+    class="trajectory-hero primary-hero"
+    aria-labelledby="trajectory-title"
+  >
     <div class="layout-container trajectory-hero__grid">
       <div class="trajectory-hero__content">
         <CornerLine position="top-left" size="large" accent node />
@@ -169,10 +172,6 @@ const milestones = [
     border-bottom: 1px solid var(--border-subtle);
     background: var(--surface-page);
     color: var(--text-primary);
-  }
-
-  .trajectory-hero {
-    padding-block: clamp(4rem, 9vw, 8rem);
   }
 
   .trajectory-hero__grid {

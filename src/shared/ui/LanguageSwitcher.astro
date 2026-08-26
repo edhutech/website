@@ -19,7 +19,7 @@ const currentHref = getRoutePath(currentRoute, current);
     aria-current="page"
   >
     <span>{localeLabel}</span>
-    <span class="language-switcher__chevron" aria-hidden="true"></span>
+    <span class="language-switcher__exchange" aria-hidden="true">⇄</span>
   </a>
 </nav>
 
@@ -50,11 +50,9 @@ const currentHref = getRoutePath(currentRoute, current);
     color: var(--signal);
   }
 
-  .language-switcher__chevron {
-    width: 0.4rem;
-    height: 0.4rem;
-    border-right: 1px solid currentColor;
-    border-bottom: 1px solid currentColor;
-    transform: rotate(45deg) translateY(-0.1rem);
+  .language-switcher__exchange {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    line-height: 1;
   }
 </style>

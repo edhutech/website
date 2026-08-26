@@ -44,6 +44,7 @@
   --signal: var(--color-signal-coral);
   --motion-standard: 180ms ease;
   --motion-emphasis: 260ms ease;
+  --header-height: 5.5rem;
 }
 
 [data-tone='inverse'] {
@@ -106,6 +107,13 @@ a {
 
 .section-block[data-tone='inverse'] {
   background: var(--surface-strong);
+}
+
+.primary-hero {
+  display: grid;
+  min-height: calc(100dvh - var(--header-height));
+  padding-block: clamp(2rem, 3.5vw, 3rem);
+  align-items: center;
 }
 
 .eyebrow {
@@ -294,6 +302,12 @@ h4 {
 @media (min-width: 40rem) {
   .layout-container {
     width: min(100% - 4rem, 80rem);
+  }
+}
+
+@media (max-width: 63.999rem) {
+  :root {
+    --header-height: 4.75rem;
   }
 }
 

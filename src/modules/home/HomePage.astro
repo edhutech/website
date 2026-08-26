@@ -62,7 +62,7 @@ const organizationGroups = [
 ---
 
 <div class="home-page">
-  <section class="home-hero" aria-labelledby="home-title">
+  <section class="home-hero primary-hero" aria-labelledby="home-title">
     <div class="layout-container home-hero__grid">
       <div class="home-hero__content">
         <CornerLine position="top-left" size="large" accent node />
@@ -86,7 +86,10 @@ const organizationGroups = [
     </div>
   </section>
 
-  <section class="home-organizations" aria-labelledby="organizations-title">
+  <section
+    class="home-organizations home-organizations--lavender"
+    aria-labelledby="organizations-title"
+  >
     <div class="layout-container">
       <div class="home-section-heading">
         <Metadata>Organizaciones</Metadata>
@@ -111,25 +114,26 @@ const organizationGroups = [
 
   <section class="home-capability" aria-labelledby="capability-title">
     <div class="layout-container home-capability__grid">
-      <div>
-        <h2 id="capability-title">Producto, tecnología y negocio</h2>
-      </div>
-      <div class="home-capability__copy">
-        <p>
-          Soy Edhú Nuñez, AI Product Builder. Mi principal fortaleza está en
-          producto: comprender problemas, definir prioridades y convertir
-          necesidades en soluciones digitales. También participo directamente en
-          la construcción, utilizando IA, código y herramientas de desarrollo
-          para crear prototipos y productos funcionales. Complemento este
-          trabajo con una mirada de negocio para que lo construido responda a
-          objetivos reales.
-        </p>
-        <p>
-          También participo como profesor, mentor, tallerista y ponente en
-          programas de emprendimiento, producto y tecnología, acompañando a
-          personas y equipos desde la identificación del problema hasta la
-          creación de prototipos y productos.
-        </p>
+      <div class="home-capability__media" aria-hidden="true"></div>
+      <div class="home-capability__content grid gap-6">
+        <div class="grid gap-4">
+          <Metadata>SOBRE MÍ</Metadata>
+          <h2 id="capability-title" class="m-0">
+            Producto, tecnología y negocio.
+          </h2>
+        </div>
+        <div class="home-capability__copy grid gap-3">
+          <p>
+            Soy Edhú Nuñez, AI Product Builder. Combino producto, tecnología e
+            IA para transformar problemas y necesidades en productos digitales
+            funcionales, participando tanto en su definición como en su
+            construcción.
+          </p>
+          <p>
+            También comparto esta experiencia como profesor, mentor, tallerista
+            y ponente en programas de emprendimiento, producto y tecnología.
+          </p>
+        </div>
         <TextLink href={getRoutePath('trajectory', 'es')}>
           Ver trayectoria
         </TextLink>
@@ -166,7 +170,11 @@ const organizationGroups = [
     </div>
   </section>
 
-  <section class="home-projects" aria-labelledby="projects-title">
+  <section
+    class="home-projects"
+    data-tone="inverse"
+    aria-labelledby="projects-title"
+  >
     <div class="layout-container">
       <div class="home-section-heading home-section-heading--wide">
         <Metadata>PROYECTOS</Metadata>
@@ -180,6 +188,7 @@ const organizationGroups = [
         {
           projects.map((project) => (
             <ProjectCard
+              tone="inverse"
               name={project.data.name}
               metadata={project.data.metadata}
               title={project.data.title}
@@ -227,7 +236,6 @@ const organizationGroups = [
   }
 
   .home-hero {
-    padding-block: clamp(4rem, 9vw, 8rem);
     border-bottom: 1px solid var(--border-subtle);
     background: var(--surface-page);
   }
@@ -273,6 +281,10 @@ const organizationGroups = [
     padding-block: clamp(3rem, 6vw, 5rem);
     border-bottom: 1px solid var(--border-subtle);
     background: var(--surface-page);
+  }
+
+  .home-organizations--lavender {
+    background: var(--surface-lavender-light);
   }
 
   .home-section-heading {
@@ -352,13 +364,23 @@ const organizationGroups = [
 
   .home-capability__grid {
     display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     gap: clamp(2rem, 8vw, 9rem);
+    align-items: center;
+  }
+
+  .home-capability__media {
+    aspect-ratio: 4 / 5;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-page);
+  }
+
+  .home-capability__content {
+    max-width: 60ch;
   }
 
   .home-capability h2 {
-    max-width: 9ch;
-    margin: 1rem 0 0;
+    max-width: 12ch;
     font-family: var(--font-heading);
     font-size: clamp(2.5rem, 5vw, 5rem);
     font-weight: 600;
@@ -367,22 +389,9 @@ const organizationGroups = [
   }
 
   .home-capability__copy {
-    max-width: 60ch;
-  }
-
-  .home-capability__copy p {
-    margin: 0;
     color: var(--text-secondary);
     font-size: 1.125rem;
     line-height: 1.7;
-  }
-
-  .home-capability__copy p + p {
-    margin-top: 1.5rem;
-  }
-
-  .home-capability__copy .signal-link {
-    margin-top: 2rem;
   }
 
   .home-services,
@@ -391,11 +400,11 @@ const organizationGroups = [
   }
 
   .home-services {
-    background: var(--surface-page);
+    background: var(--surface-lavender-light);
   }
 
   .home-projects {
-    background: var(--surface-page);
+    background: var(--surface-strong);
     color: var(--text-primary);
   }
 
@@ -455,6 +464,11 @@ const organizationGroups = [
 
     .home-capability__grid {
       gap: 3rem;
+    }
+
+    .home-capability__media {
+      width: min(100%, 24rem);
+      justify-self: center;
     }
   }
 </style>

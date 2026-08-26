@@ -4,7 +4,7 @@ import CornerLine from '@shared/ui/CornerLine.astro';
 ---
 
 <div class="contact-page">
-  <section class="contact-hero" aria-labelledby="contact-title">
+  <section class="contact-hero primary-hero" aria-labelledby="contact-title">
     <div class="layout-container contact-hero__grid">
       <div class="contact-hero__content">
         <CornerLine position="top-left" size="large" accent node />
@@ -40,10 +40,6 @@ import CornerLine from '@shared/ui/CornerLine.astro';
     border-bottom: 1px solid var(--border-subtle);
     background: var(--surface-page);
     color: var(--text-primary);
-  }
-
-  .contact-hero {
-    padding-block: clamp(4rem, 9vw, 8rem);
   }
 
   .contact-hero__grid {
@@ -119,7 +115,10 @@ import CornerLine from '@shared/ui/CornerLine.astro';
   }
 
   @media (max-width: 48rem) {
-    .contact-hero__grid,
+    .contact-hero__grid {
+      grid-template-columns: 1fr;
+    }
+
     .contact-hero__signal {
       min-height: 14rem;
     }

@@ -14,7 +14,10 @@ const { experience, finalCta } = service;
 <div
   class:list={['service-detail-page', `service-detail-page--${service.kind}`]}
 >
-  <section class="service-detail-hero" aria-labelledby="service-detail-title">
+  <section
+    class="service-detail-hero primary-hero"
+    aria-labelledby="service-detail-title"
+  >
     <div class="layout-container service-detail-hero__grid">
       <div class="service-detail-hero__content">
         <CornerLine position="top-left" size="large" accent node />
@@ -250,7 +253,6 @@ const { experience, finalCta } = service;
   }
 
   .service-detail-hero {
-    padding-block: clamp(4rem, 9vw, 8rem);
     border-bottom: 1px solid var(--border-subtle);
     background: var(--surface-page);
   }
