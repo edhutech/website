@@ -1,0 +1,45 @@
+---
+import Metadata from './Metadata.astro';
+
+type Props = {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  id?: string;
+  tone?: 'default' | 'inverse';
+};
+
+const {
+  eyebrow,
+  title,
+  description,
+  id,
+  tone = 'default',
+} = Astro.props as Props;
+---
+
+<header class="grid max-w-3xl gap-4" data-tone={tone}>
+  {eyebrow && <Metadata tone={tone}>{eyebrow}</Metadata>}
+  <h2 class="section-header__title" id={id}>{title}</h2>
+  {description && <p class="section-header__description">{description}</p>}
+</header>
+
+<style>
+  .section-header__title {
+    max-width: 18ch;
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3.75rem);
+    font-weight: 600;
+    letter-spacing: -0.06em;
+    line-height: 0.98;
+  }
+
+  .section-header__description {
+    max-width: 58ch;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+</style>

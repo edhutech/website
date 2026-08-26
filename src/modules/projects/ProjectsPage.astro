@@ -1,5 +1,7 @@
 ---
 import Metadata from '@shared/ui/Metadata.astro';
+import RouteCard from '@shared/ui/RouteCard.astro';
+import SectionHeader from '@shared/ui/SectionHeader.astro';
 import TextLink from '@shared/ui/TextLink.astro';
 import { getRoutePath } from '@shared/i18n/routes';
 import { getProjectDetailPath } from '@entities/project/cases';
@@ -55,43 +57,32 @@ const contextGroups = isAiProductBuilder
         aria-labelledby="routes-title"
       >
         <div class="layout-container">
-          <div class="projects-section-heading">
-            <Metadata>RECORRIDOS</Metadata>
-            <h2 id="routes-title">¿Qué tipo de proyectos quieres explorar?</h2>
-          </div>
+          <SectionHeader
+            id="routes-title"
+            eyebrow="RECORRIDOS"
+            title="¿Qué tipo de proyectos quieres explorar?"
+          />
           <div class="projects-route-grid">
-            <article class="projects-route">
-              <Metadata>AI PRODUCT BUILDER</Metadata>
-              <h3>AI Product Builder</h3>
-              <p>
-                Casos que muestran productos construidos con IA y experiencia de
-                producto aplicada a problemas, recorridos, decisiones y
-                ejecución.
-              </p>
-              <p class="projects-route__includes">
-                <strong>Incluye:</strong> Construidos con IA · Experiencia de
-                producto
-              </p>
-              <TextLink href={getRoutePath('projectsAiProductBuilder', 'es')}>
-                Ver proyectos
-              </TextLink>
-            </article>
-            <article class="projects-route">
-              <Metadata>SOLUCIONES WEB</Metadata>
-              <h3>Soluciones web</h3>
-              <p>
-                Landings, plataformas educativas, ecommerce, directorios y
-                sitios institucionales construidos para responder a necesidades
-                concretas de empresas y organizaciones.
-              </p>
-              <p class="projects-route__includes">
-                <strong>Incluye:</strong> Plataformas educativas · Ecommerce ·
-                Landings · Directorios · Sitios institucionales
-              </p>
-              <TextLink href={getRoutePath('projectsWebSolutions', 'es')}>
-                Ver proyectos
-              </TextLink>
-            </article>
+            <RouteCard
+              metadata="AI PRODUCT BUILDER"
+              title="AI Product Builder"
+              description="Casos que muestran productos construidos con IA y experiencia de producto aplicada a problemas, recorridos, decisiones y ejecución."
+              supportingText="Incluye: Construidos con IA · Experiencia de producto"
+              action={{
+                label: 'Ver proyectos',
+                href: getRoutePath('projectsAiProductBuilder', 'es'),
+              }}
+            />
+            <RouteCard
+              metadata="SOLUCIONES WEB"
+              title="Soluciones web"
+              description="Landings, plataformas educativas, ecommerce, directorios y sitios institucionales construidos para responder a necesidades concretas de empresas y organizaciones."
+              supportingText="Incluye: Plataformas educativas · Ecommerce · Landings · Directorios · Sitios institucionales"
+              action={{
+                label: 'Ver proyectos',
+                href: getRoutePath('projectsWebSolutions', 'es'),
+              }}
+            />
           </div>
         </div>
       </section>
@@ -100,12 +91,13 @@ const contextGroups = isAiProductBuilder
 
   <section class="projects-list section-block" aria-labelledby="list-title">
     <div class="layout-container">
-      <div class="projects-section-heading">
-        <Metadata>{category ? categoryLabel : 'SELECCIÓN'}</Metadata>
-        <h2 id="list-title">
-          {category ? 'Proyectos seleccionados' : 'Una selección de proyectos'}
-        </h2>
-      </div>
+      <SectionHeader
+        id="list-title"
+        eyebrow={category ? categoryLabel : 'SELECCIÓN'}
+        title={category
+          ? 'Proyectos seleccionados'
+          : 'Una selección de proyectos'}
+      />
       <div class="projects-list__items">
         {
           category === 'ai-product-builder'

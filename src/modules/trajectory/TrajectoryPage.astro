@@ -1,7 +1,8 @@
 ---
 import CTASection from '@shared/ui/CTASection.astro';
 import CornerLine from '@shared/ui/CornerLine.astro';
-import Metadata from '@shared/ui/Metadata.astro';
+import InfoCard from '@shared/ui/InfoCard.astro';
+import SectionHeader from '@shared/ui/SectionHeader.astro';
 import TextLink from '@shared/ui/TextLink.astro';
 import { getRoutePath } from '@shared/i18n/routes';
 
@@ -71,10 +72,11 @@ const milestones = [
 
   <section class="trajectory-experience" aria-labelledby="experience-title">
     <div class="layout-container trajectory-section-grid">
-      <div class="trajectory-section-heading">
-        <Metadata>Experiencia construyendo productos</Metadata>
-        <h2 id="experience-title">De las ideas a productos funcionales</h2>
-      </div>
+      <SectionHeader
+        id="experience-title"
+        eyebrow="Experiencia construyendo productos"
+        title="De las ideas a productos funcionales"
+      />
       <div class="trajectory-section-content">
         <p>
           Mi experiencia se ha desarrollado entre producto y construcción. He
@@ -102,12 +104,11 @@ const milestones = [
 
   <section class="trajectory-ecosystem" aria-labelledby="ecosystem-title">
     <div class="layout-container trajectory-section-grid">
-      <div class="trajectory-section-heading">
-        <Metadata>Formación y ecosistema</Metadata>
-        <h2 id="ecosystem-title">
-          Compartir y acompañar también es parte de mi práctica
-        </h2>
-      </div>
+      <SectionHeader
+        id="ecosystem-title"
+        eyebrow="Formación y ecosistema"
+        title="Compartir y acompañar también es parte de mi práctica"
+      />
       <div class="trajectory-section-content">
         <p>
           Participo en programas y comunidades donde comparto aprendizajes y
@@ -116,10 +117,7 @@ const milestones = [
         <div class="trajectory-roles">
           {
             roles.map((role) => (
-              <article class="trajectory-role">
-                <h3>{role.title}</h3>
-                <p>{role.description}</p>
-              </article>
+              <InfoCard title={role.title} description={role.description} />
             ))
           }
         </div>
@@ -129,10 +127,11 @@ const milestones = [
 
   <section class="trajectory-milestones" aria-labelledby="milestones-title">
     <div class="layout-container">
-      <div class="trajectory-section-heading trajectory-section-heading--wide">
-        <Metadata>Hitos del recorrido</Metadata>
-        <h2 id="milestones-title">Hitos que han marcado el recorrido</h2>
-      </div>
+      <SectionHeader
+        id="milestones-title"
+        eyebrow="Hitos del recorrido"
+        title="Hitos que han marcado el recorrido"
+      />
       <ol class="trajectory-milestone-list">
         {
           milestones.map((milestone, index) => (

@@ -1,8 +1,9 @@
 ---
 import CTASection from '@shared/ui/CTASection.astro';
 import CornerLine from '@shared/ui/CornerLine.astro';
-import Metadata from '@shared/ui/Metadata.astro';
-import TextLink from '@shared/ui/TextLink.astro';
+import InfoCard from '@shared/ui/InfoCard.astro';
+import RouteCard from '@shared/ui/RouteCard.astro';
+import SectionHeader from '@shared/ui/SectionHeader.astro';
 import { getRoutePath } from '@shared/i18n/routes';
 
 const servicePaths = [
@@ -79,22 +80,24 @@ const principles = [
 
   <section class="services-paths" aria-labelledby="services-paths-title">
     <div class="layout-container">
-      <div class="services-section-heading">
-        <Metadata>Servicios según la necesidad</Metadata>
-        <h2 id="services-paths-title">¿En qué puedo ayudarte?</h2>
-      </div>
+      <SectionHeader
+        id="services-paths-title"
+        eyebrow="Servicios según la necesidad"
+        title="¿En qué puedo ayudarte?"
+      />
       <div class="services-paths__grid">
         {
           servicePaths.map((path, index) => (
-            <article class="service-path">
-              <span class="service-path__index">0{index + 1}</span>
-              <h3>{path.need}</h3>
-              <p>{path.description}</p>
-              <p class="service-path__service">Servicio: {path.service}</p>
-              <TextLink href={getRoutePath(path.routeId, 'es')}>
-                Ver servicio
-              </TextLink>
-            </article>
+            <RouteCard
+              index={`0${index + 1}`}
+              title={path.need}
+              description={path.description}
+              supportingText={`Servicio: ${path.service}`}
+              action={{
+                label: 'Ver servicio',
+                href: getRoutePath(path.routeId, 'es'),
+              }}
+            />
           ))
         }
       </div>
@@ -103,12 +106,11 @@ const principles = [
 
   <section class="services-approach" aria-labelledby="approach-title">
     <div class="layout-container">
-      <div class="services-approach__heading">
-        <Metadata>Enfoque</Metadata>
-        <h2 id="approach-title">
-          Producto, tecnología y negocio en un mismo proceso
-        </h2>
-      </div>
+      <SectionHeader
+        id="approach-title"
+        eyebrow="Enfoque"
+        title="Producto, tecnología y negocio en un mismo proceso"
+      />
       <div class="services-approach__content">
         <p>
           Cada proyecto parte de comprender la necesidad, definir el alcance
@@ -119,10 +121,10 @@ const principles = [
         <div class="services-principles">
           {
             principles.map((principle) => (
-              <article class="services-principle">
-                <h3>{principle.title}</h3>
-                <p>{principle.description}</p>
-              </article>
+              <InfoCard
+                title={principle.title}
+                description={principle.description}
+              />
             ))
           }
         </div>

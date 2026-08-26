@@ -12,8 +12,11 @@ import LanguageSwitcher from '@shared/ui/LanguageSwitcher.astro';
 import Logo from '@shared/ui/Logo.astro';
 import LogoStrip from '@shared/ui/LogoStrip.astro';
 import Metadata from '@shared/ui/Metadata.astro';
+import InfoCard from '@shared/ui/InfoCard.astro';
 import ProjectCard from '@entities/project/ui/ProjectCard.astro';
+import RouteCard from '@shared/ui/RouteCard.astro';
 import Section from '@shared/ui/Section.astro';
+import SectionHeader from '@shared/ui/SectionHeader.astro';
 import ServiceCard from '@shared/ui/ServiceCard.astro';
 import SignalPattern from '@shared/ui/SignalPattern.astro';
 import TextLink from '@shared/ui/TextLink.astro';
@@ -271,15 +274,34 @@ const demoLogos = [
             </div>
           </div>
           <div class="section-specimen">
-            <Section
-              eyebrow="Section primitive"
-              title="A reusable rhythm boundary"
-            >
-              <p>
-                Sections establish spacing and tone without duplicating page
-                composition.
-              </p>
+            <Section surface="paper" labelledBy="section-paper-title">
+              <SectionHeader
+                id="section-paper-title"
+                eyebrow="Paper surface"
+                title="A reusable rhythm boundary"
+                description="Sections establish spacing and tone without duplicating page composition."
+              />
             </Section>
+            <div class="section-specimen__surfaces">
+              <Section
+                surface="lavender-light"
+                labelledBy="section-lavender-title"
+              >
+                <SectionHeader
+                  id="section-lavender-title"
+                  eyebrow="Lavender Light surface"
+                  title="A softer editorial plane"
+                />
+              </Section>
+              <Section surface="ink" labelledBy="section-ink-title">
+                <SectionHeader
+                  id="section-ink-title"
+                  eyebrow="Ink surface"
+                  title="Inverse contrast stays coherent"
+                  tone="inverse"
+                />
+              </Section>
+            </div>
           </div>
         </div>
       </section>
@@ -313,6 +335,21 @@ const demoLogos = [
               label="Neutral organization treatment / demo"
               logos={demoLogos}
             />
+            <div class="card-grid">
+              <RouteCard
+                index="01"
+                metadata="Route card / demo"
+                title="Choose a path"
+                description="A route card helps visitors identify the right project path without adding page logic."
+                supportingText="Includes a clear next step"
+                action={{ label: 'Inspect pattern', href: '#content' }}
+              /><InfoCard
+                index="01"
+                metadata="Info card / demo"
+                title="Compact information"
+                description="An information card keeps a short, structured explanation readable inside a parent grid."
+              />
+            </div>
             <div class="card-grid">
               <ServiceCard
                 metadata="Service pattern / demo"
@@ -784,6 +821,12 @@ const readingMeasure = '60-72ch';</code></pre>
   .editorial-demo {
     display: grid;
     gap: clamp(3rem, 7vw, 6rem);
+  }
+
+  .section-specimen__surfaces {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
   }
   .catalog-media-placeholder,
   .catalog-lead-placeholder,

@@ -6,6 +6,7 @@ import CornerLine from '@shared/ui/CornerLine.astro';
 import Metadata from '@shared/ui/Metadata.astro';
 import ProjectCard from '@entities/project/ui/ProjectCard.astro';
 import ServiceCard from '@shared/ui/ServiceCard.astro';
+import SectionHeader from '@shared/ui/SectionHeader.astro';
 import TextLink from '@shared/ui/TextLink.astro';
 import { getRoutePath } from '@shared/i18n/routes';
 import { getHomeProjects } from '@entities/project/types';
@@ -91,10 +92,11 @@ const organizationGroups = [
     aria-labelledby="organizations-title"
   >
     <div class="layout-container">
-      <div class="home-section-heading">
-        <Metadata>Organizaciones</Metadata>
-        <h2 id="organizations-title">Organizaciones</h2>
-      </div>
+      <SectionHeader
+        id="organizations-title"
+        eyebrow="Organizaciones"
+        title="Organizaciones"
+      />
       <div class="home-organizations__groups">
         {
           organizationGroups.map((group) => (
@@ -143,15 +145,12 @@ const organizationGroups = [
 
   <section class="home-services" aria-labelledby="services-title">
     <div class="layout-container">
-      <div class="home-section-heading home-section-heading--wide">
-        <Metadata>SERVICIOS</Metadata>
-        <h2 id="services-title">¿Cómo puedo ayudarte?</h2>
-        <p>
-          Trabajo con empresas, organizaciones y equipos de Latinoamérica para
-          definir, construir y mejorar productos, soluciones digitales y
-          experiencias de aprendizaje.
-        </p>
-      </div>
+      <SectionHeader
+        id="services-title"
+        eyebrow="SERVICIOS"
+        title="¿Cómo puedo ayudarte?"
+        description="Trabajo con empresas, organizaciones y equipos de Latinoamérica para definir, construir y mejorar productos, soluciones digitales y experiencias de aprendizaje."
+      />
       <div class="home-services__grid">
         {
           services.map((service) => (
@@ -176,14 +175,13 @@ const organizationGroups = [
     aria-labelledby="projects-title"
   >
     <div class="layout-container">
-      <div class="home-section-heading home-section-heading--wide">
-        <Metadata>PROYECTOS</Metadata>
-        <h2 id="projects-title">Proyectos seleccionados</h2>
-        <p>
-          Una selección breve de productos y soluciones que respaldan mi trabajo
-          en producto, tecnología y construcción.
-        </p>
-      </div>
+      <SectionHeader
+        id="projects-title"
+        eyebrow="PROYECTOS"
+        title="Proyectos seleccionados"
+        description="Una selección breve de productos y soluciones que respaldan mi trabajo en producto, tecnología y construcción."
+        tone="inverse"
+      />
       <div class="home-projects__grid">
         {
           projects.map((project) => (

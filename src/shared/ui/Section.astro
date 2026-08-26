@@ -1,11 +1,36 @@
 ---
-const { id, tone = 'default', eyebrow, title } = Astro.props;
+type Props = {
+  id?: string;
+  surface?: 'paper' | 'lavender-light' | 'ink';
+  labelledBy?: string;
+};
+
+const { id, surface = 'paper', labelledBy } = Astro.props as Props;
+const tone = surface === 'ink' ? 'inverse' : 'default';
 ---
 
-<section class="section-block" data-tone={tone} id={id}>
+<section
+  class="section-block py-16 lg:py-32"
+  data-surface={surface}
+  data-tone={tone}
+  id={id}
+  aria-labelledby={labelledBy}
+>
   <div class="layout-container">
-    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-    {title && <h2 class="editorial-heading">{title}</h2>}
     <slot />
   </div>
 </section>
+
+<style>
+  .section-block[data-surface='paper'] {
+    background: var(--surface-paper);
+  }
+
+  .section-block[data-surface='lavender-light'] {
+    background: var(--surface-lavender-light);
+  }
+
+  .section-block[data-surface='ink'] {
+    background: var(--surface-ink);
+  }
+</style>

@@ -2,7 +2,9 @@
 import Button from '@shared/ui/Button.astro';
 import CTASection from '@shared/ui/CTASection.astro';
 import CornerLine from '@shared/ui/CornerLine.astro';
+import InfoCard from '@shared/ui/InfoCard.astro';
 import Metadata from '@shared/ui/Metadata.astro';
+import SectionHeader from '@shared/ui/SectionHeader.astro';
 import TextLink from '@shared/ui/TextLink.astro';
 import { getRoutePath } from '@shared/i18n/routes';
 import type { ServiceDefinition } from './serviceContent';
@@ -41,21 +43,20 @@ const { experience, finalCta } = service;
     aria-labelledby="capabilities-title"
   >
     <div class="layout-container">
-      <div class="service-detail-section-heading">
-        {service.kind !== 'web' && <Metadata>Qué puedo hacer por ti</Metadata>}
-        <h2 id="capabilities-title">{service.capabilitiesTitle}</h2>
-      </div>
+      <SectionHeader
+        id="capabilities-title"
+        eyebrow={service.kind !== 'web' ? 'Qué puedo hacer por ti' : undefined}
+        title={service.capabilitiesTitle}
+      />
       {
         service.capabilities && (
           <div class="service-detail-capabilities__grid">
             {service.capabilities.map((capability, index) => (
-              <article class="service-detail-capability">
-                <span class="service-detail-capability__index">
-                  0{index + 1}
-                </span>
-                <h3>{capability.title}</h3>
-                <p>{capability.description}</p>
-              </article>
+              <InfoCard
+                index={`0${index + 1}`}
+                title={capability.title}
+                description={capability.description}
+              />
             ))}
           </div>
         )
@@ -81,13 +82,12 @@ const { experience, finalCta } = service;
     service.pricing && (
       <section class="service-detail-pricing" aria-labelledby="pricing-title">
         <div class="layout-container">
-          <div class="service-detail-section-heading">
-            <Metadata>Precios referenciales</Metadata>
-            <h2 id="pricing-title">{service.pricing.title}</h2>
-            <p class="service-detail-section-description">
-              {service.pricing.description}
-            </p>
-          </div>
+          <SectionHeader
+            id="pricing-title"
+            eyebrow="Precios referenciales"
+            title={service.pricing.title}
+            description={service.pricing.description}
+          />
           <div class="service-detail-pricing__grid">
             {service.pricing.items.map((item) => (
               <article class="service-price">
@@ -110,12 +110,11 @@ const { experience, finalCta } = service;
         aria-labelledby="modalities-title"
       >
         <div class="layout-container">
-          <div class="service-detail-section-heading">
-            <Metadata>Modalidades de trabajo</Metadata>
-            <h2 id="modalities-title">
-              El nivel de participación que tu producto necesita
-            </h2>
-          </div>
+          <SectionHeader
+            id="modalities-title"
+            eyebrow="Modalidades de trabajo"
+            title="El nivel de participación que tu producto necesita"
+          />
           <div class="service-detail-modalities__grid">
             {service.modalities.map((modality) => (
               <article class="service-modality">
@@ -156,18 +155,16 @@ const { experience, finalCta } = service;
     service.approach && (
       <section class="service-detail-approach" aria-labelledby="approach-title">
         <div class="layout-container service-detail-approach__grid">
-          <div class="service-detail-section-heading">
-            <Metadata>Cómo trabajo</Metadata>
-            <h2 id="approach-title">{service.approach.title}</h2>
-          </div>
+          <SectionHeader
+            id="approach-title"
+            eyebrow="Cómo trabajo"
+            title={service.approach.title}
+          />
           <div class="service-detail-approach__copy">
             {service.approach.steps && (
               <div class="service-detail-approach__steps">
                 {service.approach.steps.map((step) => (
-                  <article class="service-approach-step">
-                    <h3>{step.title}</h3>
-                    <p>{step.description}</p>
-                  </article>
+                  <InfoCard title={step.title} description={step.description} />
                 ))}
               </div>
             )}
@@ -187,14 +184,15 @@ const { experience, finalCta } = service;
         aria-labelledby="experience-title"
       >
         <div class="layout-container">
-          <div class="service-detail-section-heading">
-            <Metadata>
-              {service.kind === 'product' || service.kind === 'web'
+          <SectionHeader
+            id="experience-title"
+            eyebrow={
+              service.kind === 'product' || service.kind === 'web'
                 ? 'Proyectos relacionados'
-                : 'Experiencia relacionada'}
-            </Metadata>
-            <h2 id="experience-title">{experience.title}</h2>
-          </div>
+                : 'Experiencia relacionada'
+            }
+            title={experience.title}
+          />
           {experience.introduction && (
             <p class="service-detail-experience__intro">
               {experience.introduction}
