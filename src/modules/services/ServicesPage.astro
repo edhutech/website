@@ -1,8 +1,9 @@
 ---
 import CTASection from '@shared/ui/CTASection.astro';
-import CornerLine from '@shared/ui/CornerLine.astro';
 import InfoCard from '@shared/ui/InfoCard.astro';
+import PrimaryHero from '@shared/ui/PrimaryHero.astro';
 import RouteCard from '@shared/ui/RouteCard.astro';
+import Section from '@shared/ui/Section.astro';
 import SectionHeader from '@shared/ui/SectionHeader.astro';
 import { getRoutePath } from '@shared/i18n/routes';
 
@@ -57,29 +58,21 @@ const principles = [
 ---
 
 <div class="services-page">
-  <section class="services-hero primary-hero" aria-labelledby="services-title">
-    <div class="layout-container services-hero__grid">
-      <div class="services-hero__content">
-        <CornerLine position="top-left" size="large" accent node />
-        <h1 id="services-title">
-          Servicios para construir productos y soluciones digitales
-        </h1>
-        <p>
-          Trabajo con empresas, organizaciones y equipos que necesitan construir
-          una solución digital, avanzar un producto o desarrollar una
-          experiencia de formación.
-        </p>
-      </div>
-      <div class="services-hero__signal" aria-hidden="true">
-        <span class="services-hero__signal-frame"></span>
-        <span class="services-hero__signal-node"></span>
-        <span class="services-hero__signal-lines">///</span>
-      </div>
+  <PrimaryHero
+    id="services-title"
+    class="services-hero"
+    title="Servicios para construir productos y soluciones digitales"
+    description="Trabajo con empresas, organizaciones y equipos que necesitan construir una solución digital, avanzar un producto o desarrollar una experiencia de formación."
+  >
+    <div slot="visual" class="services-hero__signal" aria-hidden="true">
+      <span class="services-hero__signal-frame"></span>
+      <span class="services-hero__signal-node"></span>
+      <span class="services-hero__signal-lines">///</span>
     </div>
-  </section>
+  </PrimaryHero>
 
-  <section class="services-paths" aria-labelledby="services-paths-title">
-    <div class="layout-container">
+  <Section labelledBy="services-paths-title" class="services-paths">
+    <div>
       <SectionHeader
         id="services-paths-title"
         eyebrow="Servicios según la necesidad"
@@ -102,10 +95,10 @@ const principles = [
         }
       </div>
     </div>
-  </section>
+  </Section>
 
-  <section class="services-approach" aria-labelledby="approach-title">
-    <div class="layout-container">
+  <Section labelledBy="approach-title" class="services-approach">
+    <div>
       <SectionHeader
         id="approach-title"
         eyebrow="Enfoque"
@@ -130,7 +123,7 @@ const principles = [
         </div>
       </div>
     </div>
-  </section>
+  </Section>
 
   <CTASection
     title="¿No tienes claro qué servicio necesitas?"
@@ -153,37 +146,6 @@ const principles = [
   .services-hero {
     border-bottom: 1px solid var(--border-subtle);
     background: var(--surface-page);
-  }
-
-  .services-hero__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.8fr);
-    gap: clamp(3rem, 9vw, 9rem);
-    align-items: center;
-  }
-
-  .services-hero__content {
-    position: relative;
-    max-width: 58rem;
-    padding-block: 2rem;
-  }
-
-  .services-hero h1 {
-    max-width: 12ch;
-    margin: 1.5rem 0;
-    font-family: var(--font-heading);
-    font-size: clamp(3rem, 6vw, 6rem);
-    font-weight: 600;
-    letter-spacing: -0.07em;
-    line-height: 0.94;
-  }
-
-  .services-hero__content > p {
-    max-width: 52ch;
-    margin: 0;
-    color: var(--text-secondary);
-    font-size: 1.125rem;
-    line-height: 1.65;
   }
 
   .services-hero__signal {
@@ -231,78 +193,11 @@ const principles = [
     background: var(--surface-page);
   }
 
-  .services-section-heading {
-    display: grid;
-    gap: 1rem;
-    max-width: 44rem;
-  }
-
-  .services-section-heading h2,
-  .services-approach h2 {
-    margin: 0;
-    font-family: var(--font-heading);
-    font-size: clamp(2.25rem, 4vw, 4.5rem);
-    font-weight: 600;
-    letter-spacing: -0.06em;
-    line-height: 0.98;
-  }
-
   .services-paths__grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     margin-top: clamp(3rem, 6vw, 5rem);
     border-block-start: 1px solid var(--border-subtle);
-  }
-
-  .service-path {
-    position: relative;
-    display: grid;
-    align-content: start;
-    min-height: 22rem;
-    padding: clamp(1.5rem, 4vw, 3rem);
-    border-block-end: 1px solid var(--border-subtle);
-  }
-
-  .service-path:nth-child(odd) {
-    border-inline-end: 1px solid var(--border-subtle);
-  }
-
-  .service-path__index {
-    color: var(--signal);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-  }
-
-  .service-path h3 {
-    max-width: 18ch;
-    margin: 3rem 0 1rem;
-    font-family: var(--font-heading);
-    font-size: clamp(1.5rem, 3vw, 2.5rem);
-    font-weight: 600;
-    letter-spacing: -0.04em;
-    line-height: 1.02;
-  }
-
-  .service-path p {
-    max-width: 46ch;
-    margin: 0;
-    color: var(--text-secondary);
-    line-height: 1.6;
-  }
-
-  .service-path__service {
-    margin-top: 1.25rem !important;
-    color: var(--text-primary) !important;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-  }
-
-  .service-path :global(.signal-link) {
-    margin-top: 1.5rem;
   }
 
   .services-approach {
@@ -321,10 +216,6 @@ const principles = [
     max-width: 32rem;
   }
 
-  .services-approach h2 {
-    margin-top: 1rem;
-  }
-
   .services-approach__content > p {
     max-width: 58ch;
     margin: 0;
@@ -339,28 +230,7 @@ const principles = [
     border-block-start: 1px solid var(--border-subtle);
   }
 
-  .services-principle {
-    padding-block: 1.5rem;
-    border-block-end: 1px solid var(--border-subtle);
-  }
-
-  .services-principle h3 {
-    margin: 0 0 0.75rem;
-    font-family: var(--font-heading);
-    font-size: 1.5rem;
-    font-weight: 600;
-    letter-spacing: -0.03em;
-  }
-
-  .services-principle p {
-    max-width: 48ch;
-    margin: 0;
-    color: var(--text-secondary);
-    line-height: 1.6;
-  }
-
   @media (max-width: 63.999rem) {
-    .services-hero__grid,
     .services-approach > .layout-container {
       grid-template-columns: 1fr;
     }
@@ -373,10 +243,6 @@ const principles = [
   @media (max-width: 39.999rem) {
     .services-paths__grid {
       grid-template-columns: 1fr;
-    }
-
-    .service-path:nth-child(odd) {
-      border-inline-end: 0;
     }
   }
 </style>

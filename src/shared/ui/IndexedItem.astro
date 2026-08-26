@@ -1,0 +1,52 @@
+---
+export interface Props {
+  index: string;
+  as?: 'div' | 'li';
+  class?: string;
+}
+
+const { index, as: Element = 'div', class: className } = Astro.props as Props;
+---
+
+{
+  Element === 'li' ? (
+    <li class:list={['indexed-item', className]}>
+      <span class="indexed-item__index" aria-hidden="true">
+        {index}
+      </span>
+      <div class="indexed-item__content">
+        <slot />
+      </div>
+    </li>
+  ) : (
+    <div class:list={['indexed-item', className]}>
+      <span class="indexed-item__index" aria-hidden="true">
+        {index}
+      </span>
+      <div class="indexed-item__content">
+        <slot />
+      </div>
+    </div>
+  )
+}
+
+<style>
+  .indexed-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .indexed-item__index {
+    flex: 0 0 2rem;
+    color: var(--signal);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+  }
+
+  .indexed-item__content {
+    min-width: 0;
+    flex: 1;
+  }
+</style>

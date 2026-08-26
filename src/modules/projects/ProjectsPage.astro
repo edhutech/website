@@ -1,15 +1,15 @@
 ---
-import Metadata from '@shared/ui/Metadata.astro';
 import RouteCard from '@shared/ui/RouteCard.astro';
+import Metadata from '@shared/ui/Metadata.astro';
+import Section from '@shared/ui/Section.astro';
 import SectionHeader from '@shared/ui/SectionHeader.astro';
-import TextLink from '@shared/ui/TextLink.astro';
 import { getRoutePath } from '@shared/i18n/routes';
-import { getProjectDetailPath } from '@entities/project/cases';
 import {
   getProjectContextGroups,
   type ProjectPortfolio,
 } from '@entities/project/portfolio';
 import { type ProjectEntry } from '@entities/project/types';
+import ProjectSummary from '@entities/project/ui/ProjectSummary.astro';
 
 type Props = {
   category?: ProjectPortfolio;
@@ -52,9 +52,10 @@ const contextGroups = isAiProductBuilder
 
   {
     !category ? (
-      <section
-        class="projects-routes section-block"
-        aria-labelledby="routes-title"
+      <Section
+        class="projects-routes"
+        surface="lavender-light"
+        labelledBy="routes-title"
       >
         <div class="layout-container">
           <SectionHeader
@@ -85,11 +86,11 @@ const contextGroups = isAiProductBuilder
             />
           </div>
         </div>
-      </section>
+      </Section>
     ) : null
   }
 
-  <section class="projects-list section-block" aria-labelledby="list-title">
+  <Section class="projects-list" labelledBy="list-title">
     <div class="layout-container">
       <SectionHeader
         id="list-title"
@@ -113,59 +114,16 @@ const contextGroups = isAiProductBuilder
                   </h3>
                   <div class="projects-context__items">
                     {group.projects.map((project) => (
-                      <article class="project-summary">
-                        <div class="project-summary__identity">
-                          <span
-                            class="project-summary__index"
-                            aria-hidden="true"
-                          >
-                            ///
-                          </span>
-                          <h4>{project.data.name}</h4>
-                        </div>
-                        <div class="project-summary__content">
-                          <Metadata>{project.data.metadata}</Metadata>
-                          <p class="project-summary__title">
-                            {project.data.title}
-                          </p>
-                          <p>{project.data.shortDescription}</p>
-                          <TextLink
-                            href={getProjectDetailPath(project.data.slug)}
-                            ariaLabel={`Ver proyecto: ${project.data.name}`}
-                          >
-                            Ver proyecto
-                          </TextLink>
-                        </div>
-                      </article>
+                      <ProjectSummary project={project} headingLevel={4} />
                     ))}
                   </div>
                 </section>
               ))
-            : projects.map((project) => (
-                <article class="project-summary">
-                  <div class="project-summary__identity">
-                    <span class="project-summary__index" aria-hidden="true">
-                      ///
-                    </span>
-                    <h3>{project.data.name}</h3>
-                  </div>
-                  <div class="project-summary__content">
-                    <Metadata>{project.data.metadata}</Metadata>
-                    <p class="project-summary__title">{project.data.title}</p>
-                    <p>{project.data.shortDescription}</p>
-                    <TextLink
-                      href={getProjectDetailPath(project.data.slug)}
-                      ariaLabel={`Ver proyecto: ${project.data.name}`}
-                    >
-                      Ver proyecto
-                    </TextLink>
-                  </div>
-                </article>
-              ))
+            : projects.map((project) => <ProjectSummary project={project} />)
         }
       </div>
     </div>
-  </section>
+  </Section>
 </div>
 
 <style>
@@ -193,20 +151,6 @@ const contextGroups = isAiProductBuilder
     padding-bottom: 0.5rem;
   }
 
-  .projects-section-heading {
-    max-width: 50rem;
-    margin-bottom: clamp(2rem, 5vw, 4rem);
-  }
-
-  .projects-section-heading h2 {
-    margin: 1rem 0 0;
-    font-family: var(--font-heading);
-    font-size: clamp(2rem, 5vw, 4rem);
-    font-weight: 600;
-    letter-spacing: -0.05em;
-    line-height: 1;
-  }
-
   .projects-routes {
     border-block: 1px solid var(--border-subtle);
     background: var(--surface-soft);
@@ -219,102 +163,13 @@ const contextGroups = isAiProductBuilder
     background: var(--border-subtle);
   }
 
-  .projects-route {
-    display: grid;
-    align-content: start;
-    gap: 1rem;
-    min-height: 100%;
-    padding: clamp(1.5rem, 4vw, 3rem);
-    background: var(--surface-page);
-  }
-
-  .projects-route h3 {
-    margin: 0;
-    font-family: var(--font-heading);
-    font-size: clamp(1.75rem, 3vw, 2.75rem);
-    font-weight: 600;
-    letter-spacing: -0.04em;
-    line-height: 1.05;
-  }
-
-  .projects-route p {
-    max-width: 48ch;
-    margin: 0;
-    color: var(--text-secondary);
-    line-height: 1.6;
-  }
-
-  .projects-route__includes {
-    margin-top: auto !important;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border-subtle);
-    font-size: 0.9rem;
-  }
-
-  .projects-route .signal-link {
-    margin-top: 0.5rem;
-  }
-
   .projects-list__items {
     border-top: 1px solid var(--border-subtle);
-  }
-
-  .project-summary {
-    display: grid;
-    gap: 2rem;
-    padding-block: clamp(1.75rem, 4vw, 3rem);
-    border-bottom: 1px solid var(--border-subtle);
-    grid-template-columns: minmax(12rem, 0.7fr) minmax(0, 1.3fr);
-  }
-
-  .project-summary__identity {
-    display: flex;
-    gap: 1rem;
-    align-items: start;
-  }
-
-  .project-summary__index {
-    color: var(--signal);
-    font-family: var(--font-mono);
-    letter-spacing: 0.15em;
-  }
-
-  .project-summary h3 {
-    margin: 0;
-    font-family: var(--font-heading);
-    font-size: clamp(1.75rem, 3vw, 3rem);
-    font-weight: 600;
-    letter-spacing: -0.05em;
-    line-height: 1;
-  }
-
-  .project-summary__content {
-    max-width: 52ch;
-  }
-
-  .project-summary__title {
-    margin: 1.25rem 0 0.5rem;
-    color: var(--text-primary);
-    font-size: 1.125rem;
-    font-weight: 600;
-  }
-
-  .project-summary__content > p:last-child {
-    margin: 0;
-    color: var(--text-secondary);
-    line-height: 1.6;
   }
 
   @media (min-width: 48rem) {
     .projects-route-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 47.99rem) {
-    .projects-hero__layout,
-    .project-summary {
-      grid-template-columns: 1fr;
     }
   }
 </style>

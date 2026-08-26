@@ -1,7 +1,9 @@
 ---
 import CTASection from '@shared/ui/CTASection.astro';
-import CornerLine from '@shared/ui/CornerLine.astro';
 import InfoCard from '@shared/ui/InfoCard.astro';
+import IndexedItem from '@shared/ui/IndexedItem.astro';
+import PrimaryHero from '@shared/ui/PrimaryHero.astro';
+import Section from '@shared/ui/Section.astro';
 import SectionHeader from '@shared/ui/SectionHeader.astro';
 import TextLink from '@shared/ui/TextLink.astro';
 import { getRoutePath } from '@shared/i18n/routes';
@@ -39,39 +41,22 @@ const milestones = [
 ---
 
 <div class="trajectory-page">
-  <section
-    class="trajectory-hero primary-hero"
-    aria-labelledby="trajectory-title"
+  <PrimaryHero
+    id="trajectory-title"
+    class="trajectory-hero"
+    eyebrow="TRAYECTORIA"
+    title="Producto, tecnología y negocio en un mismo recorrido."
+    description="He creado productos propios y participado en startups y soluciones para organizaciones, desde la comprensión del problema hasta el prototipado, desarrollo y mejora del producto.\n\nHoy utilizo IA durante este proceso para ampliar mi capacidad de explorar, decidir y construir."
   >
-    <div class="layout-container trajectory-hero__grid">
-      <div class="trajectory-hero__content">
-        <CornerLine position="top-left" size="large" accent node />
-        <p class="eyebrow">TRAYECTORIA</p>
-        <h1 id="trajectory-title">
-          Producto, tecnología y negocio en un mismo recorrido.
-        </h1>
-        <div class="trajectory-hero__copy">
-          <p>
-            He creado productos propios y participado en startups y soluciones
-            para organizaciones, desde la comprensión del problema hasta el
-            prototipado, desarrollo y mejora del producto.
-          </p>
-          <p>
-            Hoy utilizo IA durante este proceso para ampliar mi capacidad de
-            explorar, decidir y construir.
-          </p>
-        </div>
-      </div>
-      <div class="trajectory-hero__signal" aria-hidden="true">
-        <span class="trajectory-hero__signal-frame"></span>
-        <span class="trajectory-hero__signal-node"></span>
-        <span class="trajectory-hero__signal-lines">///</span>
-      </div>
+    <div slot="visual" class="trajectory-hero__signal" aria-hidden="true">
+      <span class="trajectory-hero__signal-frame"></span>
+      <span class="trajectory-hero__signal-node"></span>
+      <span class="trajectory-hero__signal-lines">///</span>
     </div>
-  </section>
+  </PrimaryHero>
 
-  <section class="trajectory-experience" aria-labelledby="experience-title">
-    <div class="layout-container trajectory-section-grid">
+  <Section labelledBy="experience-title" class="trajectory-experience">
+    <div class="trajectory-section-grid">
       <SectionHeader
         id="experience-title"
         eyebrow="Experiencia construyendo productos"
@@ -90,20 +75,22 @@ const milestones = [
         >
           {
             experience.map((item, index) => (
-              <span class="trajectory-experience-item">
-                <span aria-hidden="true">0{index + 1}</span>
+              <IndexedItem
+                index={`0${index + 1}`}
+                class="trajectory-experience-item"
+              >
                 {item}
-              </span>
+              </IndexedItem>
             ))
           }
         </div>
         <TextLink href={getRoutePath('projects', 'es')}>Ver proyectos</TextLink>
       </div>
     </div>
-  </section>
+  </Section>
 
-  <section class="trajectory-ecosystem" aria-labelledby="ecosystem-title">
-    <div class="layout-container trajectory-section-grid">
+  <Section labelledBy="ecosystem-title" class="trajectory-ecosystem">
+    <div class="trajectory-section-grid">
       <SectionHeader
         id="ecosystem-title"
         eyebrow="Formación y ecosistema"
@@ -123,10 +110,10 @@ const milestones = [
         </div>
       </div>
     </div>
-  </section>
+  </Section>
 
-  <section class="trajectory-milestones" aria-labelledby="milestones-title">
-    <div class="layout-container">
+  <Section labelledBy="milestones-title" class="trajectory-milestones">
+    <div>
       <SectionHeader
         id="milestones-title"
         eyebrow="Hitos del recorrido"
@@ -135,15 +122,14 @@ const milestones = [
       <ol class="trajectory-milestone-list">
         {
           milestones.map((milestone, index) => (
-            <li>
-              <span aria-hidden="true">0{index + 1}</span>
+            <IndexedItem as="li" index={`0${index + 1}`}>
               <p>{milestone}</p>
-            </li>
+            </IndexedItem>
           ))
         }
       </ol>
     </div>
-  </section>
+  </Section>
 
   <CTASection
     title="¿Quieres conocer mejor mi trabajo?"
@@ -171,44 +157,6 @@ const milestones = [
     border-bottom: 1px solid var(--border-subtle);
     background: var(--surface-page);
     color: var(--text-primary);
-  }
-
-  .trajectory-hero__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.8fr);
-    gap: clamp(3rem, 9vw, 9rem);
-    align-items: center;
-  }
-
-  .trajectory-hero__content {
-    position: relative;
-    max-width: 58rem;
-    padding-block: 2rem;
-  }
-
-  .trajectory-hero h1 {
-    max-width: 11ch;
-    margin: 1.5rem 0;
-    font-family: var(--font-heading);
-    font-size: clamp(3rem, 6vw, 6rem);
-    font-weight: 600;
-    letter-spacing: -0.07em;
-    line-height: 0.94;
-  }
-
-  .trajectory-hero__copy {
-    max-width: 58ch;
-    color: var(--text-secondary);
-    font-size: 1.125rem;
-    line-height: 1.65;
-  }
-
-  .trajectory-hero__copy p {
-    margin: 0 0 1rem;
-  }
-
-  .trajectory-hero__copy p:last-child {
-    margin-bottom: 0;
   }
 
   .trajectory-hero__signal {
@@ -255,21 +203,6 @@ const milestones = [
     gap: clamp(3rem, 8vw, 9rem);
   }
 
-  .trajectory-section-heading h2 {
-    max-width: 13ch;
-    margin: 1rem 0 0;
-    font-family: var(--font-heading);
-    font-size: clamp(2.25rem, 4vw, 4.5rem);
-    font-weight: 600;
-    letter-spacing: -0.06em;
-    line-height: 0.98;
-  }
-
-  .trajectory-section-heading--wide {
-    max-width: 52rem;
-    margin-bottom: 3rem;
-  }
-
   .trajectory-section-content {
     max-width: 62ch;
   }
@@ -296,15 +229,6 @@ const milestones = [
     font-size: clamp(1.25rem, 3vw, 2rem);
   }
 
-  .trajectory-experience-item > span,
-  .trajectory-milestone-list li > span {
-    flex: 0 0 2rem;
-    color: var(--signal);
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    letter-spacing: 0.08em;
-  }
-
   .trajectory-roles {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -312,24 +236,6 @@ const milestones = [
     margin-top: 2.5rem;
     border: 1px solid var(--border-subtle);
     background: var(--border-subtle);
-  }
-
-  .trajectory-role {
-    min-height: 11rem;
-    padding: 1.5rem;
-    background: var(--surface-page);
-  }
-
-  .trajectory-role h3 {
-    margin: 0 0 0.75rem;
-    font-family: var(--font-heading);
-    font-size: 1.25rem;
-  }
-
-  .trajectory-role p {
-    margin: 0;
-    color: var(--text-secondary);
-    line-height: 1.55;
   }
 
   .trajectory-milestone-list {
@@ -356,7 +262,6 @@ const milestones = [
   }
 
   @media (max-width: 48rem) {
-    .trajectory-hero__grid,
     .trajectory-section-grid {
       grid-template-columns: 1fr;
     }
@@ -370,10 +275,6 @@ const milestones = [
     .trajectory-roles,
     .trajectory-milestone-list {
       grid-template-columns: 1fr;
-    }
-
-    .trajectory-hero h1 {
-      max-width: 13ch;
     }
   }
 </style>

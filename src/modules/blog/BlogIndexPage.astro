@@ -1,5 +1,6 @@
 ---
 import ArticleCard from '@shared/ui/ArticleCard.astro';
+import Section from '@shared/ui/Section.astro';
 import type { BlogEntry } from './blog';
 import { getBlogArticlePath } from './blog';
 
@@ -25,7 +26,7 @@ const formatDate = (date: Date): string =>
     </div>
   </section>
 
-  <section class="blog-index__list section-block" aria-live="polite">
+  <Section class="blog-index__list" aria-live="polite">
     <div class="layout-container">
       <div class="blog-index__items">
         {
@@ -57,7 +58,7 @@ const formatDate = (date: Date): string =>
         }
       </div>
     </div>
-  </section>
+  </Section>
 </div>
 
 <style>

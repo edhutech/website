@@ -1,6 +1,7 @@
 ---
 import CTASection from '@shared/ui/CTASection.astro';
 import Metadata from '@shared/ui/Metadata.astro';
+import Section from '@shared/ui/Section.astro';
 import TextLink from '@shared/ui/TextLink.astro';
 import { getRoutePath } from '@shared/i18n/routes';
 import type { ProjectEntry } from '@entities/project/types';
@@ -58,7 +59,7 @@ const serviceLabels = {
     </div>
   </header>
 
-  <section class="project-detail__body section-block">
+  <Section class="project-detail__body">
     <div class="layout-container project-detail__body-layout">
       <article class="project-detail__content prose">
         <slot />
@@ -93,7 +94,7 @@ const serviceLabels = {
         </div>
       </aside>
     </div>
-  </section>
+  </Section>
 
   <CTASection
     title="¿Tienes un proyecto o una oportunidad en mente?"

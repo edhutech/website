@@ -1,5 +1,6 @@
 ---
 import Button from './Button.astro';
+import Icon from './Icon.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import Logo from './Logo.astro';
 import {
@@ -35,7 +36,10 @@ const contactLabel = currentLocale === 'es' ? 'Conversemos' : 'Contact';
       data-menu-toggle
     >
       <span>Menu</span>
-      <span class="site-header__menu-icon" aria-hidden="true">+</span>
+      <span class="site-header__menu-icon" aria-hidden="true">
+        <Icon name="menu" size={18} />
+        <Icon name="x" size={18} />
+      </span>
     </button>
     <div class="site-header__navigation" id={menuId} data-menu-panel>
       <nav aria-label="Primary navigation">
@@ -113,8 +117,6 @@ const contactLabel = currentLocale === 'es' ? 'Conversemos' : 'Contact';
       const isOpen = button.getAttribute('aria-expanded') === 'true';
       button.setAttribute('aria-expanded', String(!isOpen));
       panel.toggleAttribute('data-open', !isOpen);
-      const icon = button.querySelector('.site-header__menu-icon');
-      if (icon) icon.textContent = isOpen ? '+' : 'x';
     });
   });
 
@@ -273,6 +275,26 @@ const contactLabel = currentLocale === 'es' ? 'Conversemos' : 'Contact';
 
   .site-header__menu-button {
     display: none;
+  }
+
+  .site-header__menu-icon {
+    display: inline-flex;
+  }
+
+  .site-header__menu-icon :global(svg:last-child) {
+    display: none;
+  }
+
+  .site-header__menu-button[aria-expanded='true']
+    .site-header__menu-icon
+    :global(svg:first-child) {
+    display: none;
+  }
+
+  .site-header__menu-button[aria-expanded='true']
+    .site-header__menu-icon
+    :global(svg:last-child) {
+    display: block;
   }
 
   @media (max-width: 63.999rem) {

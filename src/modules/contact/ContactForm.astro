@@ -1,4 +1,5 @@
 ---
+import Button from '@shared/ui/Button.astro';
 import { contactNeeds } from './validation';
 
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
@@ -101,13 +102,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
   >
   </div>
 
-  <button
-    class="contact-form__submit signal-button signal-button--primary"
-    type="submit"
-  >
-    <span data-submit-label>Enviar consulta</span>
-    <span class="signal-button__arrow" aria-hidden="true">-&gt;</span>
-  </button>
+  <Button class="contact-form__submit" label="Enviar consulta" type="submit" />
 
   <p
     class="contact-form__status"

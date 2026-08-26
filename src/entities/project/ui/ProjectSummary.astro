@@ -1,0 +1,101 @@
+---
+import TextLink from '@shared/ui/TextLink.astro';
+import Metadata from '@shared/ui/Metadata.astro';
+import { getProjectDetailPath } from '@entities/project/cases';
+import type { ProjectEntry } from '@entities/project/types';
+
+interface Props {
+  project: ProjectEntry;
+  headingLevel?: 3 | 4;
+}
+
+const { project, headingLevel = 3 } = Astro.props as Props;
+const titleId = `project-summary-${project.data.slug}`;
+---
+
+<article class="project-summary" aria-labelledby={titleId}>
+  <div class="project-summary__identity">
+    <span class="project-summary__index" aria-hidden="true">///</span>
+    {
+      headingLevel === 4 ? (
+        <h4 id={titleId}>{project.data.name}</h4>
+      ) : (
+        <h3 id={titleId}>{project.data.name}</h3>
+      )
+    }
+  </div>
+  <div class="project-summary__content">
+    <Metadata>{project.data.metadata}</Metadata>
+    <p class="project-summary__title">{project.data.title}</p>
+    <p>{project.data.shortDescription}</p>
+    <TextLink
+      href={getProjectDetailPath(project.data.slug)}
+      ariaLabel={`Ver proyecto: ${project.data.name}`}
+    >
+      Ver proyecto
+    </TextLink>
+  </div>
+</article>
+
+<style>
+  .project-summary {
+    display: grid;
+    gap: 2rem;
+    padding-block: clamp(1.75rem, 4vw, 3rem);
+    border-bottom: 1px solid var(--border-subtle);
+    grid-template-columns: minmax(12rem, 0.7fr) minmax(0, 1.3fr);
+  }
+
+  .project-summary__identity {
+    display: flex;
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .project-summary__index {
+    color: var(--signal);
+    font-family: var(--font-mono);
+    letter-spacing: 0.15em;
+  }
+
+  .project-summary h3,
+  .project-summary h4 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 3vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+
+  .project-summary h4 {
+    font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+  }
+
+  .project-summary__content {
+    max-width: 52ch;
+  }
+
+  .project-summary__title {
+    margin: 1.25rem 0 0.5rem;
+    color: var(--text-primary);
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .project-summary__content > p:last-of-type {
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .project-summary :global(.signal-link) {
+    margin-top: 1.5rem;
+  }
+
+  @media (max-width: 47.99rem) {
+    .project-summary {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

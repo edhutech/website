@@ -1,12 +1,12 @@
 ---
 import { getCollection } from 'astro:content';
-import Button from '@shared/ui/Button.astro';
 import CTASection from '@shared/ui/CTASection.astro';
-import CornerLine from '@shared/ui/CornerLine.astro';
 import Metadata from '@shared/ui/Metadata.astro';
+import PrimaryHero from '@shared/ui/PrimaryHero.astro';
 import ProjectCard from '@entities/project/ui/ProjectCard.astro';
 import SignalFrame from '@shared/ui/SignalFrame.astro';
 import ServiceCard from '@shared/ui/ServiceCard.astro';
+import Section from '@shared/ui/Section.astro';
 import SectionHeader from '@shared/ui/SectionHeader.astro';
 import TextLink from '@shared/ui/TextLink.astro';
 import { getRoutePath } from '@shared/i18n/routes';
@@ -64,35 +64,31 @@ const organizationGroups = [
 ---
 
 <div class="home-page">
-  <section class="home-hero primary-hero" aria-labelledby="home-title">
-    <div class="layout-container home-hero__grid">
-      <div class="home-hero__content">
-        <CornerLine position="top-left" size="large" accent node />
-        <Metadata uppercase={false}>Edhú Nuñez · AI Product Builder</Metadata>
-        <h1 id="home-title">Construyo productos digitales utilizando IA.</h1>
-        <p class="home-hero__description">
-          Combino producto, tecnología y negocio para transformar problemas e
-          ideas en productos digitales funcionales, utilizando IA durante el
-          proceso de definición, diseño y construcción.
-        </p>
-        <div class="home-hero__actions">
-          <Button label="Ver servicios" href={getRoutePath('services', 'es')} />
-          <Button
-            label="Explorar proyectos"
-            href={getRoutePath('projects', 'es')}
-            variant="secondary"
-          />
-        </div>
-      </div>
-      <HomeHeroVisual />
-    </div>
-  </section>
-
-  <section
-    class="home-organizations home-organizations--lavender"
-    aria-labelledby="organizations-title"
+  <PrimaryHero
+    id="home-title"
+    class="home-hero"
+    eyebrow="Edhú Nuñez · AI Product Builder"
+    eyebrowUppercase={false}
+    title="Construyo productos digitales utilizando IA."
+    description="Combino producto, tecnología y negocio para transformar problemas e ideas en productos digitales funcionales, utilizando IA durante el proceso de definición, diseño y construcción."
+    actions={[
+      { label: 'Ver servicios', href: getRoutePath('services', 'es') },
+      {
+        label: 'Explorar proyectos',
+        href: getRoutePath('projects', 'es'),
+        variant: 'secondary',
+      },
+    ]}
   >
-    <div class="layout-container">
+    <HomeHeroVisual slot="visual" />
+  </PrimaryHero>
+
+  <Section
+    surface="lavender-light"
+    labelledBy="organizations-title"
+    class="home-organizations"
+  >
+    <div>
       <SectionHeader
         id="organizations-title"
         eyebrow="Organizaciones"
@@ -113,10 +109,10 @@ const organizationGroups = [
         }
       </div>
     </div>
-  </section>
+  </Section>
 
-  <section class="home-capability" aria-labelledby="capability-title">
-    <div class="layout-container home-capability__grid">
+  <Section labelledBy="capability-title" class="home-capability">
+    <div class="home-capability__grid">
       <div class="home-capability__media" aria-hidden="true">
         <SignalFrame node>
           <span class="home-capability__alignment"></span>
@@ -147,10 +143,14 @@ const organizationGroups = [
         </TextLink>
       </div>
     </div>
-  </section>
+  </Section>
 
-  <section class="home-services" aria-labelledby="services-title">
-    <div class="layout-container">
+  <Section
+    surface="lavender-light"
+    labelledBy="services-title"
+    class="home-services"
+  >
+    <div>
       <SectionHeader
         id="services-title"
         eyebrow="SERVICIOS"
@@ -173,14 +173,10 @@ const organizationGroups = [
       </div>
       <TextLink href={getRoutePath('services', 'es')}>Ver todos</TextLink>
     </div>
-  </section>
+  </Section>
 
-  <section
-    class="home-projects"
-    data-tone="inverse"
-    aria-labelledby="projects-title"
-  >
-    <div class="layout-container">
+  <Section surface="ink" labelledBy="projects-title" class="home-projects">
+    <div>
       <SectionHeader
         id="projects-title"
         eyebrow="PROYECTOS"
@@ -217,7 +213,7 @@ const organizationGroups = [
       </div>
       <TextLink href={getRoutePath('projects', 'es')}> Ver todos </TextLink>
     </div>
-  </section>
+  </Section>
 
   <CTASection
     title="¿Tienes un proyecto o una oportunidad en mente?"
@@ -244,43 +240,6 @@ const organizationGroups = [
     background: var(--surface-page);
   }
 
-  .home-hero__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(20rem, 1.1fr);
-    gap: clamp(2rem, 6vw, 6rem);
-    align-items: center;
-  }
-
-  .home-hero__content {
-    position: relative;
-    padding-block: 2rem;
-  }
-
-  .home-hero h1 {
-    max-width: 9ch;
-    margin: 1.5rem 0;
-    font-family: var(--font-heading);
-    font-size: clamp(3.25rem, 7vw, 6.5rem);
-    font-weight: 600;
-    letter-spacing: -0.07em;
-    line-height: 0.92;
-  }
-
-  .home-hero__description {
-    max-width: 50ch;
-    margin: 0;
-    color: var(--text-secondary);
-    font-size: 1.125rem;
-    line-height: 1.65;
-  }
-
-  .home-hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: 2rem;
-  }
-
   .home-organizations {
     padding-block: clamp(3rem, 6vw, 5rem);
     border-bottom: 1px solid var(--border-subtle);
@@ -289,29 +248,6 @@ const organizationGroups = [
 
   .home-organizations--lavender {
     background: var(--surface-lavender-light);
-  }
-
-  .home-section-heading {
-    display: grid;
-    gap: 1rem;
-  }
-
-  .home-section-heading h2 {
-    max-width: 15ch;
-    margin: 0;
-    font-family: var(--font-heading);
-    font-size: clamp(2rem, 4vw, 3.75rem);
-    font-weight: 600;
-    letter-spacing: -0.06em;
-    line-height: 0.98;
-  }
-
-  .home-section-heading--wide p {
-    max-width: 58ch;
-    margin: 0;
-    color: var(--text-secondary);
-    font-size: 1.125rem;
-    line-height: 1.65;
   }
 
   .home-organizations__groups {
@@ -458,17 +394,8 @@ const organizationGroups = [
   }
 
   @media (max-width: 63.999rem) {
-    .home-hero__grid,
     .home-capability__grid {
       grid-template-columns: 1fr;
-    }
-
-    .home-hero__content {
-      max-width: 45rem;
-    }
-
-    .home-hero h1 {
-      max-width: 12ch;
     }
 
     .home-projects__grid {
@@ -477,18 +404,6 @@ const organizationGroups = [
   }
 
   @media (max-width: 39.999rem) {
-    .home-hero__grid {
-      gap: 2rem;
-    }
-
-    .home-hero h1 {
-      font-size: clamp(3rem, 15vw, 4.5rem);
-    }
-
-    .home-hero__actions :global(.signal-button) {
-      width: 100%;
-    }
-
     .home-organizations__groups,
     .home-services__grid {
       grid-template-columns: 1fr;

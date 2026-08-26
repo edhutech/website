@@ -1,5 +1,36 @@
 ---
-const { as: Element = 'div' } = Astro.props;
+export interface Props {
+  as?: 'div' | 'main' | 'article' | 'section' | 'header' | 'footer';
+  class?: string;
+}
+
+const { as = 'div', class: className } = Astro.props as Props;
 ---
 
-<Element class="layout-container"><slot /></Element>
+{
+  as === 'main' ? (
+    <main class:list={['layout-container', className]}>
+      <slot />
+    </main>
+  ) : as === 'article' ? (
+    <article class:list={['layout-container', className]}>
+      <slot />
+    </article>
+  ) : as === 'section' ? (
+    <section class:list={['layout-container', className]}>
+      <slot />
+    </section>
+  ) : as === 'header' ? (
+    <header class:list={['layout-container', className]}>
+      <slot />
+    </header>
+  ) : as === 'footer' ? (
+    <footer class:list={['layout-container', className]}>
+      <slot />
+    </footer>
+  ) : (
+    <div class:list={['layout-container', className]}>
+      <slot />
+    </div>
+  )
+}

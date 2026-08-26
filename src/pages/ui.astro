@@ -15,7 +15,10 @@ import Logo from '@shared/ui/Logo.astro';
 import LogoStrip from '@shared/ui/LogoStrip.astro';
 import Metadata from '@shared/ui/Metadata.astro';
 import InfoCard from '@shared/ui/InfoCard.astro';
+import Icon from '@shared/ui/Icon.astro';
+import IndexedItem from '@shared/ui/IndexedItem.astro';
 import ProjectCard from '@entities/project/ui/ProjectCard.astro';
+import ProjectSummary from '@entities/project/ui/ProjectSummary.astro';
 import RouteCard from '@shared/ui/RouteCard.astro';
 import Section from '@shared/ui/Section.astro';
 import SectionHeader from '@shared/ui/SectionHeader.astro';
@@ -23,8 +26,13 @@ import ServiceCard from '@shared/ui/ServiceCard.astro';
 import SignalFrame from '@shared/ui/SignalFrame.astro';
 import SignalPattern from '@shared/ui/SignalPattern.astro';
 import TextLink from '@shared/ui/TextLink.astro';
+import OfferCard from '@modules/services/OfferCard.astro';
+import linkedinIcon from '../assets/icons/brands/linkedin.svg';
+import whatsappIcon from '../assets/icons/brands/whatsapp.svg';
 import projectPatternDemo from '../assets/projects/project-pattern-demo.svg';
 import articleLeadDemo from '../assets/editorial/article-lead-demo.svg';
+import { getCollection } from 'astro:content';
+import { getMediaUrl, type MediaSource } from '@shared/media/source';
 
 const demoActions = [
   { label: 'Primary action', href: '#patterns', variant: 'primary' },
@@ -37,6 +45,14 @@ const demoLogos = [
   { name: 'Neutral mark C', decorative: true },
   { name: 'Neutral mark D', decorative: true },
 ];
+
+const demoProjects = await getCollection('projects');
+const demoProject = demoProjects[0];
+const demoMedia: MediaSource = {
+  kind: 'local',
+  src: projectPatternDemo,
+  alt: 'Abstract project pattern demo',
+};
 ---
 
 <!doctype html>
@@ -292,6 +308,40 @@ const demoLogos = [
                 ><TextLink href="#top" tone="inverse">Return to top</TextLink>
               </div>
             </div>
+            <div class="primitive-group">
+              <Metadata>Icons / functional</Metadata>
+              <div class="primitive-row icon-row">
+                <span><Icon name="menu" label="Open menu" /></span>
+                <span><Icon name="x" label="Close menu" /></span>
+                <span><Icon name="mail" label="Email" /></span>
+                <span><Icon name="check" label="Complete" /></span>
+                <span><Icon name="external-link" label="External link" /></span>
+              </div>
+              <p class="catalog-supporting">
+                Lucide / static functional SVG / 1.5px stroke
+              </p>
+            </div>
+            <div class="primitive-group">
+              <Metadata>Icons / brand</Metadata>
+              <div class="primitive-row icon-row">
+                <img src={linkedinIcon.src} alt="LinkedIn" />
+                <img src={whatsappIcon.src} alt="WhatsApp" />
+              </div>
+              <p class="catalog-supporting">
+                Local SVG assets / brand marks remain separate from functional
+                icons.
+              </p>
+            </div>
+            <div class="primitive-group">
+              <Metadata>IndexedItem</Metadata>
+              <IndexedItem index="01">
+                <strong>Stable item rhythm</strong>
+                <p class="catalog-supporting">
+                  The parent owns the list or grid; the item owns its index and
+                  divider rhythm.
+                </p>
+              </IndexedItem>
+            </div>
           </div>
         </div>
       </section>
@@ -310,7 +360,7 @@ const demoLogos = [
                   Shared width and responsive side margins.
                 </p>
               </div><div class="layout-boundary">
-                <Container as="div"
+                <Container
                   ><p>
                     Content stays within a readable, responsive boundary.
                   </p></Container
@@ -440,10 +490,7 @@ const demoLogos = [
                 description="A project presentation with optional evidence, metadata, and a supplied action."
                 action={{ label: 'Inspect pattern', href: '#cards' }}
                 ><div slot="media" class="catalog-media">
-                  <img
-                    src={projectPatternDemo.src}
-                    alt="Abstract project pattern demo"
-                  />
+                  <img src={getMediaUrl(demoMedia)} alt={demoMedia.alt} />
                 </div></ProjectCard
               >
             </div>
@@ -457,6 +504,39 @@ const demoLogos = [
                 updatedAt="Demo date"
                 action={{ label: 'Inspect pattern', href: '#editorial' }}
               />
+            </div>
+          </div>
+          <div class="catalog-groups grid gap-12 lg:gap-20">
+            {
+              demoProject && (
+                <div class="catalog-group">
+                  <div class="catalog-heading">
+                    <>
+                      <Metadata>ProjectSummary</Metadata>
+                      <p>
+                        Entity-owned project row, distinct from ProjectCard.
+                      </p>
+                    </>
+                  </div>
+                  <ProjectSummary project={demoProject} />
+                </div>
+              )
+            }
+            <div class="catalog-group">
+              <div class="catalog-heading">
+                <Metadata>OfferCard</Metadata><p>
+                  Services-owned commercial hierarchy for pricing and modality
+                  terms.
+                </p>
+              </div>
+              <div class="card-grid grid gap-4 md:grid-cols-2">
+                <OfferCard
+                  title="Representative offer"
+                  primaryTerm="Demo term"
+                  description="A scoped commercial option with a clear primary term and supporting context."
+                  supportingTerms={['Reference term']}
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -542,7 +622,7 @@ const demoLogos = [
           </h2><p class="catalog-intro">
             Long-form content keeps structure, measure, and emphasis legible
             across sustained reading.
-          </p><Container as="div"
+          </p><Container
             ><div class="prose">
               <p>
                 Long-form content uses typography and whitespace before
@@ -818,6 +898,25 @@ const readingMeasure = '60-72ch';</code></pre><hr
     align-items: center;
     gap: 1rem;
     margin-top: 1.5rem;
+  }
+  .icon-row span {
+    display: inline-flex;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-subtle);
+  }
+  .icon-row img {
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: currentColor;
+  }
+  .catalog-supporting {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    line-height: 1.55;
   }
   .primitive-group--inverse,
   .specimen-card--inverse {

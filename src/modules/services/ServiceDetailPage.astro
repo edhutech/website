@@ -1,11 +1,12 @@
 ---
-import Button from '@shared/ui/Button.astro';
 import CTASection from '@shared/ui/CTASection.astro';
-import CornerLine from '@shared/ui/CornerLine.astro';
 import InfoCard from '@shared/ui/InfoCard.astro';
 import Metadata from '@shared/ui/Metadata.astro';
+import PrimaryHero from '@shared/ui/PrimaryHero.astro';
+import Section from '@shared/ui/Section.astro';
 import SectionHeader from '@shared/ui/SectionHeader.astro';
 import TextLink from '@shared/ui/TextLink.astro';
+import OfferCard from './OfferCard.astro';
 import { getRoutePath } from '@shared/i18n/routes';
 import type { ServiceDefinition } from './serviceContent';
 
@@ -16,33 +17,28 @@ const { experience, finalCta } = service;
 <div
   class:list={['service-detail-page', `service-detail-page--${service.kind}`]}
 >
-  <section
-    class="service-detail-hero primary-hero"
-    aria-labelledby="service-detail-title"
+  <PrimaryHero
+    id="service-detail-title"
+    class="service-detail-hero"
+    eyebrow={service.eyebrow}
+    eyebrowUppercase={false}
+    title={service.title}
+    description={service.description}
+    actions={[
+      {
+        label: service.heroAction.label,
+        href: getRoutePath(service.heroAction.routeId, 'es'),
+      },
+    ]}
   >
-    <div class="layout-container service-detail-hero__grid">
-      <div class="service-detail-hero__content">
-        <CornerLine position="top-left" size="large" accent node />
-        <Metadata uppercase={false}>{service.eyebrow}</Metadata>
-        <h1 id="service-detail-title">{service.title}</h1>
-        <p>{service.description}</p>
-        <Button
-          label={service.heroAction.label}
-          href={getRoutePath(service.heroAction.routeId, 'es')}
-        />
-      </div>
-      <div class="service-detail-hero__marker" aria-hidden="true">
-        <span class="service-detail-hero__marker-frame"></span>
-        <span class="service-detail-hero__marker-node"></span>
-      </div>
+    <div slot="visual" class="service-detail-hero__marker" aria-hidden="true">
+      <span class="service-detail-hero__marker-frame"></span>
+      <span class="service-detail-hero__marker-node"></span>
     </div>
-  </section>
+  </PrimaryHero>
 
-  <section
-    class="service-detail-capabilities"
-    aria-labelledby="capabilities-title"
-  >
-    <div class="layout-container">
+  <Section labelledBy="capabilities-title" class="service-detail-capabilities">
+    <div>
       <SectionHeader
         id="capabilities-title"
         eyebrow={service.kind !== 'web' ? 'Qué puedo hacer por ti' : undefined}
@@ -76,12 +72,16 @@ const { experience, finalCta } = service;
         )
       }
     </div>
-  </section>
+  </Section>
 
   {
     service.pricing && (
-      <section class="service-detail-pricing" aria-labelledby="pricing-title">
-        <div class="layout-container">
+      <Section
+        labelledBy="pricing-title"
+        class="service-detail-pricing"
+        surface="lavender-light"
+      >
+        <div>
           <SectionHeader
             id="pricing-title"
             eyebrow="Precios referenciales"
@@ -90,26 +90,23 @@ const { experience, finalCta } = service;
           />
           <div class="service-detail-pricing__grid">
             {service.pricing.items.map((item) => (
-              <article class="service-price">
-                <h3>{item.title}</h3>
-                <p class="service-price__amount">{item.price}</p>
-                <p>{item.description}</p>
-              </article>
+              <OfferCard
+                title={item.title}
+                primaryTerm={item.price}
+                description={item.description}
+              />
             ))}
           </div>
           <p class="service-detail-pricing__note">{service.pricing.note}</p>
         </div>
-      </section>
+      </Section>
     )
   }
 
   {
     service.modalities && (
-      <section
-        class="service-detail-modalities"
-        aria-labelledby="modalities-title"
-      >
-        <div class="layout-container">
+      <Section labelledBy="modalities-title" class="service-detail-modalities">
+        <div>
           <SectionHeader
             id="modalities-title"
             eyebrow="Modalidades de trabajo"
@@ -117,17 +114,15 @@ const { experience, finalCta } = service;
           />
           <div class="service-detail-modalities__grid">
             {service.modalities.map((modality) => (
-              <article class="service-modality">
-                <h3>{modality.title}</h3>
-                <p class="service-modality__description">
-                  {modality.description}
-                </p>
-                <div class="service-modality__terms">
-                  <p>{modality.price}</p>
-                  <p>{modality.quarterlyPrice}</p>
-                  <p>{modality.dedication}</p>
-                </div>
-              </article>
+              <OfferCard
+                title={modality.title}
+                description={modality.description}
+                primaryTerm={modality.price}
+                supportingTerms={[
+                  modality.quarterlyPrice,
+                  modality.dedication,
+                ].filter((term): term is string => Boolean(term))}
+              />
             ))}
           </div>
           {service.consultation && (
@@ -147,14 +142,14 @@ const { experience, finalCta } = service;
             </div>
           )}
         </div>
-      </section>
+      </Section>
     )
   }
 
   {
     service.approach && (
-      <section class="service-detail-approach" aria-labelledby="approach-title">
-        <div class="layout-container service-detail-approach__grid">
+      <Section labelledBy="approach-title" class="service-detail-approach">
+        <div class="service-detail-approach__grid">
           <SectionHeader
             id="approach-title"
             eyebrow="Cómo trabajo"
@@ -173,17 +168,14 @@ const { experience, finalCta } = service;
             ))}
           </div>
         </div>
-      </section>
+      </Section>
     )
   }
 
   {
     experience && (
-      <section
-        class="service-detail-experience"
-        aria-labelledby="experience-title"
-      >
-        <div class="layout-container">
+      <Section labelledBy="experience-title" class="service-detail-experience">
+        <div>
           <SectionHeader
             id="experience-title"
             eyebrow={
@@ -220,7 +212,7 @@ const { experience, finalCta } = service;
             </TextLink>
           )}
         </div>
-      </section>
+      </Section>
     )
   }
 
@@ -255,37 +247,6 @@ const { experience, finalCta } = service;
     background: var(--surface-page);
   }
 
-  .service-detail-hero__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.75fr);
-    gap: clamp(3rem, 9vw, 9rem);
-    align-items: center;
-  }
-
-  .service-detail-hero__content {
-    position: relative;
-    max-width: 62rem;
-    padding-block: 2rem;
-  }
-
-  .service-detail-hero h1 {
-    max-width: 14ch;
-    margin: 1.5rem 0;
-    font-family: var(--font-heading);
-    font-size: clamp(3rem, 6vw, 6rem);
-    font-weight: 600;
-    letter-spacing: -0.07em;
-    line-height: 0.94;
-  }
-
-  .service-detail-hero__content > p {
-    max-width: 58ch;
-    margin: 0 0 2rem;
-    color: var(--text-secondary);
-    font-size: 1.125rem;
-    line-height: 1.65;
-  }
-
   .service-detail-hero__marker {
     position: relative;
     min-height: clamp(18rem, 34vw, 28rem);
@@ -316,21 +277,6 @@ const { experience, finalCta } = service;
     background: var(--surface-page);
   }
 
-  .service-detail-section-heading {
-    display: grid;
-    gap: 1rem;
-    max-width: 48rem;
-  }
-
-  .service-detail-section-heading h2 {
-    margin: 0;
-    font-family: var(--font-heading);
-    font-size: clamp(2.25rem, 4vw, 4.5rem);
-    font-weight: 600;
-    letter-spacing: -0.06em;
-    line-height: 0.98;
-  }
-
   .service-detail-capabilities__grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -338,40 +284,9 @@ const { experience, finalCta } = service;
     border-block-start: 1px solid var(--border-subtle);
   }
 
-  .service-detail-capability {
-    min-height: 18rem;
-    padding: clamp(1.5rem, 4vw, 3rem);
-    border-block-end: 1px solid var(--border-subtle);
-  }
-
-  .service-detail-capability:nth-child(odd) {
-    border-inline-end: 1px solid var(--border-subtle);
-  }
-
-  .service-detail-capability__index {
-    color: var(--signal);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 600;
-  }
-
-  .service-detail-capability h3,
-  .service-modality h3,
-  .service-consultation h3,
-  .service-experience h3 {
-    margin: 2.5rem 0 1rem;
-    font-family: var(--font-heading);
-    font-size: clamp(1.5rem, 3vw, 2.5rem);
-    font-weight: 600;
-    letter-spacing: -0.04em;
-    line-height: 1.02;
-  }
-
-  .service-detail-capability p,
   .service-detail-approach__copy p,
   .service-experience p,
-  .service-consultation p,
-  .service-modality p {
+  .service-consultation p {
     max-width: 52ch;
     margin: 0;
     color: var(--text-secondary);
@@ -401,8 +316,7 @@ const { experience, finalCta } = service;
     border-block-end: 0;
   }
 
-  .service-detail-capability-note,
-  .service-detail-section-description {
+  .service-detail-capability-note {
     max-width: 62ch;
     margin: 2rem 0 0;
     color: var(--text-secondary);
@@ -420,41 +334,6 @@ const { experience, finalCta } = service;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     margin-top: clamp(3rem, 6vw, 5rem);
     border-block-start: 1px solid var(--border-subtle);
-  }
-
-  .service-price {
-    min-height: 18rem;
-    padding: clamp(1.5rem, 4vw, 3rem);
-    border-block-end: 1px solid var(--border-subtle);
-  }
-
-  .service-price:nth-child(odd) {
-    border-inline-end: 1px solid var(--border-subtle);
-  }
-
-  .service-price h3 {
-    max-width: 18ch;
-    margin: 0 0 1rem;
-    font-family: var(--font-heading);
-    font-size: clamp(1.5rem, 3vw, 2.5rem);
-    font-weight: 600;
-    letter-spacing: -0.04em;
-    line-height: 1.02;
-  }
-
-  .service-price p {
-    max-width: 48ch;
-    margin: 0;
-    color: var(--text-secondary);
-    line-height: 1.65;
-  }
-
-  .service-price__amount {
-    margin-bottom: 1rem !important;
-    color: var(--text-primary) !important;
-    font-family: var(--font-mono);
-    font-size: 1rem;
-    font-weight: 600;
   }
 
   .service-detail-pricing__note {
@@ -480,39 +359,17 @@ const { experience, finalCta } = service;
     border-block-start: 1px solid var(--border-subtle);
   }
 
-  .service-modality,
   .service-experience {
     padding: clamp(1.5rem, 4vw, 3rem);
     border-block-end: 1px solid var(--border-subtle);
   }
 
-  .service-modality:first-child,
   .service-experience:first-child {
     border-inline-end: 1px solid var(--border-subtle);
   }
 
-  .service-modality h3,
   .service-experience h3 {
     margin-top: 0;
-  }
-
-  .service-modality__description {
-    min-height: 5.5rem;
-  }
-
-  .service-modality__terms {
-    display: grid;
-    gap: 0.75rem;
-    margin-top: 2rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--border-subtle);
-  }
-
-  .service-modality__terms p {
-    color: var(--text-primary);
-    font-family: var(--font-mono);
-    font-size: 0.875rem;
-    font-weight: 600;
   }
 
   .service-consultation {
@@ -552,25 +409,6 @@ const { experience, finalCta } = service;
     border-block-start: 1px solid var(--border-subtle);
   }
 
-  .service-approach-step {
-    padding-block: 1.5rem;
-    border-block-end: 1px solid var(--border-subtle);
-  }
-
-  .service-approach-step h3 {
-    margin: 0 0 0.75rem;
-    font-family: var(--font-heading);
-    font-size: 1.5rem;
-    font-weight: 600;
-    letter-spacing: -0.03em;
-  }
-
-  .service-approach-step p {
-    margin: 0;
-    color: var(--text-secondary);
-    line-height: 1.65;
-  }
-
   .service-detail-experience__intro,
   .service-detail-experience__organizations {
     max-width: 62ch;
@@ -602,7 +440,6 @@ const { experience, finalCta } = service;
   }
 
   @media (max-width: 63.999rem) {
-    .service-detail-hero__grid,
     .service-detail-approach__grid {
       grid-template-columns: 1fr;
     }
@@ -620,15 +457,8 @@ const { experience, finalCta } = service;
       grid-template-columns: 1fr;
     }
 
-    .service-detail-capability:nth-child(odd),
-    .service-price:nth-child(odd),
-    .service-modality:first-child,
     .service-experience:first-child {
       border-inline-end: 0;
-    }
-
-    .service-detail-hero__content :global(.signal-button) {
-      width: 100%;
     }
   }
 </style>

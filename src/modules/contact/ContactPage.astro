@@ -1,33 +1,29 @@
 ---
 import ContactForm from './ContactForm.astro';
-import CornerLine from '@shared/ui/CornerLine.astro';
+import PrimaryHero from '@shared/ui/PrimaryHero.astro';
+import Section from '@shared/ui/Section.astro';
 ---
 
 <div class="contact-page">
-  <section class="contact-hero primary-hero" aria-labelledby="contact-title">
-    <div class="layout-container contact-hero__grid">
-      <div class="contact-hero__content">
-        <CornerLine position="top-left" size="large" accent node />
-        <p class="eyebrow">CONVERSEMOS</p>
-        <h1 id="contact-title">Conversemos sobre tu proyecto.</h1>
-        <p>
-          Cuéntame qué necesitas construir, mejorar o diseñar y revisaré la
-          forma adecuada de trabajar juntos.
-        </p>
-      </div>
-      <div class="contact-hero__signal" aria-hidden="true">
-        <span class="contact-hero__signal-frame"></span>
-        <span class="contact-hero__signal-node"></span>
-        <span class="contact-hero__signal-lines">///</span>
-      </div>
+  <PrimaryHero
+    id="contact-title"
+    class="contact-hero"
+    eyebrow="CONVERSEMOS"
+    title="Conversemos sobre tu proyecto."
+    description="Cuéntame qué necesitas construir, mejorar o diseñar y revisaré la forma adecuada de trabajar juntos."
+  >
+    <div slot="visual" class="contact-hero__signal" aria-hidden="true">
+      <span class="contact-hero__signal-frame"></span>
+      <span class="contact-hero__signal-node"></span>
+      <span class="contact-hero__signal-lines">///</span>
     </div>
-  </section>
+  </PrimaryHero>
 
-  <section class="contact-form-section" aria-labelledby="contact-title">
-    <div class="layout-container contact-form-section__grid">
+  <Section labelledBy="contact-title" class="contact-form-section">
+    <div class="contact-form-section__grid">
       <ContactForm />
     </div>
-  </section>
+  </Section>
 </div>
 
 <style>
@@ -40,37 +36,6 @@ import CornerLine from '@shared/ui/CornerLine.astro';
     border-bottom: 1px solid var(--border-subtle);
     background: var(--surface-page);
     color: var(--text-primary);
-  }
-
-  .contact-hero__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.8fr);
-    gap: clamp(3rem, 9vw, 9rem);
-    align-items: center;
-  }
-
-  .contact-hero__content {
-    position: relative;
-    max-width: 58rem;
-    padding-block: 2rem;
-  }
-
-  .contact-hero h1 {
-    max-width: 12ch;
-    margin: 1.5rem 0;
-    font-family: var(--font-heading);
-    font-size: clamp(3rem, 6vw, 6rem);
-    font-weight: 600;
-    letter-spacing: -0.07em;
-    line-height: 0.94;
-  }
-
-  .contact-hero__content > p:last-child {
-    max-width: 55ch;
-    margin: 0;
-    color: var(--text-secondary);
-    font-size: 1.125rem;
-    line-height: 1.65;
   }
 
   .contact-hero__signal {
@@ -115,10 +80,6 @@ import CornerLine from '@shared/ui/CornerLine.astro';
   }
 
   @media (max-width: 48rem) {
-    .contact-hero__grid {
-      grid-template-columns: 1fr;
-    }
-
     .contact-hero__signal {
       min-height: 14rem;
     }
