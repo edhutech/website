@@ -15,11 +15,13 @@ const {
   labelledBy,
   class: className,
   'aria-live': ariaLive,
+  ...rest
 } = Astro.props as Props;
 const tone = surface === 'ink' ? 'inverse' : 'default';
 ---
 
 <section
+  {...rest}
   class:list={['section-block py-16 lg:py-32', className]}
   data-surface={surface}
   data-tone={tone}

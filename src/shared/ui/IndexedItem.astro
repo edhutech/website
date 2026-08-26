@@ -5,12 +5,17 @@ export interface Props {
   class?: string;
 }
 
-const { index, as: Element = 'div', class: className } = Astro.props as Props;
+const {
+  index,
+  as: Element = 'div',
+  class: className,
+  ...rest
+} = Astro.props as Props;
 ---
 
 {
   Element === 'li' ? (
-    <li class:list={['indexed-item', className]}>
+    <li {...rest} class:list={['indexed-item', className]}>
       <span class="indexed-item__index" aria-hidden="true">
         {index}
       </span>
@@ -19,7 +24,7 @@ const { index, as: Element = 'div', class: className } = Astro.props as Props;
       </div>
     </li>
   ) : (
-    <div class:list={['indexed-item', className]}>
+    <div {...rest} class:list={['indexed-item', className]}>
       <span class="indexed-item__index" aria-hidden="true">
         {index}
       </span>

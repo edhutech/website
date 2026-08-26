@@ -40,11 +40,31 @@ describe('production component contracts', () => {
       join(sourceRoot, 'shared/ui/Button.astro'),
       'utf8',
     );
+    const section = readFileSync(
+      join(sourceRoot, 'shared/ui/Section.astro'),
+      'utf8',
+    );
+    const primaryHero = readFileSync(
+      join(sourceRoot, 'shared/ui/PrimaryHero.astro'),
+      'utf8',
+    );
+    const indexedItem = readFileSync(
+      join(sourceRoot, 'shared/ui/IndexedItem.astro'),
+      'utf8',
+    );
+    const icon = readFileSync(join(sourceRoot, 'shared/ui/Icon.astro'), 'utf8');
 
     expect(container).toContain('...rest');
     expect(container).toMatch(/<div class:list=\{[^\n]+\} \{\.\.\.rest\}>/);
     expect(button).toContain('...rest');
     expect(button).toMatch(/<button\n\s+\{\.\.\.rest\}/);
+    expect(section).toMatch(/\.{3}rest[\s\S]*<section\n\s+\{\.\.\.rest\}/);
+    expect(primaryHero).toMatch(/\.{3}rest[\s\S]*<section\n\s+\{\.\.\.rest\}/);
+    expect(indexedItem).toMatch(/\.{3}rest[\s\S]*<li \{\.\.\.rest\}/);
+    expect(indexedItem).toMatch(/\.{3}rest[\s\S]*<div \{\.\.\.rest\}/);
+    expect(icon).toMatch(
+      /\.\.\.rest[\s\S]*const iconProps = \{\n\s+\.\.\.rest/,
+    );
   });
 
   it('keeps module-owned grid classes on module-authored elements', () => {

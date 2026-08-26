@@ -19,8 +19,15 @@ interface Props {
   class?: string;
 }
 
-const { name, label, size = 20, class: className } = Astro.props as Props;
+const {
+  name,
+  label,
+  size = 20,
+  class: className,
+  ...rest
+} = Astro.props as Props;
 const iconProps = {
+  ...rest,
   size,
   'stroke-width': 1.5,
   class: className,

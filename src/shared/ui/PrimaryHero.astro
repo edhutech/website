@@ -31,10 +31,12 @@ const {
   actions = [],
   tone = 'default',
   class: className,
+  ...rest
 } = Astro.props as Props;
 ---
 
 <section
+  {...rest}
   class:list={['primary-hero', className]}
   data-tone={tone}
   aria-labelledby={id}
