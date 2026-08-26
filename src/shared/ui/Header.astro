@@ -1,5 +1,6 @@
 ---
 import Button from './Button.astro';
+import Container from './Container.astro';
 import Icon from './Icon.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import Logo from './Logo.astro';
@@ -26,7 +27,7 @@ const contactLabel = currentLocale === 'es' ? 'Conversemos' : 'Contact';
 ---
 
 <header class="site-header" data-tone={tone}>
-  <div class="layout-container site-header__inner">
+  <Container class="site-header__inner">
     <Logo tone={tone} href={getRoutePath('home', currentLocale)} />
     <button
       class="site-header__menu-button"
@@ -95,7 +96,7 @@ const contactLabel = currentLocale === 'es' ? 'Conversemos' : 'Contact';
         />
       </div>
     </div>
-  </div>
+  </Container>
 </header>
 
 <script>

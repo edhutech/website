@@ -17,6 +17,7 @@ import Metadata from '@shared/ui/Metadata.astro';
 import InfoCard from '@shared/ui/InfoCard.astro';
 import Icon from '@shared/ui/Icon.astro';
 import IndexedItem from '@shared/ui/IndexedItem.astro';
+import PrimaryHero from '@shared/ui/PrimaryHero.astro';
 import ProjectCard from '@entities/project/ui/ProjectCard.astro';
 import ProjectSummary from '@entities/project/ui/ProjectSummary.astro';
 import RouteCard from '@shared/ui/RouteCard.astro';
@@ -418,6 +419,26 @@ const demoMedia: MediaSource = {
                 />
               </div>
             </div>
+            <div class="catalog-group">
+              <div class="catalog-heading">
+                <Metadata>PrimaryHero</Metadata><p>
+                  The shared Hero shell owns viewport rhythm and delegates its
+                  visual slot to the consuming module.
+                </p>
+              </div>
+              <PrimaryHero
+                class="catalog-primary-hero"
+                id="primary-hero-specimen-title"
+                eyebrow="Catalog specimen"
+                title="A global Hero boundary"
+                description="Eyebrow, heading, description, actions, and a visual slot share one production contract."
+                actions={[{ label: 'Inspect contract', href: '#layout' }]}
+              >
+                <div slot="visual" class="catalog-primary-hero__visual">
+                  <span aria-hidden="true">///</span>
+                </div>
+              </PrimaryHero>
+            </div>
           </div>
         </div>
       </section>
@@ -706,6 +727,24 @@ const readingMeasure = '60-72ch';</code></pre><hr
     font-weight: 600;
     letter-spacing: -0.06em;
     line-height: 0.98;
+  }
+
+  .catalog-primary-hero {
+    min-height: 0;
+    margin-top: 2rem;
+    padding-block: 2rem;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .catalog-primary-hero__visual {
+    display: grid;
+    min-height: 12rem;
+    place-items: center;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-soft);
+    color: var(--signal);
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
   }
   .catalog-hero h1 {
     font-size: clamp(3rem, 7vw, 6.5rem);

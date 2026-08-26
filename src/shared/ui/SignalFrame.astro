@@ -2,14 +2,19 @@
 type Props = {
   accent?: boolean;
   node?: boolean;
+  decorative?: boolean;
 };
 
-const { accent = false, node = false } = Astro.props as Props;
+const {
+  accent = false,
+  node = false,
+  decorative = true,
+} = Astro.props as Props;
 ---
 
 <div
   class:list={['signal-frame', { 'signal-frame--accent': accent }]}
-  aria-hidden="true"
+  aria-hidden={decorative ? 'true' : undefined}
 >
   {node && <span class="signal-frame__node" />}
   <slot />

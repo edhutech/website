@@ -1,5 +1,6 @@
 ---
 import Button from './Button.astro';
+import Container from './Container.astro';
 import CornerLine from './CornerLine.astro';
 
 /** @type {{ eyebrow?: string; title: string; description: string; actions: import('./types.js').Action[]; tone?: 'default' | 'inverse' }} */
@@ -9,7 +10,7 @@ const typedActions = Astro.props.actions;
 ---
 
 <section class="cta-section" data-tone={tone}>
-  <div class="layout-container cta-section__inner">
+  <Container class="cta-section__inner">
     <CornerLine position="top-right" accent node />
     <div class="cta-section__content">
       {eyebrow && <p class="eyebrow">{eyebrow}</p>}
@@ -33,7 +34,7 @@ const typedActions = Astro.props.actions;
       </div>
     </div>
     <span class="cta-section__signal" aria-hidden="true">///</span>
-  </div>
+  </Container>
 </section>
 
 <style>

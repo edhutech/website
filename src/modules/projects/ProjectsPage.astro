@@ -30,8 +30,8 @@ const contextGroups = isAiProductBuilder
 ---
 
 <div class="projects-page">
-  <section class="projects-hero section-block" aria-labelledby="projects-title">
-    <div class="layout-container projects-hero__layout">
+  <Section class="projects-hero" labelledBy="projects-title">
+    <div class="projects-hero__layout">
       <div>
         <Metadata>PROYECTOS</Metadata>
         <h1 id="projects-title" class="editorial-heading">
@@ -48,7 +48,7 @@ const contextGroups = isAiProductBuilder
         </p>
       </div>
     </div>
-  </section>
+  </Section>
 
   {
     !category ? (
@@ -57,71 +57,67 @@ const contextGroups = isAiProductBuilder
         surface="lavender-light"
         labelledBy="routes-title"
       >
-        <div class="layout-container">
-          <SectionHeader
-            id="routes-title"
-            eyebrow="RECORRIDOS"
-            title="¿Qué tipo de proyectos quieres explorar?"
+        <SectionHeader
+          id="routes-title"
+          eyebrow="RECORRIDOS"
+          title="¿Qué tipo de proyectos quieres explorar?"
+        />
+        <div class="projects-route-grid">
+          <RouteCard
+            metadata="AI PRODUCT BUILDER"
+            title="AI Product Builder"
+            description="Casos que muestran productos construidos con IA y experiencia de producto aplicada a problemas, recorridos, decisiones y ejecución."
+            supportingText="Incluye: Construidos con IA · Experiencia de producto"
+            action={{
+              label: 'Ver proyectos',
+              href: getRoutePath('projectsAiProductBuilder', 'es'),
+            }}
           />
-          <div class="projects-route-grid">
-            <RouteCard
-              metadata="AI PRODUCT BUILDER"
-              title="AI Product Builder"
-              description="Casos que muestran productos construidos con IA y experiencia de producto aplicada a problemas, recorridos, decisiones y ejecución."
-              supportingText="Incluye: Construidos con IA · Experiencia de producto"
-              action={{
-                label: 'Ver proyectos',
-                href: getRoutePath('projectsAiProductBuilder', 'es'),
-              }}
-            />
-            <RouteCard
-              metadata="SOLUCIONES WEB"
-              title="Soluciones web"
-              description="Landings, plataformas educativas, ecommerce, directorios y sitios institucionales construidos para responder a necesidades concretas de empresas y organizaciones."
-              supportingText="Incluye: Plataformas educativas · Ecommerce · Landings · Directorios · Sitios institucionales"
-              action={{
-                label: 'Ver proyectos',
-                href: getRoutePath('projectsWebSolutions', 'es'),
-              }}
-            />
-          </div>
+          <RouteCard
+            metadata="SOLUCIONES WEB"
+            title="Soluciones web"
+            description="Landings, plataformas educativas, ecommerce, directorios y sitios institucionales construidos para responder a necesidades concretas de empresas y organizaciones."
+            supportingText="Incluye: Plataformas educativas · Ecommerce · Landings · Directorios · Sitios institucionales"
+            action={{
+              label: 'Ver proyectos',
+              href: getRoutePath('projectsWebSolutions', 'es'),
+            }}
+          />
         </div>
       </Section>
     ) : null
   }
 
   <Section class="projects-list" labelledBy="list-title">
-    <div class="layout-container">
-      <SectionHeader
-        id="list-title"
-        eyebrow={category ? categoryLabel : 'SELECCIÓN'}
-        title={category
-          ? 'Proyectos seleccionados'
-          : 'Una selección de proyectos'}
-      />
-      <div class="projects-list__items">
-        {
-          category === 'ai-product-builder'
-            ? contextGroups.map((group) => (
-                <section
-                  class="projects-context"
-                  aria-labelledby={`context-${group.context}`}
-                >
-                  <h3 id={`context-${group.context}`}>
-                    {group.context === 'construidos-con-ia'
-                      ? 'Construidos con IA'
-                      : 'Experiencia de producto'}
-                  </h3>
-                  <div class="projects-context__items">
-                    {group.projects.map((project) => (
-                      <ProjectSummary project={project} headingLevel={4} />
-                    ))}
-                  </div>
-                </section>
-              ))
-            : projects.map((project) => <ProjectSummary project={project} />)
-        }
-      </div>
+    <SectionHeader
+      id="list-title"
+      eyebrow={category ? categoryLabel : 'SELECCIÓN'}
+      title={category
+        ? 'Proyectos seleccionados'
+        : 'Una selección de proyectos'}
+    />
+    <div class="projects-list__items">
+      {
+        category === 'ai-product-builder'
+          ? contextGroups.map((group) => (
+              <section
+                class="projects-context"
+                aria-labelledby={`context-${group.context}`}
+              >
+                <h3 id={`context-${group.context}`}>
+                  {group.context === 'construidos-con-ia'
+                    ? 'Construidos con IA'
+                    : 'Experiencia de producto'}
+                </h3>
+                <div class="projects-context__items">
+                  {group.projects.map((project) => (
+                    <ProjectSummary project={project} headingLevel={4} />
+                  ))}
+                </div>
+              </section>
+            ))
+          : projects.map((project) => <ProjectSummary project={project} />)
+      }
     </div>
   </Section>
 </div>

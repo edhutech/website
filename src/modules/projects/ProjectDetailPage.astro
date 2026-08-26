@@ -1,5 +1,6 @@
 ---
 import CTASection from '@shared/ui/CTASection.astro';
+import Container from '@shared/ui/Container.astro';
 import Metadata from '@shared/ui/Metadata.astro';
 import Section from '@shared/ui/Section.astro';
 import TextLink from '@shared/ui/TextLink.astro';
@@ -20,7 +21,7 @@ const serviceLabels = {
 
 <div class="project-detail">
   <header class="project-detail__hero section-block">
-    <div class="layout-container project-detail__hero-layout">
+    <Container class="project-detail__hero-layout">
       <div>
         <Metadata>{project.data.metadata}</Metadata>
         <h1>{project.data.title}</h1>
@@ -56,44 +57,42 @@ const serviceLabels = {
           )
         }
       </dl>
-    </div>
+    </Container>
   </header>
 
-  <Section class="project-detail__body">
-    <div class="layout-container project-detail__body-layout">
-      <article class="project-detail__content prose">
-        <slot />
-      </article>
-      <aside
-        class="project-detail__aside"
-        aria-label="Información del proyecto"
-      >
-        {
-          project.data.externalLink && (
-            <TextLink
-              href={project.data.externalLink}
-              ariaLabel={`Visitar ${project.data.name}`}
-            >
-              Ver proyecto
-            </TextLink>
-          )
-        }
-        <div class="project-detail__relationships">
-          <Metadata>Servicios relacionados</Metadata>
-          <ul>
-            {
-              project.data.relatedServices.map((service) => (
-                <li>
-                  <a href={getRoutePath(service, 'es')}>
-                    {serviceLabels[service]}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-      </aside>
-    </div>
+  <Section
+    class="project-detail__body"
+    containerClass="project-detail__body-layout"
+  >
+    <article class="project-detail__content prose">
+      <slot />
+    </article>
+    <aside class="project-detail__aside" aria-label="Información del proyecto">
+      {
+        project.data.externalLink && (
+          <TextLink
+            href={project.data.externalLink}
+            ariaLabel={`Visitar ${project.data.name}`}
+          >
+            Ver proyecto
+          </TextLink>
+        )
+      }
+      <div class="project-detail__relationships">
+        <Metadata>Servicios relacionados</Metadata>
+        <ul>
+          {
+            project.data.relatedServices.map((service) => (
+              <li>
+                <a href={getRoutePath(service, 'es')}>
+                  {serviceLabels[service]}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </aside>
   </Section>
 
   <CTASection

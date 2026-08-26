@@ -1,4 +1,5 @@
 ---
+import Container from './Container.astro';
 import Logo from './Logo.astro';
 import { getNavigationItems, getRoutePath } from '@shared/i18n/routes';
 
@@ -17,7 +18,7 @@ const contactLabel = currentLocale === 'es' ? 'Conversemos' : 'Contact';
   class="site-footer"
   data-tone={tone === 'inverse' ? 'inverse' : undefined}
 >
-  <div class="layout-container">
+  <Container>
     <div class="site-footer__main">
       <div class="site-footer__identity">
         <Logo tone={tone} href={getRoutePath('home', currentLocale)} />
@@ -60,7 +61,7 @@ const contactLabel = currentLocale === 'es' ? 'Conversemos' : 'Contact';
       <span>© {new Date().getFullYear()} Edhú Nuñez.</span>
       <span class="site-footer__signal" aria-hidden="true">///</span>
     </div>
-  </div>
+  </Container>
 </footer>
 
 <style>

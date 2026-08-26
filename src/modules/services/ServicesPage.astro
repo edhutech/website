@@ -97,7 +97,11 @@ const principles = [
     </div>
   </Section>
 
-  <Section labelledBy="approach-title" class="services-approach">
+  <Section
+    labelledBy="approach-title"
+    class="services-approach"
+    containerClass="services-approach__layout"
+  >
     <div>
       <SectionHeader
         id="approach-title"
@@ -206,7 +210,7 @@ const principles = [
     color: var(--text-primary);
   }
 
-  .services-approach > .layout-container {
+  .services-approach__layout {
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     gap: clamp(3rem, 9vw, 9rem);
@@ -231,7 +235,7 @@ const principles = [
   }
 
   @media (max-width: 63.999rem) {
-    .services-approach > .layout-container {
+    .services-approach__layout {
       grid-template-columns: 1fr;
     }
 

@@ -1,4 +1,5 @@
 ---
+import Container from './Container.astro';
 /** @typedef {{ eyebrow?: string; title: string; description?: string; publishedAt: string; publishedDateTime?: string; publicationLabel: string; updatedAt?: string; updatedDateTime?: string; updatedLabel?: string; tone?: 'default' | 'inverse' }} Props */
 /** @type {Props} */
 const props = Astro.props;
@@ -17,7 +18,7 @@ const {
 ---
 
 <header class="article-header" data-tone={tone}>
-  <div class="article-header__content">
+  <Container class="article-header__content">
     {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     <h1>{title}</h1>
     {description && <p class="article-header__description">{description}</p>}
@@ -37,12 +38,12 @@ const {
         )
       }
     </dl>
-  </div>
+  </Container>
   {
     Astro.slots.has('lead-media') && (
-      <figure class="article-header__media">
+      <Container as="figure" class="article-header__media">
         <slot name="lead-media" />
-      </figure>
+      </Container>
     )
   }
 </header>

@@ -1,4 +1,5 @@
 ---
+import Container from './Container.astro';
 /** @typedef {{ logos: import('./types.js').LogoItem[]; label?: string; tone?: 'default' | 'inverse' }} Props */
 /** @type {Props} */
 const props = Astro.props;
@@ -8,7 +9,7 @@ const typedLogos = Astro.props.logos;
 ---
 
 <section class="logo-strip" data-tone={tone}>
-  <div class="layout-container">
+  <Container>
     {label && <p class="logo-strip__label">{label}</p>}
     <ul>
       {
@@ -33,7 +34,7 @@ const typedLogos = Astro.props.logos;
         )
       }
     </ul>
-  </div>
+  </Container>
 </section>
 
 <style>

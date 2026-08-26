@@ -1,7 +1,6 @@
 ---
 import CTASection from '@shared/ui/CTASection.astro';
 import InfoCard from '@shared/ui/InfoCard.astro';
-import Metadata from '@shared/ui/Metadata.astro';
 import PrimaryHero from '@shared/ui/PrimaryHero.astro';
 import Section from '@shared/ui/Section.astro';
 import SectionHeader from '@shared/ui/SectionHeader.astro';
@@ -198,11 +197,11 @@ const { experience, finalCta } = service;
           {experience.items && (
             <div class="service-detail-experience__grid">
               {experience.items.map((item) => (
-                <article class="service-experience">
-                  <h3>{item.name}</h3>
-                  {item.metadata && <Metadata>{item.metadata}</Metadata>}
-                  <p>{item.description}</p>
-                </article>
+                <InfoCard
+                  title={item.name}
+                  metadata={item.metadata}
+                  description={item.description}
+                />
               ))}
             </div>
           )}
@@ -359,17 +358,13 @@ const { experience, finalCta } = service;
     border-block-start: 1px solid var(--border-subtle);
   }
 
-  .service-experience {
+  .service-detail-experience__grid > :global(.info-card) {
     padding: clamp(1.5rem, 4vw, 3rem);
     border-block-end: 1px solid var(--border-subtle);
   }
 
-  .service-experience:first-child {
+  .service-detail-experience__grid > :global(.info-card:nth-child(odd)) {
     border-inline-end: 1px solid var(--border-subtle);
-  }
-
-  .service-experience h3 {
-    margin-top: 0;
   }
 
   .service-consultation {
@@ -430,10 +425,6 @@ const { experience, finalCta } = service;
     margin-top: 3rem;
   }
 
-  .service-experience :global(.metadata) {
-    margin-bottom: 1.5rem;
-  }
-
   .service-detail-experience :global(.signal-link) {
     display: inline-flex;
     margin-top: 2rem;
@@ -457,7 +448,7 @@ const { experience, finalCta } = service;
       grid-template-columns: 1fr;
     }
 
-    .service-experience:first-child {
+    .service-detail-experience__grid > :global(.info-card) {
       border-inline-end: 0;
     }
   }

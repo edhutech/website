@@ -12,8 +12,10 @@ import TextLink from '@shared/ui/TextLink.astro';
 import { getRoutePath } from '@shared/i18n/routes';
 import { getHomeProjects } from '@entities/project/types';
 import { getProjectDetailPath } from '@entities/project/cases';
+import { getMediaUrl } from '@shared/media/source';
 import HomeHeroVisual from './HomeHeroVisual.astro';
 import HomeProjectVisual from './HomeProjectVisual.astro';
+import { aboutMedia, projectMedia } from './homeMedia';
 
 const serviceAction = {
   label: 'Ver servicio',
@@ -113,10 +115,25 @@ const organizationGroups = [
 
   <Section labelledBy="capability-title" class="home-capability">
     <div class="home-capability__grid">
-      <div class="home-capability__media" aria-hidden="true">
-        <SignalFrame node>
-          <span class="home-capability__alignment"></span>
-          <span class="home-capability__signal"></span>
+      <div
+        class="home-capability__media"
+        aria-hidden={aboutMedia ? undefined : 'true'}
+      >
+        <SignalFrame node decorative={!aboutMedia}>
+          {
+            aboutMedia ? (
+              <img
+                src={getMediaUrl(aboutMedia)}
+                alt={aboutMedia.alt}
+                class="home-capability__image"
+              />
+            ) : (
+              <>
+                <span class="home-capability__alignment" />
+                <span class="home-capability__signal" />
+              </>
+            )
+          }
         </SignalFrame>
       </div>
       <div class="home-capability__content grid gap-6">
@@ -201,6 +218,7 @@ const organizationGroups = [
             >
               <HomeProjectVisual
                 slot="media"
+                media={projectMedia[project.data.projectId]}
                 variant={
                   visualVariants[
                     project.data.projectId as keyof typeof visualVariants
@@ -244,10 +262,6 @@ const organizationGroups = [
     padding-block: clamp(3rem, 6vw, 5rem);
     border-bottom: 1px solid var(--border-subtle);
     background: var(--surface-page);
-  }
-
-  .home-organizations--lavender {
-    background: var(--surface-lavender-light);
   }
 
   .home-organizations__groups {

@@ -1,14 +1,13 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Button from '@shared/ui/Button.astro';
+import Section from '@shared/ui/Section.astro';
 ---
 
 <BaseLayout locale="es" routeId="home" title="404 | Edhutech" indexable={false}>
-  <section class="section-block">
-    <div class="layout-container">
-      <p class="eyebrow">404</p>
-      <h1 class="editorial-heading">Página no encontrada</h1>
-      <Button label="Volver al inicio" href="/" />
-    </div>
-  </section>
+  <Section>
+    <p class="eyebrow">404</p>
+    <h1 class="editorial-heading">Página no encontrada</h1>
+    <Button label="Volver al inicio" href="/" />
+  </Section>
 </BaseLayout>

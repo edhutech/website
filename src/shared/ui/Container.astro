@@ -1,6 +1,6 @@
 ---
 export interface Props {
-  as?: 'div' | 'main' | 'article' | 'section' | 'header' | 'footer';
+  as?: 'div' | 'main' | 'article' | 'section' | 'header' | 'footer' | 'figure';
   class?: string;
 }
 
@@ -28,6 +28,10 @@ const { as = 'div', class: className } = Astro.props as Props;
     <footer class:list={['layout-container', className]}>
       <slot />
     </footer>
+  ) : as === 'figure' ? (
+    <figure class:list={['layout-container', className]}>
+      <slot />
+    </figure>
   ) : (
     <div class:list={['layout-container', className]}>
       <slot />

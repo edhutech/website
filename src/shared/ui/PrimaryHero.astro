@@ -1,5 +1,6 @@
 ---
 import Button from './Button.astro';
+import Container from './Container.astro';
 import CornerLine from './CornerLine.astro';
 import Metadata from './Metadata.astro';
 
@@ -38,7 +39,7 @@ const {
   data-tone={tone}
   aria-labelledby={id}
 >
-  <div class="layout-container primary-hero__grid">
+  <Container class="primary-hero__grid">
     <div class="primary-hero__content">
       <CornerLine position="top-left" size="large" accent node />
       {eyebrow && <Metadata uppercase={eyebrowUppercase}>{eyebrow}</Metadata>}
@@ -69,7 +70,7 @@ const {
       }
     </div>
     <div class="primary-hero__visual"><slot name="visual" /></div>
-  </div>
+  </Container>
 </section>
 
 <style>

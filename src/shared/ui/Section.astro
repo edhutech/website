@@ -1,9 +1,12 @@
 ---
+import Container from './Container.astro';
+
 export interface Props {
   id?: string;
   surface?: 'paper' | 'lavender-light' | 'ink';
   labelledBy?: string;
   class?: string;
+  containerClass?: string;
   'aria-live'?: 'off' | 'polite' | 'assertive';
 }
 
@@ -12,6 +15,7 @@ const {
   surface = 'paper',
   labelledBy,
   class: className,
+  containerClass,
   'aria-live': ariaLive,
 } = Astro.props as Props;
 const tone = surface === 'ink' ? 'inverse' : 'default';
@@ -25,9 +29,9 @@ const tone = surface === 'ink' ? 'inverse' : 'default';
   aria-labelledby={labelledBy}
   aria-live={ariaLive}
 >
-  <div class="layout-container">
+  <Container class={containerClass}>
     <slot />
-  </div>
+  </Container>
 </section>
 
 <style>
