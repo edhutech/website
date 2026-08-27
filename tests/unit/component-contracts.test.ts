@@ -205,6 +205,27 @@ describe('production component contracts', () => {
     expect(blogIndex).toContain('class="editorial-heading type-h1"');
   });
 
+  it('keeps the shared surface and heading hierarchy token-driven', () => {
+    const globalStyles = readFileSync(
+      join(sourceRoot, 'styles/global.css'),
+      'utf8',
+    );
+
+    expect(globalStyles).toContain('--color-lavender-100: #e8ebf1;');
+    expect(globalStyles).toContain(
+      '--surface-lavender-light: var(--color-lavender-100);',
+    );
+    expect(globalStyles).toContain(
+      '--type-h2-size: clamp(2.25rem, 4.5vw, 4rem);',
+    );
+    expect(globalStyles).toContain(
+      '--type-h3-size: clamp(1.75rem, 3vw, 2.75rem);',
+    );
+    expect(globalStyles.indexOf('--type-h2-size')).toBeLessThan(
+      globalStyles.indexOf('--type-h3-size'),
+    );
+  });
+
   it('keeps Lucide as the only functional icon dependency', () => {
     const packageJson = JSON.parse(
       readFileSync(join(sourceRoot, '../package.json'), 'utf8'),
