@@ -191,6 +191,11 @@ describe('production component contracts', () => {
     expect(styles).toContain('--accent-text');
     expect(styles).toContain('--accent-line');
     expect(styles).toContain('--focus-accent');
+    expect(styles).toContain('--color-accent-text: #be3529');
+    expect(styles).toContain('background: var(--accent-line);');
+    expect(
+      readFileSync(join(sourceRoot, 'shared/ui/Metadata.astro'), 'utf8'),
+    ).toContain('background: var(--accent-line);');
   });
 
   it('keeps the JSON Turnstile form contract aligned with the endpoint', () => {

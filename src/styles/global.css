@@ -7,7 +7,7 @@
   --font-logo: Oxanium, sans-serif;
   --color-coral-surface: #ffafa2;
   --color-signal-coral: #f04f3d;
-  --color-accent-text: #b83224;
+  --color-accent-text: #be3529;
   --color-ink-950: #0d1020;
   --color-lavender-400: #b7b3c7;
   --color-lavender-100: #ebe6ef;
@@ -166,7 +166,7 @@ a {
 .eyebrow::after {
   width: 1.5rem;
   height: 1px;
-  background: currentColor;
+  background: var(--accent-line);
   content: '';
 }
 
