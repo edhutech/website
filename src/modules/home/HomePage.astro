@@ -15,7 +15,7 @@ import { getProjectDetailPath } from '@entities/project/cases';
 import { getMediaUrl } from '@shared/media/source';
 import HomeHeroVisual from './HomeHeroVisual.astro';
 import HomeProjectVisual from './HomeProjectVisual.astro';
-import { aboutMedia, projectMedia } from './homeMedia';
+import { aboutMedia } from './homeMedia';
 
 const serviceAction = {
   label: 'Ver servicio',
@@ -210,6 +210,7 @@ const organizationGroups = [
               metadata={project.data.metadata}
               title={project.data.title}
               description={project.data.shortDescription}
+              media={project.data.previewImage}
               action={{
                 label: 'Ver proyecto',
                 href: getProjectDetailPath(project.data.slug),
@@ -218,7 +219,6 @@ const organizationGroups = [
             >
               <HomeProjectVisual
                 slot="media"
-                media={projectMedia[project.data.projectId]}
                 variant={
                   visualVariants[
                     project.data.projectId as keyof typeof visualVariants

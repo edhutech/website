@@ -57,12 +57,12 @@ export const routeRegistry: Record<FixedRouteId, FixedRoute> & {
   serviceProductBuilding: {
     kind: 'page',
     paths: { es: '/servicios/construccion-productos' },
-    labels: { es: 'Desarrollo de producto' },
+    labels: { es: 'Construcción de productos' },
   },
   serviceProductAdvisory: {
     kind: 'page',
     paths: { es: '/servicios/acompanamiento-producto' },
-    labels: { es: 'Acompañamiento' },
+    labels: { es: 'Acompañamiento de producto' },
   },
   serviceWebSolutions: {
     kind: 'page',
@@ -176,6 +176,9 @@ export function getRoutePath(
 ): string | undefined {
   return routeRegistry[routeId].paths[locale];
 }
+
+export const getRouteLabel = (routeId: FixedRouteId, locale: Locale): string =>
+  routeRegistry[routeId].labels[locale] ?? routeRegistry[routeId].labels.es;
 
 export const getBlogArticlePrefix = (locale: Locale): string =>
   routeRegistry.blogArticle.prefixes[locale];

@@ -98,6 +98,18 @@ describe('production component contracts', () => {
     expect(catalog).toContain('<PrimaryHero');
   });
 
+  it('keeps project preview media owned by ProjectEntry', () => {
+    const home = readFileSync(join(sourceRoot, 'modules/home/HomePage.astro'), 'utf8');
+    const homeMedia = readFileSync(join(sourceRoot, 'modules/home/homeMedia.ts'), 'utf8');
+    const contentConfig = readFileSync(join(sourceRoot, 'content.config.ts'), 'utf8');
+
+    expect(home).toContain('media={project.data.previewImage}');
+    expect(home).not.toContain('projectMedia');
+    expect(homeMedia).not.toContain('projectMedia');
+    expect(contentConfig).toContain("src: image()");
+    expect(contentConfig).toContain("kind: z.literal('remote')");
+  });
+
   it('keeps Contact form-first and Blog preview-only contracts explicit', () => {
     const contactPage = readFileSync(
       join(sourceRoot, 'modules/contact/ContactPage.astro'),

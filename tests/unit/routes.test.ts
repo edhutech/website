@@ -77,12 +77,12 @@ describe('semantic route registry', () => {
         items: [
           {
             id: 'serviceProductBuilding',
-            label: 'Desarrollo de producto',
+            label: 'Construcción de productos',
             href: '/servicios/construccion-productos',
           },
           {
             id: 'serviceProductAdvisory',
-            label: 'Acompañamiento',
+            label: 'Acompañamiento de producto',
             href: '/servicios/acompanamiento-producto',
           },
           {

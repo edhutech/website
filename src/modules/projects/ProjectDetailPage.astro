@@ -4,7 +4,8 @@ import Container from '@shared/ui/Container.astro';
 import Metadata from '@shared/ui/Metadata.astro';
 import Section from '@shared/ui/Section.astro';
 import TextLink from '@shared/ui/TextLink.astro';
-import { getRoutePath } from '@shared/i18n/routes';
+import { getProjectDetailMedia } from '@entities/project/cases';
+import { getRouteLabel, getRoutePath } from '@shared/i18n/routes';
 import type { ProjectEntry } from '@entities/project/types';
 
 type Props = {
@@ -12,17 +13,14 @@ type Props = {
 };
 
 const { project } = Astro.props as Props;
-const serviceLabels = {
-  serviceProductBuilding: 'Construcción de productos',
-  serviceProductAdvisory: 'Acompañamiento de producto',
-  serviceWebSolutions: 'Soluciones web',
-} as const;
+const detailMedia = getProjectDetailMedia(project);
 ---
 
 <div class="project-detail">
   <header
     class="project-detail__hero section-block"
     data-surface="lavender-light"
+    data-media-state={detailMedia ? 'canonical' : 'fallback'}
   >
     <Container class="project-detail__hero-layout">
       <div>
@@ -89,7 +87,7 @@ const serviceLabels = {
               project.data.relatedServices.map((service) => (
                 <li>
                   <a href={getRoutePath(service, 'es')}>
-                    {serviceLabels[service]}
+                    {getRouteLabel(service, 'es')}
                   </a>
                 </li>
               ))

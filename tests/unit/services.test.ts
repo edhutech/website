@@ -34,10 +34,29 @@ describe('service content', () => {
       'Desde USD 735',
       'Desde USD 740',
     ]);
-    expect(web.experience?.items?.map((item) => item.name)).toEqual([
-      'FIM+',
-      'Nutri H',
-      'NeoDoctor',
+    expect(web.experience?.items?.map((item) => item.projectId)).toEqual([
+      'fim-plus',
+      'nutri-h-ecommerce',
+      'neodoctor',
     ]);
+  });
+
+  it('preserves the selected project order and contextual descriptions', () => {
+    expect(serviceDefinitions.product.experience?.items?.map((item) => item.projectId)).toEqual([
+      'nerv',
+      'letymind',
+    ]);
+    expect(serviceDefinitions.advisory.experience?.items?.map((item) => item.projectId)).toEqual([
+      'grupo-romero',
+      'letymind',
+    ]);
+    expect(serviceDefinitions.web.experience?.items?.map((item) => item.projectId)).toEqual([
+      'fim-plus',
+      'nutri-h-ecommerce',
+      'neodoctor',
+    ]);
+    expect(serviceDefinitions.advisory.experience?.items?.[1].contextDescription).toContain(
+      'Cofundé LetyMind',
+    );
   });
 });

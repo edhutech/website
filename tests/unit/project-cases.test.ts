@@ -5,8 +5,12 @@ import {
   canonicalProjectIds,
   canonicalProjectSlugs,
   getCanonicalProjectPaths,
+  getProjectDetailMedia,
   getProjectDetailPath,
+  getProjectsByIds,
 } from '../../src/entities/project/cases';
+import type { ProjectEntry } from '../../src/entities/project/types';
+import type { CanonicalProjectId } from '../../src/entities/project/cases';
 import { projectPortfolioPlan } from '../../src/entities/project/portfolio';
 
 const projectFiles = {
@@ -40,6 +44,37 @@ describe('approved Spanish project cases', () => {
     expect(Object.keys(projectFiles).sort()).toEqual(
       [...canonicalProjectIds].sort(),
     );
+  });
+
+  it('resolves typed project references in requested order', () => {
+    const entries = canonicalProjectIds.map((projectId) => ({
+      data: {
+        projectId,
+        heroImage: undefined,
+        previewImage: undefined,
+      },
+    })) as unknown as ProjectEntry[];
+
+    expect(getProjectsByIds(entries, ['neodoctor', 'nerv']).map((entry) => entry.data.projectId)).toEqual([
+      'neodoctor',
+      'nerv',
+    ]);
+    expect(() =>
+      getProjectsByIds(entries, ['unknown-project' as CanonicalProjectId]),
+    ).toThrow('Missing canonical project: unknown-project');
+  });
+
+  it('uses hero media before preview media and tolerates absent media', () => {
+    const previewImage = { kind: 'remote', src: 'https://example.com/preview.jpg', alt: 'Preview' } as const;
+    const heroImage = { kind: 'remote', src: 'https://example.com/hero.jpg', alt: 'Hero' } as const;
+    const project = {
+      data: { heroImage, previewImage },
+    } as unknown as ProjectEntry;
+    const withoutMedia = { data: {} } as unknown as ProjectEntry;
+
+    expect(getProjectDetailMedia(project)).toBe(heroImage);
+    expect(getProjectDetailMedia({ data: { previewImage } } as unknown as ProjectEntry)).toBe(previewImage);
+    expect(getProjectDetailMedia(withoutMedia)).toBeUndefined();
   });
 
   it('keeps approved IDs and slugs represented by real collection files', () => {

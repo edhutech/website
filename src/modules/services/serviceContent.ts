@@ -1,4 +1,5 @@
 import type { ServiceDetailRouteId } from '@shared/i18n/routes';
+import type { CanonicalProjectId } from '@entities/project/cases';
 
 export type ServiceKind = 'product' | 'advisory' | 'web' | 'training';
 
@@ -8,9 +9,8 @@ type Capability = {
 };
 
 type Experience = {
-  name: string;
-  metadata?: string;
-  description: string;
+  projectId: CanonicalProjectId;
+  contextDescription?: string;
 };
 
 type Modality = {
@@ -117,15 +117,11 @@ export const serviceDefinitions: Record<ServiceKind, ServiceDefinition> = {
       title: 'Productos llevados a la práctica',
       items: [
         {
-          name: 'Nerv',
-          metadata: 'Producto propio · IA · Open source',
-          description:
-            'Un entorno local-first que conecta el contexto del producto, las tareas, las decisiones y el repositorio para ayudar a los agentes de IA a construir software con mayor claridad.',
+          projectId: 'nerv',
         },
         {
-          name: 'LetyMind',
-          metadata: 'Startup · Producto · Estrategia · Desarrollo',
-          description:
+          projectId: 'letymind',
+          contextDescription:
             'Una startup de talento bajo demanda que cofundé y en la que estuve a cargo de producto y tecnología. Lideré y ejecuté la primera versión de la plataforma, además de sus landings, automatizaciones e integraciones.',
         },
       ],
@@ -213,15 +209,11 @@ export const serviceDefinitions: Record<ServiceKind, ServiceDefinition> = {
       title: 'Experiencia aplicada a distintos contextos',
       items: [
         {
-          name: 'Grupo Romero',
-          metadata: 'Producto · UX · Prototipado con IA',
-          description:
-            'Evalué una experiencia digital, identifiqué fricciones y convertí las oportunidades de mejora en un prototipo alineado con producto, negocio y viabilidad técnica.',
+          projectId: 'grupo-romero',
         },
         {
-          name: 'LetyMind',
-          metadata: 'Startup · Producto · Estrategia',
-          description:
+          projectId: 'letymind',
+          contextDescription:
             'Cofundé LetyMind y lideré producto y tecnología, desde la primera versión de la plataforma hasta sus automatizaciones e integraciones.',
         },
       ],
@@ -340,22 +332,13 @@ export const serviceDefinitions: Record<ServiceKind, ServiceDefinition> = {
       title: 'Soluciones llevadas a la práctica',
       items: [
         {
-          name: 'FIM+',
-          metadata: 'Plataforma educativa · Estrategia · Implementación',
-          description:
-            'Una solución digital para articular la experiencia de aprendizaje, la operación académica, la comunicación y las automatizaciones.',
+          projectId: 'fim-plus',
         },
         {
-          name: 'Nutri H',
-          metadata: 'Ecommerce · Desarrollo web · Operación',
-          description:
-            'Una tienda online conectada con las necesidades comerciales y operativas del negocio.',
+          projectId: 'nutri-h-ecommerce',
         },
         {
-          name: 'NeoDoctor',
-          metadata: 'Directorio · Experiencia · Desarrollo web',
-          description:
-            'Una plataforma para organizar servicios y especialistas y facilitar que los usuarios encuentren la atención que necesitan.',
+          projectId: 'neodoctor',
         },
       ],
       cta: { label: 'Ver portafolio', routeId: 'projects' },
