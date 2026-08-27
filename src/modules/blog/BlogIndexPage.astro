@@ -2,7 +2,7 @@
 import ArticleCard from '@shared/ui/ArticleCard.astro';
 import Section from '@shared/ui/Section.astro';
 import type { BlogEntry } from './blog';
-import { getBlogArticlePath } from './blog';
+import { getBlogArticlePath, getBlogPreviewArticlePath } from './blog';
 
 type Props = {
   articles: BlogEntry[];
@@ -36,7 +36,9 @@ const formatDate = (date: Date): string =>
             <ArticleCard
               title={article.data.title}
               description={article.data.description}
-              publicationLabel="Publicado"
+              publicationLabel={
+                article.data.draft ? 'Borrador de desarrollo' : 'Publicado'
+              }
               publishedAt={formatDate(publishedAt)}
               publishedDateTime={publishedAt.toISOString()}
               updatedLabel={article.data.updatedAt ? 'Actualizado' : undefined}
@@ -46,7 +48,12 @@ const formatDate = (date: Date): string =>
                   : undefined
               }
               updatedDateTime={article.data.updatedAt?.toISOString()}
-              action={{ label: article.data.title, href: articlePath }}
+              action={{
+                label: article.data.title,
+                href: article.data.draft
+                  ? getBlogPreviewArticlePath(article.data.slug)
+                  : articlePath,
+              }}
             />
           );
         })

@@ -119,7 +119,7 @@ const milestones = [
         eyebrow="Hitos del recorrido"
         title="Hitos que han marcado el recorrido"
       />
-      <ol class="trajectory-milestone-list">
+      <ol class="trajectory-milestone-list mt-12 lg:mt-20">
         {
           milestones.map((milestone, index) => (
             <IndexedItem as="li" index={`0${index + 1}`}>
@@ -242,7 +242,6 @@ const milestones = [
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
-    margin: 0;
     padding: 0;
     list-style: none;
   }

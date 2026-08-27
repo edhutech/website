@@ -4,6 +4,9 @@ import {
   assertUniqueBlogIdentities,
   getBlogArticlePath,
   getBlogArticleLocalizedPaths,
+  getBlogPreviewArticlePath,
+  getDevelopmentBlogPreviewArticles,
+  getDraftSpanishArticles,
   getPublishedSpanishRssItems,
   getPublishedSpanishArticles,
   type BlogEntry,
@@ -103,6 +106,23 @@ describe('Blog entry selection', () => {
     expect(getPublishedSpanishArticles([])).toEqual([]);
   });
 
+  it('keeps draft preview content out of published selections', () => {
+    const draft = createEntry({
+      articleId: 'draft',
+      slug: 'draft',
+      draft: true,
+    });
+
+    expect(getDraftSpanishArticles([draft])).toEqual([draft]);
+    expect(getPublishedSpanishArticles([draft])).toEqual([]);
+    expect(getDevelopmentBlogPreviewArticles([draft])).toEqual([
+      draft,
+      draft,
+      draft,
+      draft,
+    ]);
+  });
+
   it('detects duplicate IDs and slugs', () => {
     expect(() =>
       assertUniqueBlogIdentities([
@@ -124,6 +144,9 @@ describe('Blog entry selection', () => {
     expect(getBlogArticleLocalizedPaths('my-article')).toEqual({
       es: '/blog/my-article',
     });
+    expect(getBlogPreviewArticlePath('my-article')).toBe(
+      '/blog/preview/my-article',
+    );
   });
 
   it('creates RSS items only for published Spanish articles', () => {

@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import BlogArticlePage from '@modules/blog/BlogArticlePage.astro';
+import {
+  assertUniqueBlogIdentities,
+  getDraftSpanishArticles,
+  type BlogEntry,
+} from '@modules/blog/blog';
+
+type Props = {
+  article: BlogEntry;
+};
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  if (!import.meta.env.DEV) return [];
+
+  const entries = await getCollection('blog');
+  assertUniqueBlogIdentities(entries);
+
+  return getDraftSpanishArticles(entries).map((article) => ({
+    params: { slug: article.data.slug },
+    props: { article },
+  }));
+};
+
+const { article } = Astro.props as Props;
+const { Content } = await render(article);
+---
+
+<BaseLayout
+  locale="es"
+  routeId="blog"
+  indexable={false}
+  title={article.data.title}
+  description={article.data.description}
+>
+  <BlogArticlePage article={article}>
+    <Content />
+  </BlogArticlePage>
+</BaseLayout>

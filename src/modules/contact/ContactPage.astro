@@ -1,27 +1,25 @@
 ---
 import ContactForm from './ContactForm.astro';
-import PrimaryHero from '@shared/ui/PrimaryHero.astro';
+import CornerLine from '@shared/ui/CornerLine.astro';
+import Metadata from '@shared/ui/Metadata.astro';
 import Section from '@shared/ui/Section.astro';
 ---
 
 <div class="contact-page">
-  <PrimaryHero
-    id="contact-title"
-    class="contact-hero"
-    eyebrow="CONVERSEMOS"
-    title="Conversemos sobre tu proyecto."
-    description="Cuéntame qué necesitas construir, mejorar o diseñar y revisaré la forma adecuada de trabajar juntos."
-  >
-    <div slot="visual" class="contact-hero__signal" aria-hidden="true">
-      <span class="contact-hero__signal-frame"></span>
-      <span class="contact-hero__signal-node"></span>
-      <span class="contact-hero__signal-lines">///</span>
-    </div>
-  </PrimaryHero>
-
-  <Section labelledBy="contact-title" class="contact-form-section">
-    <div class="contact-form-section__grid">
-      <ContactForm />
+  <Section labelledBy="contact-title" class="contact-composition">
+    <div class="contact-composition__grid">
+      <div class="contact-composition__context">
+        <CornerLine position="top-left" size="large" accent node />
+        <Metadata>CONVERSEMOS</Metadata>
+        <h1 id="contact-title">Conversemos sobre tu proyecto.</h1>
+        <p>
+          Cuéntame qué necesitas construir, mejorar o diseñar y revisaré la
+          forma adecuada de trabajar juntos.
+        </p>
+      </div>
+      <div class="contact-composition__form">
+        <ContactForm />
+      </div>
     </div>
   </Section>
 </div>
@@ -31,57 +29,62 @@ import Section from '@shared/ui/Section.astro';
     overflow: hidden;
   }
 
-  .contact-hero,
-  .contact-form-section {
-    border-bottom: 1px solid var(--border-subtle);
+  .contact-composition {
+    min-height: calc(100dvh - var(--header-height));
+    display: grid;
+    align-items: center;
+    padding-block: clamp(3.5rem, 8vw, 7rem);
     background: var(--surface-page);
     color: var(--text-primary);
   }
 
-  .contact-hero__signal {
+  .contact-composition__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(24rem, 1.2fr);
+    gap: clamp(3rem, 9vw, 9rem);
+    align-items: start;
+  }
+
+  .contact-composition__context {
     position: relative;
-    min-height: 22rem;
-    border: 1px solid var(--border-subtle);
+    padding-top: 2rem;
   }
 
-  .contact-hero__signal-frame {
-    position: absolute;
-    inset: 15% 16%;
-    border: 1px solid var(--border-subtle);
+  .contact-composition h1 {
+    max-width: 12ch;
+    margin: 1.5rem 0;
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 6vw, 6rem);
+    font-weight: 600;
+    letter-spacing: -0.07em;
+    line-height: 0.94;
   }
 
-  .contact-hero__signal-node {
-    position: absolute;
-    top: 28%;
-    left: 28%;
-    width: 0.75rem;
-    height: 0.75rem;
-    border-radius: 50%;
-    background: var(--signal);
-    box-shadow: 12rem 7rem 0 var(--signal);
+  .contact-composition__context p {
+    max-width: 48ch;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 1.125rem;
+    line-height: 1.65;
   }
 
-  .contact-hero__signal-lines {
-    position: absolute;
-    right: 1.25rem;
-    bottom: 1rem;
-    color: var(--signal);
-    font-family: var(--font-mono);
-    letter-spacing: 0.2em;
-  }
-
-  .contact-form-section {
-    padding-block: clamp(4rem, 8vw, 7rem);
-  }
-
-  .contact-form-section__grid {
-    display: flex;
-    justify-content: center;
+  .contact-composition__form {
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-subtle);
   }
 
   @media (max-width: 48rem) {
-    .contact-hero__signal {
-      min-height: 14rem;
+    .contact-composition {
+      min-height: 0;
+    }
+
+    .contact-composition__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .contact-composition__form {
+      padding-top: 0;
+      border-top: 0;
     }
   }
 </style>

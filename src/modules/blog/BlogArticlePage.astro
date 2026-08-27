@@ -27,9 +27,12 @@ const formatDate = (date: Date): string =>
 
 <div class="blog-article">
   <ArticleHeader
+    eyebrow={article.data.draft ? 'Vista previa de desarrollo' : undefined}
     title={article.data.title}
     description={article.data.description}
-    publicationLabel="Publicado"
+    publicationLabel={article.data.draft
+      ? 'Borrador de desarrollo'
+      : 'Publicado'}
     publishedAt={formatDate(publishedAt)}
     publishedDateTime={publishedAt.toISOString()}
     updatedLabel={article.data.updatedAt ? 'Actualizado' : undefined}

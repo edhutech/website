@@ -87,7 +87,7 @@ const { experience, finalCta } = service;
             title={service.pricing.title}
             description={service.pricing.description}
           />
-          <div class="service-detail-pricing__grid">
+          <div class="service-detail-pricing__grid mt-12 lg:mt-20">
             {service.pricing.items.map((item) => (
               <OfferCard
                 title={item.title}
@@ -111,7 +111,7 @@ const { experience, finalCta } = service;
             eyebrow="Modalidades de trabajo"
             title="El nivel de participación que tu producto necesita"
           />
-          <div class="service-detail-modalities__grid">
+          <div class="service-detail-modalities__grid mt-12 lg:mt-20">
             {service.modalities.map((modality) => (
               <OfferCard
                 title={modality.title}
@@ -195,7 +195,7 @@ const { experience, finalCta } = service;
             </p>
           )}
           {experience.items && (
-            <div class="service-detail-experience__grid">
+            <div class="service-detail-experience__grid mt-12 lg:mt-20">
               {experience.items.map((item) => (
                 <InfoCard
                   title={item.name}
@@ -331,7 +331,6 @@ const { experience, finalCta } = service;
   .service-detail-pricing__grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: clamp(3rem, 6vw, 5rem);
     border-block-start: 1px solid var(--border-subtle);
   }
 
@@ -354,7 +353,6 @@ const { experience, finalCta } = service;
   .service-detail-experience__grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: clamp(3rem, 6vw, 5rem);
     border-block-start: 1px solid var(--border-subtle);
   }
 
@@ -419,10 +417,6 @@ const { experience, finalCta } = service;
     font-size: 0.875rem;
     font-weight: 600;
     letter-spacing: 0.04em;
-  }
-
-  .service-detail-experience__grid {
-    margin-top: 3rem;
   }
 
   .service-detail-experience :global(.signal-link) {

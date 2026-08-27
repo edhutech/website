@@ -27,6 +27,17 @@ export const getPublishedSpanishArticles = (
 ): PublishedBlogEntry[] =>
   entries.filter(isPublishedSpanishArticle).sort(compareBlogEntries);
 
+export const getDraftSpanishArticles = (entries: BlogEntry[]): BlogEntry[] =>
+  entries.filter((entry) => entry.data.locale === 'es' && entry.data.draft);
+
+export const getDevelopmentBlogPreviewArticles = (
+  entries: BlogEntry[],
+  count = 4,
+): BlogEntry[] => {
+  const draft = getDraftSpanishArticles(entries)[0];
+  return draft ? Array.from({ length: count }, () => draft) : [];
+};
+
 export const assertUniqueBlogIdentities = (entries: BlogEntry[]): void => {
   const articleIds = new Set<string>();
   const slugs = new Set<string>();
@@ -46,6 +57,9 @@ export const assertUniqueBlogIdentities = (entries: BlogEntry[]): void => {
 };
 
 export const getBlogArticlePath = (slug: string): string => `/blog/${slug}`;
+
+export const getBlogPreviewArticlePath = (slug: string): string =>
+  `/blog/preview/${slug}`;
 
 export const getBlogArticleLocalizedPaths = (slug: string): { es: string } => ({
   es: getBlogArticlePath(slug),

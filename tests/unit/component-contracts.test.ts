@@ -98,6 +98,23 @@ describe('production component contracts', () => {
     expect(catalog).toContain('<PrimaryHero');
   });
 
+  it('keeps Contact form-first and Blog preview-only contracts explicit', () => {
+    const contactPage = readFileSync(
+      join(sourceRoot, 'modules/contact/ContactPage.astro'),
+      'utf8',
+    );
+    const blogPreview = readFileSync(
+      join(sourceRoot, 'pages/blog/preview/[slug].astro'),
+      'utf8',
+    );
+
+    expect(contactPage).not.toContain('PrimaryHero');
+    expect(contactPage).toContain('<h1 id="contact-title">');
+    expect(contactPage).toContain('<ContactForm />');
+    expect(blogPreview).toContain('if (!import.meta.env.DEV) return []');
+    expect(blogPreview).toContain('indexable={false}');
+  });
+
   it('keeps Lucide as the only functional icon dependency', () => {
     const packageJson = JSON.parse(
       readFileSync(join(sourceRoot, '../package.json'), 'utf8'),

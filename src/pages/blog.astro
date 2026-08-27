@@ -4,6 +4,7 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import BlogIndexPage from '@modules/blog/BlogIndexPage.astro';
 import {
   assertUniqueBlogIdentities,
+  getDevelopmentBlogPreviewArticles,
   getPublishedSpanishArticles,
 } from '@modules/blog/blog';
 import {
@@ -13,7 +14,9 @@ import {
 
 const entries = await getCollection('blog');
 assertUniqueBlogIdentities(entries);
-const articles = getPublishedSpanishArticles(entries);
+const articles = import.meta.env.DEV
+  ? getDevelopmentBlogPreviewArticles(entries)
+  : getPublishedSpanishArticles(entries);
 const structuredData = Astro.site
   ? [
       getBlogJsonLd({

@@ -96,7 +96,7 @@ const contextGroups = isAiProductBuilder
         ? 'Proyectos seleccionados'
         : 'Una selección de proyectos'}
     />
-    <div class="projects-list__items">
+    <div class="projects-list__items mt-12 lg:mt-20">
       {
         category === 'ai-product-builder'
           ? contextGroups.map((group) => (
@@ -163,9 +163,39 @@ const contextGroups = isAiProductBuilder
     border-top: 1px solid var(--border-subtle);
   }
 
+  .projects-context {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .projects-context + .projects-context {
+    margin-top: clamp(4rem, 8vw, 7rem);
+    padding-top: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .projects-context h3 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 600;
+    letter-spacing: -0.06em;
+    line-height: 0.98;
+  }
+
+  .projects-context__items {
+    border-top: 1px solid var(--border-subtle);
+  }
+
   @media (min-width: 48rem) {
     .projects-route-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 47.999rem) {
+    .projects-hero__layout {
+      grid-template-columns: 1fr;
     }
   }
 </style>
