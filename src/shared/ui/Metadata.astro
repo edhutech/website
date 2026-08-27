@@ -10,7 +10,7 @@ const { tone = 'default', uppercase = true } = Astro.props;
     align-items: center;
     gap: 0.6rem;
     margin: 0;
-    color: var(--signal);
+    color: var(--accent-text);
     font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 600;
@@ -20,6 +20,10 @@ const { tone = 'default', uppercase = true } = Astro.props;
 
   .metadata[data-uppercase='true'] {
     text-transform: uppercase;
+  }
+
+  .metadata[data-tone='inverse'] {
+    color: var(--color-coral-surface);
   }
 
   .metadata::before {

@@ -24,6 +24,9 @@ const navigation = getNavigationItems(currentLocale).filter(
 );
 const navigationGroups = getNavigationGroups(currentLocale);
 const contactLabel = currentLocale === 'es' ? 'Conversemos' : 'Contact';
+const navigationLabel =
+  currentLocale === 'es' ? 'Navegación principal' : 'Primary navigation';
+const menuLabel = currentLocale === 'es' ? 'Menú' : 'Menu';
 ---
 
 <header class="site-header" data-tone={tone}>
@@ -36,14 +39,14 @@ const contactLabel = currentLocale === 'es' ? 'Conversemos' : 'Contact';
       aria-controls={menuId}
       data-menu-toggle
     >
-      <span>Menu</span>
+      <span>{menuLabel}</span>
       <span class="site-header__menu-icon" aria-hidden="true">
         <Icon name="menu" size={18} />
         <Icon name="x" size={18} />
       </span>
     </button>
     <div class="site-header__navigation" id={menuId} data-menu-panel>
-      <nav aria-label="Primary navigation">
+      <nav aria-label={navigationLabel}>
         <ul>
           {
             navigationGroups.map((group) => (
@@ -62,7 +65,13 @@ const contactLabel = currentLocale === 'es' ? 'Conversemos' : 'Contact';
                   >
                     {group.items.map((item) => (
                       <li>
-                        <a href={item.href} data-menu-link>
+                        <a
+                          href={item.href}
+                          data-menu-link
+                          aria-current={
+                            item.id === currentRoute ? 'page' : undefined
+                          }
+                        >
                           {item.label}
                         </a>
                       </li>
@@ -75,7 +84,11 @@ const contactLabel = currentLocale === 'es' ? 'Conversemos' : 'Contact';
           {
             navigation.map((item) => (
               <li>
-                <a href={item.href} data-menu-link>
+                <a
+                  href={item.href}
+                  data-menu-link
+                  aria-current={item.id === currentRoute ? 'page' : undefined}
+                >
                   {item.label}
                 </a>
               </li>

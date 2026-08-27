@@ -7,9 +7,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 
 <form
   class="contact-form"
-  action="/api/contact"
-  method="post"
   data-contact-form
+  data-submit-contract="json-turnstile"
   data-turnstile-site-key={turnstileSiteKey || undefined}
   novalidate
 >
@@ -99,6 +98,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
     class="contact-form__error contact-form__error--form"
     data-form-error
     role="alert"
+    tabindex="-1"
   >
   </div>
 
@@ -166,6 +166,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
     };
 
     const showErrors = (errors: Record<string, string>) => {
+      let firstInvalid: HTMLElement | null = null;
       Object.entries(errors).forEach(([field, message]) => {
         if (field === 'form') {
           if (formError) formError.textContent = message;
@@ -176,9 +177,14 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
         );
         const input = form.elements.namedItem(field);
         if (error) error.textContent = message;
-        if (input instanceof HTMLElement)
+        if (input instanceof HTMLElement) {
           input.setAttribute('aria-invalid', 'true');
+          firstInvalid ??= input;
+        }
       });
+      const focusTarget = firstInvalid as HTMLElement | null;
+      if (focusTarget) focusTarget.focus();
+      else if (formError?.textContent) formError.focus();
     };
 
     const loadTurnstile = () => {
@@ -208,6 +214,15 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
       script.async = true;
       script.defer = true;
       script.addEventListener('load', render, { once: true });
+      script.addEventListener(
+        'error',
+        () => {
+          if (formError)
+            formError.textContent =
+              'No fue posible cargar la verificación de seguridad.';
+        },
+        { once: true },
+      );
       document.head.append(script);
     };
 
@@ -262,6 +277,9 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
         );
         if (widgetId && window.turnstile) window.turnstile.reset(widgetId);
       } catch {
+        if (formError)
+          formError.textContent =
+            'No fue posible enviar la consulta. Inténtalo nuevamente.';
         setStatus(
           'No fue posible enviar la consulta. Inténtalo nuevamente.',
           'error',

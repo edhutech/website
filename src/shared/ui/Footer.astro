@@ -12,6 +12,8 @@ const exploreLabel = currentLocale === 'es' ? 'Explorar' : 'Explore';
 const socialLabel =
   currentLocale === 'es' ? 'Redes oficiales' : 'Official social';
 const contactLabel = currentLocale === 'es' ? 'Conversemos' : 'Contact';
+const navigationLabel =
+  currentLocale === 'es' ? 'Navegación del pie' : 'Footer navigation';
 ---
 
 <footer
@@ -37,7 +39,7 @@ const contactLabel = currentLocale === 'es' ? 'Conversemos' : 'Contact';
           }
         </p>
       </div>
-      <nav aria-label="Footer navigation">
+      <nav aria-label={navigationLabel}>
         <p class="site-footer__label">{exploreLabel}</p>
         <ul>
           {
@@ -103,6 +105,10 @@ const contactLabel = currentLocale === 'es' ? 'Conversemos' : 'Contact';
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+  }
+
+  .site-footer[data-tone='inverse'] .site-footer__label {
+    color: var(--color-coral-surface);
   }
 
   .site-footer ul {

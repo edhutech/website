@@ -158,4 +158,54 @@ describe('production component contracts', () => {
 
     expect(iconDependencies).toEqual(['@lucide/astro']);
   });
+
+  it('keeps shell accessibility and semantic color contracts explicit', () => {
+    const layout = readFileSync(
+      join(sourceRoot, 'layouts/BaseLayout.astro'),
+      'utf8',
+    );
+    const header = readFileSync(
+      join(sourceRoot, 'shared/ui/Header.astro'),
+      'utf8',
+    );
+    const language = readFileSync(
+      join(sourceRoot, 'shared/ui/LanguageSwitcher.astro'),
+      'utf8',
+    );
+    const button = readFileSync(
+      join(sourceRoot, 'shared/ui/Button.astro'),
+      'utf8',
+    );
+    const styles = readFileSync(join(sourceRoot, 'styles/global.css'), 'utf8');
+
+    expect(layout).toContain('href="#main-content"');
+    expect(layout).toContain('<main id="main-content">');
+    expect(header).toContain(
+      "aria-current={item.id === currentRoute ? 'page' : undefined}",
+    );
+    expect(header).toContain('Navegación principal');
+    expect(language).not.toContain('href={currentHref}');
+    expect(language).toContain('Idioma');
+    expect(button).toContain('--button-primary-bg');
+    expect(button).toContain(".signal-button[data-tone='inverse']");
+    expect(styles).toContain('--accent-text');
+    expect(styles).toContain('--accent-line');
+    expect(styles).toContain('--focus-accent');
+  });
+
+  it('keeps the JSON Turnstile form contract aligned with the endpoint', () => {
+    const form = readFileSync(
+      join(sourceRoot, 'modules/contact/ContactForm.astro'),
+      'utf8',
+    );
+    const handler = readFileSync(
+      join(sourceRoot, 'server/contact/handler.ts'),
+      'utf8',
+    );
+
+    expect(form).toContain('data-submit-contract="json-turnstile"');
+    expect(form).toContain("headers: { 'Content-Type': 'application/json' }");
+    expect(form).not.toContain('action="/api/contact"');
+    expect(handler).toContain('request.json()');
+  });
 });

@@ -7,6 +7,7 @@
   --font-logo: Oxanium, sans-serif;
   --color-coral-surface: #ffafa2;
   --color-signal-coral: #f04f3d;
+  --color-accent-text: #b83224;
   --color-ink-950: #0d1020;
   --color-lavender-400: #b7b3c7;
   --color-lavender-100: #ebe6ef;
@@ -32,6 +33,10 @@
   --surface-ink: var(--color-ink-950);
   --surface-coral: var(--color-coral-surface);
   --brand-coral: var(--color-signal-coral);
+  --accent-fill: var(--color-signal-coral);
+  --accent-text: var(--color-accent-text);
+  --accent-line: var(--color-signal-coral);
+  --focus-accent: var(--color-ink-950);
   --text-primary: var(--color-ink-950);
   --text-secondary: color-mix(in srgb, var(--text-primary) 72%, transparent);
   --text-on-strong: var(--color-paper-50);
@@ -41,7 +46,7 @@
     transparent
   );
   --border-strong: var(--color-ink-950);
-  --signal: var(--color-signal-coral);
+  --signal: var(--accent-line);
   --motion-standard: 180ms ease;
   --motion-emphasis: 260ms ease;
   --header-height: 5.5rem;
@@ -67,6 +72,7 @@
   --text-secondary: color-mix(in srgb, var(--text-primary) 72%, transparent);
   --border-subtle: color-mix(in srgb, var(--text-primary) 42%, transparent);
   --border-strong: var(--text-primary);
+  --focus-accent: var(--color-coral-surface);
 }
 
 *,
@@ -97,7 +103,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--signal);
+  outline: 2px solid var(--focus-accent);
   outline-offset: 3px;
 }
 
@@ -109,6 +115,22 @@ a {
 .layout-container {
   width: min(100% - 2.5rem, 80rem);
   margin-inline: auto;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 20;
+  padding: 0.75rem 1rem;
+  background: var(--surface-strong);
+  color: var(--text-on-strong);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  outline-color: var(--focus-accent);
+  transform: translateY(0);
 }
 
 .section-block {
@@ -132,7 +154,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  color: var(--signal);
+  color: var(--accent-text);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 600;
@@ -146,6 +168,10 @@ a {
   height: 1px;
   background: currentColor;
   content: '';
+}
+
+[data-tone='inverse'] .eyebrow {
+  color: var(--color-coral-surface);
 }
 
 .editorial-heading {

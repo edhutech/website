@@ -1,26 +1,25 @@
 ---
-import { getRoutePath } from '@shared/i18n/routes';
-
 /** @typedef {{ current?: import('@shared/i18n/routes').Locale; currentRoute?: import('@shared/i18n/routes').FixedRouteId; tone?: 'default' | 'inverse' }} Props */
 
 /** @type {Props} */
 const props = Astro.props;
-const { current = 'es', currentRoute = 'home', tone = 'default' } = props;
+const { current = 'es', tone = 'default' } = props;
 
 const localeLabel = current === 'es' ? 'ES' : 'EN';
-const currentHref = getRoutePath(currentRoute, current);
+const languageLabel = current === 'es' ? 'Idioma' : 'Language';
 ---
 
-<nav class="language-switcher" data-tone={tone} aria-label="Language">
-  <a
+<nav class="language-switcher" data-tone={tone} aria-label={languageLabel}>
+  <span
     class="language-switcher__current"
-    href={currentHref}
     lang={current}
-    aria-current="page"
+    aria-label={current === 'es'
+      ? 'Español, disponible actualmente'
+      : 'English, currently available'}
   >
     <span>{localeLabel}</span>
     <span class="language-switcher__exchange" aria-hidden="true">⇄</span>
-  </a>
+  </span>
 </nav>
 
 <style>

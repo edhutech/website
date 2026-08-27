@@ -120,7 +120,14 @@ const demoMedia: MediaSource = {
               </div>
               <div class="color-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
                 <div class="color-swatch color-swatch--coral">
-                  <strong>Signal Coral</strong><span>Action / selection</span>
+                  <strong>Signal Coral / accent-line</strong><span
+                    >Geometry / borders</span
+                  >
+                </div>
+                <div class="color-swatch color-swatch--accent-text">
+                  <strong>Accessible accent-text</strong><span
+                    >Small text on light surfaces</span
+                  >
                 </div>
                 <div class="color-swatch color-swatch--ink">
                   <strong>Ink</strong><span>Structure / dark surface</span>
@@ -344,12 +351,26 @@ const demoMedia: MediaSource = {
               </div>
             </div>
             <div class="primitive-group">
-              <Metadata>Button states</Metadata><div class="primitive-row">
+              <Metadata>Button / default and inverse</Metadata><div
+                class="primitive-row"
+              >
                 <Button label="Primary action" href="#cards" /><Button
                   label="Secondary action"
                   href="#cards"
                   variant="secondary"
-                /><Button label="Disabled action" disabled />
+                /><Button label="Disabled action" disabled /><span
+                  class="button-inverse-sample"
+                  ><Button
+                    label="Primary on Ink"
+                    href="#cards"
+                    tone="inverse"
+                  /><Button
+                    label="Secondary on Ink"
+                    href="#cards"
+                    variant="secondary"
+                    tone="inverse"
+                  /></span
+                >
               </div>
             </div>
             <div class="primitive-group">
@@ -859,6 +880,10 @@ const readingMeasure = '60-72ch';</code></pre><hr
     background: var(--color-signal-coral);
     color: var(--color-ink-950);
   }
+  .color-swatch--accent-text {
+    background: var(--color-accent-text);
+    color: var(--color-paper-50);
+  }
   .color-swatch--ink,
   .surface-sample--ink {
     background: var(--color-ink-950);
@@ -982,6 +1007,13 @@ const readingMeasure = '60-72ch';</code></pre><hr
     align-items: center;
     gap: 1rem;
     margin-top: 1.5rem;
+  }
+  .button-inverse-sample {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--surface-strong);
   }
   .icon-row span {
     display: inline-flex;

@@ -93,8 +93,11 @@ const openGraphTags =
     <title>{title}</title>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">
+      {locale === 'es' ? 'Saltar al contenido' : 'Skip to content'}
+    </a>
     <Header currentLocale={locale} currentRoute={routeId} />
-    <main>
+    <main id="main-content">
       <slot />
     </main>
     <Footer currentLocale={locale} />
