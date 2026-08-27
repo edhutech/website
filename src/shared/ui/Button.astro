@@ -79,15 +79,15 @@ const className = ['signal-button', `signal-button--${variant}`, customClass]
   }
 
   .signal-button--primary {
-    border-color: var(--button-primary-border, var(--accent-fill));
-    background: var(--button-primary-bg, var(--accent-fill));
-    color: var(--button-primary-fg, var(--color-ink-950));
+    border-color: var(--accent-fill);
+    background: var(--accent-fill);
+    color: var(--text-on-accent);
   }
 
   .signal-button--primary:hover {
-    border-color: var(--button-primary-hover-bg, var(--accent-fill));
-    background: var(--button-primary-hover-bg, var(--accent-fill));
-    color: var(--button-primary-hover-fg, var(--color-ink-950));
+    border-color: var(--accent-fill-hover);
+    background: var(--accent-fill-hover);
+    color: var(--text-on-accent);
   }
 
   .signal-button--secondary {
@@ -99,22 +99,14 @@ const className = ['signal-button', `signal-button--${variant}`, customClass]
     background: var(--surface-soft);
   }
 
-  .signal-button[data-tone='inverse'] {
-    --button-primary-bg: var(--accent-fill);
-    --button-primary-fg: var(--color-ink-950);
-    --button-primary-border: var(--accent-fill);
-    --button-primary-hover-bg: var(--color-coral-surface);
-    --button-primary-hover-fg: var(--color-ink-950);
-  }
-
   .signal-button--secondary[data-tone='inverse'] {
     border-color: var(--text-on-strong);
     color: var(--text-on-strong);
   }
 
   .signal-button--secondary[data-tone='inverse']:hover {
-    background: var(--color-coral-surface);
-    color: var(--color-ink-950);
+    background: var(--accent-fill);
+    color: var(--text-on-accent);
   }
 
   .signal-button:disabled {

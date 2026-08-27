@@ -30,10 +30,8 @@ import TextLink from '@shared/ui/TextLink.astro';
 import OfferCard from '@modules/services/OfferCard.astro';
 import linkedinIcon from '../assets/icons/brands/linkedin.svg';
 import whatsappIcon from '../assets/icons/brands/whatsapp.svg';
-import projectPatternDemo from '../assets/projects/project-pattern-demo.svg';
-import articleLeadDemo from '../assets/editorial/article-lead-demo.svg';
+import SignalArtwork from '@shared/ui/SignalArtwork.astro';
 import { getCollection } from 'astro:content';
-import { getMediaUrl, type MediaSource } from '@shared/media/source';
 
 const demoActions = [
   { label: 'Primary action', href: '#patterns', variant: 'primary' },
@@ -49,11 +47,6 @@ const demoLogos = [
 
 const demoProjects = await getCollection('projects');
 const demoProject = demoProjects[0];
-const demoMedia: MediaSource = {
-  kind: 'local',
-  src: projectPatternDemo,
-  alt: 'Abstract project pattern demo',
-};
 ---
 
 <!doctype html>
@@ -121,12 +114,12 @@ const demoMedia: MediaSource = {
               <div class="color-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
                 <div class="color-swatch color-swatch--coral">
                   <strong>Signal Coral / accent-line</strong><span
-                    >#F04F3D / geometry / borders</span
+                    >Brand geometry / borders</span
                   >
                 </div>
                 <div class="color-swatch color-swatch--accent-text">
                   <strong>Accessible accent-text</strong><span
-                    >#BE3529 / small text on light surfaces</span
+                    >Accessible small text / light surfaces</span
                   >
                 </div>
                 <div class="color-swatch color-swatch--ink">
@@ -144,6 +137,31 @@ const demoMedia: MediaSource = {
                   <strong>Soft surface</strong><span
                     >Divider / raised plane</span
                   >
+                </div>
+              </div>
+              <div class="semantic-color-grid">
+                <div class="semantic-color-sample semantic-color-sample--paper">
+                  <strong>Light / Paper</strong>
+                  <span class="semantic-color-sample__text">Accent Text</span>
+                  <span class="semantic-color-sample__line" aria-hidden="true"
+                  ></span>
+                </div>
+                <div
+                  class="semantic-color-sample semantic-color-sample--lavender"
+                >
+                  <strong>Light / Lavender</strong>
+                  <span class="semantic-color-sample__text">Accent Text</span>
+                  <span class="semantic-color-sample__line" aria-hidden="true"
+                  ></span>
+                </div>
+                <div
+                  class="semantic-color-sample semantic-color-sample--ink"
+                  data-tone="inverse"
+                >
+                  <strong>Inverse / Ink</strong>
+                  <span class="semantic-color-sample__text">Accent Text</span>
+                  <span class="semantic-color-sample__line" aria-hidden="true"
+                  ></span>
                 </div>
               </div>
             </div>
@@ -581,7 +599,7 @@ const demoMedia: MediaSource = {
                 description="A project presentation with optional evidence, metadata, and a supplied action."
                 action={{ label: 'Inspect pattern', href: '#cards' }}
                 ><div slot="media" class="catalog-media">
-                  <img src={getMediaUrl(demoMedia)} alt={demoMedia.alt} />
+                  <SignalArtwork variant="project" />
                 </div></ProjectCard
               >
             </div>
@@ -675,10 +693,7 @@ const demoMedia: MediaSource = {
                   updatedLabel="Updated"
                   updatedAt="Demo date"
                   ><div slot="lead-media" class="catalog-lead-media">
-                    <img
-                      src={articleLeadDemo.src}
-                      alt="Abstract editorial lead pattern demo"
-                    />
+                    <SignalArtwork variant="editorial" />
                   </div></ArticleHeader
                 >
               </div>
@@ -812,7 +827,7 @@ const readingMeasure = '60-72ch';</code></pre><hr
     place-items: center;
     border: 1px solid var(--border-subtle);
     background: var(--surface-soft);
-    color: var(--signal);
+    color: var(--accent-text);
     font-family: var(--font-mono);
     font-size: 1.5rem;
   }
@@ -852,7 +867,7 @@ const readingMeasure = '60-72ch';</code></pre><hr
     text-decoration: none;
   }
   .catalog-index a:hover {
-    color: var(--signal);
+    color: var(--accent-text);
   }
   .catalog-note {
     margin-block: 2rem;
@@ -877,30 +892,71 @@ const readingMeasure = '60-72ch';</code></pre><hr
     line-height: 1.4;
   }
   .color-swatch--coral {
-    background: var(--color-signal-coral);
-    color: var(--color-ink-950);
+    background: var(--accent-line);
+    color: var(--text-on-accent);
   }
   .color-swatch--accent-text {
-    background: var(--color-accent-text);
-    color: var(--color-paper-50);
+    background: var(--accent-text);
+    color: var(--text-on-strong);
   }
   .color-swatch--ink,
   .surface-sample--ink {
-    background: var(--color-ink-950);
-    color: var(--color-paper-50);
+    background: var(--surface-strong);
+    color: var(--text-on-strong);
   }
   .color-swatch--paper,
   .surface-sample--paper {
-    background: var(--color-paper-50);
-    color: var(--color-ink-950);
+    background: var(--surface-paper);
+    color: var(--text-primary);
   }
   .color-swatch--lavender,
   .surface-sample--lavender {
-    background: var(--color-lavender-400);
-    color: var(--color-ink-950);
+    background: var(--surface-lavender);
+    color: var(--text-primary);
   }
   .color-swatch--soft {
     background: var(--surface-soft);
+  }
+  .semantic-color-grid {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+  .semantic-color-sample {
+    display: grid;
+    gap: 0.5rem;
+    padding: 1rem;
+    border: 1px solid var(--border-subtle);
+  }
+  .semantic-color-sample--paper {
+    background: var(--surface-paper);
+    color: var(--text-primary);
+  }
+  .semantic-color-sample--lavender {
+    background: var(--surface-lavender-light);
+    color: var(--text-primary);
+  }
+  .semantic-color-sample--ink {
+    background: var(--surface-strong);
+    color: var(--text-on-strong);
+  }
+  .semantic-color-sample__text {
+    color: var(--accent-text);
+    font-family: var(--font-mono);
+    font-size: var(--type-label-size);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+  .semantic-color-sample__line {
+    display: block;
+    width: 3rem;
+    height: 1px;
+    background: var(--accent-line);
+  }
+  @media (min-width: 40rem) {
+    .semantic-color-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
   .type-role {
     display: grid;
@@ -913,7 +969,7 @@ const readingMeasure = '60-72ch';</code></pre><hr
     gap: 0;
   }
   .type-role > span {
-    color: var(--signal);
+    color: var(--accent-line);
     text-transform: uppercase;
   }
   .type-role > :is(strong, p) {
@@ -996,8 +1052,8 @@ const readingMeasure = '60-72ch';</code></pre><hr
     display: grid;
     min-height: 8rem;
     place-items: center;
-    border: 1px solid var(--signal);
-    color: var(--signal);
+    border: 1px solid var(--accent-line);
+    color: var(--accent-line);
     font-family: var(--font-mono);
     letter-spacing: 0.16em;
   }

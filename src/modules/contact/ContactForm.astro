@@ -345,12 +345,12 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
   .contact-form input:focus-visible,
   .contact-form select:focus-visible,
   .contact-form textarea:focus-visible {
-    outline: 2px solid var(--signal);
+    outline: 2px solid var(--focus-accent);
     outline-offset: 3px;
   }
 
   .contact-form [aria-invalid='true'] {
-    border-color: var(--signal);
+    border-color: var(--accent-line);
   }
 
   .contact-form__error {
@@ -361,7 +361,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 
   .contact-form__error:not(:empty)::before {
     margin-right: 0.35rem;
-    color: var(--signal);
+    color: var(--accent-line);
     content: '!';
     font-family: var(--font-mono);
     font-weight: 600;

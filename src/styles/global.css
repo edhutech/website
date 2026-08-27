@@ -8,6 +8,7 @@
   --color-coral-surface: #ffafa2;
   --color-signal-coral: #f04f3d;
   --color-accent-text: #be3529;
+  --color-inverse-accent: #ff3c27;
   --color-ink-950: #0d1020;
   --color-lavender-400: #b7b3c7;
   --color-lavender-100: #ebe6ef;
@@ -32,21 +33,28 @@
   --surface-lavender-light: var(--color-lavender-100);
   --surface-ink: var(--color-ink-950);
   --surface-coral: var(--color-coral-surface);
-  --brand-coral: var(--color-signal-coral);
+  --surface-lavender: var(--color-lavender-400);
   --accent-fill: var(--color-signal-coral);
+  --accent-fill-hover: color-mix(
+    in srgb,
+    var(--accent-fill) 88%,
+    var(--color-ink-950)
+  );
   --accent-text: var(--color-accent-text);
   --accent-line: var(--color-signal-coral);
   --focus-accent: var(--color-ink-950);
   --text-primary: var(--color-ink-950);
   --text-secondary: color-mix(in srgb, var(--text-primary) 72%, transparent);
   --text-on-strong: var(--color-paper-50);
+  --text-on-accent: var(--color-ink-950);
   --border-subtle: color-mix(
     in srgb,
     var(--color-lavender-400) 65%,
     transparent
   );
   --border-strong: var(--color-ink-950);
-  --signal: var(--accent-line);
+  --shadow-popover: 0 0.75rem 2rem
+    color-mix(in srgb, var(--color-ink-950) 12%, transparent);
   --motion-standard: 180ms ease;
   --motion-emphasis: 260ms ease;
   --header-height: 5.5rem;
@@ -69,6 +77,11 @@
   --surface-raised: var(--surface-strong);
   --surface-soft: var(--surface-page);
   --text-primary: var(--text-on-strong);
+  --accent-fill: var(--color-inverse-accent);
+  --accent-fill-hover: var(--color-signal-coral);
+  --accent-line: var(--color-inverse-accent);
+  --accent-text: var(--color-inverse-accent);
+  --text-on-accent: var(--color-ink-950);
   --text-secondary: color-mix(in srgb, var(--text-primary) 72%, transparent);
   --border-subtle: color-mix(in srgb, var(--text-primary) 42%, transparent);
   --border-strong: var(--text-primary);
@@ -108,8 +121,8 @@ a {
 }
 
 ::selection {
-  background: var(--signal);
-  color: var(--color-ink-950);
+  background: var(--accent-fill);
+  color: var(--text-on-accent);
 }
 
 .layout-container {
@@ -171,7 +184,7 @@ a {
 }
 
 [data-tone='inverse'] .eyebrow {
-  color: var(--color-coral-surface);
+  color: var(--accent-text);
 }
 
 .editorial-heading {
@@ -343,13 +356,13 @@ h5 {
 .prose a {
   color: var(--text-primary);
   text-decoration-thickness: 0.1em;
-  text-decoration-color: var(--signal);
+  text-decoration-color: var(--accent-line);
 }
 
 .prose blockquote {
   margin-inline: 0;
   padding-inline: 1.5rem;
-  border-inline-start: 2px solid var(--signal);
+  border-inline-start: 2px solid var(--accent-line);
   color: var(--text-secondary);
   font-family: var(--font-heading);
   font-size: var(--type-body-lg-size);

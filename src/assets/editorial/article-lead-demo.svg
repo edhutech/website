@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
-  <title id="title">Abstract editorial lead pattern</title>
-  <desc id="desc">An abstract editorial composition with a diagonal signal and partial frame.</desc>
-  <rect width="1600" height="900" fill="#ebe6ef"/>
-  <path d="M120 120h620v20H140v520h-20z" fill="#0d1020"/>
-  <path d="m340 760 560-560 28 28-560 560z" fill="#f04f3d"/>
-  <path d="M1040 140h420v20h-400v500h-20z" fill="#0d1020" opacity=".72"/>
-  <circle cx="1450" cy="740" r="14" fill="#f04f3d"/>
-</svg>

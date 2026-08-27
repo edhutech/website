@@ -233,7 +233,7 @@ const menuLabel = currentLocale === 'es' ? 'Menú' : 'Menu';
   }
 
   .site-header nav a:hover {
-    color: var(--signal);
+    color: var(--accent-text);
   }
 
   .site-header__group {
@@ -258,7 +258,7 @@ const menuLabel = currentLocale === 'es' ? 'Menú' : 'Menu';
 
   .site-header__group-trigger:focus-visible,
   .site-header__group-trigger:hover {
-    color: var(--signal);
+    color: var(--accent-text);
   }
 
   .site-header__group-menu {
@@ -273,7 +273,7 @@ const menuLabel = currentLocale === 'es' ? 'Menú' : 'Menu';
     padding: 0.65rem;
     border: 1px solid var(--border-subtle);
     background: var(--surface-page);
-    box-shadow: 0 0.75rem 2rem rgb(13 16 32 / 12%);
+    box-shadow: var(--shadow-popover);
     transform: translateX(-50%);
   }
 
@@ -333,8 +333,8 @@ const menuLabel = currentLocale === 'es' ? 'Menú' : 'Menu';
     }
 
     .site-header__menu-button:hover {
-      border-color: var(--signal);
-      color: var(--signal);
+      border-color: var(--accent-line);
+      color: var(--accent-text);
     }
 
     .site-header__navigation {

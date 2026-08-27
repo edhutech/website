@@ -186,8 +186,9 @@ describe('production component contracts', () => {
     expect(header).toContain('Navegación principal');
     expect(language).not.toContain('href={currentHref}');
     expect(language).toContain('Idioma');
-    expect(button).toContain('--button-primary-bg');
-    expect(button).toContain(".signal-button[data-tone='inverse']");
+    expect(button).toContain('background: var(--accent-fill);');
+    expect(button).toContain('color: var(--text-on-accent);');
+    expect(button).toContain('background: var(--accent-fill-hover);');
     expect(styles).toContain('--accent-text');
     expect(styles).toContain('--accent-line');
     expect(styles).toContain('--focus-accent');
@@ -196,6 +197,9 @@ describe('production component contracts', () => {
     expect(
       readFileSync(join(sourceRoot, 'shared/ui/Metadata.astro'), 'utf8'),
     ).toContain('background: var(--accent-line);');
+    expect(
+      readFileSync(join(sourceRoot, 'shared/ui/SignalArtwork.astro'), 'utf8'),
+    ).toContain('var(--accent-line)');
   });
 
   it('keeps the JSON Turnstile form contract aligned with the endpoint', () => {
@@ -212,5 +216,38 @@ describe('production component contracts', () => {
     expect(form).toContain("headers: { 'Content-Type': 'application/json' }");
     expect(form).not.toContain('action="/api/contact"');
     expect(handler).toContain('request.json()');
+  });
+
+  it('keeps production color ownership behind semantic tokens', () => {
+    const productionFiles = astroFiles(sourceRoot).filter(
+      (file) => !file.endsWith('/ui.astro'),
+    );
+    const rawDeclaration =
+      /(?:color|background(?:-color)?|border(?:-[a-z-]+)?|outline|box-shadow|fill|stroke)\s*:[^;{}]*(?:#[0-9a-f]{3,8}\b|\b(?:rgb|rgba|hsl|hsla)\s*\()/i;
+    const primitiveUsage = /var\(--color-[^)]+\)/;
+    const legacySignal = /var\(--signal\)/;
+
+    expect(
+      productionFiles.filter((file) => {
+        const source = readFileSync(file, 'utf8');
+        return (
+          rawDeclaration.test(source) ||
+          primitiveUsage.test(source) ||
+          legacySignal.test(source)
+        );
+      }),
+    ).toEqual([]);
+
+    const ownedAssetDirectories = ['assets/editorial', 'assets/projects'];
+    const ownedAssetSources = ownedAssetDirectories.flatMap((directory) =>
+      readdirSync(join(sourceRoot, directory))
+        .filter((file) => file.endsWith('.svg'))
+        .map((file) => readFileSync(join(sourceRoot, directory, file), 'utf8')),
+    );
+    const ownedAssetPaletteLiteral =
+      /#[0-9a-f]{3,8}\b|\b(?:rgb|rgba|hsl|hsla)\s*\(/i;
+    expect(
+      ownedAssetSources.some((source) => ownedAssetPaletteLiteral.test(source)),
+    ).toBe(false);
   });
 });
