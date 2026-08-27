@@ -12,7 +12,7 @@ const { title, description, metadata, action, tone = 'default' } = props;
 <article class="service-card" data-tone={tone}>
   <CornerLine position="top-right" size="small" />
   {metadata && <Metadata>{metadata}</Metadata>}
-  <h3>{title}</h3>
+  <h3 class="type-h4">{title}</h3>
   <p>{description}</p>
   {
     action && (
@@ -49,11 +49,6 @@ const { title, description, metadata, action, tone = 'default' } = props;
   .service-card h3 {
     max-width: 16ch;
     margin: 3rem 0 1rem;
-    font-family: var(--font-heading);
-    font-size: 1.5rem;
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    line-height: 1.08;
   }
 
   .service-card p {

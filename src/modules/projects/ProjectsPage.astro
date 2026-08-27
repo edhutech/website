@@ -34,7 +34,7 @@ const contextGroups = isAiProductBuilder
     <div class="projects-hero__layout">
       <div>
         <Metadata>PROYECTOS</Metadata>
-        <h1 id="projects-title" class="editorial-heading">
+        <h1 id="projects-title" class="editorial-heading type-h1">
           {category ? categoryLabel : 'Proyectos de producto y soluciones web'}
         </h1>
       </div>
@@ -104,7 +104,7 @@ const contextGroups = isAiProductBuilder
                 class="projects-context"
                 aria-labelledby={`context-${group.context}`}
               >
-                <h3 id={`context-${group.context}`}>
+                <h3 id={`context-${group.context}`} class="type-h3">
                   {group.context === 'construidos-con-ia'
                     ? 'Construidos con IA'
                     : 'Experiencia de producto'}
@@ -137,10 +137,6 @@ const contextGroups = isAiProductBuilder
   .projects-hero h1 {
     max-width: 12ch;
     margin-top: 1.5rem;
-    font-size: clamp(3.25rem, 8vw, 7rem);
-    font-weight: 600;
-    letter-spacing: -0.06em;
-    line-height: 0.95;
   }
 
   .projects-hero__copy {
@@ -155,6 +151,7 @@ const contextGroups = isAiProductBuilder
   .projects-route-grid {
     display: grid;
     gap: 1px;
+    margin-top: clamp(3rem, 6vw, 5rem);
     border: 1px solid var(--border-subtle);
     background: var(--border-subtle);
   }
@@ -176,11 +173,6 @@ const contextGroups = isAiProductBuilder
 
   .projects-context h3 {
     margin: 0;
-    font-family: var(--font-heading);
-    font-size: clamp(2rem, 4vw, 3.25rem);
-    font-weight: 600;
-    letter-spacing: -0.06em;
-    line-height: 0.98;
   }
 
   .projects-context__items {

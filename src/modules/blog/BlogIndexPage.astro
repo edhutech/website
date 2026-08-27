@@ -21,7 +21,7 @@ const formatDate = (date: Date): string =>
 
 <div class="blog-index">
   <Section class="blog-index__hero">
-    <h1 class="editorial-heading">Blog</h1>
+    <h1 class="editorial-heading type-h1">Blog</h1>
   </Section>
 
   <Section class="blog-index__list" aria-live="polite">
@@ -69,10 +69,11 @@ const formatDate = (date: Date): string =>
 
   .blog-index__hero {
     border-bottom: 1px solid var(--border-subtle);
+    padding-block: clamp(4rem, 8vw, 7rem);
   }
 
   .blog-index__list {
-    padding-block: clamp(3.5rem, 8vw, 8rem);
+    padding-block: clamp(3rem, 6vw, 5rem);
   }
 
   .blog-index__items {

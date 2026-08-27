@@ -14,8 +14,8 @@ const typedActions = Astro.props.actions;
     <CornerLine position="top-right" accent node />
     <div class="cta-section__content">
       {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-      <h2>{title}</h2>
-      <p class="cta-section__description">{description}</p>
+      <h2 class="type-h2">{title}</h2>
+      <p class="cta-section__description type-body-lg">{description}</p>
       <div class="cta-section__actions">
         {
           typedActions.map(
@@ -60,19 +60,12 @@ const typedActions = Astro.props.actions;
   .cta-section h2 {
     max-width: 14ch;
     margin: 1rem 0 1.25rem;
-    font-family: var(--font-heading);
-    font-size: clamp(2.25rem, 5vw, 4.75rem);
-    font-weight: 600;
-    letter-spacing: -0.06em;
-    line-height: 0.98;
   }
 
   .cta-section__description {
     max-width: 55ch;
     margin: 0;
     color: var(--text-secondary);
-    font-size: 1.125rem;
-    line-height: 1.65;
   }
 
   .cta-section__actions {

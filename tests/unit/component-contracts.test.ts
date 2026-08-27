@@ -109,10 +109,42 @@ describe('production component contracts', () => {
     );
 
     expect(contactPage).not.toContain('PrimaryHero');
-    expect(contactPage).toContain('<h1 id="contact-title">');
+    expect(contactPage).toContain('<h1 id="contact-title"');
+    expect(contactPage).toContain('class="type-display"');
     expect(contactPage).toContain('<ContactForm />');
     expect(blogPreview).toContain('if (!import.meta.env.DEV) return []');
     expect(blogPreview).toContain('indexable={false}');
+  });
+
+  it('keeps canonical typography roles connected to production consumers', () => {
+    const globalStyles = readFileSync(
+      join(sourceRoot, 'styles/global.css'),
+      'utf8',
+    );
+    const catalog = readFileSync(join(sourceRoot, 'pages/ui.astro'), 'utf8');
+    const projectSummary = readFileSync(
+      join(sourceRoot, 'entities/project/ui/ProjectSummary.astro'),
+      'utf8',
+    );
+    const projectsPage = readFileSync(
+      join(sourceRoot, 'modules/projects/ProjectsPage.astro'),
+      'utf8',
+    );
+    const blogIndex = readFileSync(
+      join(sourceRoot, 'modules/blog/BlogIndexPage.astro'),
+      'utf8',
+    );
+
+    expect(globalStyles).toContain('--type-project-title-size');
+    expect(globalStyles).toContain('.type-display');
+    expect(globalStyles).toContain('.type-h1');
+    expect(globalStyles).toContain('.type-body-lg');
+    expect(catalog).toContain('Display / Chakra Petch 600');
+    expect(catalog).toContain('Project title / Chakra Petch 600');
+    expect(projectSummary).toContain('class="type-project-title"');
+    expect(projectsPage).toContain('class="type-h3"');
+    expect(projectsPage).toContain('margin-top: clamp(3rem, 6vw, 5rem);');
+    expect(blogIndex).toContain('class="editorial-heading type-h1"');
   });
 
   it('keeps Lucide as the only functional icon dependency', () => {

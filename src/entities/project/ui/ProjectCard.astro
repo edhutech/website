@@ -45,9 +45,9 @@ const {
   </div>
   <div class="project-card__body">
     <CornerLine position="top-left" size="small" accent />
-    {name && <p class="project-card__name">{name}</p>}
+    {name && <p class="project-card__name type-project-title">{name}</p>}
     {metadata && <Metadata>{metadata}</Metadata>}
-    <h3>{title}</h3>
+    <h3 class="type-h3">{title}</h3>
     <p>{description}</p>
     <TextLink href={action.href} tone={tone} ariaLabel={action.ariaLabel}
       >{action.label}</TextLink
@@ -108,21 +108,11 @@ const {
 
   .project-card h3 {
     margin: 2.5rem 0 1rem;
-    font-family: var(--font-heading);
-    font-size: clamp(1.75rem, 3vw, 2.75rem);
-    font-weight: 600;
-    letter-spacing: -0.05em;
-    line-height: 1;
   }
 
   .project-card__name {
     margin: 0.25rem 0 0;
     color: var(--text-primary);
-    font-family: var(--font-heading);
-    font-size: 1.5rem;
-    font-weight: 600;
-    letter-spacing: -0.04em;
-    line-height: 1.1;
   }
 
   .project-card p {

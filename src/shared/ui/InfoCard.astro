@@ -27,7 +27,7 @@ const {
     )
   }
   {metadata && <Metadata tone={tone}>{metadata}</Metadata>}
-  <h3>{title}</h3>
+  <h3 class="type-h5">{title}</h3>
   <p>{description}</p>
 </article>
 
@@ -48,10 +48,6 @@ const {
 
   .info-card h3 {
     margin: 0;
-    font-family: var(--font-heading);
-    font-size: 1.25rem;
-    font-weight: 600;
-    letter-spacing: -0.03em;
   }
 
   .info-card p {

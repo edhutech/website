@@ -11,8 +11,10 @@ import Section from '@shared/ui/Section.astro';
       <div class="contact-composition__context">
         <CornerLine position="top-left" size="large" accent node />
         <Metadata>CONVERSEMOS</Metadata>
-        <h1 id="contact-title">Conversemos sobre tu proyecto.</h1>
-        <p>
+        <h1 id="contact-title" class="type-display">
+          Conversemos sobre tu proyecto.
+        </h1>
+        <p class="type-body-lg">
           Cuéntame qué necesitas construir, mejorar o diseñar y revisaré la
           forma adecuada de trabajar juntos.
         </p>
@@ -53,19 +55,12 @@ import Section from '@shared/ui/Section.astro';
   .contact-composition h1 {
     max-width: 12ch;
     margin: 1.5rem 0;
-    font-family: var(--font-heading);
-    font-size: clamp(3rem, 6vw, 6rem);
-    font-weight: 600;
-    letter-spacing: -0.07em;
-    line-height: 0.94;
   }
 
   .contact-composition__context p {
     max-width: 48ch;
     margin: 0;
     color: var(--text-secondary);
-    font-size: 1.125rem;
-    line-height: 1.65;
   }
 
   .contact-composition__form {

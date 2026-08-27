@@ -83,7 +83,7 @@ const demoMedia: MediaSource = {
           <div class="catalog-hero__body py-16 lg:py-32">
             <div>
               <p class="eyebrow">Signal Editorial / UI Kit</p>
-              <h1>Foundations, patterns, and signals.</h1>
+              <h1 class="type-display">Foundations, patterns, and signals.</h1>
               <p class="editorial-copy">
                 A structured inspection surface for the reusable visual system.
                 This route is noindex, nofollow, and outside public navigation.
@@ -110,7 +110,7 @@ const demoMedia: MediaSource = {
       <section class="catalog-section py-16 lg:py-32" id="foundations">
         <div class="layout-container">
           <p class="eyebrow">01 / Foundations</p>
-          <h2>Color, type, and rhythm.</h2>
+          <h2 class="type-h2">Color, type, and rhythm.</h2>
           <div class="catalog-groups grid gap-12 lg:gap-20">
             <div class="catalog-group" id="colors">
               <div class="catalog-heading">
@@ -143,29 +143,69 @@ const demoMedia: MediaSource = {
             <div class="catalog-group" id="typography">
               <div class="catalog-heading">
                 <Metadata>Typography</Metadata><p>
-                  Approved roles shown without production page copy.
+                  Canonical visual roles shared by the production system.
                 </p>
               </div>
-              <div class="type-grid grid gap-4 md:grid-cols-2">
+              <div class="type-grid">
                 <div class="type-role">
-                  <span>Logo / Oxanium 600</span><strong class="type-logo"
-                    >Edhutech</strong
+                  <span>Display / Chakra Petch 600</span><strong
+                    class="type-display">Expressive display</strong
                   >
                 </div>
                 <div class="type-role">
-                  <span>Heading / Chakra Petch 600</span><strong
-                    class="type-heading">Editorial structure</strong
+                  <span>H1 / Chakra Petch 600</span><strong class="type-h1"
+                    >Primary page heading</strong
                   >
                 </div>
                 <div class="type-role">
-                  <span>Body and UI / Inter 400</span><p class="type-body">
-                    Readable interface and extended editorial text use a
-                    measured rhythm.
+                  <span>H2 / Chakra Petch 600</span><strong class="type-h2"
+                    >Major section heading</strong
+                  >
+                </div>
+                <div class="type-role">
+                  <span>H3 / Chakra Petch 600</span><strong class="type-h3"
+                    >Subsection heading</strong
+                  >
+                </div>
+                <div class="type-role">
+                  <span>H4 / Chakra Petch 600</span><strong class="type-h4"
+                    >Structural heading</strong
+                  >
+                </div>
+                <div class="type-role">
+                  <span>H5 / Chakra Petch 600</span><strong class="type-h5"
+                    >Minor heading</strong
+                  >
+                </div>
+                <div class="type-role">
+                  <span>Project title / Chakra Petch 600</span><strong
+                    class="type-project-title">Project identity</strong
+                  >
+                </div>
+                <div class="type-role">
+                  <span>Body large / Inter 400</span><p class="type-body-lg">
+                    Introductory supporting copy with a generous reading rhythm.
                   </p>
                 </div>
                 <div class="type-role">
-                  <span>Metadata and code / IBM Plex Mono 600</span><strong
-                    class="type-mono">LABEL / 60-72CH / CODE</strong
+                  <span>Body / Inter 400</span><p class="type-body">
+                    Standard reading text for production content and
+                    descriptions.
+                  </p>
+                </div>
+                <div class="type-role">
+                  <span>Body small / Inter 400</span><p class="type-body-sm">
+                    Secondary supporting text for compact contextual details.
+                  </p>
+                </div>
+                <div class="type-role">
+                  <span>Metadata / IBM Plex Mono 600</span><strong
+                    class="type-metadata">SIGNAL / METADATA / LABEL</strong
+                  >
+                </div>
+                <div class="type-role">
+                  <span>Label / IBM Plex Mono 600</span><strong
+                    class="type-label-ui">Compact UI control</strong
                   >
                 </div>
               </div>
@@ -173,20 +213,29 @@ const demoMedia: MediaSource = {
             <div class="catalog-group" id="spacing-grid">
               <div class="catalog-heading">
                 <Metadata>Spacing</Metadata><p>
-                  Representative relationships from the existing layout system.
+                  Semantic relationships from the existing spacing scale.
                 </p>
               </div>
-              <div class="grid-specimen grid gap-4">
+              <div class="grid-specimen">
+                <div class="spacing-relationships">
+                  <div class="spacing-relationship">
+                    <span>Compact</span><strong>8px</strong>
+                  </div>
+                  <div class="spacing-relationship">
+                    <span>Component</span><strong>16px</strong>
+                  </div>
+                  <div class="spacing-relationship">
+                    <span>Content group</span><strong>32px</strong>
+                  </div>
+                  <div class="spacing-relationship">
+                    <span>Section intro → content</span><strong>48px</strong>
+                  </div>
+                  <div class="spacing-relationship">
+                    <span>Major section</span><strong>80-128px</strong>
+                  </div>
+                </div>
                 <div class="grid-specimen__measure">
                   <span>Readable measure</span><strong>60-72ch</strong>
-                </div><div class="grid-specimen__columns">
-                  <span>4</span><span>8</span><span>12</span>
-                </div><div class="spacing-scale">
-                  <span style="--scale: 1">4</span><span style="--scale: 2"
-                    >8</span
-                  ><span style="--scale: 4">16</span><span style="--scale: 6"
-                    >24</span
-                  ><span style="--scale: 8">32</span>
                 </div>
               </div>
             </div>
@@ -214,7 +263,7 @@ const demoMedia: MediaSource = {
       <section class="catalog-section py-16 lg:py-32" id="visual-language">
         <div class="layout-container">
           <p class="eyebrow">02 / Visual Language</p>
-          <h2>Geometry makes the signal visible.</h2>
+          <h2 class="type-h2">Geometry makes the signal visible.</h2>
           <p class="catalog-intro">
             Reusable linework and framing establish relationships across the
             production system.
@@ -279,7 +328,7 @@ const demoMedia: MediaSource = {
 
       <section class="catalog-section py-16 lg:py-32" id="primitives">
         <div class="layout-container">
-          <p class="eyebrow">03 / Primitives</p><h2>
+          <p class="eyebrow">03 / Primitives</p><h2 class="type-h2">
             The smallest reusable pieces.
           </h2><div class="primitive-stage grid gap-4">
             <div class="primitive-group">
@@ -349,7 +398,7 @@ const demoMedia: MediaSource = {
 
       <section class="catalog-section py-16 lg:py-32" id="layout">
         <div class="layout-container">
-          <p class="eyebrow">04 / Layout and Sections</p><h2>
+          <p class="eyebrow">04 / Layout and Sections</p><h2 class="type-h2">
             Boundaries establish hierarchy.
           </h2><p class="catalog-intro">
             Container, Section, and SectionHeader control composition boundaries
@@ -445,7 +494,7 @@ const demoMedia: MediaSource = {
 
       <section class="catalog-section py-16 lg:py-32" id="navigation">
         <div class="layout-container">
-          <p class="eyebrow">05 / Navigation and Shell</p><h2>
+          <p class="eyebrow">05 / Navigation and Shell</p><h2 class="type-h2">
             Production chrome carries the system.
           </h2><div class="catalog-note">
             <Metadata>Mobile review</Metadata><p>
@@ -462,7 +511,7 @@ const demoMedia: MediaSource = {
 
       <section class="catalog-section py-16 lg:py-32" id="cards">
         <div class="layout-container">
-          <p class="eyebrow">06 / Cards</p><h2>
+          <p class="eyebrow">06 / Cards</p><h2 class="type-h2">
             Five production card families.
           </h2><p class="catalog-intro">
             Representative specimens show each contract without turning the
@@ -565,7 +614,7 @@ const demoMedia: MediaSource = {
 
       <section class="catalog-section py-16 lg:py-32" id="patterns">
         <div class="layout-container">
-          <p class="eyebrow">07 / Composite Patterns</p><h2>
+          <p class="eyebrow">07 / Composite Patterns</p><h2 class="type-h2">
             Compositions built from primitives.
           </h2><div class="catalog-groups grid gap-12 lg:gap-20">
             <div class="catalog-group">
@@ -619,7 +668,9 @@ const demoMedia: MediaSource = {
 
       <section class="catalog-section py-16 lg:py-32" id="production-visuals">
         <div class="layout-container">
-          <p class="eyebrow">08 / Production Visual Examples</p><h2>
+          <p class="eyebrow">08 / Production Visual Examples</p><h2
+            class="type-h2"
+          >
             Module-specific compositions.
           </h2><p class="catalog-intro">
             HomeHeroVisual and HomeProjectVisual use the shared visual language
@@ -638,7 +689,9 @@ const demoMedia: MediaSource = {
 
       <section class="catalog-section py-16 lg:py-32" id="editorial">
         <div class="layout-container">
-          <p class="eyebrow">09 / Editorial and Long-form</p><h2>
+          <p class="eyebrow">09 / Editorial and Long-form</p><h2
+            class="type-h2"
+          >
             The reading and body system.
           </h2><p class="catalog-intro">
             Long-form content keeps structure, measure, and emphasis legible
@@ -723,10 +776,6 @@ const readingMeasure = '60-72ch';</code></pre><hr
   .catalog-section > .layout-container > h2 {
     max-width: 14ch;
     margin: 1rem 0 1.5rem;
-    font-family: var(--font-heading);
-    font-weight: 600;
-    letter-spacing: -0.06em;
-    line-height: 0.98;
   }
 
   .catalog-primary-hero {
@@ -745,12 +794,6 @@ const readingMeasure = '60-72ch';</code></pre><hr
     color: var(--signal);
     font-family: var(--font-mono);
     font-size: 1.5rem;
-  }
-  .catalog-hero h1 {
-    font-size: clamp(3rem, 7vw, 6.5rem);
-  }
-  .catalog-section > .layout-container > h2 {
-    font-size: clamp(2.25rem, 5vw, 4.75rem);
   }
   .catalog-section {
     border-bottom: 1px solid var(--border-subtle);
@@ -836,32 +879,20 @@ const readingMeasure = '60-72ch';</code></pre><hr
   }
   .type-role {
     display: grid;
-    min-height: 9rem;
-    align-content: space-between;
-    gap: 1.5rem;
-    padding: 1.5rem;
+    gap: 1rem;
+    padding-block: 1.5rem;
     border-block: 1px solid var(--border-subtle);
+  }
+  .type-grid {
+    display: grid;
+    gap: 0;
   }
   .type-role > span {
     color: var(--signal);
     text-transform: uppercase;
   }
-  .type-logo {
-    font-family: var(--font-logo);
-    font-size: 2rem;
-  }
-  .type-heading {
-    font-family: var(--font-heading);
-    font-size: clamp(1.75rem, 4vw, 3.5rem);
-    letter-spacing: -0.05em;
-  }
-  .type-body {
+  .type-role > :is(strong, p) {
     margin: 0;
-    font-size: 1.125rem;
-  }
-  .type-mono {
-    font-family: var(--font-mono);
-    font-size: clamp(1rem, 2vw, 1.5rem);
   }
   .grid-specimen,
   .layout-boundary,
@@ -880,6 +911,20 @@ const readingMeasure = '60-72ch';</code></pre><hr
     padding-bottom: 1rem;
     border-bottom: 1px solid var(--border-subtle);
     font-family: var(--font-mono);
+  }
+  .spacing-relationships {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  .spacing-relationship {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: var(--type-body-sm-size);
   }
   .spacing-scale {
     display: flex;

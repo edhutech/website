@@ -67,7 +67,9 @@ const { experience, finalCta } = service;
       }
       {
         service.capabilityNote && (
-          <p class="service-detail-capability-note">{service.capabilityNote}</p>
+          <p class="service-detail-capability-note type-body-lg">
+            {service.capabilityNote}
+          </p>
         )
       }
     </div>
@@ -185,7 +187,7 @@ const { experience, finalCta } = service;
             title={experience.title}
           />
           {experience.introduction && (
-            <p class="service-detail-experience__intro">
+            <p class="service-detail-experience__intro type-body-lg">
               {experience.introduction}
             </p>
           )}
@@ -319,7 +321,6 @@ const { experience, finalCta } = service;
     max-width: 62ch;
     margin: 2rem 0 0;
     color: var(--text-secondary);
-    font-size: 1.125rem;
     line-height: 1.65;
   }
 
@@ -407,7 +408,6 @@ const { experience, finalCta } = service;
     max-width: 62ch;
     margin: 3rem 0 0;
     color: var(--text-secondary);
-    font-size: 1.125rem;
     line-height: 1.65;
   }
 
