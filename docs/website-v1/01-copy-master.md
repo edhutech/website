@@ -1,6 +1,6 @@
 # Edhutech — Copy Master
 
-> Version 1.1 · August 21, 2026  
+> Version 1.3 · August 24, 2026
 > Status: approved editorial source for Edhutech Website V1.  
 > Repository language policy: development documentation is written in English. Approved Spanish website copy remains in Spanish and must not be rewritten unless an active Work explicitly authorizes localization or editorial changes.
 
@@ -101,7 +101,7 @@ Editorial SEO distinguishes positioning language from search language.
 | Product Advisory | Product consulting/advisory intent |
 | Web Solutions | Web design/development intent |
 | Training | Product, entrepreneurship, and AI training intent |
-| Product Portfolio | Evidence of product/UX/AI work |
+| AI Product Builder portfolio | Evidence of AI-assisted building and product experience |
 | Web Portfolio | Evidence of web work |
 | Trajectory | Credibility and professional history |
 | Blog | Editorial authority around product, technology, AI-assisted building, and practical lessons |
@@ -123,7 +123,7 @@ Existing approved titles and H1s remain valid. Blog titles are intentionally not
 | `/servicios/soluciones-web` | Web solutions | Provisional keyword validation remains |
 | `/servicios/formacion` | Training | Provisional keyword validation remains |
 | `/proyectos` | Evidence routing | Approved |
-| `/proyectos/producto-ux-ia` | Product/UX/AI evidence | Approved |
+| `/proyectos/ai-product-builder` | AI Product Builder evidence | Approved |
 | `/proyectos/soluciones-web` | Web evidence | Approved |
 | `/proyectos/[slug]` | Individual case | Defined per case |
 | `/blog` | Editorial index | Final title/H1 pending editorial approval |
@@ -161,7 +161,7 @@ Spanish is the default locale and has no locale prefix.
 │   ├── /servicios/soluciones-web
 │   └── /servicios/formacion
 ├── /proyectos
-│   ├── /proyectos/producto-ux-ia
+│   ├── /proyectos/ai-product-builder
 │   ├── /proyectos/soluciones-web
 │   └── /proyectos/[slug]
 ├── /blog
@@ -180,7 +180,7 @@ English equivalents live under `/en/` with translated slugs where needed:
 /en/services/web-solutions
 /en/services/training
 /en/projects
-/en/projects/product-ux-ai
+/en/projects/ai-product-builder
 /en/projects/web-solutions
 /en/projects/[slug]
 /en/blog
@@ -350,7 +350,7 @@ Construí un entorno local-first que conecta el contexto del producto, las tarea
 
 **Producto · UX · Prototipado con IA**
 
-#### Auditoría de experiencia y oportunidades de producto
+#### Mejora de producto a partir de la experiencia digital
 
 Evalué la experiencia digital, identifiqué fricciones y convertí oportunidades de mejora en un prototipo alineado con producto, negocio y viabilidad técnica.
 
@@ -1003,31 +1003,51 @@ URL: `/proyectos`
 
 Explora proyectos en los que he participado desde la estrategia, el diseño y la construcción, organizados según el tipo de trabajo que quieras conocer.
 
-## 2. Dos recorridos
+## 2. Dos experiencias de proyectos
 
 ### Título
 
 **¿Qué tipo de proyectos quieres explorar?**
 
-### Producto, UX e IA
+### AI Product Builder
 
-Productos propios y proyectos en los que he trabajado desde la comprensión del problema hasta la estrategia, experiencia, prototipado o construcción del producto.
+Casos que muestran dos formas complementarias de trabajar como AI Product Builder: productos construidos con IA y experiencia de producto aplicada a problemas, recorridos, decisiones y ejecución.
 
-**Incluye:** Productos propios · Auditoría UX · Estrategia · Prototipos · Primeras versiones · Construcción con IA  
+#### Construidos con IA
+
+Productos construidos con flujos de trabajo asistidos por IA y agentes de codificación.
+
+**Incluye:** Nerv · Nutri H — Inventario
+
+#### Experiencia de producto
+
+Trabajo de definición, mejora, estrategia, recorridos, ejecución y construcción de productos.
+
+**Incluye:** LetyMind · FIM+ · Grupo Romero · NeoDoctor
+
 **CTA:** Ver proyectos  
-**URL:** `/proyectos/producto-ux-ia`
+**URL:** `/proyectos/ai-product-builder`
 
 ### Soluciones web
 
 Landings, plataformas educativas, ecommerce, directorios y sitios institucionales construidos para responder a necesidades concretas de empresas y organizaciones.
 
 **Incluye:** Plataformas educativas · Ecommerce · Landings · Directorios · Sitios institucionales  
+**Casos V1:** FIM+ · Nutri H — Ecommerce · NeoDoctor · Tachyon
 **CTA:** Ver proyectos  
 **URL:** `/proyectos/soluciones-web`
+
+Un mismo proyecto puede aparecer en más de un recorrido relevante cuando la evidencia lo justifica, sin duplicar su caso canónico. FIM+ aparece en ambos recorridos. NeoDoctor aparece en AI Product Builder por su experiencia de producto y en Soluciones web por su implementación web.
 
 ## Individual project cases
 
 URL: `/proyectos/[slug]`
+
+### Editorial readiness
+
+The eight V1 cases below are **READY** for implementation. They are Spanish-only source content for F5; English entries are not authorized until F8. Cases may be rendered text-first. Media is optional and must not block publication.
+
+FIM+ is one project identity used in both portfolio categories. Nutri H — Ecommerce and Nutri H — Inventario are separate project identities.
 
 ### Base structure
 
@@ -1042,22 +1062,265 @@ Hero y ficha del proyecto
 → CTA
 ```
 
-### Project facts
+### Project cases
 
-- Cliente
-- Sector
-- Tipo de proyecto
-- Rol
-- Un único enlace externo de referencia, solo cuando exista
+#### Nerv
 
-For owned products, **Cliente** is displayed as **Proyecto propio**.
+- **projectId:** `nerv`
+- **Nombre visible:** Nerv
+- **Portafolio:** AI Product Builder · Construidos con IA
+- **Tipo:** Producto propio
+- **Metadatos:** Producto propio · IA · Open source
+- **Servicio relacionado:** Construcción de productos
+- **Enlace externo:** `https://github.com/edhutech/nerv`
 
-### Content rules
+##### Título
+
+**Un entorno de trabajo para construir software con agentes de IA**
+
+##### Introducción
+
+Nerv es un Agent Work Harness local-first para desarrolladores que construyen software con agentes de codificación.
+
+##### Contexto y reto
+
+El trabajo con agentes de codificación puede perder la intención aprobada, la evidencia de validación y los límites de revisión entre sesiones. Nerv mantiene ese contexto operativo pequeño y durable para que el trabajo siga siendo recuperable y revisable, sin convertirse en un archivo de prompts ni en un sistema de procesos pesado.
+
+##### Mi aporte y decisiones
+
+Construí Nerv como un flujo gobernado alrededor del trabajo realizado por agentes compatibles. Nerv no lanza ni controla agentes de codificación; organiza el contexto, las tareas, las decisiones, la evidencia y el repositorio que hacen falta para trabajar con mayor claridad.
+
+##### Estado actual
+
+Nerv es open source, está en alpha pública y se publica como una CLI utilizable. Es compatible con flujos de trabajo que usan OpenCode, Codex, Cursor y Claude Code.
+
+##### CTA
+
+**Conversemos sobre tu proyecto.**
+
+#### Grupo Romero
+
+- **projectId:** `grupo-romero`
+- **Nombre visible:** Grupo Romero
+- **Portafolio:** AI Product Builder · Experiencia de producto
+- **Metadatos:** Producto · UX · Prototipado con IA
+- **Servicio relacionado:** Acompañamiento de producto
+- **Fuente de evidencia:** `https://edhutech.com/portafolio/becas-grupo-romero/`
+
+##### Título
+
+**Mejora de producto a partir de la experiencia digital**
+
+##### Introducción
+
+Evalué una experiencia digital del Grupo Romero para identificar fricciones y oportunidades de mejora de producto.
+
+##### Contexto y reto
+
+El reto consistía en entender dónde la experiencia podía mejorar y convertir los hallazgos en oportunidades concretas de producto.
+
+##### Mi aporte y decisiones
+
+Trabajé en la mejora del producto a partir del análisis de la experiencia digital. Identifiqué fricciones de usabilidad y producto, y traduje esas oportunidades en un prototipo. La auditoría, la investigación, la validación y el prototipo fueron métodos dentro de un trabajo de mejora que consideró la viabilidad del producto, del negocio y de la implementación técnica.
+
+##### CTA
+
+**Conversemos sobre tu producto.**
+
+#### LetyMind
+
+- **projectId:** `letymind`
+- **Nombre visible:** LetyMind
+- **Portafolio:** AI Product Builder · Experiencia de producto
+- **Metadatos:** Startup · Producto · Estrategia · Desarrollo
+- **Servicios relacionados:** Construcción de productos · Acompañamiento de producto
+- **Fuentes de evidencia:** `https://edhutech.com/portafolio/letymind/` · `https://edhutech.com/portafolio/letymind-website-cotizador-b2b/`
+
+##### Título
+
+**Construcción y evolución de una startup digital**
+
+##### Introducción
+
+Cofundé LetyMind y lideré producto y tecnología durante la construcción y evolución de la startup.
+
+##### Contexto y reto
+
+El trabajo comprendió convertir una oportunidad de negocio en una experiencia y una plataforma funcionales, y extender esa base a los distintos puntos de contacto del producto y la operación comercial.
+
+##### Mi aporte y decisiones
+
+Construí la primera versión de la plataforma y también desarrollé o lideré el trabajo alrededor de sus landings, automatizaciones, integraciones y experiencias comerciales y de producto. La experiencia B2B de cotización forma parte de este recorrido como un componente concreto, no como la totalidad del caso.
+
+##### Evidencia adicional
+
+LetyMind fue reconocida en Startup Perú 10G y recibió el reconocimiento Plataforma TaaS del Año – Perú 2024. Estos reconocimientos se presentan como evidencia del recorrido de la startup, no como afirmaciones de desempeño del producto.
+
+##### CTA
+
+**Conversemos sobre tu producto.**
+
+#### FIM+
+
+- **projectId:** `fim-plus`
+- **Nombre visible:** FIM+
+- **Portafolios:** AI Product Builder · Experiencia de producto · Soluciones web
+- **Metadatos:** Plataforma educativa · Estrategia · Implementación
+- **Servicio relacionado:** Soluciones web
+- **Fuente de evidencia:** `https://edhutech.com/portafolio/fim/`
+
+##### Título
+
+**Producto educativo para conectar aprendizaje, operación y comunicación**
+
+##### Introducción
+
+FIM+ es una solución digital y educativa que conecta la experiencia de aprendizaje, los procesos comerciales, el onboarding, los recorridos de usuario, los recorridos operativos, los puntos de interacción de la plataforma, la comunicación y las automatizaciones.
+
+##### Mi aporte y decisiones
+
+El caso reúne trabajo de definición y decisiones de producto, diseño de recorridos de usuario y puntos de interacción, implementación web y automatizaciones. FIM+ no se presenta únicamente como una implementación de LMS: el trabajo considera cómo se conectan la experiencia, los procesos y la operación en una misma solución, sin separar FIM+ en dos productos distintos.
+
+##### CTA
+
+**Conversemos sobre tu solución.**
+
+#### Nutri H — Ecommerce
+
+- **projectId:** `nutri-h-ecommerce`
+- **Nombre visible:** Nutri H — Ecommerce
+- **Portafolio:** Soluciones web
+- **Metadatos:** Ecommerce · Desarrollo web · Operación
+- **Servicio relacionado:** Soluciones web
+- **Enlace externo:** `https://nutrih.pe/`
+- **Fuente de evidencia:** `https://edhutech.com/portafolio/nutrih/`
+
+##### Título
+
+**Creación de un ecommerce desde cero**
+
+##### Introducción
+
+Una tienda online conectada con las necesidades comerciales y operativas del negocio.
+
+##### Mi aporte y decisiones
+
+Creé el ecommerce desde cero y estuve a cargo de su diseño y desarrollo web. El proyecto forma parte de la presencia digital comercial de Nutri H.
+
+##### Estado actual
+
+El ecommerce está terminado, desplegado, publicado y operativo en `https://nutrih.pe/`.
+
+##### CTA
+
+**Conversemos sobre tu solución web.**
+
+#### Nutri H — Inventario
+
+- **projectId:** `nutri-h-inventory`
+- **Nombre visible:** Nutri H — Inventario
+- **Portafolio:** AI Product Builder · Construidos con IA
+- **Tipo:** Producto interno privado
+- **Metadatos:** Producto · Desarrollo full-stack · IA
+- **Rol:** AI Product Builder
+- **Servicio relacionado:** Construcción de productos
+
+##### Título
+
+**Un sistema interno para controlar y rastrear el inventario**
+
+##### Introducción
+
+Nutri H necesitaba mejorar el control y la trazabilidad de su inventario físico.
+
+##### Contexto y reto
+
+El sistema debía permitir saber qué entra, qué sale, quién registró cada movimiento y cuál es el stock final. El MVP comenzó alrededor del almacén de Lima y el modelo de datos se diseñó para soportar futuros almacenes.
+
+##### Mi aporte y decisiones
+
+Construí el producto desde cero como una aplicación web privada para uso interno. El producto permite gestionar productos, registrar entradas y salidas, consultar el stock por almacén, visualizar productos con bajo stock y próximos a vencer, revisar el Kardex o historial de movimientos y consultar un dashboard básico.
+
+##### Tecnología
+
+Next.js · TypeScript · PostgreSQL · Prisma
+
+##### Estado actual
+
+El producto está desarrollado y terminado como producto interno funcional inicial. La IA y OpenCode formaron parte del proceso de desarrollo; el producto no se describe como un sistema con funcionalidades de IA.
+
+##### CTA
+
+**Conversemos sobre tu producto.**
+
+#### NeoDoctor
+
+- **projectId:** `neodoctor`
+- **Nombre visible:** NeoDoctor
+- **Portafolio:** AI Product Builder · Experiencia de producto · Soluciones web
+- **Metadatos:** Directorio · Experiencia · Desarrollo web
+- **Servicio relacionado:** Soluciones web
+- **Enlace externo:** `https://neodoctor.pe/`
+
+##### Título
+
+**Construcción de una primera versión funcional para servicios de salud**
+
+##### Introducción
+
+NeoDoctor es un producto digital de salud: una plataforma para organizar servicios y especialistas y facilitar que los usuarios encuentren la atención que necesitan.
+
+##### Mi aporte y decisiones
+
+Construí el producto por mi cuenta y estuve a cargo de su construcción inicial completa.
+
+##### Estado actual
+
+Es una primera versión funcional de producto, desplegada y publicada en `https://neodoctor.pe/`.
+
+##### CTA
+
+**Conversemos sobre tu solución web.**
+
+#### Tachyon
+
+- **projectId:** `tachyon`
+- **Nombre visible:** Tachyon
+- **Portafolio:** Soluciones web
+- **Metadatos:** Startup · Diseño web · WordPress
+- **Servicio relacionado:** Soluciones web
+- **Enlace externo:** `https://tachyonperu.com/`
+- **Fuente de evidencia:** `https://edhutech.com/portafolio/tachyon-landing-page/`
+
+##### Título
+
+**Creación de su página web desde cero**
+
+##### Contexto
+
+Tachyon necesitaba construir su presencia web desde cero y contar con un sitio propio para presentar la empresa y su propuesta.
+
+##### Mi aporte
+
+Diseñé y construí la página web de Tachyon en WordPress, encargándome del diseño web y de la implementación del sitio.
+
+##### Resultado
+
+El proyecto dio como resultado la página web corporativa de Tachyon, actualmente publicada y operativa.
+
+##### CTA
+
+**Conversemos sobre tu solución web.**
+
+### Shared case rules
 
 - Do not invent metrics, collaborators, adoption, or impact.
 - Distinguish whether Edhú led, built, collaborated, or advised.
-- AI usage is described only when concrete.
+- AI usage is described only when concrete and does not imply AI functionality in the resulting product.
 - Use **Ver proyecto** as the visible card CTA with a project-specific accessible name.
+- Use only the external links explicitly approved above.
+- Do not fabricate screenshots or use decorative geometry as project evidence.
+- Keep unsupported sections omitted rather than filling them with generic copy.
 
 ---
 

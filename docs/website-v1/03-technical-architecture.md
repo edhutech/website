@@ -1,6 +1,6 @@
 # Edhutech — Technical Architecture
 
-> Version 1.1 · August 21, 2026  
+> Version 1.2 · August 24, 2026
 > Status: approved technical architecture for Edhutech Website V1.  
 > Repository language policy: code, technical documentation, comments, tests, configuration, agent prompts, Work/Task descriptions, and commit messages are written in English. Localized user-facing content uses its target language.
 
@@ -75,6 +75,7 @@ Edhutech is:
 - Semantic HTML and CSS first.
 - Native JavaScript/TypeScript for small interactions.
 - Astro Content Collections for Projects and Blog.
+- Git-backed Markdown as the authoritative editorial content, with Astro Content Collections providing schema validation and content discovery.
 
 ### 3.2 React
 
@@ -86,7 +87,6 @@ Adding React does not convert the site into an SPA.
 
 ### 3.3 Deliberately excluded from V1
 
-- CMS.
 - Database.
 - Authentication/accounts.
 - Persistent Node backend.
@@ -461,6 +461,8 @@ tone  = default | inverse
 
 No `LightButton` / `DarkButton` duplication.
 
+The selected global theme controls the predominant site surface: Light remains predominantly light and Dark remains predominantly dark. Section tone is an intentional local contrast exception, not a systematic alternating rhythm. ThemeToggle is a compact icon-based control with accessible naming, state communication, keyboard operation, persistence, and synchronization across rendered toggles.
+
 ---
 
 ## 12. Internationalization
@@ -477,7 +479,14 @@ Spanish has no prefix:
 ```text
 /
 /servicios
+/servicios/construccion-productos
+/servicios/acompanamiento-producto
+/servicios/soluciones-web
+/servicios/formacion
 /proyectos
+/proyectos/ai-product-builder
+/proyectos/soluciones-web
+/proyectos/[slug]
 /blog
 /trayectoria
 /contacto
@@ -489,6 +498,8 @@ English:
 /en/
 /en/services
 /en/projects
+/en/projects/ai-product-builder
+/en/projects/web-solutions
 /en/blog
 /en/trajectory
 /en/contact
@@ -518,6 +529,8 @@ It drives:
 - internal links where appropriate.
 
 Do not build English routes through fragile string replacement.
+
+The registry must expose the accessible primary-navigation destinations and their hierarchy. `/servicios` and `/proyectos` remain valid indexable routes, but navigation dropdowns/disclosures link directly to their child destinations. Desktop uses accessible dropdown/disclosure behavior; mobile provides the equivalent disclosure/accordion behavior.
 
 ### 12.5 International SEO
 
@@ -570,7 +583,8 @@ Project
 ├── locale
 ├── slug
 ├── title
-├── category
+├── portfolios[]
+├── evidenceContexts[]
 ├── client / projectType
 ├── sector
 ├── role
@@ -583,6 +597,8 @@ Project
 ```
 
 `projectId` pairs ES and EN entries.
+
+V1 has exactly two primary project portfolios: `ai-product-builder` and `soluciones-web`. `evidenceContexts` may distinguish `construidos-con-ia` from `experiencia-de-producto` inside AI Product Builder. A project may belong to both primary portfolios when supported by its evidence, while its canonical case remains singular.
 
 ### 13.5 Blog
 
@@ -617,9 +633,21 @@ Rules:
 - `publishedAt` is required for published entries.
 - `updatedAt` is optional and used only for meaningful updates.
 - tags are metadata in V1; they do not require dedicated tag pages.
-- do not create a database/CMS for Blog V1.
 
-### 13.6 Blog publishing
+### 13.6 Repository-backed editorial architecture
+
+V1 editorial content is authored and published through the repository:
+
+- Projects use Markdown entries under `src/content/projects/es/`.
+- Blog uses Markdown entries under `src/content/blog/es/`.
+- Astro Content Collections provide the schema, validation, and content discovery layer.
+- Git remains the durable source of truth and the publishing mechanism through the normal build and deployment flow.
+
+Public routes use reusable Astro templates to render collection entries. Home, Services, Trajectory, routing, design-system components, and general UI remain code-managed. V1 does not require a CMS interface, `/admin` route, OAuth flow, or separate editorial backend.
+
+A future CMS may be considered only if a concrete non-technical editorial requirement emerges. Future CMS compatibility is not a V1 acceptance criterion and must not introduce a parallel content store.
+
+### 13.7 Blog publishing
 
 V1 must not expose a primary-nav Blog link that leads to an empty published index.
 

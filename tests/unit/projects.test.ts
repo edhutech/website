@@ -15,7 +15,7 @@ describe('project portfolio plan', () => {
         'fim-plus',
         'nutri-h-inventory',
       ],
-      web: ['fim-plus', 'nutri-h-ecommerce', 'neodoctor', 'mig'],
+      web: ['fim-plus', 'nutri-h-ecommerce', 'neodoctor', 'tachyon'],
     });
   });
 

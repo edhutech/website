@@ -20,7 +20,7 @@ export const projectCategoryPlan = {
     'fim-plus',
     'nutri-h-inventory',
   ],
-  web: ['fim-plus', 'nutri-h-ecommerce', 'neodoctor', 'mig'],
+  web: ['fim-plus', 'nutri-h-ecommerce', 'neodoctor', 'tachyon'],
 } as const;
 
 export const getProjectSummaries = (

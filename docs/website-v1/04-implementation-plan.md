@@ -98,7 +98,7 @@ Spanish:
 │   ├── /servicios/soluciones-web
 │   └── /servicios/formacion
 ├── /proyectos
-│   ├── /proyectos/producto-ux-ia
+│   ├── /proyectos/ai-product-builder
 │   ├── /proyectos/soluciones-web
 │   └── /proyectos/[slug]
 ├── /blog
@@ -147,7 +147,6 @@ Also included:
 
 ### 5.3 Out of V1
 
-- CMS.
 - Database.
 - Authentication/accounts.
 - Public Tools.
@@ -183,24 +182,31 @@ English localization must not silently change the Spanish source.
 
 ### 6.2 Required projects
 
-Product / UX / AI:
+The V1 project inventory is fixed for F5 and is editorially READY in `01-copy-master.md`.
+
+AI Product Builder:
 
 - Nerv.
 - Grupo Romero.
 - LetyMind.
 - FIM+.
-- Nutri H — Inventory.
+- Nutri H — Inventario.
 
 Web:
 
 - FIM+.
 - Nutri H — Ecommerce.
 - NeoDoctor.
-- MIG.
+- Tachyon.
 
-One or two additional cases may be added only when evidence and portfolio value justify them.
+Nutri H Ecommerce and Nutri H Inventario are separate cases. MIG is permanently removed from the V1 inventory. No additional project case is part of F5 unless a later approved change updates the Copy Master and this plan.
 
-Nutri H Ecommerce and Nutri H Inventory are separate cases.
+AI Product Builder evidence is organized into two contexts:
+
+- Construidos con IA: Nerv and Nutri H — Inventario.
+- Experiencia de producto: LetyMind, FIM+, Grupo Romero, and NeoDoctor.
+
+FIM+ is also present in Soluciones web. NeoDoctor is also present in Soluciones web when the relevant web implementation context is shown. A project may appear in multiple relevant contexts without duplicating its canonical case.
 
 ### 6.3 Blog launch content
 
@@ -220,6 +226,8 @@ Production requirements:
 
 ## 7. Implementation sequence
 
+The current implementation sequence is superseded by these bounded next steps after documentation alignment:
+
 ```text
 F0 Repository & Foundation
         ↓
@@ -231,9 +239,13 @@ F3 Home
         ↓
 F4 Services
         ↓
-F5 Projects System & Cases
+Corrective Work 1 — Project information architecture + Header navigation
         ↓
-F6 Blog System & Editorial Reading Experience
+Corrective Work 2 — Theme semantics + compact ThemeToggle
+        ↓
+ F5 Work 2 — Approved project cases and [slug]
+         ↓
+ F6 — Spanish Blog
         ↓
 F7 Trajectory & Contact
         ↓
@@ -245,6 +257,8 @@ F10 Production Infrastructure & Staging
         ↓
 F11 Migration & Launch
 ```
+
+The later integrated Signal Editorial visual refinement/audit runs after the main Spanish structural pages are complete and before English localization where appropriate. It is not part of the two corrective Works or F5 Work 2.
 
 A phase may produce one or several Works.
 
@@ -286,7 +300,7 @@ Turn Signal Editorial into real reusable tokens/components before page-scale imp
 - semantic color tokens;
 - typography;
 - Light/Dark;
-- default/inverse tone;
+- predominantly site-wide Light/Dark semantics with intentional inverse exceptions;
 - logo;
 - Button;
 - links;
@@ -296,13 +310,14 @@ Turn Signal Editorial into real reusable tokens/components before page-scale imp
 - Header;
 - Footer;
 - LanguageSwitcher;
-- ThemeToggle;
+- compact icon-based ThemeToggle with accessible state;
 - CTA pattern;
 - CornerLine;
 - service/project cards;
 - Blog `ArticleCard`;
 - representative `ArticleHeader`/long-form primitives needed to validate the system;
 - `/ui`;
+- accessible desktop dropdown/disclosure and mobile navigation patterns;
 - responsive;
 - interactive states;
 - reduced motion.
@@ -316,6 +331,8 @@ F0 complete.
 - `/ui` renders real components.
 - Light/Dark work.
 - default/inverse work without duplication.
+- selected theme keeps the predominant site surface consistent; inverse is not used as a systematic section rhythm.
+- ThemeToggle remains compact, accessible, persistent, and synchronized.
 - keyboard/focus behavior is usable.
 - Home patterns are supportable.
 - Blog long-form patterns are represented sufficiently to avoid later visual redesign.
@@ -425,7 +442,73 @@ Routes:
 
 ---
 
+# Corrective Work 1 — Project Information Architecture + Header Navigation
+
+## Boundary
+
+Correct the Spanish project portfolio taxonomy and route registry, then expose direct destinations through accessible desktop dropdown/disclosure navigation and equivalent mobile disclosure/accordion navigation.
+
+## In scope
+
+- replace `/proyectos/producto-ux-ia` with `/proyectos/ai-product-builder`;
+- preserve `/proyectos` and `/servicios` as valid indexable routes;
+- define AI Product Builder contexts: Construidos con IA and Experiencia de producto;
+- keep Soluciones web as the second primary project portfolio;
+- allow relevant project references in more than one context without duplicating canonical cases;
+- update route registry, navigation labels, internal links, breadcrumbs, and route-aware SEO references;
+- expose direct service destinations for Producto, Acompañamiento, Soluciones, and Formación;
+- expose direct project destinations for AI Product Builder and Soluciones web;
+- migrate only links whose real destination exists;
+- preserve Acompañamiento as a service, not a third project portfolio.
+
+## Out of scope
+
+- project case implementation and `[slug]` generation;
+- CMS;
+- broad visual redesign or geometric refinement;
+- theme semantics or ThemeToggle changes;
+- English project entries or localization.
+
+## Exit gate
+
+- Every primary-navigation child points to the approved real route.
+- Desktop dropdown/disclosure navigation and mobile disclosure/accordion navigation are keyboard accessible and expose correct names, expanded states, focus order, and destinations.
+- `/proyectos/ai-product-builder` replaces the old portfolio concept in all source-driven navigation and route references.
+- `/proyectos` and `/servicios` remain indexable routes.
+- No third Product Advisory portfolio is introduced.
+
+---
+
+# Corrective Work 2 — Theme Semantics + Compact ThemeToggle
+
+## Boundary
+
+Align global theme behavior with the true Light/Dark site-wide semantics and reduce ThemeToggle visual hierarchy without performing the broader Signal Editorial refinement.
+
+## In scope
+
+- Light remains predominantly light and Dark predominantly dark;
+- inverse is used only as an intentional local exception;
+- compact icon-based ThemeToggle;
+- accessible name and state communication;
+- keyboard/focus behavior, persistence, and synchronization.
+
+## Out of scope
+
+- geometric composition refinement;
+- general page redesign;
+- navigation IA or CMS;
+- English localization.
+
+---
+
 # F5 — Projects System & Cases
+
+## Proposed Work 2 — Approved Project Cases
+
+This is the final implementation proposal for **F5 Work 2**. It is not a materialized Nerv Work and must not be executed until explicitly approved. The editorial source is `01-copy-master.md`; implementation must not invent or rewrite project copy.
+
+F5 Work 2 depends on Corrective Work 1 for the final portfolio route and navigation contract. It does not include the corrective navigation or theme changes.
 
 ## Objective
 
@@ -434,14 +517,24 @@ Build the reusable Project content system and populate the V1 portfolio.
 ## System
 
 - Project Content Collection.
+- Extend the existing Project Content Collection rather than creating a parallel project model.
 - validated schema.
 - stable `projectId`.
 - Project entity.
 - ProjectCard.
 - ProjectLayout.
-- media/gallery pattern as needed.
-- two portfolio routes.
-- individual `[slug]`.
+- flexible, content-driven project-detail composition that renders only supported sections;
+- text-first Signal Editorial case presentation; media/gallery remains optional and must not block publication.
+- two primary portfolio routes: `/proyectos/ai-product-builder` and `/proyectos/soluciones-web`;
+- static `/proyectos/[slug]` generation from Spanish project entries;
+- project-specific canonical metadata, SEO, and `BreadcrumbList`;
+- Spanish-only hreflang until F8; no fabricated English project entries;
+- content-driven detail routing using stable `projectId` and localized slug data;
+- Home project links migrated only to real case routes;
+- eligible F4 project references migrated only when the corresponding real case exists;
+- one FIM+ entry consumed by both portfolio categories;
+- relevant multi-context references, including NeoDoctor in AI Product Builder and Soluciones web, without duplicating its canonical case;
+- distinct Nutri H Ecommerce and Nutri H Inventario entries and routes.
 
 ## Minimum cases
 
@@ -450,26 +543,79 @@ Build the reusable Project content system and populate the V1 portfolio.
 - LetyMind.
 - FIM+.
 - Nutri H Ecommerce.
-- Nutri H Inventory.
+- Nutri H Inventario.
 - NeoDoctor.
-- MIG.
+- Tachyon.
 
 ## Exit gate
 
 - Project data comes from Content Collections.
+- The existing collection is extended with all eight Spanish READY cases and no MIG entry.
 - no duplicated metadata across routes.
 - Home/portfolios consume the same structured source.
+- `/proyectos/[slug]` statically generates one real route for each approved Spanish case.
+- FIM+ resolves as one stable project identity in both categories.
+- Nutri H Ecommerce and Nutri H Inventario resolve as distinct project identities with clearly distinct Spanish slugs.
+- detail composition omits unsupported sections instead of rendering filler content.
+- Home and eligible F4 references point only to real case routes.
+- each case has project-specific canonical/SEO data and a valid `BreadcrumbList`.
+- hreflang is Spanish-only until F8 and no fabricated English entries are published.
 - no invented impact.
 - stable routes/slugs.
-- responsive media.
+- text-first content remains complete without media.
+- responsive Light/Dark presentation works on desktop and mobile.
+- keyboard, focus, semantic structure, labels, link names, contrast, reduced motion, and non-color-only states meet the V1 accessibility expectations.
+
+## Proposed Tasks
+
+### Task 1 — Implement the approved project cases
+
+**Objective:** Extend the existing project collection and build the static Spanish project index, category views, and detail routes for all eight approved cases.
+
+**Implementation approach:** Use the approved `projectId` and Spanish localized slugs from the Copy Master. Keep project data in the collection, keep pages light, compose through project modules/entities, and use a flexible detail layout driven by available case sections. Keep external links limited to the explicitly approved URLs.
+
+**Expected touchpoints:** `src/content/projects`, project schema and entity helpers, project pages/routes, project detail modules, Home/F4 project references, SEO and breadcrumb helpers, and focused project tests.
+
+**Acceptance criteria:**
+
+- All eight approved cases render from the existing Project Content Collection.
+- The portfolio membership is exactly AI Product Builder: Nerv, Grupo Romero, LetyMind, FIM+, Nutri H — Inventario, and NeoDoctor; and Soluciones web: FIM+, Nutri H — Ecommerce, NeoDoctor, Tachyon.
+- FIM+ is represented by one `projectId` and one case identity in both categories.
+- Nutri H Ecommerce and Nutri H Inventario use separate `projectId` values, names, content, and Spanish slugs.
+- MIG is absent from the V1 project inventory and generated routes.
+- Spanish project detail routes are statically generated at `/proyectos/[slug]`.
+- Detail pages render only supported editorial sections and remain credible without media.
+- Home and eligible F4 references link only to real generated case routes.
+- Canonical, SEO, and `BreadcrumbList` data are specific to each project; hreflang is Spanish-only until F8.
+- No English project entry, fabricated evidence, screenshot, metric, outcome, or external URL is added.
+- Light/Dark, responsive behavior, and accessibility requirements are met.
+
+**Targeted validation:** Run focused project schema, inventory, route, and localized-slug tests; inspect generated routes and source data; verify internal and approved external links; perform responsive/theme/accessibility checks on representative detail pages.
+
+## Work-level acceptance criteria
+
+- The eight Copy Master cases are implemented without material copy changes.
+- The project system supports both category listing and content-driven individual case routes without duplicated project metadata.
+- Every approved case is reachable from its intended category and has a stable Spanish detail URL.
+- The result is text-first, responsive, Light/Dark, accessible, and consistent with Signal Editorial.
+- No unsupported project claim or unapproved external link is published.
+
+## Full validation
+
+- `npm run format:check`
+- `npm run lint`
+- `npm run check`
+- `npm test`
+- `npm run build`
+- Manual route/content audit for all eight cases, both category routes, Home references, F4 references, canonical/SEO/BreadcrumbList output, Spanish-only hreflang, responsive Light/Dark behavior, keyboard/focus behavior, and reduced-motion behavior.
 
 ---
 
-# F6 — Blog System & Editorial Reading Experience
+# F6 — Spanish Blog
 
 ## Objective
 
-Build a static, scalable Blog that supports Edhutech's editorial/SEO positioning without introducing CMS or application complexity.
+Build a static, scalable Spanish Blog that supports Edhutech's editorial/SEO positioning through Git-backed Markdown and Astro Content Collections, without introducing a CMS backend or application data complexity.
 
 ## Part A — Content model
 
@@ -487,6 +633,8 @@ Build a static, scalable Blog that supports Edhutech's editorial/SEO positioning
 - optional cover.
 - `draft`.
 - Markdown body.
+
+Blog entries are authored under `src/content/blog/es/*.md`. The Blog index discovers collection entries automatically, and one reusable `/blog/[slug]` route renders each published article. Git commits trigger the normal static build and deployment flow.
 
 Do not install MDX unless a separate approved Work demonstrates a real need.
 
@@ -533,7 +681,7 @@ Before Blog is exposed in production primary navigation:
 
 ## Dependencies
 
-F2 shell is required. F1 long-form patterns should be stable. F5 may run before Blog to preserve the main portfolio sequence, but Blog must not duplicate Project domain concepts.
+F2 shell is required. F1 long-form patterns should be stable. F5 must be complete before Blog implementation begins. Blog must not duplicate Project domain concepts.
 
 ## Exit gate
 
@@ -543,7 +691,7 @@ F2 shell is required. F1 long-form patterns should be stable. F5 may run before 
 - long-form responsive behavior works;
 - RSS is valid/available;
 - SEO metadata and BlogPosting data reflect visible content;
-- no CMS/DB/comments/search were added.
+- no database, separate application backend, comments, or search were added.
 
 ---
 

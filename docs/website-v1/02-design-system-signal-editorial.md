@@ -1,6 +1,6 @@
 # Edhutech — Signal Editorial Design System
 
-> Version 1.4 · August 21, 2026  
+> Version 1.5 · August 24, 2026
 > Status: approved visual system for Edhutech Website V1 and inheritance reference for Edhutech open-source products.  
 > Documentation language: English. Localized user-facing copy keeps its target language.
 
@@ -32,7 +32,7 @@ Technology is communicated through structure, grid, geometry, and behavior — n
 
 Coral, nodes, lines, cuts, and geometry must indicate hierarchy, relation, direction, or action. They are not filler.
 
-### 2.2 Global theme and editorial contrast are different concepts
+### 2.2 Global themes and intentional contrast are different concepts
 
 Edhutech has a selectable global theme and independent section-level editorial contrast.
 
@@ -40,7 +40,9 @@ Edhutech has a selectable global theme and independent section-level editorial c
 - Alternate theme: `dark`.
 - First visit is Light even when the operating system prefers Dark.
 - The selected theme persists across navigation and future visits.
-- Sections may independently use `tone="default"` or `tone="inverse"`.
+- Light remains predominantly light throughout the experience.
+- Dark remains predominantly dark throughout the experience.
+- `tone="inverse"` remains available as an intentional exception for a specific component or section, not as the default section rhythm.
 
 ```text
 theme = light | dark
@@ -329,7 +331,33 @@ Servicios · Proyectos · Blog · Trayectoria · Conversemos
 
 Theme and language controls are utility controls and must not visually compete with the primary CTA.
 
-Mobile navigation must preserve the same hierarchy and be fully keyboard accessible.
+The desktop navigation exposes accessible dropdown/disclosure menus:
+
+```text
+Servicios
+├── Producto → /servicios/construccion-productos
+├── Acompañamiento → /servicios/acompanamiento-producto
+├── Soluciones → /servicios/soluciones-web
+└── Formación → /servicios/formacion
+
+Proyectos
+├── AI Product Builder → /proyectos/ai-product-builder
+└── Soluciones web → /proyectos/soluciones-web
+```
+
+Mobile navigation must provide the equivalent accessible disclosure/accordion interaction and preserve the same destinations.
+
+### 11.1 ThemeToggle
+
+ThemeToggle is a compact icon-based utility control, not a prominent labeled button. It must preserve:
+
+- an accessible name that communicates the next theme action;
+- visible state communication for the current theme;
+- keyboard operation and visible focus;
+- persistence across navigation and visits;
+- synchronization when more than one toggle is rendered.
+
+The label may be available to assistive technology while the visual control remains icon-based. The broader visual refinement of the icon and surrounding header is deferred to a later integrated audit.
 
 ---
 
@@ -478,6 +506,12 @@ Stored user choice may be applied early on later visits to avoid a visible Light
 
 The design system does not prescribe implementation code; `03-technical-architecture.md` does.
 
+The global theme controls the predominant site surface. Components must not systematically alternate full Light/Dark sections within one selected theme. `inverse` is an intentional local contrast exception.
+
+### 14.1 Deferred integrated visual refinement
+
+The current Signal Editorial execution, especially geometric compositions, requires a later integrated refinement and audit. This is intentionally deferred while structural routes, content, navigation, and application behavior are completed. The refinement should run after the main Spanish structural pages are complete and before English localization where appropriate; it must not fabricate project evidence or replace the established system direction.
+
 ---
 
 ## 15. Responsive behavior
@@ -588,6 +622,9 @@ Before approving a new pattern:
 - ES/EN language control.
 - Blog in primary navigation.
 - Blog long-form patterns are part of the system.
+- Compact icon-based ThemeToggle with accessible state and persistence.
+- Accessible desktop dropdown/disclosure navigation and equivalent mobile disclosure.
+- Visual refinement audit is deferred until the main Spanish structural pages are complete and before English localization where appropriate.
 - Semantic tokens are the implementation contract.
 - `/ui` uses real components.
 - Technical implementation belongs to `03-technical-architecture.md`.
