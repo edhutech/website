@@ -116,6 +116,44 @@ describe('production component contracts', () => {
     expect(blogPreview).toContain('indexable={false}');
   });
 
+  it('keeps production surface rhythms explicit', () => {
+    const home = readFileSync(
+      join(sourceRoot, 'modules/home/HomePage.astro'),
+      'utf8',
+    );
+    const services = readFileSync(
+      join(sourceRoot, 'modules/services/ServicesPage.astro'),
+      'utf8',
+    );
+    const projectDetail = readFileSync(
+      join(sourceRoot, 'modules/projects/ProjectDetailPage.astro'),
+      'utf8',
+    );
+    const contact = readFileSync(
+      join(sourceRoot, 'modules/contact/ContactPage.astro'),
+      'utf8',
+    );
+    const article = readFileSync(
+      join(sourceRoot, 'modules/blog/BlogArticlePage.astro'),
+      'utf8',
+    );
+    const articleHeader = readFileSync(
+      join(sourceRoot, 'shared/ui/ArticleHeader.astro'),
+      'utf8',
+    );
+
+    expect(home).toContain('surface="lavender-light"');
+    expect(home).toContain('<Section surface="ink"');
+    expect(services).toContain('surface="lavender-light"');
+    expect(services).toContain('tone="inverse"');
+    expect(projectDetail).toContain('data-surface="lavender-light"');
+    expect(projectDetail).toContain('tone="inverse"');
+    expect(contact).toContain('surface="lavender-light"');
+    expect(contact).toContain('background: var(--surface-paper);');
+    expect(article).toContain('surface="lavender-light"');
+    expect(articleHeader).toContain('data-surface={surface}');
+  });
+
   it('keeps canonical typography roles connected to production consumers', () => {
     const globalStyles = readFileSync(
       join(sourceRoot, 'styles/global.css'),

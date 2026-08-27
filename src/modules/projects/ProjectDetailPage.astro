@@ -20,7 +20,10 @@ const serviceLabels = {
 ---
 
 <div class="project-detail">
-  <header class="project-detail__hero section-block">
+  <header
+    class="project-detail__hero section-block"
+    data-surface="lavender-light"
+  >
     <Container class="project-detail__hero-layout">
       <div>
         <Metadata>{project.data.metadata}</Metadata>
@@ -98,6 +101,7 @@ const serviceLabels = {
   </Section>
 
   <CTASection
+    tone="inverse"
     title="¿Tienes un proyecto o una oportunidad en mente?"
     description="Conversemos si necesitas construir un producto, acompañar su evolución o desarrollar una solución web."
     actions={[{ label: 'Conversemos', href: getRoutePath('contact', 'es') }]}
@@ -111,6 +115,7 @@ const serviceLabels = {
 
   .project-detail__hero {
     border-bottom: 1px solid var(--border-subtle);
+    background: var(--surface-lavender-light);
   }
 
   .project-detail__hero-layout,

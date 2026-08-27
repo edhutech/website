@@ -88,7 +88,11 @@ const contextGroups = isAiProductBuilder
     ) : null
   }
 
-  <Section class="projects-list" labelledBy="list-title">
+  <Section
+    class="projects-list"
+    labelledBy="list-title"
+    surface={category ? 'lavender-light' : 'paper'}
+  >
     <SectionHeader
       id="list-title"
       eyebrow={category ? categoryLabel : 'SELECCIÓN'}
@@ -145,7 +149,6 @@ const contextGroups = isAiProductBuilder
 
   .projects-routes {
     border-block: 1px solid var(--border-subtle);
-    background: var(--surface-soft);
   }
 
   .projects-route-grid {

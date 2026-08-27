@@ -1,6 +1,6 @@
 ---
 import Container from './Container.astro';
-/** @typedef {{ eyebrow?: string; title: string; description?: string; publishedAt: string; publishedDateTime?: string; publicationLabel: string; updatedAt?: string; updatedDateTime?: string; updatedLabel?: string; tone?: 'default' | 'inverse' }} Props */
+/** @typedef {{ eyebrow?: string; title: string; description?: string; publishedAt: string; publishedDateTime?: string; publicationLabel: string; updatedAt?: string; updatedDateTime?: string; updatedLabel?: string; tone?: 'default' | 'inverse'; surface?: 'paper' | 'lavender-light' | 'ink' }} Props */
 /** @type {Props} */
 const props = Astro.props;
 const {
@@ -14,10 +14,11 @@ const {
   updatedDateTime,
   updatedLabel,
   tone = 'default',
+  surface = 'paper',
 } = props;
 ---
 
-<header class="article-header" data-tone={tone}>
+<header class="article-header" data-tone={tone} data-surface={surface}>
   <Container class="article-header__content">
     {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     <h1 class="type-display">{title}</h1>
@@ -60,6 +61,14 @@ const {
     border-block: 1px solid var(--border-subtle);
     background: var(--surface-page);
     color: var(--text-primary);
+  }
+
+  .article-header[data-surface='lavender-light'] {
+    background: var(--surface-lavender-light);
+  }
+
+  .article-header[data-surface='ink'] {
+    background: var(--surface-ink);
   }
 
   .article-header__content,

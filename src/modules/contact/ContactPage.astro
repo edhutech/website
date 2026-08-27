@@ -6,7 +6,11 @@ import Section from '@shared/ui/Section.astro';
 ---
 
 <div class="contact-page">
-  <Section labelledBy="contact-title" class="contact-composition">
+  <Section
+    labelledBy="contact-title"
+    class="contact-composition"
+    surface="lavender-light"
+  >
     <div class="contact-composition__grid">
       <div class="contact-composition__context">
         <CornerLine position="top-left" size="large" accent node />
@@ -36,7 +40,6 @@ import Section from '@shared/ui/Section.astro';
     display: grid;
     align-items: center;
     padding-block: clamp(3.5rem, 8vw, 7rem);
-    background: var(--surface-page);
     color: var(--text-primary);
   }
 
@@ -64,8 +67,9 @@ import Section from '@shared/ui/Section.astro';
   }
 
   .contact-composition__form {
-    padding-top: 2rem;
+    padding: 2rem;
     border-top: 1px solid var(--border-subtle);
+    background: var(--surface-paper);
   }
 
   @media (max-width: 48rem) {
@@ -78,7 +82,7 @@ import Section from '@shared/ui/Section.astro';
     }
 
     .contact-composition__form {
-      padding-top: 0;
+      padding: 1.5rem;
       border-top: 0;
     }
   }

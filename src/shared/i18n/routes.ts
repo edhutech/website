@@ -57,7 +57,7 @@ export const routeRegistry: Record<FixedRouteId, FixedRoute> & {
   serviceProductBuilding: {
     kind: 'page',
     paths: { es: '/servicios/construccion-productos' },
-    labels: { es: 'Producto' },
+    labels: { es: 'Desarrollo de producto' },
   },
   serviceProductAdvisory: {
     kind: 'page',

@@ -71,7 +71,11 @@ const principles = [
     </div>
   </PrimaryHero>
 
-  <Section labelledBy="services-paths-title" class="services-paths">
+  <Section
+    labelledBy="services-paths-title"
+    class="services-paths"
+    surface="lavender-light"
+  >
     <div>
       <SectionHeader
         id="services-paths-title"
@@ -128,6 +132,7 @@ const principles = [
   </Section>
 
   <CTASection
+    tone="inverse"
     title="¿No tienes claro qué servicio necesitas?"
     description="Cuéntame sobre tu proyecto, necesidad u oportunidad y revisemos cuál es la mejor forma de abordarlo."
     actions={[{ label: 'Conversemos', href: getRoutePath('contact', 'es') }]}
@@ -192,7 +197,6 @@ const principles = [
 
   .services-paths {
     padding-block: clamp(4.5rem, 9vw, 8rem);
-    background: var(--surface-page);
   }
 
   .services-paths__grid {
@@ -204,7 +208,6 @@ const principles = [
 
   .services-approach {
     padding-block: clamp(4.5rem, 9vw, 8rem);
-    background: var(--surface-page);
     color: var(--text-primary);
   }
 

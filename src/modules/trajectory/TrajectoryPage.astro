@@ -55,7 +55,11 @@ const milestones = [
     </div>
   </PrimaryHero>
 
-  <Section labelledBy="experience-title" class="trajectory-experience">
+  <Section
+    labelledBy="experience-title"
+    class="trajectory-experience"
+    surface="lavender-light"
+  >
     <div class="trajectory-section-grid">
       <SectionHeader
         id="experience-title"
@@ -112,7 +116,11 @@ const milestones = [
     </div>
   </Section>
 
-  <Section labelledBy="milestones-title" class="trajectory-milestones">
+  <Section
+    labelledBy="milestones-title"
+    class="trajectory-milestones"
+    surface="lavender-light"
+  >
     <div>
       <SectionHeader
         id="milestones-title"
@@ -132,6 +140,7 @@ const milestones = [
   </Section>
 
   <CTASection
+    tone="inverse"
     title="¿Quieres conocer mejor mi trabajo?"
     description="Explora los productos y soluciones en los que he participado o conversemos sobre una oportunidad para construir juntos."
     actions={[
@@ -155,7 +164,6 @@ const milestones = [
   .trajectory-ecosystem,
   .trajectory-milestones {
     border-bottom: 1px solid var(--border-subtle);
-    background: var(--surface-page);
     color: var(--text-primary);
   }
 
