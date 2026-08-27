@@ -125,6 +125,10 @@ describe('production component contracts', () => {
       join(sourceRoot, 'modules/services/ServicesPage.astro'),
       'utf8',
     );
+    const serviceDetail = readFileSync(
+      join(sourceRoot, 'modules/services/ServiceDetailPage.astro'),
+      'utf8',
+    );
     const projectDetail = readFileSync(
       join(sourceRoot, 'modules/projects/ProjectDetailPage.astro'),
       'utf8',
@@ -146,6 +150,10 @@ describe('production component contracts', () => {
     expect(home).toContain('<Section surface="ink"');
     expect(services).toContain('surface="lavender-light"');
     expect(services).toContain('tone="inverse"');
+    expect(serviceDetail).toContain('surface="lavender-light"');
+    expect(serviceDetail).toContain('surface="paper"');
+    expect(serviceDetail).toContain("service.kind === 'web'");
+    expect(serviceDetail).toContain("service.kind === 'advisory'");
     expect(projectDetail).toContain('data-surface="lavender-light"');
     expect(projectDetail).toContain('tone="inverse"');
     expect(contact).toContain('surface="lavender-light"');

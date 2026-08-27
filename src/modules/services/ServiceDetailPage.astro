@@ -39,7 +39,7 @@ const { experience, finalCta } = service;
   <Section
     labelledBy="capabilities-title"
     class="service-detail-capabilities"
-    surface={service.kind === 'web' ? 'paper' : 'lavender-light'}
+    surface="lavender-light"
   >
     <div>
       <SectionHeader
@@ -113,7 +113,7 @@ const { experience, finalCta } = service;
       <Section
         labelledBy="modalities-title"
         class="service-detail-modalities"
-        surface="lavender-light"
+        surface="paper"
       >
         <div>
           <SectionHeader
@@ -160,7 +160,11 @@ const { experience, finalCta } = service;
       <Section
         labelledBy="approach-title"
         class="service-detail-approach"
-        surface={service.kind === 'web' ? 'lavender-light' : 'paper'}
+        surface={
+          service.kind === 'web' || service.kind === 'advisory'
+            ? 'lavender-light'
+            : 'paper'
+        }
       >
         <div class="service-detail-approach__grid">
           <SectionHeader
@@ -190,7 +194,11 @@ const { experience, finalCta } = service;
       <Section
         labelledBy="experience-title"
         class="service-detail-experience"
-        surface="lavender-light"
+        surface={
+          service.kind === 'web' || service.kind === 'advisory'
+            ? 'paper'
+            : 'lavender-light'
+        }
       >
         <div>
           <SectionHeader

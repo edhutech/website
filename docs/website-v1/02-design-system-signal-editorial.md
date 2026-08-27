@@ -118,7 +118,7 @@ Do not:
 | `signal-coral` | `#F04F3D` | brand signal, action, selection |
 | `ink-950` | `#0D1020` | dark background, primary text, structure |
 | `lavender-400` | `#B7B3C7` | borders, lines, secondary details |
-| `lavender-100` | `#EBE6EF` | soft surfaces and dividers |
+| `lavender-100` | `#E7E8EC` | cool Silver Lavender secondary surface and dividers |
 | `paper-50` | `#F6F4FA` | light background and light-on-dark text |
 
 ### 4.2 Semantic roles
@@ -129,7 +129,7 @@ Do not:
 | Primary text | `#0D1020` | `#F6F4FA` |
 | Secondary text | primary at ~72% | primary at ~72% |
 | Border | lavender-400 ~65% | lavender-400 ~42% |
-| Secondary surface | `#EBE6EF` | paper at ~6% |
+| Secondary surface | `#E7E8EC` Silver Lavender | paper at ~6% |
 | Primary action | `#F04F3D` | `#F04F3D` |
 | Focus | coral + 2px separation | coral + 2px separation |
 
