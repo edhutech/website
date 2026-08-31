@@ -20,3 +20,28 @@ describe('Footer theme contract', () => {
     );
   });
 });
+
+describe('Footer navigation contract', () => {
+  it('uses the approved navigation groups and removes the generic handle', () => {
+    expect(footerSource).toContain("'EXPLORA'");
+    expect(footerSource).toContain("'CONECTA'");
+    expect(footerSource).toContain("getRoutePath('contact', currentLocale)");
+    expect(footerSource).toContain("getRoutePath('blog', currentLocale)");
+    expect(footerSource).not.toContain('@edhutech');
+  });
+
+  it('marks only external profile links with an accessible external indicator', () => {
+    expect(footerSource).toContain('profileLinks.github');
+    expect(footerSource).toContain('profileLinks.linkedin');
+    expect(footerSource).toContain('GitHub <span aria-hidden="true">↗</span>');
+    expect(footerSource).toContain(
+      'LinkedIn <span aria-hidden="true">↗</span>',
+    );
+    expect(footerSource).toContain(
+      'aria-label={`GitHub, ${externalLinkLabel}`}',
+    );
+    expect(footerSource).toContain(
+      'aria-label={`LinkedIn, ${externalLinkLabel}`}',
+    );
+  });
+});

@@ -2,16 +2,19 @@
 import Container from './Container.astro';
 import Logo from './Logo.astro';
 import { getNavigationItems, getRoutePath } from '@shared/i18n/routes';
+import { profileLinks } from '@shared/config/profiles';
 
 /** @typedef {{ tone?: 'default' | 'inverse'; currentLocale?: import('@shared/i18n/routes').Locale }} Props */
 
 const { tone = 'default', currentLocale = 'es' } = Astro.props;
 
 const navigation = getNavigationItems(currentLocale);
-const exploreLabel = currentLocale === 'es' ? 'Explorar' : 'Explore';
-const socialLabel =
-  currentLocale === 'es' ? 'Redes oficiales' : 'Official social';
+const exploreLabel = currentLocale === 'es' ? 'EXPLORA' : 'EXPLORE';
+const connectLabel = currentLocale === 'es' ? 'CONECTA' : 'CONNECT';
 const contactLabel = currentLocale === 'es' ? 'Conversemos' : 'Contact';
+const externalLinkLabel =
+  currentLocale === 'es' ? 'sitio externo' : 'external site';
+const blogLabel = currentLocale === 'es' ? 'Blog' : 'Blog';
 const navigationLabel =
   currentLocale === 'es' ? 'Navegación del pie' : 'Footer navigation';
 ---
@@ -49,15 +52,35 @@ const navigationLabel =
               </li>
             ))
           }
+        </ul>
+      </nav>
+      <nav aria-label={connectLabel}>
+        <p class="site-footer__label">{connectLabel}</p>
+        <ul>
           <li>
             <a href={getRoutePath('contact', currentLocale)}>{contactLabel}</a>
           </li>
+          <li>
+            <a
+              href={profileLinks.github}
+              aria-label={`GitHub, ${externalLinkLabel}`}
+            >
+              GitHub <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href={profileLinks.linkedin}
+              aria-label={`LinkedIn, ${externalLinkLabel}`}
+            >
+              LinkedIn <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href={getRoutePath('blog', currentLocale)}>{blogLabel}</a>
+          </li>
         </ul>
       </nav>
-      <div>
-        <p class="site-footer__label">{socialLabel}</p>
-        <span class="site-footer__social">@edhutech</span>
-      </div>
     </div>
     <div class="site-footer__legal">
       <span>© {new Date().getFullYear()} Edhú Nuñez.</span>
@@ -116,16 +139,15 @@ const navigationLabel =
   }
 
   .site-footer a {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
     color: var(--text-primary);
     text-decoration: none;
   }
 
   .site-footer a:hover {
     color: var(--accent-line);
-  }
-
-  .site-footer__social {
-    font-family: var(--font-mono);
   }
 
   .site-footer__legal {
