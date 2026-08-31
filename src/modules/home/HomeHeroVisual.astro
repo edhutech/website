@@ -1,33 +1,12 @@
 ---
+import { Image } from 'astro:assets';
 import SignalFrame from '@shared/ui/SignalFrame.astro';
+import heroImage from '../../assets/placeholders/home-hero-modular-core.webp';
 ---
 
 <div class="home-hero-visual" aria-hidden="true">
   <SignalFrame accent node>
-    <div class="home-hero-visual__assembly">
-      <span class="home-hero-visual__rail home-hero-visual__rail--horizontal"
-      ></span>
-      <span class="home-hero-visual__rail home-hero-visual__rail--diagonal"
-      ></span>
-      <span class="home-hero-visual__connector home-hero-visual__connector--one"
-      ></span>
-      <span class="home-hero-visual__connector home-hero-visual__connector--two"
-      ></span>
-      <div
-        class="home-hero-visual__module home-hero-visual__module--foundation"
-      >
-        <span class="home-hero-visual__module-line"></span>
-        <span
-          class="home-hero-visual__module-line home-hero-visual__module-line--short"
-        ></span>
-      </div>
-      <div class="home-hero-visual__module home-hero-visual__module--core">
-        <span class="home-hero-visual__core-mark">///</span>
-      </div>
-      <div class="home-hero-visual__module home-hero-visual__module--cap">
-        <span class="home-hero-visual__module-line"></span>
-      </div>
-    </div>
+    <Image class="home-hero-visual__image" src={heroImage} alt="" />
   </SignalFrame>
 </div>
 
@@ -44,118 +23,10 @@ import SignalFrame from '@shared/ui/SignalFrame.astro';
     place-items: center;
   }
 
-  .home-hero-visual__assembly {
-    position: relative;
-    width: min(88%, 34rem);
-    height: clamp(16rem, 30vw, 25rem);
-    margin: auto;
-    border: 1px solid var(--border-subtle);
-    background: color-mix(in srgb, var(--surface-page) 72%, transparent);
-    clip-path: polygon(8% 0, 100% 0, 100% 84%, 92% 100%, 0 100%, 0 16%);
-  }
-
-  .home-hero-visual__rail,
-  .home-hero-visual__connector {
-    position: absolute;
+  .home-hero-visual__image {
     display: block;
-    background: var(--border-subtle);
-  }
-
-  .home-hero-visual__rail--horizontal {
-    top: 24%;
-    right: 8%;
-    left: 8%;
-    height: 1px;
-  }
-
-  .home-hero-visual__rail--diagonal {
-    top: 8%;
-    right: 20%;
-    width: 1px;
-    height: 84%;
-    transform: rotate(24deg);
-    transform-origin: center;
-  }
-
-  .home-hero-visual__connector {
-    z-index: 1;
-    height: 1px;
-    background: var(--accent-line);
-    transform-origin: left;
-  }
-
-  .home-hero-visual__connector--one {
-    top: 32%;
-    left: 25%;
-    width: 30%;
-    transform: rotate(30deg);
-  }
-
-  .home-hero-visual__connector--two {
-    right: 20%;
-    bottom: 27%;
-    width: 28%;
-    transform: rotate(-26deg);
-  }
-
-  .home-hero-visual__module {
-    position: absolute;
-    z-index: 2;
-    display: grid;
-    align-content: center;
-    gap: 0.5rem;
-    border: 1px solid var(--border-subtle);
-  }
-
-  .home-hero-visual__module--foundation {
-    top: 18%;
-    left: 12%;
-    width: 42%;
-    height: 42%;
-    padding: 1.25rem;
-    background: var(--surface-raised);
-    clip-path: polygon(0 0, 88% 0, 100% 16%, 100% 100%, 0 100%);
-  }
-
-  .home-hero-visual__module--core {
-    right: 12%;
-    bottom: 15%;
-    display: grid;
-    width: 32%;
-    height: 35%;
-    place-items: center;
-    border-color: var(--accent-line);
-    background: var(--accent-fill);
-    clip-path: polygon(12% 0, 100% 0, 100% 84%, 88% 100%, 0 100%, 0 16%);
-  }
-
-  .home-hero-visual__module--cap {
-    top: 10%;
-    right: 14%;
-    width: 22%;
-    height: 22%;
-    background: var(--surface-page);
-    clip-path: polygon(0 0, 100% 0, 100% 78%, 82% 100%, 0 100%);
-  }
-
-  .home-hero-visual__module-line {
-    display: block;
-    width: 70%;
-    height: 1px;
-    background: var(--accent-line);
-  }
-
-  .home-hero-visual__module-line--short {
-    width: 42%;
-    background: var(--border-subtle);
-  }
-
-  .home-hero-visual__core-mark {
-    color: var(--text-on-accent);
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
+    width: min(92%, 42rem);
+    height: auto;
   }
 
   @media (max-width: 39.999rem) {
@@ -163,22 +34,8 @@ import SignalFrame from '@shared/ui/SignalFrame.astro';
       min-height: 18rem;
     }
 
-    .home-hero-visual__assembly {
-      width: 86%;
-      height: 14rem;
-    }
-
-    .home-hero-visual__module--foundation {
-      padding: 0.75rem;
-    }
-
-    .home-hero-visual__rail--diagonal {
-      height: 76%;
-    }
-
-    .home-hero-visual__connector--one,
-    .home-hero-visual__connector--two {
-      width: 22%;
+    .home-hero-visual__image {
+      width: 94%;
     }
   }
 </style>

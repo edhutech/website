@@ -1,4 +1,8 @@
+import aboutProfile from '../../assets/placeholders/about-profile.webp';
 import type { MediaSource } from '@shared/media/source';
 
-// The source remains empty until an approved local placeholder is added.
-export const aboutMedia: MediaSource | undefined = undefined;
+export const aboutMedia: MediaSource = {
+  kind: 'local',
+  src: aboutProfile,
+  alt: 'Edhú Nuñez, AI Product Builder',
+};
