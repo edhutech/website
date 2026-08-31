@@ -37,11 +37,22 @@ describe('Footer navigation contract', () => {
     expect(footerSource).toContain(
       'LinkedIn <span aria-hidden="true">↗</span>',
     );
+  });
+
+  it('opens external profiles securely and announces new-tab behavior', () => {
+    expect(footerSource).toContain('target="_blank"');
+    expect(footerSource).toContain('rel="noopener noreferrer"');
+    expect(footerSource).toContain('(se abre en una nueva pestaña)');
+    expect(footerSource).not.toContain('nofollow');
+  });
+
+  it('keeps internal footer destinations free of external-link attributes', () => {
     expect(footerSource).toContain(
-      'aria-label={`GitHub, ${externalLinkLabel}`}',
+      "<a href={getRoutePath('blog', currentLocale)}>{blogLabel}</a>",
     );
     expect(footerSource).toContain(
-      'aria-label={`LinkedIn, ${externalLinkLabel}`}',
+      "<a href={getRoutePath('contact', currentLocale)}>{contactLabel}</a>",
     );
+    expect(footerSource).not.toContain('profileLinks.blog');
   });
 });

@@ -12,8 +12,6 @@ const navigation = getNavigationItems(currentLocale);
 const exploreLabel = currentLocale === 'es' ? 'EXPLORA' : 'EXPLORE';
 const connectLabel = currentLocale === 'es' ? 'CONECTA' : 'CONNECT';
 const contactLabel = currentLocale === 'es' ? 'Conversemos' : 'Contact';
-const externalLinkLabel =
-  currentLocale === 'es' ? 'sitio externo' : 'external site';
 const blogLabel = currentLocale === 'es' ? 'Blog' : 'Blog';
 const navigationLabel =
   currentLocale === 'es' ? 'Navegación del pie' : 'Footer navigation';
@@ -63,17 +61,25 @@ const navigationLabel =
           <li>
             <a
               href={profileLinks.github}
-              aria-label={`GitHub, ${externalLinkLabel}`}
+              target="_blank"
+              rel="noopener noreferrer"
             >
               GitHub <span aria-hidden="true">↗</span>
+              <span class="site-footer__visually-hidden">
+                (se abre en una nueva pestaña)
+              </span>
             </a>
           </li>
           <li>
             <a
               href={profileLinks.linkedin}
-              aria-label={`LinkedIn, ${externalLinkLabel}`}
+              target="_blank"
+              rel="noopener noreferrer"
             >
               LinkedIn <span aria-hidden="true">↗</span>
+              <span class="site-footer__visually-hidden">
+                (se abre en una nueva pestaña)
+              </span>
             </a>
           </li>
           <li>
@@ -148,6 +154,17 @@ const navigationLabel =
 
   .site-footer a:hover {
     color: var(--accent-line);
+  }
+
+  .site-footer__visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 
   .site-footer__legal {
