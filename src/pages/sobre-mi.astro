@@ -1,25 +1,26 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import TrajectoryPage from '@modules/trajectory/TrajectoryPage.astro';
+import AboutPage from '@modules/about/AboutPage.astro';
 import { getRoutePath } from '@shared/i18n/routes';
 import {
   getBreadcrumbListJsonLd,
   getProfilePageJsonLd,
 } from '@shared/seo/structuredData';
 
-const trajectoryDescription =
+const aboutDescription =
   'He creado productos propios y participado en startups y soluciones para organizaciones, desde la comprensión del problema hasta el prototipado, desarrollo y mejora del producto. Hoy utilizo IA durante este proceso para ampliar mi capacidad de explorar, decidir y construir.';
 const structuredData = Astro.site
   ? [
       getProfilePageJsonLd({
-        description: trajectoryDescription,
-        url: new URL(getRoutePath('trajectory', 'es'), Astro.site).href,
+        name: 'Sobre mí',
+        description: aboutDescription,
+        url: new URL(getRoutePath('about', 'es'), Astro.site).href,
       }),
       getBreadcrumbListJsonLd([
         { name: 'Inicio', url: new URL('/', Astro.site).href },
         {
-          name: 'Trayectoria',
-          url: new URL(getRoutePath('trajectory', 'es'), Astro.site).href,
+          name: 'Sobre mí',
+          url: new URL(getRoutePath('about', 'es'), Astro.site).href,
         },
       ]),
     ]
@@ -28,10 +29,10 @@ const structuredData = Astro.site
 
 <BaseLayout
   locale="es"
-  routeId="trajectory"
-  title="Producto, tecnología y negocio en un mismo recorrido. | Edhutech"
-  description={trajectoryDescription}
+  routeId="about"
+  title="Sobre mí | Edhutech"
+  description={aboutDescription}
   structuredData={structuredData}
 >
-  <TrajectoryPage />
+  <AboutPage />
 </BaseLayout>

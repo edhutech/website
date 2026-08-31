@@ -1,0 +1,128 @@
+---
+import CTASection from '@shared/ui/CTASection.astro';
+import Container from '@shared/ui/Container.astro';
+import Metadata from '@shared/ui/Metadata.astro';
+import Section from '@shared/ui/Section.astro';
+import TextLink from '@shared/ui/TextLink.astro';
+import { getRoutePath } from '@shared/i18n/routes';
+import type { Product } from '@entities/product/types';
+
+type Props = { product: Product };
+const { product } = Astro.props as Props;
+---
+
+<div class="product-detail">
+  <header class="product-detail__hero section-block">
+    <Container class="product-detail__hero-layout">
+      <div>
+        <Metadata>{product.category}</Metadata>
+        <h1 class="type-display">{product.name}</h1>
+        <p class="product-detail__intro type-body-lg">{product.description}</p>
+      </div>
+      <dl class="product-detail__facts">
+        <div><dt>Tipo</dt><dd>{product.type}</dd></div>
+        <div><dt>Estado</dt><dd>{product.status}</dd></div>
+      </dl>
+    </Container>
+  </header>
+  <Section class="product-detail__body">
+    <div class="product-detail__content">
+      <h2 class="type-h2">Una herramienta para construir con agentes</h2>
+      <p>
+        Explora Nerv como producto y conoce el entorno de trabajo que he creado
+        para desarrolladores que construyen software con coding agents.
+      </p>
+      {
+        product.externalLink && (
+          <TextLink
+            href={product.externalLink}
+            ariaLabel={`Explorar ${product.name}`}
+          >
+            Explorar producto →
+          </TextLink>
+        )
+      }
+    </div>
+  </Section>
+  <CTASection
+    tone="inverse"
+    title="¿Quieres construir algo?"
+    description="Trabajo con equipos y organizaciones para convertir problemas y oportunidades en productos digitales."
+    actions={[
+      { label: 'Ver servicios →', href: getRoutePath('services', 'es') },
+      {
+        label: 'Conversemos →',
+        href: getRoutePath('contact', 'es'),
+        variant: 'secondary',
+      },
+    ]}
+  />
+</div>
+
+<style>
+  .product-detail {
+    overflow: hidden;
+  }
+  .product-detail__hero {
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--surface-lavender-light);
+  }
+  .product-detail__hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(14rem, 0.65fr);
+    gap: clamp(2rem, 8vw, 8rem);
+  }
+  .product-detail h1 {
+    max-width: 14ch;
+    margin: 1.25rem 0;
+  }
+  .product-detail__intro {
+    max-width: 58ch;
+    margin: 0;
+    color: var(--text-secondary);
+  }
+  .product-detail__facts {
+    display: grid;
+    align-content: end;
+    gap: 1.25rem;
+    margin: 0;
+  }
+  .product-detail__facts div {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .product-detail__facts dt {
+    color: var(--accent-text);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .product-detail__facts dd {
+    margin: 0.35rem 0 0;
+  }
+  .product-detail__body {
+    padding-block: clamp(4rem, 9vw, 8rem);
+  }
+  .product-detail__content {
+    max-width: 68ch;
+  }
+  .product-detail__content h2 {
+    margin: 0 0 1.5rem;
+  }
+  .product-detail__content p {
+    max-width: 58ch;
+    color: var(--text-secondary);
+    font-size: var(--type-body-lg-size);
+    line-height: 1.65;
+  }
+  .product-detail__content :global(.signal-link) {
+    margin-top: 1rem;
+  }
+  @media (max-width: 47.999rem) {
+    .product-detail__hero-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

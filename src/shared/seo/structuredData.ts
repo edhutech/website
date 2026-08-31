@@ -30,15 +30,17 @@ export const getPersonJsonLd = (): JsonLdObject => ({
 });
 
 export const getProfilePageJsonLd = ({
+  name = 'Sobre mí',
   description,
   url,
 }: {
+  name?: string;
   description: string;
   url: string;
 }): JsonLdObject => ({
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
-  name: 'Trayectoria',
+  name,
   url,
   mainEntity: {
     '@type': 'Person',

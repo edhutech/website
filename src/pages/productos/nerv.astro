@@ -1,0 +1,19 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ProductDetailPage from '@modules/products/ProductDetailPage.astro';
+import { getProduct } from '@entities/product/products';
+
+const product = getProduct('nerv');
+if (!product) throw new Error('Product not found');
+---
+
+<BaseLayout
+  locale="es"
+  routeId="products"
+  canonicalPath="/productos/nerv"
+  localizedPaths={{ es: '/productos/nerv' }}
+  title="Nerv | Productos | Edhutech"
+  description={product.description}
+>
+  <ProductDetailPage product={product} />
+</BaseLayout>

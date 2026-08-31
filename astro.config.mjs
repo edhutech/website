@@ -4,6 +4,9 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://edhutech.com',
+  redirects: {
+    '/trayectoria': '/sobre-mi',
+  },
   integrations: [
     sitemap({
       filter: (page) => {

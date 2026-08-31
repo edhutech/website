@@ -1,0 +1,17 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ProductsPage from '@modules/products/ProductsPage.astro';
+import { products } from '@entities/product/products';
+
+const description =
+  'Herramientas y productos propios desarrollados para resolver problemas concretos.';
+---
+
+<BaseLayout
+  locale="es"
+  routeId="products"
+  title="Productos que construyo y mantengo. | Edhutech"
+  description={description}
+>
+  <ProductsPage products={products} />
+</BaseLayout>

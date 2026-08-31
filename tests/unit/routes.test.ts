@@ -58,13 +58,12 @@ describe('semantic route registry', () => {
     expect(getNavigationItems('es').map((item) => item.href)).toEqual([
       '/servicios',
       '/proyectos',
-      '/blog',
-      '/trayectoria',
+      '/productos',
+      '/sobre-mi',
     ]);
     expect(getNavigationItems('en').map((item) => item.href)).toEqual([
       '/en/services',
       '/en/projects',
-      '/en/blog',
       '/en/trajectory',
     ]);
   });

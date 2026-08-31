@@ -4,7 +4,7 @@ import { getRoutePath } from '../../src/shared/i18n/routes';
 import { getProfilePageJsonLd } from '../../src/shared/seo/structuredData';
 
 const pageSource = readFileSync(
-  new URL('../../src/modules/trajectory/TrajectoryPage.astro', import.meta.url),
+  new URL('../../src/modules/about/AboutPage.astro', import.meta.url),
   'utf8',
 );
 
@@ -26,10 +26,11 @@ describe('Spanish trajectory page', () => {
   it('emits factual ProfilePage data for the visible identity', () => {
     const data = getProfilePageJsonLd({
       description: 'Approved trajectory introduction.',
-      url: 'https://edhutech.com/trayectoria',
+      url: 'https://edhutech.com/sobre-mi',
     });
 
     expect(data['@type']).toBe('ProfilePage');
+    expect(data.name).toBe('Sobre mí');
     expect(data.mainEntity).toMatchObject({
       '@type': 'Person',
       name: 'Edhú Nuñez',

@@ -65,7 +65,7 @@ export type ServiceDefinition = {
     introduction?: string;
     organizations?: string;
     items?: Experience[];
-    cta?: { label: string; routeId: 'projects' | 'trajectory' };
+    cta?: { label: string; routeId: 'projects' | 'about' };
   };
   finalCta?: {
     title: string;
@@ -395,7 +395,7 @@ export const serviceDefinitions: Record<ServiceKind, ServiceDefinition> = {
       introduction:
         'He participado como profesor, mentor, tallerista, ponente y jurado en programas de emprendimiento, producto y tecnología.',
       organizations: 'SENATI · NEXUM PUCP · COFIDE · Wichay',
-      cta: { label: 'Ver trayectoria', routeId: 'trajectory' },
+      cta: { label: 'Ver sobre mí', routeId: 'about' },
     },
     finalCta: {
       title: '¿Estás diseñando un programa, taller o presentación?',

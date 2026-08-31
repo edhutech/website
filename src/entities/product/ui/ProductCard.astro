@@ -1,0 +1,65 @@
+---
+import Metadata from '@shared/ui/Metadata.astro';
+import TextLink from '@shared/ui/TextLink.astro';
+import type { Product } from '../types';
+
+type Props = { product: Product; href: string };
+const { product, href } = Astro.props as Props;
+---
+
+<article class="product-card">
+  <div class="product-card__body">
+    <div class="product-card__labels">
+      <Metadata>{product.category}</Metadata>
+      <span class="product-card__status">{product.status}</span>
+    </div>
+    <h2 class="type-h3">{product.name}</h2>
+    <p>{product.description}</p>
+    <div class="product-card__meta">
+      <span>{product.type}</span>
+      <TextLink href={href}>Explorar producto →</TextLink>
+    </div>
+  </div>
+</article>
+
+<style>
+  .product-card {
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-raised);
+  }
+  .product-card__body {
+    display: grid;
+    gap: 1rem;
+    padding: clamp(1.5rem, 4vw, 3rem);
+  }
+  .product-card__labels,
+  .product-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .product-card__status,
+  .product-card__meta > span {
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: var(--type-label-size);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .product-card h2,
+  .product-card p {
+    margin: 0;
+  }
+  .product-card p {
+    max-width: 52ch;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+  .product-card__meta {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+</style>

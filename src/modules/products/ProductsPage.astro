@@ -1,0 +1,91 @@
+---
+import CTASection from '@shared/ui/CTASection.astro';
+import Section from '@shared/ui/Section.astro';
+import SectionHeader from '@shared/ui/SectionHeader.astro';
+import ProductCard from '@entities/product/ui/ProductCard.astro';
+import type { Product } from '@entities/product/types';
+import { getRoutePath } from '@shared/i18n/routes';
+
+type Props = { products: Product[] };
+const { products } = Astro.props as Props;
+---
+
+<div class="products-page">
+  <Section class="products-hero" labelledBy="products-title">
+    <div class="products-hero__layout">
+      <div>
+        <p class="eyebrow">PRODUCTOS</p>
+        <h1 id="products-title" class="editorial-heading type-h1">
+          Productos que construyo y mantengo.
+        </h1>
+      </div>
+      <p class="editorial-copy">
+        Herramientas y productos propios desarrollados para resolver problemas
+        concretos.
+      </p>
+    </div>
+  </Section>
+  <Section
+    class="products-catalog"
+    surface="lavender-light"
+    labelledBy="catalog-title"
+  >
+    <SectionHeader
+      id="catalog-title"
+      eyebrow="SELECCIÓN"
+      title="Productos activos"
+    />
+    <div class="products-catalog__items mt-12 lg:mt-20">
+      {
+        products.map((product) => (
+          <ProductCard product={product} href={`/productos/${product.id}`} />
+        ))
+      }
+    </div>
+  </Section>
+  <CTASection
+    tone="inverse"
+    title="¿Quieres construir algo?"
+    description="Trabajo con equipos y organizaciones para convertir problemas y oportunidades en productos digitales."
+    actions={[
+      { label: 'Ver servicios →', href: getRoutePath('services', 'es') },
+      {
+        label: 'Conversemos →',
+        href: getRoutePath('contact', 'es'),
+        variant: 'secondary',
+      },
+    ]}
+  />
+</div>
+
+<style>
+  .products-page {
+    overflow: hidden;
+  }
+  .products-hero,
+  .products-catalog {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .products-hero__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(16rem, 0.9fr);
+    gap: clamp(2rem, 8vw, 8rem);
+    align-items: end;
+  }
+  .products-hero h1 {
+    max-width: 12ch;
+    margin-top: 1.5rem;
+  }
+  .products-hero__layout > p {
+    margin: 0 0 0.5rem;
+  }
+  .products-catalog__items {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (max-width: 47.999rem) {
+    .products-hero__layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

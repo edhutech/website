@@ -12,9 +12,10 @@ export type RouteId =
   | 'projects'
   | 'projectsAiProductBuilder'
   | 'projectsWebSolutions'
+  | 'products'
   | 'blog'
   | 'blogArticle'
-  | 'trajectory'
+  | 'about'
   | 'contact';
 
 export type FixedRouteId = Exclude<RouteId, 'blogArticle'>;
@@ -79,6 +80,11 @@ export const routeRegistry: Record<FixedRouteId, FixedRoute> & {
     paths: { es: '/proyectos', en: '/en/projects' },
     labels: { es: 'Proyectos', en: 'Projects' },
   },
+  products: {
+    kind: 'page',
+    paths: { es: '/productos' },
+    labels: { es: 'Productos', en: 'Products' },
+  },
   projectsAiProductBuilder: {
     kind: 'page',
     paths: { es: '/proyectos/ai-product-builder' },
@@ -98,10 +104,10 @@ export const routeRegistry: Record<FixedRouteId, FixedRoute> & {
     kind: 'blog-article',
     prefixes: { es: '/blog/', en: '/en/blog/' },
   },
-  trajectory: {
+  about: {
     kind: 'page',
-    paths: { es: '/trayectoria', en: '/en/trajectory' },
-    labels: { es: 'Trayectoria', en: 'Trajectory' },
+    paths: { es: '/sobre-mi', en: '/en/trajectory' },
+    labels: { es: 'Sobre mí', en: 'Trajectory' },
   },
   contact: {
     kind: 'page',
@@ -111,7 +117,10 @@ export const routeRegistry: Record<FixedRouteId, FixedRoute> & {
 };
 
 export type NavigationItem = {
-  id: Exclude<PairedRouteId, 'home' | 'contact'>;
+  id: Exclude<
+    FixedRouteId,
+    'home' | 'contact' | ServiceDetailRouteId | ProjectCategoryRouteId
+  >;
   label: string;
   href: string;
 };
@@ -142,8 +151,8 @@ const navigationGroupRouteIds: Record<
 const navigationRouteIds: NavigationItem['id'][] = [
   'services',
   'projects',
-  'blog',
-  'trajectory',
+  'products',
+  'about',
 ];
 
 export const isLocale = (value: string): value is Locale =>
@@ -184,11 +193,19 @@ export const getBlogArticlePrefix = (locale: Locale): string =>
   routeRegistry.blogArticle.prefixes[locale];
 
 export const getNavigationItems = (locale: Locale): NavigationItem[] =>
-  navigationRouteIds.map((id) => ({
-    id,
-    label: routeRegistry[id].labels[locale] ?? routeRegistry[id].labels.es,
-    href: getRoutePath(id, locale),
-  }));
+  navigationRouteIds.flatMap((id) => {
+    const href = getRoutePath(id, locale);
+    return href
+      ? [
+          {
+            id,
+            label:
+              routeRegistry[id].labels[locale] ?? routeRegistry[id].labels.es,
+            href,
+          },
+        ]
+      : [];
+  });
 
 export const getNavigationGroups = (locale: Locale): NavigationGroup[] =>
   (Object.keys(navigationGroupRouteIds) as NavigationGroup['id'][])
