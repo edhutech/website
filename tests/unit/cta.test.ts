@@ -9,14 +9,17 @@ const ctaSource = readFileSync(
 describe('CTA artwork layout contract', () => {
   it('keeps artwork in an independent responsive grid column', () => {
     expect(ctaSource).toContain(
-      'grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);',
+      'grid-template-columns: repeat(2, minmax(0, 1fr));',
     );
     expect(ctaSource).toContain('object-fit: contain;');
-    expect(ctaSource).toContain('width: 110%;');
-    expect(ctaSource).toContain(".cta-section[data-tone='inverse']");
-    expect(ctaSource).toContain('width: 120%;');
+    expect(ctaSource).toContain('width: 100%;');
+    expect(ctaSource).toContain('max-width: 100%;');
+    expect(ctaSource).toContain('justify-items: end;');
     expect(ctaSource).toContain('overflow: visible;');
     expect(ctaSource).toContain('grid-template-columns: 1fr;');
+    expect(ctaSource).not.toContain('data-tone=\'inverse\'] .cta-section__artwork');
+    expect(ctaSource).not.toContain('width: 110%;');
+    expect(ctaSource).not.toContain('width: 120%;');
     expect(ctaSource).not.toContain('inset: 0;');
     expect(ctaSource).not.toContain('object-fit: cover;');
   });

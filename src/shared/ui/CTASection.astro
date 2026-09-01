@@ -58,7 +58,7 @@ const typedActions = Astro.props.actions;
     grid-template-columns: 1fr;
     min-height: clamp(24rem, 42vw, 34rem);
     align-content: center;
-    gap: clamp(2rem, 6vw, 6rem);
+    gap: clamp(1.5rem, 3vw, 2.5rem);
     padding-block: clamp(4rem, 8vw, 7rem);
     border-block: 1px solid var(--border-subtle);
   }
@@ -71,20 +71,17 @@ const typedActions = Astro.props.actions;
   .cta-section__artwork-wrapper {
     display: grid;
     min-width: 0;
-    place-items: center;
+    justify-items: end;
+    align-items: center;
     overflow: visible;
   }
 
   .cta-section__artwork {
-    width: 110%;
-    max-width: none;
+    width: 100%;
+    max-width: 100%;
     height: auto;
     object-fit: contain;
     pointer-events: none;
-  }
-
-  .cta-section[data-tone='inverse'] .cta-section__artwork {
-    width: 120%;
   }
 
   .cta-section h2 {
@@ -117,7 +114,7 @@ const typedActions = Astro.props.actions;
 
   @media (min-width: 40rem) {
     .cta-section__inner {
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       align-items: center;
     }
   }
@@ -125,10 +122,6 @@ const typedActions = Astro.props.actions;
   @media (max-width: 39.999rem) {
     .cta-section__inner {
       min-height: 28rem;
-    }
-
-    .cta-section__artwork {
-      width: min(100%, 28rem);
     }
 
     .cta-section__actions :global(.signal-button) {
