@@ -78,7 +78,7 @@ export const serviceDefinitions: Record<ServiceKind, ServiceDefinition> = {
     kind: 'product',
     routeId: 'serviceProductBuilding',
     eyebrow: 'CONSTRUCCIÓN DE PRODUCTOS',
-    title: 'Convierto ideas y necesidades en productos digitales funcionales.',
+    title: 'Convierto ideas y necesidades en productos digitales funcionales',
     description:
       'Construyo productos digitales utilizando IA durante su definición, diseño, prototipado y desarrollo. Puedo partir de una idea, evolucionar un producto existente o trabajar sobre una funcionalidad o frente específico.',
     heroAction: { label: 'Cuéntame tu idea', routeId: 'contact' },
@@ -229,7 +229,7 @@ export const serviceDefinitions: Record<ServiceKind, ServiceDefinition> = {
     kind: 'web',
     routeId: 'serviceWebSolutions',
     eyebrow: 'SOLUCIONES WEB',
-    title: 'Diseño y desarrollo soluciones web para empresas y organizaciones.',
+    title: 'Diseño y desarrollo soluciones web para empresas y organizaciones',
     description:
       'Diseño y desarrollo sitios y plataformas que ayudan a empresas y organizaciones a comunicar, vender, gestionar o brindar una mejor experiencia a sus usuarios.',
     heroAction: { label: 'Conversemos', routeId: 'contact' },

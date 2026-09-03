@@ -10,7 +10,7 @@ const pageSource = readFileSync(
 
 describe('Spanish trajectory page', () => {
   it('uses the approved editorial sections and content', () => {
-    expect(pageSource).toContain('Producto, tecnología y negocio en un mismo recorrido.');
+    expect(pageSource).toContain('Producto, tecnología y negocio en un mismo recorrido');
     expect(pageSource).toContain('De las ideas a productos funcionales');
     expect(pageSource).toContain('Compartir y acompañar también es parte de mi práctica');
     expect(pageSource).toContain('Hitos que han marcado el recorrido');

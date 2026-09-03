@@ -30,7 +30,7 @@ describe('Spanish contact contract', () => {
     expect(formSource).toContain('Enviar consulta');
     expect(formSource).not.toContain('WhatsApp');
     expect(formSource).not.toContain('href="#"');
-    expect(pageSource).toContain('Conversemos sobre tu proyecto.');
+    expect(pageSource).toContain('Conversemos sobre tu proyecto');
   });
 
   it('normalizes valid input and keeps the message optional', () => {
