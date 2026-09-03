@@ -317,12 +317,15 @@ const organizationGroups = [
 
   .home-capability__media {
     position: relative;
-    aspect-ratio: 4 / 5;
-    background: var(--surface-page);
+    align-self: end;
+    background: var(--surface-lavender-light);
   }
 
-  .home-capability__media > :global(.signal-frame) {
-    height: 100%;
+  .home-capability__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
   }
 
   .home-capability__alignment {
