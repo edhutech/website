@@ -9,7 +9,7 @@ const ctaSource = readFileSync(
 describe('CTA artwork layout contract', () => {
   it('keeps artwork in an independent responsive grid column', () => {
     expect(ctaSource).toContain(
-      'grid-template-columns: repeat(2, minmax(0, 1fr));',
+      'grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);',
     );
     expect(ctaSource).toContain('object-fit: contain;');
     expect(ctaSource).toContain('width: 100%;');
@@ -22,6 +22,10 @@ describe('CTA artwork layout contract', () => {
     expect(ctaSource).not.toContain('width: 120%;');
     expect(ctaSource).not.toContain('inset: 0;');
     expect(ctaSource).not.toContain('object-fit: cover;');
+
+    expect(ctaSource.indexOf('class="cta-section__content"')).toBeLessThan(
+      ctaSource.indexOf('class="cta-section__artwork-wrapper"'),
+    );
   });
 
   it('preserves tone-based artwork selection and decorative behavior', () => {
