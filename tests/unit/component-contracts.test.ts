@@ -202,7 +202,7 @@ describe('production component contracts', () => {
     expect(projectSummary).toContain('class="type-project-title"');
     expect(projectsPage).toContain('class="type-h3"');
     expect(projectsPage).toContain('margin-top: clamp(3rem, 6vw, 5rem);');
-    expect(blogIndex).toContain('class="editorial-heading type-h1"');
+    expect(blogIndex).toContain('class="editorial-heading type-display"');
   });
 
   it('keeps the shared surface and heading hierarchy token-driven', () => {

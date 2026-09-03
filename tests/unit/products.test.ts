@@ -32,7 +32,7 @@ describe('Products section', () => {
     expect(getRoutePath('products', 'es')).toBe('/productos');
     expect(cardSource).toContain('product-card');
     expect(cardSource).not.toContain('project-card');
-    expect(pageSource).toContain('Productos que construyo y mantengo.');
+    expect(pageSource).toContain('Productos que construyo y mantengo');
     expect(pageSource).toContain('¿Quieres construir algo?');
   });
 });

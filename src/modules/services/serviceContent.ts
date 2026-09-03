@@ -138,7 +138,7 @@ export const serviceDefinitions: Record<ServiceKind, ServiceDefinition> = {
     routeId: 'serviceProductAdvisory',
     eyebrow: 'ACOMPAÑAMIENTO DE PRODUCTO',
     title:
-      'Acompañamiento continuo para avanzar en las decisiones y la construcción de tu producto.',
+      'Acompañamiento continuo para avanzar en las decisiones y la construcción de tu producto',
     description:
       'Trabajo junto a startups, negocios y equipos que necesitan apoyo para definir, priorizar y ejecutar decisiones de producto. Podemos trabajar mediante acompañamiento mensual o una Consultoría para una necesidad delimitada.',
     heroAction: { label: 'Conversemos', routeId: 'contact' },
@@ -354,7 +354,7 @@ export const serviceDefinitions: Record<ServiceKind, ServiceDefinition> = {
     routeId: 'serviceTraining',
     eyebrow: 'FORMACIÓN',
     title:
-      'Talleres y programas de producto, emprendimiento e IA para organizaciones.',
+      'Talleres y programas de producto, emprendimiento e IA para organizaciones',
     description:
       'Diseño y facilito clases, talleres, mentorías, charlas y programas para instituciones y organizaciones.',
     heroAction: { label: 'Conversemos', routeId: 'contact' },
