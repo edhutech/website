@@ -78,7 +78,7 @@ export const serviceDefinitions: Record<ServiceKind, ServiceDefinition> = {
     kind: 'product',
     routeId: 'serviceProductBuilding',
     eyebrow: 'CONSTRUCCIÓN DE PRODUCTOS',
-    title: 'Convierto ideas y necesidades en productos digitales funcionales',
+    title: 'Transformo ideas y necesidades en productos digitales',
     description:
       'Construyo productos digitales utilizando IA durante su definición, diseño, prototipado y desarrollo. Puedo partir de una idea, evolucionar un producto existente o trabajar sobre una funcionalidad o frente específico.',
     heroAction: { label: 'Cuéntame tu idea', routeId: 'contact' },
@@ -137,8 +137,7 @@ export const serviceDefinitions: Record<ServiceKind, ServiceDefinition> = {
     kind: 'advisory',
     routeId: 'serviceProductAdvisory',
     eyebrow: 'ACOMPAÑAMIENTO DE PRODUCTO',
-    title:
-      'Acompañamiento continuo para avanzar en las decisiones y la construcción de tu producto',
+    title: 'Estrategia y ejecución para hacer avanzar tu producto',
     description:
       'Trabajo junto a startups, negocios y equipos que necesitan apoyo para definir, priorizar y ejecutar decisiones de producto. Podemos trabajar mediante acompañamiento mensual o una Consultoría para una necesidad delimitada.',
     heroAction: { label: 'Conversemos', routeId: 'contact' },
@@ -229,7 +228,7 @@ export const serviceDefinitions: Record<ServiceKind, ServiceDefinition> = {
     kind: 'web',
     routeId: 'serviceWebSolutions',
     eyebrow: 'SOLUCIONES WEB',
-    title: 'Diseño y desarrollo soluciones web para empresas y organizaciones',
+    title: 'Construyo soluciones web para comunicar, vender y gestionar',
     description:
       'Diseño y desarrollo sitios y plataformas que ayudan a empresas y organizaciones a comunicar, vender, gestionar o brindar una mejor experiencia a sus usuarios.',
     heroAction: { label: 'Conversemos', routeId: 'contact' },
@@ -353,8 +352,7 @@ export const serviceDefinitions: Record<ServiceKind, ServiceDefinition> = {
     kind: 'training',
     routeId: 'serviceTraining',
     eyebrow: 'FORMACIÓN',
-    title:
-      'Talleres y programas de producto, emprendimiento e IA para organizaciones',
+    title: 'Facilito programas de formación en producto, emprendimiento e IA',
     description:
       'Diseño y facilito clases, talleres, mentorías, charlas y programas para instituciones y organizaciones.',
     heroAction: { label: 'Conversemos', routeId: 'contact' },
