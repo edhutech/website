@@ -137,7 +137,7 @@ export const serviceDefinitions: Record<ServiceKind, ServiceDefinition> = {
     kind: 'advisory',
     routeId: 'serviceProductAdvisory',
     eyebrow: 'ACOMPAÑAMIENTO DE PRODUCTO',
-    title: 'Estrategia y ejecución para hacer avanzar tu producto',
+    title: 'Impulso la estrategia de ejecución para avanzar tu producto',
     description:
       'Trabajo junto a startups, negocios y equipos que necesitan apoyo para definir, priorizar y ejecutar decisiones de producto. Podemos trabajar mediante acompañamiento mensual o una Consultoría para una necesidad delimitada.',
     heroAction: { label: 'Conversemos', routeId: 'contact' },
