@@ -1,7 +1,6 @@
 ---
 import Button from './Button.astro';
 import Container from './Container.astro';
-import CornerLine from './CornerLine.astro';
 import Metadata from './Metadata.astro';
 
 interface Action {
@@ -43,7 +42,6 @@ const {
 >
   <Container class="primary-hero__grid">
     <div class="primary-hero__content">
-      <CornerLine position="top-left" size="large" accent node />
       {eyebrow && <Metadata uppercase={eyebrowUppercase}>{eyebrow}</Metadata>}
       <h1 id={id} class="type-display">{title}</h1>
       {

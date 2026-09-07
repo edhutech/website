@@ -49,20 +49,31 @@ const className = ['signal-button', `signal-button--${variant}`, customClass]
 
 <style>
   .signal-button {
+    --button-cut: 15px;
     display: inline-flex;
+    position: relative;
+    isolation: isolate;
     min-width: 9rem;
     min-height: 2.75rem;
     align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
     padding: 0.75rem 1rem;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-control);
+    border: 0;
+    border-radius: 0;
     font-family: var(--font-body);
     font-size: 0.9375rem;
     font-weight: 600;
     line-height: 1.2;
     text-decoration: none;
+    clip-path: polygon(
+      0 0,
+      calc(100% - var(--button-cut)) 0,
+      100% var(--button-cut),
+      100% 100%,
+      var(--button-cut) 100%,
+      0 calc(100% - var(--button-cut))
+    );
     transition:
       background-color var(--motion-standard),
       color var(--motion-standard),
@@ -79,32 +90,53 @@ const className = ['signal-button', `signal-button--${variant}`, customClass]
   }
 
   .signal-button--primary {
-    border-color: var(--accent-fill);
     background: var(--accent-fill);
     color: var(--text-on-accent);
   }
 
   .signal-button--primary:hover {
-    border-color: var(--accent-fill-hover);
     background: var(--accent-fill-hover);
     color: var(--text-on-accent);
   }
 
   .signal-button--secondary {
-    background: transparent;
+    --button-secondary-surface: var(--surface-page);
+    background: var(--text-primary);
     color: var(--text-primary);
   }
 
+  .signal-button > span {
+    position: relative;
+    z-index: 2;
+  }
+
+  .signal-button--secondary::before {
+    position: absolute;
+    z-index: 0;
+    inset: 1px;
+    content: '';
+    background: var(--button-secondary-surface);
+    clip-path: polygon(
+      0 0,
+      calc(100% - calc(var(--button-cut) - 1px)) 0,
+      100% calc(var(--button-cut) - 1px),
+      100% 100%,
+      calc(var(--button-cut) - 1px) 100%,
+      0 calc(100% - calc(var(--button-cut) - 1px))
+    );
+    pointer-events: none;
+  }
+
   .signal-button--secondary:hover {
-    background: var(--surface-soft);
+    --button-secondary-surface: var(--surface-soft);
   }
 
   .signal-button--secondary[data-tone='inverse'] {
-    border-color: var(--text-on-strong);
     color: var(--text-on-strong);
   }
 
   .signal-button--secondary[data-tone='inverse']:hover {
+    --button-secondary-surface: var(--accent-fill);
     background: var(--accent-fill);
     color: var(--text-on-accent);
   }
