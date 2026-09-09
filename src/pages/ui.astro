@@ -569,7 +569,7 @@ const demoProjectWithIdentity = demoProjects.find(
                   RouteCard and InfoCard
                 </h3>
               </div>
-              <div class="cards-family-grid">
+              <div class="cards-family-grid cards-family-grid--content">
                 <div class="catalog-card-specimen">
                   <Metadata>RouteCard</Metadata><RouteCard
                     index="01"
@@ -600,7 +600,7 @@ const demoProjectWithIdentity = demoProjects.find(
                   Shared media contract
                 </h3>
               </div>
-              <div class="cards-family-grid">
+              <div class="cards-family-grid cards-family-grid--media">
                 <div class="catalog-card-specimen">
                   <Metadata>ServiceCard / media</Metadata><ServiceCard
                     metadata="Service pattern / demo"
@@ -707,7 +707,7 @@ const demoProjectWithIdentity = demoProjects.find(
                 <Metadata>04 / Offer Cards</Metadata>
                 <h3 class="type-h5">OfferCard / Pricing</h3>
               </div>
-              <div class="cards-family-grid">
+              <div class="cards-family-grid cards-family-grid--offers">
                 <OfferCard
                   title="Representative offer"
                   metadata="Reference plan"
@@ -1258,13 +1258,40 @@ const readingMeasure = '60-72ch';</code></pre><hr
     display: grid;
     gap: 1rem;
   }
+
+  .cards-family-grid--content {
+    grid-template-columns: 1fr;
+  }
+
+  .cards-family-grid--media,
+  .cards-family-grid--offers {
+    grid-template-columns: 1fr;
+  }
+
+  .catalog-card-section > .featured-project,
+  .featured-project-alternate > .featured-project {
+    width: 100%;
+  }
+
   @media (min-width: 48rem) {
-    .cards-family-grid {
+    .cards-family-grid--content {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cards-family-grid--media {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cards-family-grid--offers {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
   @media (min-width: 64rem) {
-    .cards-family-grid {
+    .cards-family-grid--media {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .cards-family-grid--offers {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }

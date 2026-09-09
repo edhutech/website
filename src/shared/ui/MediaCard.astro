@@ -73,7 +73,7 @@ const hasIdentitySlot = Astro.slots.has('identity');
     position: relative;
     display: grid;
     min-width: 0;
-    aspect-ratio: 2 / 1;
+    aspect-ratio: 5 / 2;
     place-items: center;
     overflow: hidden;
     border-bottom: 1px solid var(--border-subtle);
@@ -95,21 +95,21 @@ const hasIdentitySlot = Astro.slots.has('identity');
 
   .media-card__identity {
     position: absolute;
-    top: 1rem;
-    right: 1rem;
+    top: 0.75rem;
+    right: 0.75rem;
     display: flex;
-    min-height: 4rem;
     align-items: center;
-    max-width: calc(100% - 2rem);
-    padding: 0.75rem 1rem;
+    max-width: min(calc(100% - 1.5rem), 12rem);
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
     border: 1px solid var(--border-subtle);
     background: var(--surface-raised);
   }
 
   .media-card__identity :global(img) {
     display: block;
-    width: min(100%, 10rem);
-    max-height: 2.5rem;
+    width: min(100%, 8rem);
+    max-height: 2rem;
     object-fit: contain;
     object-position: left center;
   }
@@ -118,7 +118,7 @@ const hasIdentitySlot = Astro.slots.has('identity');
     display: grid;
     min-width: 0;
     min-height: 100%;
-    padding: clamp(1.5rem, 4vw, 2.5rem);
+    padding: clamp(1.25rem, 3vw, 2rem);
   }
 
   .media-card[data-orientation='horizontal'] {
@@ -147,7 +147,7 @@ const hasIdentitySlot = Astro.slots.has('identity');
     }
 
     .media-card[data-orientation='horizontal'] .media-card__media {
-      aspect-ratio: 2 / 1;
+      aspect-ratio: 5 / 2;
       border-bottom: 1px solid var(--border-subtle);
       border-inline-end: 0;
     }

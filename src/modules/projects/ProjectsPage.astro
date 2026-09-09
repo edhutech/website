@@ -190,6 +190,8 @@ const contextGroups = isAiProductBuilder
   }
 
   .projects-list__items {
+    display: grid;
+    gap: 1rem;
     border-top: 1px solid var(--border-subtle);
   }
 
@@ -209,12 +211,26 @@ const contextGroups = isAiProductBuilder
   }
 
   .projects-context__items {
+    display: grid;
+    gap: 1rem;
     border-top: 1px solid var(--border-subtle);
   }
 
   @media (min-width: 48rem) {
     .projects-route-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .projects-list__items,
+    .projects-context__items {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .projects-list__items,
+    .projects-context__items {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 

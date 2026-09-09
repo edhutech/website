@@ -199,7 +199,7 @@ describe('production component contracts', () => {
     expect(globalStyles).toContain('.type-body-lg');
     expect(catalog).toContain('Display / Chakra Petch 600');
     expect(catalog).toContain('Project title / Chakra Petch 600');
-    expect(featuredProject).toContain('class="type-h3"');
+    expect(featuredProject).toContain('class="type-h4"');
     expect(catalog).not.toContain('ProjectSummary');
     expect(projectsPage).toContain('<ProjectCard');
     expect(projectsPage).toContain('class="type-h3"');
