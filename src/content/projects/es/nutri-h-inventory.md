@@ -7,6 +7,9 @@ title: Un sistema interno para controlar y rastrear el inventario
 shortDescription: Nutri H necesitaba mejorar el control y la trazabilidad de su inventario físico.
 metadata: Producto · Desarrollo full-stack · IA
 intro: Nutri H necesitaba mejorar el control y la trazabilidad de su inventario físico.
+logoImage: null
+previewImage: null
+heroImage: null
 projectType: Producto interno privado
 role: AI Product Builder
 portfolios:

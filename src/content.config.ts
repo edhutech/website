@@ -46,7 +46,7 @@ const projects = defineCollection({
             alt: z.string(),
           }),
         ])
-        .optional(),
+        .nullable(),
       previewImage: z
         .discriminatedUnion('kind', [
           z.object({ kind: z.literal('local'), src: image(), alt: z.string() }),
@@ -56,7 +56,7 @@ const projects = defineCollection({
             alt: z.string(),
           }),
         ])
-        .optional(),
+        .nullable(),
       heroImage: z
         .discriminatedUnion('kind', [
           z.object({ kind: z.literal('local'), src: image(), alt: z.string() }),
@@ -66,7 +66,7 @@ const projects = defineCollection({
             alt: z.string(),
           }),
         ])
-        .optional(),
+        .nullable(),
     }),
 });
 

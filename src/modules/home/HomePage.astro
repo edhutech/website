@@ -14,7 +14,6 @@ import { getHomeProjects } from '@entities/project/types';
 import { getProjectDetailPath } from '@entities/project/cases';
 import { getMediaUrl } from '@shared/media/source';
 import HomeHeroVisual from './HomeHeroVisual.astro';
-import HomeProjectVisual from './HomeProjectVisual.astro';
 import { aboutMedia } from './homeMedia';
 
 const serviceAction = {
@@ -47,11 +46,6 @@ const services = [
 
 const allProjects = await getCollection('projects');
 const projects = getHomeProjects(allProjects);
-const visualVariants = {
-  nerv: 'signal',
-  'grupo-romero': 'romero',
-  letymind: 'letymind',
-} as const;
 
 const organizationGroups = [
   {
@@ -205,25 +199,18 @@ const organizationGroups = [
             <ProjectCard
               tone="inverse"
               name={project.data.name}
+              clientLabel={project.data.clientLabel}
               metadata={project.data.metadata}
               title={project.data.title}
               description={project.data.shortDescription}
               media={project.data.previewImage}
+              logoImage={project.data.logoImage}
               action={{
                 label: 'Ver proyecto',
                 href: getProjectDetailPath(project.data.slug),
                 ariaLabel: `Ver proyecto: ${project.data.name}`,
               }}
-            >
-              <HomeProjectVisual
-                slot="media"
-                variant={
-                  visualVariants[
-                    project.data.projectId as keyof typeof visualVariants
-                  ]
-                }
-              />
-            </ProjectCard>
+            />
           ))
         }
       </div>
@@ -399,13 +386,14 @@ const organizationGroups = [
     }
 
     .home-projects__grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
   @media (max-width: 39.999rem) {
     .home-organizations__groups,
-    .home-services__grid {
+    .home-services__grid,
+    .home-projects__grid {
       grid-template-columns: 1fr;
     }
 

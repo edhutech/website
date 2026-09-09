@@ -7,6 +7,9 @@ title: Construcción y evolución de una startup digital
 shortDescription: Cofundé LetyMind y lideré producto y tecnología durante la construcción y evolución de la startup.
 metadata: Startup · Producto · Estrategia · Desarrollo
 intro: Cofundé LetyMind y lideré producto y tecnología durante la construcción y evolución de la startup.
+logoImage: null
+previewImage: null
+heroImage: null
 portfolios:
   - ai-product-builder
 evidenceContexts:

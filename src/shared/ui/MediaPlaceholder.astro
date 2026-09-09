@@ -1,0 +1,37 @@
+---
+interface Props {
+  label?: string;
+  tone?: 'default' | 'inverse';
+}
+
+const { label, tone = 'default' } = Astro.props as Props;
+---
+
+<div
+  class="media-placeholder"
+  data-tone={tone}
+  aria-label={label}
+  role={label ? 'img' : undefined}
+>
+  <span aria-hidden="true"></span>
+</div>
+
+<style>
+  .media-placeholder {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    min-height: 100%;
+    padding: 1rem;
+    place-items: center;
+    background: var(--surface-soft);
+  }
+
+  .media-placeholder span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-raised);
+  }
+</style>

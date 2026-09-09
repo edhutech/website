@@ -1,64 +1,71 @@
 ---
-import CornerLine from './CornerLine.astro';
+import type { MediaSource } from '@shared/media/source';
+import MediaCard from './MediaCard.astro';
 import Metadata from './Metadata.astro';
 import TextLink from './TextLink.astro';
 
-/** @typedef {{ title: string; description: string; metadata?: string; action?: import('./types.js').Action; tone?: 'default' | 'inverse' }} Props */
-/** @type {Props} */
-const props = Astro.props;
-const { title, description, metadata, action, tone = 'default' } = props;
+interface Props {
+  title: string;
+  description: string;
+  metadata?: string;
+  action?: import('./types.js').Action;
+  tone?: 'default' | 'inverse';
+  media?: MediaSource | null;
+}
+
+const {
+  title,
+  description,
+  metadata,
+  action,
+  tone = 'default',
+  media,
+} = Astro.props as Props;
+const hasMediaSlot = Astro.slots.has('media');
 ---
 
 <article class="service-card" data-tone={tone}>
-  <CornerLine position="top-right" size="small" />
-  {metadata && <Metadata>{metadata}</Metadata>}
-  <h3 class="type-h4">{title}</h3>
-  <p>{description}</p>
-  {
-    action && (
-      <TextLink href={action.href} tone={tone} ariaLabel={action.ariaLabel}>
-        {action.label}
-      </TextLink>
-    )
-  }
+  <MediaCard media={media} mediaFit="contain" tone={tone}>
+    {hasMediaSlot && <slot name="media" slot="media" />}
+    <div class="service-card__content">
+      {metadata && <Metadata tone={tone}>{metadata}</Metadata>}
+      <h3 class="type-h4">{title}</h3>
+      <p>{description}</p>
+      {
+        action && (
+          <TextLink href={action.href} tone={tone} ariaLabel={action.ariaLabel}>
+            {action.label}
+          </TextLink>
+        )
+      }
+    </div>
+  </MediaCard>
 </article>
 
 <style>
-  .service-card {
-    position: relative;
+  .service-card__content {
     display: grid;
-    min-height: 18rem;
+    min-height: 100%;
     align-content: start;
-    padding: clamp(1.5rem, 4vw, 2.5rem);
-    border-block: 1px solid var(--border-subtle);
-    border-inline-end: 1px solid var(--border-subtle);
-    background: var(--surface-raised);
-    color: var(--text-primary);
+    gap: 1rem;
   }
 
-  .service-card::after {
-    position: absolute;
-    right: -1px;
-    bottom: 1.5rem;
-    width: 2.5rem;
-    height: 1px;
-    background: var(--accent-fill);
-    content: '';
+  .service-card h3,
+  .service-card p {
+    margin: 0;
   }
 
   .service-card h3 {
     max-width: 16ch;
-    margin: 3rem 0 1rem;
   }
 
   .service-card p {
     max-width: 42ch;
-    margin: 0;
     color: var(--text-secondary);
     line-height: 1.6;
   }
 
   .service-card :global(.signal-link) {
-    margin-top: 1.5rem;
+    margin-top: auto;
   }
 </style>

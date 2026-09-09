@@ -7,6 +7,9 @@ title: Producto educativo para conectar aprendizaje, operación y comunicación
 shortDescription: FIM+ es una solución digital y educativa que conecta la experiencia de aprendizaje, los procesos comerciales, el onboarding, los recorridos de usuario, los recorridos operativos, los puntos de interacción de la plataforma, la comunicación y las automatizaciones.
 metadata: Plataforma educativa · Estrategia · Implementación
 intro: FIM+ es una solución digital y educativa que conecta la experiencia de aprendizaje, los procesos comerciales, el onboarding, los recorridos de usuario, los recorridos operativos, los puntos de interacción de la plataforma, la comunicación y las automatizaciones.
+logoImage: null
+previewImage: null
+heroImage: null
 portfolios:
   - ai-product-builder
   - soluciones-web

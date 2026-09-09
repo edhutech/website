@@ -1,11 +1,23 @@
 ---
+import type { MediaSource } from '@shared/media/source';
+import MediaCard from './MediaCard.astro';
 import Metadata from './Metadata.astro';
 import TextLink from './TextLink.astro';
 
-/** @typedef {{ label: string; href: string }} ArticleAction */
-/** @typedef {{ title: string; description?: string; publishedAt: string; publishedDateTime?: string; publicationLabel: string; updatedAt?: string; updatedDateTime?: string; updatedLabel?: string; action: ArticleAction; tone?: 'default' | 'inverse' }} Props */
-/** @type {Props} */
-const props = Astro.props;
+interface Props {
+  title: string;
+  description?: string;
+  publishedAt: string;
+  publishedDateTime?: string;
+  publicationLabel: string;
+  updatedAt?: string;
+  updatedDateTime?: string;
+  updatedLabel?: string;
+  action: { label: string; href: string };
+  tone?: 'default' | 'inverse';
+  media?: MediaSource | null;
+}
+
 const {
   title,
   description,
@@ -17,92 +29,69 @@ const {
   updatedLabel,
   action,
   tone = 'default',
-} = props;
+  media,
+} = Astro.props as Props;
 ---
 
 <article class="article-card" data-tone={tone}>
-  <div class="article-card__media">
-    <slot name="media">
-      <span class="article-card__placeholder" aria-hidden="true">///</span>
-    </slot>
-  </div>
-  <div class="article-card__body">
-    <Metadata>
-      {publicationLabel} · <time datetime={publishedDateTime}
-        >{publishedAt}</time
-      >
-    </Metadata>
-    {
-      updatedAt && updatedLabel && (
-        <p class="article-card__updated">
-          {updatedLabel} · <time datetime={updatedDateTime}>{updatedAt}</time>
-        </p>
-      )
-    }
-    <h3 class="type-h3">{title}</h3>
-    {description && <p class="article-card__description">{description}</p>}
-    <TextLink href={action.href} tone={tone}>{action.label}</TextLink>
-  </div>
+  <MediaCard media={media} tone={tone}>
+    <div class="article-card__content">
+      <Metadata tone={tone}>
+        {publicationLabel} · <time datetime={publishedDateTime}
+          >{publishedAt}</time
+        >
+      </Metadata>
+      {
+        updatedAt && updatedLabel && (
+          <p class="article-card__updated">
+            {updatedLabel} · <time datetime={updatedDateTime}>{updatedAt}</time>
+          </p>
+        )
+      }
+      <h3 class="type-h3">{title}</h3>
+      {description && <p class="article-card__description">{description}</p>}
+      <TextLink href={action.href} tone={tone}>{action.label}</TextLink>
+    </div>
+  </MediaCard>
 </article>
 
 <style>
-  .article-card {
+  .article-card__content {
     display: grid;
-    overflow: hidden;
-    border-block: 1px solid var(--border-subtle);
-    background: var(--surface-raised);
-    color: var(--text-primary);
-  }
-
-  .article-card__media {
-    display: grid;
-    min-height: 10rem;
-    place-items: center;
-    border-bottom: 1px solid var(--border-subtle);
-    background: var(--surface-soft);
-  }
-
-  .article-card__placeholder {
-    color: var(--accent-line);
-    font-family: var(--font-mono);
-    letter-spacing: 0.2em;
-  }
-
-  .article-card__media :global(img) {
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-height: 10rem;
-    object-fit: cover;
-  }
-
-  .article-card__body {
-    display: grid;
+    min-height: 100%;
     align-content: start;
-    padding: clamp(1.5rem, 4vw, 2.5rem);
+    gap: 1rem;
   }
 
-  .article-card__updated {
-    margin: 0.5rem 0 0;
-    color: var(--text-secondary);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    line-height: 1.4;
+  .article-card h3,
+  .article-card p {
+    margin: 0;
   }
 
   .article-card h3 {
-    max-width: 18ch;
-    margin: 2rem 0 1rem;
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
   }
 
   .article-card__description {
-    max-width: 44ch;
-    margin: 0;
+    display: -webkit-box;
+    overflow: hidden;
     color: var(--text-secondary);
     line-height: 1.6;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+  }
+
+  .article-card__updated {
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: var(--type-label-size);
+    line-height: 1.4;
   }
 
   .article-card :global(.signal-link) {
-    margin-top: 1.5rem;
+    margin-top: auto;
   }
 </style>

@@ -7,6 +7,9 @@ title: Creación de su página web desde cero
 shortDescription: Tachyon necesitaba construir su presencia web desde cero y contar con un sitio propio para presentar la empresa y su propuesta.
 metadata: Startup · Diseño web · WordPress
 intro: Tachyon necesitaba construir su presencia web desde cero y contar con un sitio propio para presentar la empresa y su propuesta.
+logoImage: null
+previewImage: null
+heroImage: null
 portfolios:
   - soluciones-web
 relatedServices:

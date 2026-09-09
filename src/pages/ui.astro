@@ -19,7 +19,8 @@ import Icon from '@shared/ui/Icon.astro';
 import IndexedItem from '@shared/ui/IndexedItem.astro';
 import PrimaryHero from '@shared/ui/PrimaryHero.astro';
 import ProjectCard from '@entities/project/ui/ProjectCard.astro';
-import ProjectSummary from '@entities/project/ui/ProjectSummary.astro';
+import FeaturedProject from '@entities/project/ui/FeaturedProject.astro';
+import ProductCard from '@entities/product/ui/ProductCard.astro';
 import RouteCard from '@shared/ui/RouteCard.astro';
 import Section from '@shared/ui/Section.astro';
 import SectionHeader from '@shared/ui/SectionHeader.astro';
@@ -46,7 +47,9 @@ const demoLogos = [
 ];
 
 const demoProjects = await getCollection('projects');
-const demoProject = demoProjects[0];
+const demoProjectWithIdentity = demoProjects.find(
+  (project) => project.data.projectId === 'nerv',
+);
 ---
 
 <!doctype html>
@@ -104,7 +107,7 @@ const demoProject = demoProjects[0];
         <div class="layout-container">
           <p class="eyebrow">01 / Foundations</p>
           <h2 class="type-h2">Color, type, and rhythm.</h2>
-          <div class="catalog-groups grid gap-12 lg:gap-20">
+          <div class="catalog-card-sections">
             <div class="catalog-group" id="colors">
               <div class="catalog-heading">
                 <Metadata>Colors</Metadata><p>
@@ -551,102 +554,181 @@ const demoProject = demoProjects[0];
       <section class="catalog-section py-16 lg:py-32" id="cards">
         <div class="layout-container">
           <p class="eyebrow">06 / Cards</p><h2 class="type-h2">
-            Five production card families.
+            Four production card families.
           </h2><p class="catalog-intro">
             Representative specimens show each contract without turning the
             catalog into an exhaustive state matrix.
-          </p><div class="card-grid grid gap-4 md:grid-cols-2">
-            <div class="specimen-card">
-              <Metadata>RouteCard</Metadata><RouteCard
-                index="01"
-                metadata="Route card / demo"
-                title="Choose a path"
-                description="A route card helps visitors identify the right project path without adding page logic."
-                supportingText="Includes a clear next step"
-                action={{ label: 'Inspect pattern', href: '#cards' }}
-              />
-            </div>
-            <div class="specimen-card">
-              <Metadata>InfoCard</Metadata><InfoCard
-                index="01"
-                metadata="Info card / demo"
-                title="Compact information"
-                description="An information card keeps a short, structured explanation readable inside a parent grid."
-              />
-            </div>
-            <div class="specimen-card">
-              <Metadata>ServiceCard / default</Metadata><ServiceCard
-                metadata="Service pattern / demo"
-                title="Service card pattern"
-                description="A neutral service presentation with metadata, concise copy, and a supplied action."
-                action={{ label: 'Inspect pattern', href: '#cards' }}
-              />
-            </div>
-            <div class="specimen-card specimen-card--inverse">
-              <Metadata tone="inverse">ServiceCard / inverse</Metadata
-              ><ServiceCard
-                tone="inverse"
-                metadata="Inverse tone / demo"
-                title="Inverse service pattern"
-                description="The same shared component contract on an inverse surface."
-                action={{ label: 'Inspect pattern', href: '#cards' }}
-              />
-            </div>
-            <div class="specimen-card">
-              <Metadata>ProjectCard / media</Metadata><ProjectCard
-                metadata="Project pattern / demo"
-                title="Project card pattern"
-                description="A project presentation with optional evidence, metadata, and a supplied action."
-                action={{ label: 'Inspect pattern', href: '#cards' }}
-                ><div slot="media" class="catalog-media">
-                  <SignalArtwork variant="project" />
-                </div></ProjectCard
-              >
-            </div>
-            <div class="specimen-card">
-              <Metadata>ArticleCard</Metadata><ArticleCard
-                title="Article card pattern"
-                description="A restrained listing card with supplied metadata, media, and action labels."
-                publicationLabel="Published"
-                publishedAt="Demo date"
-                updatedLabel="Updated"
-                updatedAt="Demo date"
-                action={{ label: 'Inspect pattern', href: '#editorial' }}
-              />
-            </div>
-          </div>
-          <div class="catalog-groups grid gap-12 lg:gap-20">
-            {
-              demoProject && (
-                <div class="catalog-group">
-                  <div class="catalog-heading">
-                    <>
-                      <Metadata>ProjectSummary</Metadata>
-                      <p>
-                        Entity-owned project row, distinct from ProjectCard.
-                      </p>
-                    </>
-                  </div>
-                  <ProjectSummary project={demoProject} />
+          </p><div class="card-family-sections">
+            <section
+              class="catalog-card-section"
+              aria-labelledby="content-cards-title"
+            >
+              <div class="catalog-card-heading">
+                <Metadata>01 / Content Cards</Metadata>
+                <h3 id="content-cards-title" class="type-h5">
+                  RouteCard and InfoCard
+                </h3>
+              </div>
+              <div class="cards-family-grid">
+                <div class="catalog-card-specimen">
+                  <Metadata>RouteCard</Metadata><RouteCard
+                    index="01"
+                    metadata="Route card / demo"
+                    title="Choose a path"
+                    description="A route card helps visitors identify the right project path without adding page logic."
+                    supportingText="Includes a clear next step"
+                    action={{ label: 'Inspect pattern', href: '#cards' }}
+                  />
                 </div>
+                <div class="catalog-card-specimen">
+                  <Metadata>InfoCard</Metadata><InfoCard
+                    index="01"
+                    metadata="Info card / demo"
+                    title="Compact information"
+                    description="An information card keeps a short, structured explanation readable inside a parent grid."
+                  />
+                </div>
+              </div>
+            </section>
+            <section
+              class="catalog-card-section"
+              aria-labelledby="media-cards-title"
+            >
+              <div class="catalog-card-heading">
+                <Metadata>02 / Media Cards</Metadata>
+                <h3 id="media-cards-title" class="type-h5">
+                  Shared media contract
+                </h3>
+              </div>
+              <div class="cards-family-grid">
+                <div class="catalog-card-specimen">
+                  <Metadata>ServiceCard / media</Metadata><ServiceCard
+                    metadata="Service pattern / demo"
+                    title="Service card pattern"
+                    description="A media-first service presentation with metadata, concise copy, and a supplied action."
+                    action={{ label: 'Inspect pattern', href: '#cards' }}
+                  />
+                </div>
+                <div class="catalog-card-specimen">
+                  <Metadata>ProjectCard / media</Metadata><ProjectCard
+                    metadata="Project pattern / demo"
+                    title="Project card pattern"
+                    description="A project presentation with optional evidence, metadata, and a supplied action."
+                    action={{ label: 'Inspect pattern', href: '#cards' }}
+                    name="Grupo Romero"
+                    media={null}
+                    logoImage={null}
+                  />
+                </div>
+                <div class="catalog-card-specimen">
+                  <Metadata>ProductCard / media fallback</Metadata><ProductCard
+                    product={{
+                      id: 'demo-product',
+                      name: 'Product media contract',
+                      category: 'Product demo',
+                      type: 'UI media',
+                      status: 'Draft',
+                      description:
+                        'A deliberately longer product description demonstrates stable media and CTA areas when evidence is unavailable.',
+                      media: null,
+                    }}
+                    href="#cards"
+                  />
+                </div>
+                <div class="catalog-card-specimen">
+                  <Metadata>ArticleCard</Metadata><ArticleCard
+                    title="Article card pattern"
+                    description="A restrained listing card with supplied metadata, media, and action labels."
+                    publicationLabel="Published"
+                    publishedAt="Demo date"
+                    updatedLabel="Updated"
+                    updatedAt="Demo date"
+                    action={{ label: 'Inspect pattern', href: '#editorial' }}
+                  />
+                </div>
+              </div>
+              <div class="card-variant-section">
+                <div class="catalog-card-heading">
+                  <Metadata>ServiceCard variants</Metadata>
+                  <h4 class="type-h5">Default and inverse</h4>
+                </div>
+                <div class="cards-family-grid cards-family-grid--variants">
+                  <ServiceCard
+                    metadata="Default tone / demo"
+                    title="Default service pattern"
+                    description="The default service presentation remains the same component in a subordinate variant comparison."
+                    action={{ label: 'Inspect pattern', href: '#cards' }}
+                  />
+                  <ServiceCard
+                    tone="inverse"
+                    metadata="Inverse tone / demo"
+                    title="Inverse service pattern"
+                    description="The same shared component contract on an inverse surface."
+                    action={{ label: 'Inspect pattern', href: '#cards' }}
+                  />
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="card-family-sections">
+            {
+              demoProjectWithIdentity && (
+                <section class="catalog-card-section">
+                  <div class="catalog-card-heading">
+                    <Metadata>03 / Featured Projects</Metadata>
+                    <h3 class="type-h5">FeaturedProject / media left</h3>
+                  </div>
+                  <FeaturedProject
+                    project={demoProjectWithIdentity}
+                    action={{
+                      label: 'Inspect featured project',
+                      href: '#cards',
+                    }}
+                  />
+                  <div class="featured-project-alternate">
+                    <div class="catalog-card-heading">
+                      <Metadata>FeaturedProject</Metadata>
+                      <h3 class="type-h5">FeaturedProject / media right</h3>
+                    </div>
+                    <FeaturedProject
+                      project={demoProjectWithIdentity}
+                      mediaPosition="right"
+                      action={{
+                        label: 'Inspect alternate composition',
+                        href: '#cards',
+                      }}
+                    />
+                  </div>
+                </section>
               )
             }
-            <div class="catalog-group">
-              <div class="catalog-heading">
-                <Metadata>OfferCard</Metadata><p>
-                  Services-owned commercial hierarchy for pricing and modality
-                  terms.
-                </p>
+            <section class="catalog-card-section">
+              <div class="catalog-card-heading">
+                <Metadata>04 / Offer Cards</Metadata>
+                <h3 class="type-h5">OfferCard / Pricing</h3>
               </div>
-              <div class="card-grid grid gap-4 md:grid-cols-2">
+              <div class="cards-family-grid">
                 <OfferCard
                   title="Representative offer"
-                  primaryTerm="Demo term"
+                  metadata="Reference plan"
+                  primaryTerm="USD 500"
                   description="A scoped commercial option with a clear primary term and supporting context."
-                  supportingTerms={['Reference term']}
+                  supportingTerms={['Reference term', 'Covered deliverable']}
+                  action={{ label: 'Inspect offer', href: '#cards' }}
+                />
+                <OfferCard
+                  title="Longer representative offer"
+                  metadata="Extended plan"
+                  primaryTerm="USD 1,000"
+                  description="A deliberately longer commercial description demonstrates that included terms remain readable and independent from card height."
+                  supportingTerms={[
+                    'Reference term',
+                    'Additional covered term',
+                  ]}
+                  action={{ label: 'Inspect offer', href: '#cards' }}
                 />
               </div>
-            </div>
+            </section>
           </div>
         </div>
       </section>
@@ -981,8 +1063,7 @@ const readingMeasure = '60-72ch';</code></pre><hr
   .grid-specimen,
   .layout-boundary,
   .primitive-group,
-  .production-visual,
-  .specimen-card {
+  .production-visual {
     padding: 1.5rem;
     border: 1px solid var(--border-subtle);
     background: var(--surface-raised);
@@ -1093,8 +1174,7 @@ const readingMeasure = '60-72ch';</code></pre><hr
     font-size: 0.875rem;
     line-height: 1.55;
   }
-  .primitive-group--inverse,
-  .specimen-card--inverse {
+  .primitive-group--inverse {
     background: var(--surface-strong);
     color: var(--text-primary);
   }
@@ -1134,9 +1214,64 @@ const readingMeasure = '60-72ch';</code></pre><hr
     display: grid;
     gap: 0.75rem;
   }
-  .specimen-card {
+  .catalog-card-specimen {
     display: grid;
     gap: 1rem;
+  }
+  .catalog-card-heading {
+    display: grid;
+    grid-column: 1 / -1;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  .catalog-card-heading:first-child {
+    margin-top: 0;
+  }
+  .catalog-card-heading h3 {
+    margin: 0;
+  }
+  .catalog-card-heading h4 {
+    margin: 0;
+  }
+  .catalog-card-heading--subsection {
+    margin-top: 1rem;
+  }
+  .card-family-sections {
+    display: grid;
+    gap: 4rem;
+    margin-top: 3rem;
+  }
+  .card-variant-section {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .cards-family-grid.cards-family-grid--variants {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .featured-project-alternate {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .cards-family-grid {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 48rem) {
+    .cards-family-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 64rem) {
+    .cards-family-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 39.999rem) {
+    .cards-family-grid.cards-family-grid--variants {
+      grid-template-columns: 1fr;
+    }
   }
   .production-visual {
     display: grid;

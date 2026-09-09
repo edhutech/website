@@ -7,6 +7,9 @@ title: Construcción de una primera versión funcional para servicios de salud
 shortDescription: 'NeoDoctor es un producto digital de salud: una plataforma para organizar servicios y especialistas y facilitar que los usuarios encuentren la atención que necesitan.'
 metadata: Directorio · Experiencia · Desarrollo web
 intro: 'NeoDoctor es un producto digital de salud: una plataforma para organizar servicios y especialistas y facilitar que los usuarios encuentren la atención que necesitan.'
+logoImage: null
+previewImage: null
+heroImage: null
 portfolios:
   - ai-product-builder
   - soluciones-web

@@ -4,12 +4,13 @@ import Metadata from '@shared/ui/Metadata.astro';
 import Section from '@shared/ui/Section.astro';
 import SectionHeader from '@shared/ui/SectionHeader.astro';
 import { getRoutePath } from '@shared/i18n/routes';
+import { getProjectDetailPath } from '@entities/project/cases';
 import {
   getProjectContextGroups,
   type ProjectPortfolio,
 } from '@entities/project/portfolio';
 import { type ProjectEntry } from '@entities/project/types';
-import ProjectSummary from '@entities/project/ui/ProjectSummary.astro';
+import ProjectCard from '@entities/project/ui/ProjectCard.astro';
 
 type Props = {
   category?: ProjectPortfolio;
@@ -115,12 +116,41 @@ const contextGroups = isAiProductBuilder
                 </h3>
                 <div class="projects-context__items">
                   {group.projects.map((project) => (
-                    <ProjectSummary project={project} headingLevel={4} />
+                    <ProjectCard
+                      headingLevel={4}
+                      name={project.data.name}
+                      clientLabel={project.data.clientLabel}
+                      title={project.data.title}
+                      description={project.data.shortDescription}
+                      metadata={project.data.metadata}
+                      media={project.data.previewImage}
+                      logoImage={project.data.logoImage}
+                      action={{
+                        label: 'Ver proyecto',
+                        href: getProjectDetailPath(project.data.slug),
+                        ariaLabel: `Ver proyecto: ${project.data.name}`,
+                      }}
+                    />
                   ))}
                 </div>
               </section>
             ))
-          : projects.map((project) => <ProjectSummary project={project} />)
+          : projects.map((project) => (
+              <ProjectCard
+                name={project.data.name}
+                clientLabel={project.data.clientLabel}
+                title={project.data.title}
+                description={project.data.shortDescription}
+                metadata={project.data.metadata}
+                media={project.data.previewImage}
+                logoImage={project.data.logoImage}
+                action={{
+                  label: 'Ver proyecto',
+                  href: getProjectDetailPath(project.data.slug),
+                  ariaLabel: `Ver proyecto: ${project.data.name}`,
+                }}
+              />
+            ))
       }
     </div>
   </Section>

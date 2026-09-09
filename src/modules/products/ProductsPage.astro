@@ -83,6 +83,16 @@ const { products } = Astro.props as Props;
     display: grid;
     gap: 1rem;
   }
+  @media (min-width: 48rem) {
+    .products-catalog__items {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 64rem) {
+    .products-catalog__items {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
   @media (max-width: 47.999rem) {
     .products-hero__layout {
       grid-template-columns: 1fr;

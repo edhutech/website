@@ -180,8 +180,8 @@ describe('production component contracts', () => {
       'utf8',
     );
     const catalog = readFileSync(join(sourceRoot, 'pages/ui.astro'), 'utf8');
-    const projectSummary = readFileSync(
-      join(sourceRoot, 'entities/project/ui/ProjectSummary.astro'),
+    const featuredProject = readFileSync(
+      join(sourceRoot, 'entities/project/ui/FeaturedProject.astro'),
       'utf8',
     );
     const projectsPage = readFileSync(
@@ -199,7 +199,9 @@ describe('production component contracts', () => {
     expect(globalStyles).toContain('.type-body-lg');
     expect(catalog).toContain('Display / Chakra Petch 600');
     expect(catalog).toContain('Project title / Chakra Petch 600');
-    expect(projectSummary).toContain('class="type-project-title"');
+    expect(featuredProject).toContain('class="type-h3"');
+    expect(catalog).not.toContain('ProjectSummary');
+    expect(projectsPage).toContain('<ProjectCard');
     expect(projectsPage).toContain('class="type-h3"');
     expect(projectsPage).toContain('margin-top: clamp(3rem, 6vw, 5rem);');
     expect(blogIndex).toContain('class="editorial-heading type-display"');

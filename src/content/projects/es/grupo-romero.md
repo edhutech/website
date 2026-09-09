@@ -7,6 +7,9 @@ title: Mejora de producto a partir de la experiencia digital
 shortDescription: Evalué una experiencia digital del Grupo Romero para identificar fricciones y oportunidades de mejora de producto.
 metadata: Producto · UX · Prototipado con IA
 intro: Evalué una experiencia digital del Grupo Romero para identificar fricciones y oportunidades de mejora de producto.
+logoImage: null
+previewImage: null
+heroImage: null
 portfolios:
   - ai-product-builder
 evidenceContexts:

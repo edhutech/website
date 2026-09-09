@@ -1,11 +1,12 @@
 ---
-import CornerLine from '@shared/ui/CornerLine.astro';
+import type { MediaSource } from '@shared/media/source';
+import MediaCard from '@shared/ui/MediaCard.astro';
 import Metadata from '@shared/ui/Metadata.astro';
 import TextLink from '@shared/ui/TextLink.astro';
-import { getMediaUrl, type MediaSource } from '@shared/media/source';
 
 interface Props {
   name?: string;
+  clientLabel?: string;
   title: string;
   description: string;
   metadata?: string;
@@ -15,114 +16,82 @@ interface Props {
     ariaLabel?: string;
   };
   tone?: 'default' | 'inverse';
-  media?: MediaSource;
+  media?: MediaSource | null;
+  logoImage?: MediaSource | null;
+  headingLevel?: 3 | 4;
 }
 
 const {
   name,
+  clientLabel,
   title,
   description,
   metadata,
   action,
   tone = 'default',
   media,
+  logoImage,
+  headingLevel = 3,
 } = Astro.props as Props;
+const identityName = clientLabel ?? name;
 ---
 
 <article class="project-card" data-tone={tone}>
-  <div class="project-card__media">
-    {
-      media ? (
-        <img src={getMediaUrl(media)} alt={media.alt} />
-      ) : (
-        <slot name="media">
-          <span class="project-card__placeholder" aria-hidden="true">
-            ///
-          </span>
-        </slot>
-      )
-    }
-  </div>
-  <div class="project-card__body">
-    <CornerLine position="top-left" size="small" accent />
-    {name && <p class="project-card__name type-project-title">{name}</p>}
-    {metadata && <Metadata>{metadata}</Metadata>}
-    <h3 class="type-h3">{title}</h3>
-    <p>{description}</p>
-    <TextLink href={action.href} tone={tone} ariaLabel={action.ariaLabel}
-      >{action.label}</TextLink
-    >
-  </div>
+  <MediaCard
+    media={media}
+    identityMedia={logoImage}
+    identityName={identityName}
+    tone={tone}
+  >
+    <div class="project-card__content">
+      {metadata && <Metadata tone={tone}>{metadata}</Metadata>}
+      {
+        headingLevel === 4 ? (
+          <h4 class="type-h3">{title}</h4>
+        ) : (
+          <h3 class="type-h3">{title}</h3>
+        )
+      }
+      <p>{description}</p>
+      <TextLink href={action.href} tone={tone} ariaLabel={action.ariaLabel}>
+        {action.label}
+      </TextLink>
+    </div>
+  </MediaCard>
 </article>
 
 <style>
-  .project-card {
+  .project-card__content {
     display: grid;
-    overflow: hidden;
-    border: 1px solid var(--border-subtle);
-    background: var(--surface-raised);
-    color: var(--text-primary);
-  }
-
-  .project-card__media {
-    position: relative;
-    display: grid;
-    min-height: 12rem;
-    place-items: center;
-    border-bottom: 1px solid var(--border-subtle);
-    background: var(--surface-soft);
-    clip-path: polygon(0 0, 100% 0, 100% 92%, 96% 100%, 0 100%);
-  }
-
-  .project-card__placeholder {
-    color: var(--accent-text);
-    font-family: var(--font-mono);
-    letter-spacing: 0.2em;
-  }
-
-  .project-card__media :global(img) {
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-height: 12rem;
-    object-fit: cover;
-  }
-
-  .project-card__body {
-    position: relative;
-    display: grid;
+    min-height: 100%;
     align-content: start;
-    padding: clamp(1.5rem, 4vw, 2.5rem);
-    border-inline-start: 1px solid var(--border-subtle);
+    gap: 1rem;
   }
 
-  .project-card__body::after {
-    position: absolute;
-    right: 1.5rem;
-    bottom: 1.5rem;
-    width: 2rem;
-    height: 1px;
-    background: var(--accent-fill);
-    content: '';
+  .project-card h3,
+  .project-card h4,
+  .project-card p {
+    margin: 0;
   }
 
-  .project-card h3 {
-    margin: 2.5rem 0 1rem;
-  }
-
-  .project-card__name {
-    margin: 0.25rem 0 0;
-    color: var(--text-primary);
+  .project-card h3,
+  .project-card h4 {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
   }
 
   .project-card p {
-    max-width: 44ch;
-    margin: 0;
+    display: -webkit-box;
+    overflow: hidden;
     color: var(--text-secondary);
     line-height: 1.6;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
   }
 
   .project-card :global(.signal-link) {
-    margin-top: 1.5rem;
+    margin-top: auto;
   }
 </style>

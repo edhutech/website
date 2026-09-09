@@ -7,6 +7,9 @@ title: Creación de un ecommerce desde cero
 shortDescription: Una tienda online conectada con las necesidades comerciales y operativas del negocio.
 metadata: Ecommerce · Desarrollo web · Operación
 intro: Una tienda online conectada con las necesidades comerciales y operativas del negocio.
+logoImage: null
+previewImage: null
+heroImage: null
 portfolios:
   - soluciones-web
 relatedServices:

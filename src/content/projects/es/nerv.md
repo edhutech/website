@@ -7,6 +7,9 @@ title: Un entorno de trabajo para construir software con agentes de IA
 shortDescription: Nerv es un Agent Work Harness local-first para desarrolladores que construyen software con agentes de codificación.
 metadata: Producto propio · IA · Open source
 intro: Nerv es un Agent Work Harness local-first para desarrolladores que construyen software con agentes de codificación.
+logoImage: null
+previewImage: null
+heroImage: null
 projectType: Producto propio
 portfolios:
   - ai-product-builder

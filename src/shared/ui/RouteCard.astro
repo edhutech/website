@@ -1,13 +1,9 @@
 ---
+import ContentCard from './ContentCard.astro';
 import Metadata from './Metadata.astro';
 import TextLink from './TextLink.astro';
 
-type Action = {
-  label: string;
-  href: string;
-  ariaLabel?: string;
-};
-
+type Action = { label: string; href: string; ariaLabel?: string };
 type Props = {
   title: string;
   description: string;
@@ -29,57 +25,66 @@ const {
 } = Astro.props as Props;
 ---
 
-<article class="route-card grid gap-4" data-tone={tone}>
-  {
-    index && (
-      <span class="route-card__index" aria-hidden="true">
-        {index}
-      </span>
-    )
-  }
-  {metadata && <Metadata tone={tone}>{metadata}</Metadata>}
-  <h3 class="type-h3">{title}</h3>
-  <p>{description}</p>
-  {supportingText && <p class="route-card__supporting">{supportingText}</p>}
-  <TextLink href={action.href} tone={tone} ariaLabel={action.ariaLabel}
-    >{action.label}</TextLink
-  >
+<article class="route-card" data-tone={tone}>
+  <ContentCard tone={tone}>
+    <div class="route-card__content">
+      {
+        index && (
+          <span class="route-card__index" aria-hidden="true">
+            {index}
+          </span>
+        )
+      }
+      {metadata && <Metadata tone={tone}>{metadata}</Metadata>}
+      <h3 class="type-h3">{title}</h3>
+      <p>{description}</p>
+      {supportingText && <p class="route-card__supporting">{supportingText}</p>}
+      <TextLink href={action.href} tone={tone} ariaLabel={action.ariaLabel}>
+        {action.label}
+      </TextLink>
+    </div>
+  </ContentCard>
 </article>
 
 <style>
-  .route-card {
+  .route-card__content {
+    display: grid;
     min-height: 100%;
     align-content: start;
-    padding: clamp(1.5rem, 4vw, 3rem);
-    background: var(--surface-page);
-    color: var(--text-primary);
+    gap: 1rem;
   }
 
   .route-card__index {
     color: var(--accent-text);
     font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: var(--type-label-size);
     font-weight: 600;
     letter-spacing: 0.08em;
   }
 
+  .route-card h3,
+  .route-card p {
+    margin: 0;
+  }
+
   .route-card h3 {
     max-width: 18ch;
-    margin: 0;
   }
 
   .route-card p {
     max-width: 48ch;
-    margin: 0;
     color: var(--text-secondary);
     line-height: 1.6;
   }
 
   .route-card__supporting {
-    margin-top: auto;
+    margin-top: auto !important;
     padding-top: 1rem;
     border-top: 1px solid var(--border-subtle);
     color: var(--text-primary) !important;
-    font-size: 0.9rem;
+  }
+
+  .route-card :global(.signal-link) {
+    margin-top: auto;
   }
 </style>

@@ -5,7 +5,6 @@ export const projectCategories = ['producto-ux-ia', 'soluciones-web'] as const;
 
 export type ProjectCategory = (typeof projectCategories)[number];
 export type ProjectEntry = CollectionEntry<'projects'>;
-export type ProjectSummary = ProjectEntry['data'];
 
 const projectPathPrefixes: Record<Locale, string> = {
   es: '/proyectos/',
