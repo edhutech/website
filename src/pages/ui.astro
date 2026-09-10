@@ -721,12 +721,25 @@ const action = { label: 'Inspect pattern', href: '#compositions' };
       grid-template-columns: minmax(17.5rem, 18.75rem) minmax(0, 1fr);
       min-height: 100vh;
     }
+    .catalog-shell[data-catalog-collapsed] {
+      grid-template-columns: 4rem minmax(0, 1fr);
+    }
     .catalog-content {
       min-width: 0;
     }
     .catalog-section,
     .verification-context {
       scroll-margin-top: 1rem;
+    }
+    .card-family {
+      display: grid;
+      gap: 1rem;
+    }
+    .card-family + .card-family {
+      margin-top: clamp(3rem, 6vw, 5rem);
+    }
+    .card-family > .catalog-note {
+      margin-block: 0;
     }
     .verification-grid {
       display: grid;
@@ -925,6 +938,9 @@ const action = { label: 'Inspect pattern', href: '#compositions' };
     }
     @media (max-width: 63.999rem) {
       .catalog-shell {
+        display: block;
+      }
+      .catalog-shell[data-catalog-collapsed] {
         display: block;
       }
       .verification-grid {
