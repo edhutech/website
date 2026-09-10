@@ -1,0 +1,187 @@
+---
+import Logo from '@shared/ui/primitives/Logo.astro';
+import type { CatalogNavigationSection } from './catalogNavigation';
+
+interface Props {
+  sections: CatalogNavigationSection[];
+}
+
+const { sections } = Astro.props as Props;
+---
+
+<aside class="catalog-sidebar" aria-label="UI architecture index">
+  <div class="catalog-sidebar__inner">
+    <div class="catalog-sidebar__identity"><Logo /><span>UI System</span></div>
+    <nav>
+      {
+        sections.map((section) => (
+          <div class="catalog-nav-group">
+            <a class="catalog-nav-section" href={`#${section.id}`}>
+              {section.label}
+            </a>
+            <ul>
+              {section.items.map((item) => (
+                <li>
+                  <a href={`#${item.id}`}>{item.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </nav>
+  </div>
+</aside>
+
+<nav class="catalog-mobile-index" aria-label="Compact UI architecture index">
+  <label for="catalog-jump">Jump to</label>
+  <select id="catalog-jump">
+    <option value="">Select a section or component</option>
+    {
+      sections.map((section) => (
+        <optgroup label={section.label}>
+          <option value={section.id}>{section.label}</option>
+          {section.items.map((item) => (
+            <option value={item.id}>{item.label}</option>
+          ))}
+        </optgroup>
+      ))
+    }
+  </select>
+</nav>
+
+<script>
+  const links = [...document.querySelectorAll('.catalog-sidebar a')];
+  const targets = links
+    .map((link) =>
+      document.getElementById(link.getAttribute('href')?.slice(1) ?? ''),
+    )
+    .filter((target): target is HTMLElement => target instanceof HTMLElement);
+  const setCurrent = (id: string) =>
+    links.forEach((link) => {
+      if (link.getAttribute('href') === `#${id}`)
+        link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  document
+    .querySelector<HTMLSelectElement>('#catalog-jump')
+    ?.addEventListener('change', (event) => {
+      const value = (event.currentTarget as HTMLSelectElement).value;
+      if (value) window.location.hash = value;
+    });
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (a, b) => a.boundingClientRect.top - b.boundingClientRect.top,
+          )[0];
+        if (visible) setCurrent(visible.target.id);
+      },
+      { rootMargin: '-18% 0px -68% 0px' },
+    );
+    targets.forEach((target) => observer.observe(target));
+  }
+</script>
+
+<style>
+  .catalog-sidebar {
+    min-width: 0;
+    border-right: 1px solid var(--border-subtle);
+    background: var(--surface-soft);
+  }
+  .catalog-sidebar__inner {
+    position: sticky;
+    top: 0;
+    display: grid;
+    height: 100vh;
+    align-content: start;
+    padding: 1.5rem 1.25rem;
+    overflow-y: auto;
+  }
+  .catalog-sidebar__identity {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: var(--type-label-size);
+    font-weight: 600;
+  }
+  .catalog-sidebar nav {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .catalog-nav-group {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .catalog-nav-section,
+  .catalog-nav-group a {
+    color: var(--text-secondary);
+    text-decoration: none;
+  }
+  .catalog-nav-section {
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: var(--type-label-size);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .catalog-nav-group ul {
+    display: grid;
+    gap: 0.15rem;
+    margin: 0;
+    padding: 0 0 0 0.75rem;
+    list-style: none;
+  }
+  .catalog-nav-group li a {
+    display: block;
+    padding: 0.45rem 0.5rem;
+    font-size: 0.875rem;
+  }
+  .catalog-nav-group a:hover {
+    background: var(--surface-raised);
+    color: var(--text-primary);
+  }
+  .catalog-nav-group a[aria-current='location'] {
+    border-left: 2px solid var(--accent-line);
+    color: var(--text-primary);
+    background: var(--surface-raised);
+  }
+  .catalog-nav-group a:focus-visible {
+    outline-offset: -2px;
+  }
+  .catalog-mobile-index {
+    display: none;
+  }
+  @media (max-width: 63.999rem) {
+    .catalog-sidebar {
+      display: none;
+    }
+    .catalog-mobile-index {
+      display: grid;
+      gap: 0.5rem;
+      padding: 1rem 1.5rem;
+      border-block: 1px solid var(--border-subtle);
+      background: var(--surface-page);
+    }
+    .catalog-mobile-index label {
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: var(--type-label-size);
+    }
+    .catalog-mobile-index select {
+      min-height: 2.75rem;
+      padding: 0.5rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: 0;
+      color: var(--text-primary);
+      background: var(--surface-raised);
+      font: inherit;
+    }
+  }
+</style>

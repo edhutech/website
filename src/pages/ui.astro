@@ -25,96 +25,14 @@ import TextLink from '@shared/ui/primitives/TextLink.astro';
 import OfferCard from '@modules/services/OfferCard.astro';
 import ContactForm from '@modules/contact/ContactForm.astro';
 import UiSpecimen from '@modules/ui-catalog/UiSpecimen.astro';
+import CatalogSidebar from '@modules/ui-catalog/CatalogSidebar.astro';
+import { catalogNavigation } from '@modules/ui-catalog/catalogNavigation';
+import CatalogGroup from '@modules/ui-catalog/CatalogGroup.astro';
+import Card from '@shared/ui/primitives/Card.astro';
+import CardMedia from '@shared/ui/primitives/CardMedia.astro';
+import CardContent from '@shared/ui/primitives/CardContent.astro';
+import CardFooter from '@shared/ui/primitives/CardFooter.astro';
 const action = { label: 'Inspect pattern', href: '#compositions' };
-const catalogSections = [
-  {
-    id: 'foundations',
-    label: '01 Foundations',
-    items: [
-      { id: 'colors', label: 'Colors and surfaces' },
-      { id: 'typography', label: 'Typography' },
-      { id: 'spacing', label: 'Spacing' },
-      { id: 'geometry', label: 'Borders / geometry' },
-    ],
-  },
-  {
-    id: 'primitives',
-    label: '02 UI Primitives',
-    items: [
-      'button',
-      'text-link',
-      'metadata',
-      'icon',
-      'logo',
-      'media-placeholder',
-      'card',
-    ].map((id) => ({
-      id,
-      label:
-        id === 'text-link'
-          ? 'TextLink'
-          : id === 'media-placeholder'
-            ? 'MediaPlaceholder'
-            : id[0].toUpperCase() + id.slice(1),
-    })),
-  },
-  {
-    id: 'layout',
-    label: '03 Layout Primitives',
-    items: [
-      { id: 'container', label: 'Container' },
-      { id: 'section', label: 'Section' },
-    ],
-  },
-  {
-    id: 'compositions',
-    label: '04 Compositions',
-    items: [
-      'card-system',
-      'info-card',
-      'route-card',
-      'service-card',
-      'project-card',
-      'product-card',
-      'article-card',
-      'offer-card',
-    ].map((id) => ({
-      id,
-      label: id.replace(/(^|-)(.)/g, (_, __, character) =>
-        character.toUpperCase(),
-      ),
-    })),
-  },
-  {
-    id: 'patterns',
-    label: '05 Patterns',
-    items: [
-      'section-header',
-      'primary-hero',
-      'cta-section',
-      'header',
-      'footer',
-      'locale-indicator',
-      'contact-form',
-      'article-header',
-    ].map((id) => ({
-      id,
-      label: id.replace(/(^|-)(.)/g, (_, __, character) =>
-        character.toUpperCase(),
-      ),
-    })),
-  },
-  {
-    id: 'contexts',
-    label: '06 Verification Contexts',
-    items: [
-      { id: 'keyboard', label: 'Keyboard and focus' },
-      { id: 'responsive', label: 'Responsive behavior' },
-      { id: 'theme-tone', label: 'Theme and tone' },
-      { id: 'reduced-motion', label: 'Reduced motion' },
-    ],
-  },
-];
 ---
 
 <!doctype html>
@@ -134,71 +52,20 @@ const catalogSections = [
   <body>
     <main>
       <div class="catalog-shell">
-        <aside class="catalog-sidebar" aria-label="UI architecture index">
-          <div class="catalog-sidebar__inner">
-            <div class="catalog-sidebar__identity">
-              <Logo /><span>UI System</span>
-            </div>
-            <nav>
-              {
-                catalogSections.map((section) => (
-                  <div class="catalog-nav-group">
-                    <a class="catalog-nav-section" href={`#${section.id}`}>
-                      {section.label}
-                    </a>
-                    <ul>
-                      {section.items.map((item) => (
-                        <li>
-                          <a href={`#${item.id}`}>{item.label}</a>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))
-              }
-            </nav>
-          </div>
-        </aside>
+        <CatalogSidebar sections={catalogNavigation} />
         <div class="catalog-main">
           <section class="catalog-hero" id="top">
             <Container>
-              <div class="catalog-hero__topline">
-                <Logo /><Metadata>Internal visual reference</Metadata>
-              </div>
-              <p class="eyebrow">Signal Editorial / UI system</p>
-              <h1 class="type-display">Foundations, patterns, and signals.</h1>
+              <p class="eyebrow">Internal visual reference</p>
+              <h1 class="type-display">UI System</h1>
               <p class="catalog-intro">
-                The living reference for production UI ownership, contracts, and
-                verification contexts.
+                Production components and visual contracts.
               </p>
             </Container>
           </section>
 
           <div class="catalog-layout">
             <div class="catalog-content">
-              <nav
-                class="catalog-mobile-index"
-                aria-label="Compact UI architecture index"
-              >
-                <label for="catalog-jump">Jump to</label>
-                <select
-                  id="catalog-jump"
-                  onchange="if (this.value) window.location.hash = this.value"
-                >
-                  <option value="">Select a section or component</option>
-                  {
-                    catalogSections.map((section) => (
-                      <optgroup label={section.label}>
-                        <option value={section.id}>{section.label}</option>
-                        {section.items.map((item) => (
-                          <option value={item.id}>{item.label}</option>
-                        ))}
-                      </optgroup>
-                    ))
-                  }
-                </select>
-              </nav>
-
               <section class="catalog-section" id="foundations">
                 <Container>
                   <p class="eyebrow">01 / Foundations</p>
@@ -340,26 +207,44 @@ const catalogSections = [
                     not model a project, product, service, or article.
                   </p>
                   <div class="catalog-grid">
-                    <div class="specimen" id="logo">
-                      <Metadata>Logo</Metadata><div class="row">
+                    <UiSpecimen
+                      id="logo"
+                      name="Logo"
+                      classification="Primitive"
+                      owner="src/shared/ui/primitives/Logo.astro"
+                      purpose="Edhutech identity and theme-aware mark."
+                    >
+                      <div class="row">
                         <Logo /><Logo tone="inverse" />
                       </div>
-                    </div>
-                    <div class="specimen" id="metadata">
-                      <Metadata>Metadata</Metadata><div class="row">
+                    </UiSpecimen>
+                    <UiSpecimen
+                      id="metadata"
+                      name="Metadata"
+                      classification="Primitive"
+                      owner="src/shared/ui/primitives/Metadata.astro"
+                      purpose="Compact labels for concise technical and editorial context."
+                    >
+                      <div class="row">
                         <Metadata>Technical label</Metadata><Metadata
                           uppercase={false}>Readable label</Metadata
                         >
                       </div>
-                    </div>
-                    <div class="specimen" id="icon">
-                      <Metadata>Icon</Metadata><div class="row">
+                    </UiSpecimen>
+                    <UiSpecimen
+                      id="icon"
+                      name="Icon"
+                      classification="Primitive"
+                      owner="src/shared/ui/primitives/Icon.astro"
+                      purpose="Named interface symbols with accessible labels."
+                    >
+                      <div class="row">
                         <Icon name="menu" label="Open menu" /><Icon
                           name="mail"
                           label="Email"
                         /><Icon name="check" label="Complete" />
                       </div>
-                    </div>
+                    </UiSpecimen>
                     <UiSpecimen
                       id="button"
                       name="Button"
@@ -380,14 +265,26 @@ const catalogSections = [
                         <Button label="Disabled action" disabled />
                       </div>
                     </UiSpecimen>
-                    <div class="specimen" id="text-link">
-                      <Metadata>TextLink</Metadata><TextLink href="#editorial"
+                    <UiSpecimen
+                      id="text-link"
+                      name="TextLink"
+                      classification="Primitive"
+                      owner="src/shared/ui/primitives/TextLink.astro"
+                      purpose="Persistent text affordance for navigation."
+                    >
+                      <TextLink href="#reduced-motion"
                         >Explore editorial</TextLink
                       >
-                    </div>
-                    <div class="specimen" id="media-placeholder">
-                      <Metadata>Media fallback</Metadata><MediaPlaceholder />
-                    </div>
+                    </UiSpecimen>
+                    <UiSpecimen
+                      id="media-placeholder"
+                      name="MediaPlaceholder"
+                      classification="Primitive"
+                      owner="src/shared/ui/primitives/MediaPlaceholder.astro"
+                      purpose="Neutral fallback when a media asset is unavailable."
+                    >
+                      <MediaPlaceholder />
+                    </UiSpecimen>
                   </div>
                 </Container>
               </section>
@@ -480,6 +377,58 @@ const catalogSections = [
                         />
                       </div>
                     </div>
+                    <CatalogGroup
+                      id="card-anatomy"
+                      classification="Shared primitive anatomy"
+                      title="Card structure at a glance"
+                      description="Card owns the surface and row fill. CardMedia owns the media footprint, CardContent grows with copy, CardFooter stays at the bottom, and the parent grid owns relationships between instances."
+                    >
+                      <div class="card-anatomy">
+                        <Card>
+                          <CardMedia
+                            ><span class="anatomy-label">CardMedia</span
+                            ></CardMedia
+                          >
+                          <CardContent
+                            ><span class="anatomy-label">CardContent</span><p>
+                              Flexible content growth
+                            </p></CardContent
+                          >
+                          <CardFooter
+                            ><span class="anatomy-label">CardFooter</span
+                            ></CardFooter
+                          >
+                        </Card>
+                      </div>
+                    </CatalogGroup>
+                    <CatalogGroup
+                      id="equal-height"
+                      classification="Layout verification"
+                      title="Unequal content, equal row"
+                      description="Three real RouteCard instances use different copy lengths. The parent grid stretches each card, while CardFooter remains aligned without fixed heights."
+                    >
+                      <div class="content-card-grid equal-height-grid">
+                        <RouteCard
+                          metadata="Short"
+                          title="Short route"
+                          description="A concise route."
+                          action={action}
+                        />
+                        <RouteCard
+                          metadata="Medium"
+                          title="Medium route"
+                          description="A longer route description makes the content region grow naturally."
+                          action={action}
+                        />
+                        <RouteCard
+                          metadata="Long"
+                          title="Long route"
+                          description="A deliberately longer route description demonstrates natural growth, preserved reading rhythm, and a footer that remains aligned with its neighboring cards."
+                          supportingText="Aligned action"
+                          action={action}
+                        />
+                      </div>
+                    </CatalogGroup>
                   </section>
                   <section
                     class="card-family"
@@ -753,38 +702,6 @@ const catalogSections = [
     </main>
   </body>
 
-  <script>
-    const catalogLinks = [...document.querySelectorAll('.catalog-sidebar a')];
-    const catalogTargets = catalogLinks
-      .map((link) =>
-        document.getElementById(link.getAttribute('href')?.slice(1) ?? ''),
-      )
-      .filter((target): target is HTMLElement => target instanceof HTMLElement);
-
-    const setCurrentTarget = (id: string) => {
-      catalogLinks.forEach((link) => {
-        const current = link.getAttribute('href') === `#${id}`;
-        if (current) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      });
-    };
-
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          const visible = entries
-            .filter((entry) => entry.isIntersecting)
-            .sort(
-              (a, b) => a.boundingClientRect.top - b.boundingClientRect.top,
-            )[0];
-          if (visible) setCurrentTarget(visible.target.id);
-        },
-        { rootMargin: '-18% 0px -68% 0px' },
-      );
-      catalogTargets.forEach((target) => observer.observe(target));
-    }
-  </script>
-
   <style>
     .catalog-hero,
     .catalog-section {
@@ -804,130 +721,12 @@ const catalogSections = [
       grid-template-columns: minmax(17.5rem, 18.75rem) minmax(0, 1fr);
       min-height: 100vh;
     }
-    .catalog-sidebar {
-      min-width: 0;
-      border-right: 1px solid var(--border-subtle);
-      background: var(--surface-soft);
-    }
-    .catalog-sidebar__inner {
-      position: sticky;
-      top: 0;
-      display: grid;
-      height: 100vh;
-      align-content: start;
-      padding: 1.5rem 1.25rem;
-      overflow-y: auto;
-    }
-    .catalog-sidebar__identity {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      font-family: var(--font-mono);
-      font-size: var(--type-label-size);
-      font-weight: 600;
-    }
-    .catalog-sidebar nav,
-    .catalog-nav-group ul {
-      display: grid;
-      gap: 0.35rem;
-    }
-    .catalog-nav-group {
-      display: grid;
-      gap: 0.35rem;
-      margin-top: 1.25rem;
-    }
-    .catalog-nav-section,
-    .catalog-nav-group a {
-      color: var(--text-secondary);
-      font-family: var(--font-mono);
-      font-size: var(--type-label-size);
-      text-decoration: none;
-    }
-    .catalog-nav-section {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-    .catalog-nav-section[aria-current='location'],
-    .catalog-nav-group a[aria-current='location'] {
-      color: var(--accent-text);
-    }
-    .catalog-nav-group a[aria-current='location'] {
-      border-left: 2px solid var(--accent-line);
-      padding-left: 0.5rem;
-    }
-    .catalog-nav-group ul {
-      margin: 0;
-      padding: 0 0 0 0.75rem;
-      list-style: none;
-    }
-    .catalog-nav-group a:hover,
-    .catalog-nav-group a:focus-visible {
-      color: var(--accent-text);
-    }
     .catalog-content {
       min-width: 0;
     }
-    .catalog-mobile-index {
-      display: none;
-    }
-    .catalog-hint {
-      max-width: 48ch;
-      margin: 2rem 0 0;
-      color: var(--text-secondary);
-    }
     .catalog-section,
-    .ui-specimen,
     .verification-context {
       scroll-margin-top: 1rem;
-    }
-    .ui-specimen {
-      display: grid;
-      gap: 1rem;
-      padding: 1.5rem;
-      border: 1px solid var(--border-subtle);
-      background: var(--surface-raised);
-    }
-    .ui-specimen__header {
-      display: flex;
-      gap: 1rem;
-      align-items: start;
-      justify-content: space-between;
-    }
-    .ui-specimen__header h3,
-    .ui-specimen__purpose,
-    .ui-specimen__notes {
-      margin: 0;
-    }
-    .ui-specimen__classification,
-    .ui-specimen__owner {
-      margin: 0 0 0.5rem;
-      color: var(--accent-text);
-      font-family: var(--font-mono);
-      font-size: var(--type-label-size);
-    }
-    .ui-specimen__owner {
-      max-width: 25ch;
-      overflow-wrap: anywhere;
-      color: var(--text-secondary);
-      text-align: right;
-    }
-    .ui-specimen__purpose,
-    .ui-specimen__notes {
-      color: var(--text-secondary);
-      line-height: 1.55;
-    }
-    .ui-specimen__render {
-      display: grid;
-      gap: 1rem;
-      min-width: 0;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border-subtle);
-    }
-    .ui-specimen__notes strong {
-      color: var(--text-primary);
     }
     .verification-grid {
       display: grid;
@@ -950,7 +749,6 @@ const catalogSections = [
       color: var(--text-secondary);
       line-height: 1.55;
     }
-    .catalog-hero__topline,
     .row,
     .surface-row {
       display: flex;
@@ -977,20 +775,6 @@ const catalogSections = [
       color: var(--text-primary);
       font-family: var(--font-mono);
       font-size: 0.875em;
-    }
-    .catalog-index {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem 1.5rem;
-      margin-top: 3rem;
-      padding-block: 1rem;
-      border-block: 1px solid var(--border-subtle);
-    }
-    .catalog-index a {
-      color: inherit;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      text-decoration: none;
     }
     .catalog-section {
       padding-block: clamp(4rem, 8vw, 8rem);
@@ -1086,6 +870,25 @@ const catalogSections = [
     .content-card-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    .equal-height-grid {
+      align-items: stretch;
+    }
+    .equal-height-grid > * {
+      min-width: 0;
+    }
+    .card-anatomy {
+      width: min(100%, 24rem);
+    }
+    .card-anatomy .card-content p {
+      margin: 0;
+      color: var(--text-secondary);
+    }
+    .anatomy-label {
+      color: var(--accent-text);
+      font-family: var(--font-mono);
+      font-size: var(--type-label-size);
+      font-weight: 600;
+    }
     .vertical-media-grid,
     .offer-card-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1124,30 +927,6 @@ const catalogSections = [
       .catalog-shell {
         display: block;
       }
-      .catalog-sidebar {
-        display: none;
-      }
-      .catalog-mobile-index {
-        display: grid;
-        gap: 0.5rem;
-        padding: 1rem 1.5rem;
-        border-block: 1px solid var(--border-subtle);
-        background: var(--surface-page);
-      }
-      .catalog-mobile-index label {
-        color: var(--text-secondary);
-        font-family: var(--font-mono);
-        font-size: var(--type-label-size);
-      }
-      .catalog-mobile-index select {
-        min-height: 2.75rem;
-        padding: 0.5rem;
-        border: 1px solid var(--border-subtle);
-        border-radius: 0;
-        color: var(--text-primary);
-        background: var(--surface-raised);
-        font: inherit;
-      }
       .verification-grid {
         grid-template-columns: 1fr;
       }
@@ -1163,16 +942,6 @@ const catalogSections = [
       .offer-card-grid,
       .service-variants {
         grid-template-columns: 1fr;
-      }
-      .catalog-hero__topline {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-      .ui-specimen__header {
-        display: grid;
-      }
-      .ui-specimen__owner {
-        text-align: left;
       }
     }
   </style>
