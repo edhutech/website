@@ -1,6 +1,6 @@
 # Edhutech — Implementation Plan
 
-> Version 1.1 · August 21, 2026  
+> Version 1.2 · September 9, 2026
 > Status: V1 implementation plan for execution governed with Nerv 0.3.1.  
 > Development language: English. Approved localized website copy keeps its target language.
 
@@ -74,7 +74,7 @@ V1 is complete when:
 - Spanish and English launch experiences exist;
 - Light is the first-visit default and Dark persists when selected;
 - core project cases are navigable and evidence-based;
-- Blog index/article architecture is live and at least one approved article is published before Blog is exposed in production navigation;
+- Blog index/article architecture is live and at least one approved article is published before Blog is presented as published editorial content;
 - contact works end to end;
 - Release Gate is passed;
 - staging is approved before production;
@@ -101,9 +101,11 @@ Spanish:
 │   ├── /proyectos/ai-product-builder
 │   ├── /proyectos/soluciones-web
 │   └── /proyectos/[slug]
+├── /productos
+│   └── /productos/nerv
 ├── /blog
 │   └── /blog/[slug]
-├── /trayectoria
+├── /sobre-mi
 └── /contacto
 ```
 
@@ -216,8 +218,8 @@ The exact initial editorial set is not predetermined here.
 
 Production requirements:
 
-- no empty published Blog index in primary navigation;
-- at least one approved published article before Blog is exposed in production navigation;
+- Blog routes and content remain active while Blog is excluded from primary navigation;
+- at least one approved published article before Blog is presented as published editorial content;
 - draft content remains excluded;
 - article claims must be supportable;
 - final Blog index copy and first article copy require editorial approval rather than agent invention.
@@ -396,7 +398,7 @@ Header
 → Footer
 ```
 
-Primary navigation now includes **Blog**.
+Approved Spanish primary navigation is **Servicios**, **Proyectos**, **Productos**, **Sobre mí**, and the **Conversemos** CTA. ES/EN remains a utility language control. Blog routes and content remain active but Blog is excluded from primary navigation.
 
 Selected projects remain:
 
@@ -618,7 +620,7 @@ Build a static, scalable Spanish Blog that supports Edhutech's editorial/SEO pos
 
 ## Part A — Content model
 
-- `Article` entity.
+- Blog-owned Article content model; no `article` entity is created until a real reusable entity need is approved.
 - Blog Content Collection.
 - validated schema.
 - stable `articleId`.
@@ -672,7 +674,7 @@ Do not install MDX unless a separate approved Work demonstrates a real need.
 
 The system must support approved content, but the agent must not invent final Blog editorial copy.
 
-Before Blog is exposed in production primary navigation:
+Before Blog is presented as published editorial content:
 
 - at least one article is approved and published;
 - `/blog` is not an empty page;
@@ -694,15 +696,15 @@ F2 shell is required. F1 long-form patterns should be stable. F5 must be complet
 
 ---
 
-# F7 — Trajectory & Contact
+# F7 — About & Contact
 
 ## Objective
 
 Complete Spanish credibility and conversion flows.
 
-### Trajectory
+### About
 
-`/trayectoria` according to Copy Master.
+`/sobre-mi` according to Copy Master.
 
 ### Contact
 
@@ -717,7 +719,7 @@ ContactForm
 
 ## Exit gate
 
-- trajectory content matches source;
+- about content matches source;
 - Contact works client/server;
 - Turnstile server verification;
 - Resend server-only;
@@ -1083,7 +1085,7 @@ Blocking conditions are objective product/quality/security/design issues. Score 
 - mobile navigation works;
 - Projects work;
 - Blog works;
-- at least one approved article is published before Blog is exposed in primary production navigation;
+- at least one approved article is published before Blog is presented as published editorial content;
 - drafts remain excluded;
 - RSS works;
 - Contact works end-to-end;

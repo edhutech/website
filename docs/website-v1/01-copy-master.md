@@ -1,6 +1,6 @@
 # Edhutech — Copy Master
 
-> Version 1.3 · August 24, 2026
+> Version 1.4 · September 9, 2026
 > Status: approved editorial source for Edhutech Website V1.  
 > Repository language policy: development documentation is written in English. Approved Spanish website copy remains in Spanish and must not be rewritten unless an active Work explicitly authorizes localization or editorial changes.
 
@@ -19,7 +19,7 @@ It defines:
 - SEO editorial intent;
 - approved Spanish copy;
 - project/case-study editorial rules;
-- contact and trajectory content;
+- contact and about content;
 - the Blog's editorial role and route ownership.
 
 Technical implementation details are subordinate to `03-technical-architecture.md`. Visual implementation is subordinate to `02-design-system-signal-editorial.md`.
@@ -103,7 +103,7 @@ Editorial SEO distinguishes positioning language from search language.
 | Training | Product, entrepreneurship, and AI training intent |
 | AI Product Builder portfolio | Evidence of AI-assisted building and product experience |
 | Web Portfolio | Evidence of web work |
-| Trajectory | Credibility and professional history |
+| About | Credibility and professional history |
 | Blog | Editorial authority around product, technology, AI-assisted building, and practical lessons |
 | Blog Article | Own the specific question/topic addressed by that article |
 | Contact | Conversion; no independent commercial keyword target |
@@ -126,9 +126,11 @@ Existing approved titles and H1s remain valid. Blog titles are intentionally not
 | `/proyectos/ai-product-builder` | AI Product Builder evidence | Approved |
 | `/proyectos/soluciones-web` | Web evidence | Approved |
 | `/proyectos/[slug]` | Individual case | Defined per case |
+| `/productos` | Product catalog | Approved |
+| `/productos/nerv` | Individual product | Approved |
 | `/blog` | Editorial index | Final title/H1 pending editorial approval |
 | `/blog/[slug]` | Individual article | Defined per article |
-| `/trayectoria` | Professional credibility | Approved |
+| `/sobre-mi` | Professional credibility | Approved |
 | `/contacto` | Conversion | Approved |
 
 ## 3.3 Structured-data editorial rules
@@ -139,7 +141,7 @@ Approved direction:
 
 - `WebSite` on Home.
 - `Person` for Edhú Nuñez.
-- `ProfilePage` on `/trayectoria`.
+- `ProfilePage` on `/sobre-mi`.
 - `BreadcrumbList` on suitable internal pages.
 - `Service` when it genuinely describes visible service content.
 - `Blog` on the Blog index when implemented.
@@ -164,9 +166,11 @@ Spanish is the default locale and has no locale prefix.
 │   ├── /proyectos/ai-product-builder
 │   ├── /proyectos/soluciones-web
 │   └── /proyectos/[slug]
+├── /productos
+│   └── /productos/nerv
 ├── /blog
 │   └── /blog/[slug]
-├── /trayectoria
+├── /sobre-mi
 └── /contacto
 ```
 
@@ -197,11 +201,13 @@ Spanish launch navigation:
 
 - **Servicios**
 - **Proyectos**
-- **Blog**
-- **Trayectoria**
+- **Productos**
+- **Sobre mí**
 - CTA: **Conversemos**
 
 `/contacto` remains the CTA destination rather than a standalone primary-nav label.
+
+ES/EN remains a utility language control rather than a primary content destination. Blog routes and content remain active but Blog is excluded from primary navigation.
 
 ---
 
@@ -238,8 +244,8 @@ Header
 
 - **Servicios**
 - **Proyectos**
-- **Blog**
-- **Trayectoria**
+- **Productos**
+- **Sobre mí**
 
 ### CTA
 
@@ -399,7 +405,8 @@ Marca profesional de Edhú Nuñez.
 - Servicios
 - Proyectos
 - Blog
-- Trayectoria
+- Productos
+- Sobre mí
 - Redes oficiales: **@edhutech**
 
 ### Legal
@@ -1370,9 +1377,9 @@ All **Conversemos** CTAs route here. WhatsApp remains secondary.
 
 ---
 
-# Página: Trayectoria
+# Página: Sobre mí
 
-URL: `/trayectoria`
+URL: `/sobre-mi`
 
 ## 1. Hero
 
@@ -1472,7 +1479,7 @@ Explora los productos y soluciones en los que he participado o conversemos sobre
 URL: `/blog`  
 Article URL: `/blog/[slug]`
 
-The Blog is part of V1 and part of the primary navigation.
+The Blog is part of V1. Its routes and approved content remain active, but it is excluded from primary navigation.
 
 ## Purpose
 
@@ -1533,7 +1540,7 @@ Article header
 
 ## Initial launch requirement
 
-The Blog system is part of V1. The primary navigation should not lead to an empty editorial index. At least one approved publishable article must exist before the Blog is exposed in production navigation.
+The Blog system is part of V1. It remains available through its active routes and contextual links when appropriate. At least one approved publishable article must exist before it is presented as published editorial content.
 
 ---
 

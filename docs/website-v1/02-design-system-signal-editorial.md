@@ -1,6 +1,6 @@
 # Edhutech — Signal Editorial Design System
 
-> Version 1.5 · August 24, 2026
+> Version 1.7 · September 9, 2026
 > Status: approved visual system for Edhutech Website V1 and inheritance reference for Edhutech open-source products.  
 > Documentation language: English. Localized user-facing copy keeps its target language.
 
@@ -163,14 +163,14 @@ Do not rely on coral alone for state meaning.
 | Role | Family | Weights |
 |---|---|---|
 | Wordmark | Oxanium | 600 |
-| Headings | Space Grotesk | 500, 600, 700 |
+| Headings | Chakra Petch | 600 |
 | Body/UI | Inter | 400, 500, 600 |
 | Metadata/code labels | IBM Plex Mono | 500, 600 |
 
 Rules:
 
 - Oxanium is reserved for the wordmark.
-- Space Grotesk carries the editorial headline voice.
+- Chakra Petch carries the editorial headline voice.
 - Inter supports extended reading and UI.
 - IBM Plex Mono is for concise metadata, dates, labels, and code; not long prose.
 - Avoid long uppercase text.
@@ -179,11 +179,11 @@ Rules:
 
 | Token | Typeface/weight | Size | Line height |
 |---|---|---:|---:|
-| `display-xl` | Space Grotesk 600 | `clamp(3rem, 7vw, 6.5rem)` | .94 |
-| `display-lg` | Space Grotesk 600 | `clamp(2.5rem, 5vw, 4.75rem)` | .98 |
-| `heading-1` | Space Grotesk 600 | `clamp(2.25rem, 4vw, 3.75rem)` | 1.02 |
-| `heading-2` | Space Grotesk 600 | `clamp(1.75rem, 3vw, 2.75rem)` | 1.08 |
-| `heading-3` | Space Grotesk 600 | `1.5rem` | 1.16 |
+| `display-xl` | Chakra Petch 600 | `clamp(3rem, 7vw, 6.5rem)` | .94 |
+| `display-lg` | Chakra Petch 600 | `clamp(2.5rem, 5vw, 4.75rem)` | .98 |
+| `heading-1` | Chakra Petch 600 | `clamp(2.25rem, 4vw, 3.75rem)` | 1.02 |
+| `heading-2` | Chakra Petch 600 | `clamp(1.75rem, 3vw, 2.75rem)` | 1.08 |
+| `heading-3` | Chakra Petch 600 | `1.5rem` | 1.16 |
 | `body-lg` | Inter 400 | `1.125rem` | 1.65 |
 | `body-md` | Inter 400 | `1rem` | 1.6 |
 | `body-sm` | Inter 400 | `.875rem` | 1.55 |
@@ -298,8 +298,10 @@ The Header contains:
 Spanish primary navigation:
 
 ```text
-Servicios · Proyectos · Blog · Trayectoria · Conversemos
+Servicios · Proyectos · Productos · Sobre mí · Conversemos
 ```
+
+ES/EN remains a utility language control rather than a primary content destination. Blog routes and content remain active, but Blog is excluded from primary navigation.
 
 Theme and language controls are utility controls and must not visually compete with the primary CTA.
 
@@ -533,26 +535,59 @@ Do not promote every local component into the global design system.
 
 ## 18. `/ui` visual catalog
 
-`/ui` renders the **real production components**, not duplicated mocks.
+`/ui` is the noindex living internal reference for the real production UI system. It renders real components and realistic, bounded data; it is not a second page builder, a gallery of duplicated mocks, or a place to invent variants that production does not support.
 
-It must support review of:
+The catalog's information architecture mirrors the canonical component taxonomy:
 
-- palette and contrast;
-- typography;
-- spacing/containers;
-- buttons, links, tags, icons;
-- interactive states;
-- Light/Dark;
-- default/inverse tones;
-- Header with Blog navigation, language, theme, CTA;
-- cards and CTA patterns;
-- project patterns;
-- ArticleCard;
-- ArticleHeader;
-- representative long-form article body;
-- desktop/mobile;
-- keyboard navigation;
-- reduced motion.
+```text
+/ui
+├── Foundations
+│   ├── Color
+│   ├── Typography
+│   ├── Spacing
+│   ├── Surfaces and theme/tone relationship
+│   ├── Borders
+│   └── Geometry
+├── UI primitives
+│   ├── Button
+│   ├── TextLink
+│   ├── Metadata
+│   ├── Icon
+│   └── Card primitives (only once their contract is defined)
+├── Layout primitives
+│   ├── Container
+│   └── Section
+├── Compositions
+│   ├── Content-card compositions
+│   ├── Media-presentation compositions
+│   ├── Featured compositions
+│   └── Commercial compositions
+├── Patterns
+│   ├── Section header
+│   ├── Hero
+│   ├── CTA
+│   ├── Navigation and shell
+│   ├── Forms
+│   └── Editorial patterns
+└── Verification contexts
+    ├── Responsive behavior
+    ├── Keyboard and focus
+    └── Reduced motion
+```
+
+Every documented real component shows only the information needed to understand and review its production contract:
+
+- purpose and responsibility;
+- anatomy and semantic structure;
+- supported variants, states, and theme/tone behavior;
+- representative usage with realistic bounded data or slots;
+- accessibility and responsive constraints when the component owns them.
+
+`/ui` may demonstrate a domain component when that component is part of the production system, but it labels the component's domain owner. It does not promote domain UI into shared UI merely by displaying it. It may show a pattern in isolation; it must not reconstruct complete production pages to do so.
+
+Foundations demonstrate semantic tokens and their visual roles, never arbitrary token permutations. UI primitives demonstrate their native state model. Layout primitives demonstrate boundaries and rhythm without nesting fake page structure. Compositions demonstrate stable visual roles, not a flattened list called “cards.” The composition-family labels are catalog taxonomy only: they do not require preservation of `ContentCard`, `MediaCard`, or any current implementation abstraction. Patterns demonstrate how primitives and compositions work together while preserving their ownership. The catalog must make the distinction among primitives, compositions, patterns, and domain UI visible in its headings and supporting notes.
+
+The catalog remains able to review palette/contrast, typography, spacing, Light/Dark, default/inverse tone, interactive states, desktop/mobile behavior, keyboard focus, reduced motion, navigation shell, forms, project/article presentations, and representative long-form editorial content. It must use the actual production contract for each demonstrated surface; a component that is experimental, catalog-only, or has no approved production placement is explicitly marked as such rather than treated as canonical.
 
 ---
 
@@ -582,7 +617,7 @@ Before approving a new pattern:
 - Coral: `#F04F3D`.
 - Dark surface: `#0D1020`.
 - Wordmark: Oxanium 600.
-- Headings: Space Grotesk.
+- Headings: Chakra Petch.
 - Body/UI: Inter.
 - Metadata/code: IBM Plex Mono.
 - Light first visit.
@@ -590,7 +625,7 @@ Before approving a new pattern:
 - Section tone: default/inverse.
 - Restrained line accents as supporting detail.
 - ES/EN language control.
-- Blog in primary navigation.
+- Blog routes and content active; Blog excluded from primary navigation.
 - Blog long-form patterns are part of the system.
 - Compact icon-based ThemeToggle with accessible state and persistence.
 - Accessible desktop dropdown/disclosure navigation and equivalent mobile disclosure.

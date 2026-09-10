@@ -1,6 +1,6 @@
 # Edhutech — Technical Architecture
 
-> Version 1.2 · August 24, 2026
+> Version 1.4 · September 9, 2026
 > Status: approved technical architecture for Edhutech Website V1.  
 > Repository language policy: code, technical documentation, comments, tests, configuration, agent prompts, Work/Task descriptions, and commit messages are written in English. Localized user-facing content uses its target language.
 
@@ -197,23 +197,24 @@ Responsibilities:
 
 - Astro routing;
 - locale selection;
-- high-level composition;
 - route-specific metadata.
+- high-level route handoff to an approved module, entity, shared composition, or layout.
 
-Pages remain thin.
+`src/pages/*` owns route entry. It remains thin and does not own a module's page composition.
 
 ### 6.2 `modules`
 
-Initial domain modules:
+Current domain modules:
 
 - `home`
 - `services`
 - `projects`
+- `products`
+- `about`
 - `blog`
-- `trajectory`
 - `contact`
 
-A module may depend on entities and shared code.
+A module owns its page compositions, including `src/modules/<module>/*Page.astro`, and may depend on entities and shared code. A module Page is not a route entry and is not classified as the `pages` layer.
 
 A module must not directly import a sibling module.
 
@@ -221,10 +222,12 @@ A module must not directly import a sibling module.
 
 Create only real reusable domain concepts.
 
-Initial entities:
+Current entities:
 
 - `project`
-- `article`
+- `product`
+
+Article content and UI remain Blog-owned until a real reusable `article` entity is introduced through a separate approved need. Do not create an entity merely because a noun exists.
 
 Do not create entities for every noun.
 
@@ -295,8 +298,9 @@ Do not add a dedicated architecture dependency unless existing tooling is demons
 │   │   ├── index.astro
 │   │   ├── servicios/
 │   │   ├── proyectos/
+│   │   ├── productos/
 │   │   ├── blog/
-│   │   ├── trayectoria.astro
+│   │   ├── sobre-mi.astro
 │   │   ├── contacto.astro
 │   │   ├── en/
 │   │   ├── ui.astro
@@ -311,13 +315,14 @@ Do not add a dedicated architecture dependency unless existing tooling is demons
 │   │   ├── home/
 │   │   ├── services/
 │   │   ├── projects/
+│   │   ├── products/
+│   │   ├── about/
 │   │   ├── blog/
-│   │   ├── trajectory/
 │   │   └── contact/
 │   │
 │   ├── entities/
 │   │   ├── project/
-│   │   └── article/
+│   │   └── product/
 │   │
 │   ├── shared/
 │   │   ├── ui/
@@ -370,55 +375,102 @@ This is a V1 guide, not a requirement to create empty folders ahead of real work
 
 ## 9. Component architecture
 
-### 9.1 Shared UI
+### 9.1 Canonical taxonomy
 
-Signal Editorial primarily lives in `src/shared/ui/`.
+The UI system is classified by responsibility, not by its current directory or by whether it is rendered on `/ui`.
 
-Possible organization:
+| Layer | Responsibility | Ownership |
+|---|---|---|
+| Foundations | Tokens, global element defaults, typography roles, theme/tone variables, motion defaults, and editorial prose rules. They do not express a product/domain concept. | `src/styles/` |
+| UI primitives | Small, business-agnostic controls or visual building blocks with a stable semantic contract. | `src/shared/ui/primitives/` |
+| Layout primitives | Reusable structural boundaries that own dimensions, rhythm, or landmarks, not page meaning. | `src/shared/ui/layout/` |
+| Shared compositions | Stable, business-agnostic assemblies of primitives and layout that communicate a recurring UI role. | `src/shared/ui/compositions/` |
+| Shared patterns | Cross-domain, higher-level arrangements with stable behavior or editorial structure. | `src/shared/ui/patterns/` or `src/shared/ui/shell/` |
+| Domain UI | A presentation of one real entity and its domain semantics. | `src/entities/<entity>/ui/` |
+| Module UI | A page-area or interaction tied to one module's content, workflow, or commercial meaning. | `src/modules/<module>/ui/` or the module root while small |
+| Route pages | Route entry, locale resolution, route metadata, and high-level route handoff. | `src/pages/` |
+| Module page compositions | Module-owned page composition that follows the module dependency boundary; it is not a route entry. | `src/modules/<module>/*Page.astro` |
+
+`shared/ui` is business-agnostic. It may not accept a domain model merely to make a component appear reusable. A component with project, article, product, service, offer, contact, or other domain vocabulary belongs to that entity or module unless it has first been reduced to a genuinely generic composition.
+
+### 9.2 Layer contracts
+
+#### Foundations
+
+`src/styles/global.css` is the token and global-rule source of truth. It may define semantic tokens, reset/base elements, focus/reduced-motion behavior, and long-form editorial rules. It must not be the hidden owner of a named component's dimensions or layout API. When `Container`, `Section`, or another named component owns a structural rule, its complete contract belongs with that component; global styles retain only the tokens it consumes.
+
+Theme and tone remain independent. A surface selection does not implicitly redefine component tone, and a component must not use `tone` as a proxy for a surface name.
+
+#### UI primitives
+
+A primitive has one focused semantic job, no domain data, and no knowledge of a page arrangement. It may own accessibility and interaction details. Examples include `Button`, `TextLink`, `Icon`, `Logo`, `Metadata`, and explicitly semantic media fallbacks. `Logo` is a brand primitive, not site shell; `Metadata` and the global eyebrow treatment must either be intentionally distinct semantic roles or become one contract.
+
+Primitives expose only stable semantic variants and states, such as visual emphasis, size, or disabled state where native semantics permit it. They do not accumulate optional props for unrelated layouts. Separate elements are preferred when their native semantics differ, for example a navigation link and a form button.
+
+#### Layout primitives
+
+Layout primitives define width, spacing, grouping, and landmarks without deciding the content's domain semantics. `Container` owns horizontal measure. `Section` owns a section boundary, vertical rhythm, and an explicit optional label relationship. Neither should be a general polymorphic escape hatch or prescribe a heading level.
+
+#### Compositions and patterns
+
+A composition combines primitives/layout into a stable visual role without entity-specific data. A pattern is a larger cross-domain arrangement with a stable editorial, shell, or interaction responsibility. Media presentation, including meaningful/decorative fallback behavior, is a proven shared concern because several unrelated domain cards need it. The current `MediaCard` component and API are not canonical: the Card System Work may preserve, decompose, replace, or retire them. `InfoCard` and `RouteCard` are candidate shared content-card compositions only if their distinct information and navigation roles remain stable after the card work. `PrimaryHero`, `CTASection`, and `SectionHeader` are patterns; each must make optional visual slots and heading semantics explicit rather than render empty structural regions or fixed heading levels.
+
+`Header`, `Footer`, and language/theme controls are site-shell patterns. They may depend on shared route/configuration infrastructure but never on modules or entity UI. `LanguageSwitcher` must be named for its real contract: a display-only locale indicator is not a switcher.
+
+#### Domain and module UI
+
+Domain UI renders an entity's facts and actions: `ProjectCard` remains project-owned and `ProductCard` remains product-owned. Article presentation belongs with an `article` entity when that entity is introduced; until then it remains blog-module UI. Module UI remains local when it carries service, offer, contact, or page-specific meaning: `ServiceCard`, `OfferCard`, `ContactForm`, `HomeHeroVisual`, and `IndexedItem` do not qualify for shared ownership.
+
+Route pages hand off to lower layers; they do not recreate design-system rules or absorb module composition. Module Page components compose their module's lower-layer UI while preserving the module boundary. Similar detail-page markup is not extracted until its common semantic contract is stable and materially reduces maintenance.
+
+### 9.3 Astro composition and API rules
+
+- Prefer native semantic HTML and Astro slots to prop-driven layout grammars. A pattern owns its fixed structure; named slots represent meaningful variable regions such as `visual`, `actions`, or `aside`.
+- Pass domain data into domain UI. Pass generic content or slots into shared UI. Do not pass a union of unrelated domain shapes to a shared component.
+- A variant changes one stable visual or behavioral dimension of the same semantic contract. A variant must not change the component's domain, landmark, heading hierarchy, or unrelated layout structure. Use a different composition when it does.
+- Heading level belongs to the consuming document outline. Shared patterns either accept an explicit, constrained heading element when reuse requires it or accept a heading slot. They never silently force a level that can invalidate a page outline.
+- Use `data-theme`, `data-tone`, and narrowly scoped semantic `data-*` attributes when CSS or native client behavior needs a stable state hook. Do not use them as arbitrary styling selectors or a replacement for component APIs.
+- Keep styling beside the component when it belongs to that component. Use global styles only for foundations and intentionally global editorial content rules.
+- Use PascalCase component names that state the responsibility, not the implementation technique. Avoid generic names such as `Base`, `Common`, `Generic`, or `Wrapper` unless the component is genuinely that layer.
+
+### 9.4 Dependency and promotion rules
+
+The architectural direction remains:
 
 ```text
-shared/ui/
-├── primitives/
-├── patterns/
-└── layout/
+pages -> modules -> entities -> shared
 ```
 
-Shared patterns may include:
+UI layers do not override this direction. Shared primitives, layout, compositions, patterns, and shell may import lower-level shared code only. Entity UI may use shared UI. Module UI may use entity and shared UI. A module cannot import sibling module UI. Pages can compose approved lower layers.
 
-- Button.
-- Tag.
-- Logo.
-- IconLink.
-- ThemeToggle.
-- LanguageSwitcher.
-- Header.
-- Footer.
-- CTASection.
-- Container.
-- Section.
+Keep a new UI piece local first. Promote it only when actual reuse, a stable cross-domain accessibility/behavior contract, or a clear maintenance reduction proves the boundary. Before promotion, remove domain vocabulary and verify that the resulting API remains smaller and clearer than two local implementations. Do not extract markup only because it looks similar, and do not create folders, barrels, registries, or future variants before a consumer requires them.
 
-### 9.2 Domain UI
+### 9.5 Audited current inventory and target ownership
 
-Examples:
+This inventory is the implementation baseline for the UI and Card System Works. “Target owner” defines the intended architecture, not an instruction to migrate it in this Work.
 
-```text
-entities/project/ui/ProjectCard.astro
-entities/article/ui/ArticleCard.astro
-modules/blog/ui/ArticleHeader.astro
-modules/contact/ui/ContactForm.astro
-```
+| Current component or surface | Classification | Target owner / audit decision |
+|---|---|---|
+| `global.css` | Foundation | `styles`; retain tokens and global editorial rules, remove hidden component-layout ownership during the relevant rebuild. Chakra Petch is the approved heading and display foundation. |
+| `types.js` | Foundation support | Shared type support only; duplicated action shapes should become local strict types or one proven shared contract. |
+| `Button`, `TextLink`, `Icon`, `Logo`, `Metadata`, `IdentityPlaceholder`, `MediaPlaceholder` | UI primitives | Shared primitives. Clarify link/button, icon, logo locale, metadata/eyebrow, and meaningful/decorative media contracts before preserving APIs. |
+| `Container`, `Section` | Layout primitives | Shared layout. Consolidate their contracts away from global utility classes; preserve explicit semantics. |
+| `ContentCard`, `MediaCard` | Candidate shared compositions | Shared content-card and media-presentation concerns are subject to the Card System Work. `ContentCard` survives only if the content-card family remains a real stable boundary. The current `MediaCard` implementation/API may be preserved, decomposed, replaced, or retired; only the need for a shared media-presentation concern is established. |
+| `InfoCard`, `RouteCard` | Shared compositions | Candidate shared content-card family; retain distinct roles only when their final contracts differ semantically. |
+| `SectionHeader`, `PrimaryHero`, `CTASection` | Shared patterns | Shared patterns; replace fixed headings, surface/tone coupling, and empty hero-grid behavior with explicit contracts. |
+| `ArticleHeader` | Editorial pattern | Blog module now; promote only if a real cross-domain editorial-header use emerges. |
+| `Header`, `Footer`, `LanguageSwitcher` | Site-shell pattern | Shared shell. Preserve shell ownership; replace misleading display-only language-switcher contract if it remains noninteractive. |
+| `ServiceCard` | Module UI | Services module; it is service-specific despite its current shared location. |
+| `ArticleCard` | Module UI | Blog module UI until a real article entity is introduced; it is not generic shared UI. |
+| `ProjectCard`, `FeaturedProject` | Domain UI | Project entity UI. `ProjectCard` is justified; `FeaturedProject` is catalog-only and must prove a production use or be retired rather than duplicate shared media behavior. |
+| `ProductCard` | Domain UI | Product entity UI; preserve only a locale-safe, outline-safe contract. |
+| `OfferCard`, `ContactForm`, `HomeHeroVisual`, `IndexedItem` | Module UI | Services, contact, home, and about respectively; no demonstrated shared boundary. |
+| `HomePage`, `AboutPage`, `ProductsPage`, `ProductDetailPage`, `ServicesPage`, `ServiceDetailPage`, `ProjectsPage`, `ProjectDetailPage`, `BlogIndexPage`, `BlogArticlePage`, `ContactPage` | Module page compositions | Their modules; they are not `src/pages` route entries. Detail-page resemblance alone is insufficient for a shared abstraction. |
+| `pages/ui.astro` | Route page | `pages`; it imports representative real components but must become an architecture-led reference, not a flat component showcase. |
+| `BaseLayout`, `404`, localized English inline pages | Shell/page consumers | Layouts/pages. English inline pages are an implementation drift to resolve in localization work, not a reason to weaken the shared layout contract. |
+| `ThemeToggle` | Required shared primitive, currently absent | Shared primitive when implemented. Its absence is implementation drift from the approved Header and theme contracts; this audit does not add it. |
 
-### 9.3 Extraction rule
-
-Extract/promote when a component:
-
-- repeats;
-- has behavior;
-- owns accessibility rules;
-- represents a stable design pattern;
-- materially reduces maintenance.
-
-Do not componentize every markup fragment.
+The current conflicts that must not be carried forward by default are: global CSS versus named layout ownership; the absent required `ThemeToggle`; `InfoCard`/`RouteCard` optional-prop overlap; the current `MediaCard`/`FeaturedProject` duplicated media composition; fixed heading levels in reusable components; `Section` surface-to-tone coupling; duplicated action types; and components whose names promise more behavior than they implement.
 
 ---
 
@@ -485,8 +537,10 @@ Spanish has no prefix:
 /proyectos/ai-product-builder
 /proyectos/soluciones-web
 /proyectos/[slug]
+/productos
+/productos/nerv
 /blog
-/trayectoria
+/sobre-mi
 /contacto
 ```
 
@@ -647,9 +701,7 @@ A future CMS may be considered only if a concrete non-technical editorial requir
 
 ### 13.7 Blog publishing
 
-V1 must not expose a primary-nav Blog link that leads to an empty published index.
-
-At least one approved published article is required before production navigation exposes Blog.
+Blog routes and content remain active, but Blog is excluded from primary navigation. At least one approved published article is required before the Blog is presented as published editorial content through contextual links or other approved discovery surfaces.
 
 ---
 
