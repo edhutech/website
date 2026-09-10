@@ -13,7 +13,7 @@ const { sections } = Astro.props as Props;
   <div class="catalog-sidebar__inner">
     <header class="catalog-sidebar__header">
       <div class="catalog-sidebar__identity">
-        <Logo /><span>UI System</span>
+        <Logo compact /><span>UI System</span>
       </div>
       <button
         class="catalog-sidebar__toggle"
@@ -304,13 +304,22 @@ const { sections } = Astro.props as Props;
   }
   :global(.catalog-shell[data-catalog-collapsed])
     .catalog-sidebar__identity
-    span,
+    > span,
+  :global(.catalog-shell[data-catalog-collapsed])
+    .catalog-sidebar__identity
+    .brand-lockup__name,
   :global(.catalog-shell[data-catalog-collapsed]) .catalog-sidebar__search,
   :global(.catalog-shell[data-catalog-collapsed]) .catalog-sidebar nav {
     display: none;
   }
   :global(.catalog-shell[data-catalog-collapsed]) .catalog-sidebar__inner {
     padding-inline: 0.75rem;
+  }
+  :global(.catalog-shell[data-catalog-collapsed]) .catalog-sidebar__identity {
+    justify-content: center;
+  }
+  :global(.catalog-shell[data-catalog-collapsed]) .catalog-sidebar__toggle {
+    width: 2.75rem;
   }
   .catalog-mobile-index {
     display: none;

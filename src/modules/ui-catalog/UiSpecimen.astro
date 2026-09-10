@@ -6,9 +6,11 @@ interface Props {
   owner: string;
   purpose: string;
   notes?: string;
+  builtWith?: string[];
+  usedBy?: string[];
 }
 
-const { id, name, classification, owner, purpose, notes } =
+const { id, name, classification, owner, purpose, notes, builtWith, usedBy } =
   Astro.props as Props;
 ---
 
@@ -21,6 +23,22 @@ const { id, name, classification, owner, purpose, notes } =
     <code class="ui-specimen__owner">{owner}</code>
   </header>
   <p class="ui-specimen__purpose">{purpose}</p>
+  {
+    (builtWith || usedBy) && (
+      <div class="ui-specimen__architecture">
+        {builtWith && (
+          <p>
+            <strong>Built with</strong> {builtWith.join(' / ')}
+          </p>
+        )}
+        {usedBy && (
+          <p>
+            <strong>Used by</strong> {usedBy.join(' / ')}
+          </p>
+        )}
+      </div>
+    )
+  }
   <div class="ui-specimen__render"><slot /></div>
   {
     notes && (
@@ -48,6 +66,7 @@ const { id, name, classification, owner, purpose, notes } =
   }
   .ui-specimen__header h3,
   .ui-specimen__purpose,
+  .ui-specimen__architecture p,
   .ui-specimen__notes,
   .ui-specimen__classification,
   .ui-specimen__owner {
@@ -67,9 +86,20 @@ const { id, name, classification, owner, purpose, notes } =
     text-align: right;
   }
   .ui-specimen__purpose,
+  .ui-specimen__architecture,
   .ui-specimen__notes {
     color: var(--text-secondary);
     line-height: 1.55;
+  }
+  .ui-specimen__architecture {
+    display: grid;
+    gap: 0.5rem;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: var(--type-label-size);
+  }
+  .ui-specimen__architecture strong {
+    color: var(--text-primary);
   }
   .ui-specimen__render {
     display: grid;

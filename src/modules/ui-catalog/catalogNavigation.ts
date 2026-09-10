@@ -17,7 +17,8 @@ export const catalogNavigation: CatalogNavigationSection[] = [
       { id: 'colors', label: 'Colors & Surfaces' },
       { id: 'typography', label: 'Typography' },
       { id: 'spacing', label: 'Spacing' },
-      { id: 'geometry', label: 'Borders / geometry' },
+      { id: 'geometry', label: 'Geometry' },
+      { id: 'theme-tone', label: 'Theme foundations' },
     ],
   },
   {
@@ -30,7 +31,11 @@ export const catalogNavigation: CatalogNavigationSection[] = [
       { id: 'icon', label: 'Icon' },
       { id: 'logo', label: 'Logo' },
       { id: 'media-placeholder', label: 'MediaPlaceholder' },
+      { id: 'identity-placeholder', label: 'IdentityPlaceholder' },
       { id: 'card', label: 'Card' },
+      { id: 'card-media', label: 'CardMedia' },
+      { id: 'card-content', label: 'CardContent' },
+      { id: 'card-footer', label: 'CardFooter' },
     ],
   },
   {
@@ -42,35 +47,53 @@ export const catalogNavigation: CatalogNavigationSection[] = [
     ],
   },
   {
-    id: 'compositions',
-    label: '04 COMPOSITIONS',
+    id: 'shared-compositions',
+    label: '04 SHARED COMPOSITIONS',
     items: [
       { id: 'info-card', label: 'InfoCard' },
       { id: 'route-card', label: 'RouteCard' },
-      { id: 'service-card', label: 'ServiceCard' },
-      { id: 'project-card', label: 'ProjectCard' },
-      { id: 'product-card', label: 'ProductCard' },
-      { id: 'article-card', label: 'ArticleCard' },
-      { id: 'offer-card', label: 'OfferCard' },
     ],
   },
   {
     id: 'patterns',
-    label: '05 PATTERNS',
+    label: '05 SHARED PATTERNS',
     items: [
       { id: 'section-header', label: 'SectionHeader' },
       { id: 'primary-hero', label: 'PrimaryHero' },
       { id: 'cta-section', label: 'CTASection' },
+    ],
+  },
+  {
+    id: 'shell',
+    label: '06 SHELL',
+    items: [
       { id: 'header', label: 'Header' },
       { id: 'footer', label: 'Footer' },
       { id: 'locale-indicator', label: 'LocaleIndicator' },
-      { id: 'contact-form', label: 'ContactForm' },
+    ],
+  },
+  {
+    id: 'domain',
+    label: '07 DOMAIN UI',
+    items: [
+      { id: 'service-card', label: 'ServiceCard' },
+      { id: 'project-card', label: 'ProjectCard' },
+      { id: 'product-card', label: 'ProductCard' },
+    ],
+  },
+  {
+    id: 'modules',
+    label: '08 MODULE UI',
+    items: [
+      { id: 'article-card', label: 'ArticleCard' },
       { id: 'article-header', label: 'ArticleHeader' },
+      { id: 'offer-card', label: 'OfferCard' },
+      { id: 'contact-form', label: 'ContactForm' },
     ],
   },
   {
     id: 'contexts',
-    label: '06 VERIFICATION CONTEXTS',
+    label: '09 VERIFICATION CONTEXTS',
     items: [
       { id: 'theme-tone', label: 'Theme and tone' },
       { id: 'responsive', label: 'Responsive behavior' },
