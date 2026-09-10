@@ -414,7 +414,7 @@ Layout primitives define width, spacing, grouping, and landmarks without decidin
 
 #### Compositions and patterns
 
-A composition combines primitives/layout into a stable visual role without entity-specific data. A pattern is a larger cross-domain arrangement with a stable editorial, shell, or interaction responsibility. Media presentation, including meaningful/decorative fallback behavior, is a proven shared concern because several unrelated domain cards need it. The current `MediaCard` component and API are not canonical: the Card System Work may preserve, decompose, replace, or retire them. `InfoCard` and `RouteCard` are candidate shared content-card compositions only if their distinct information and navigation roles remain stable after the card work. `PrimaryHero`, `CTASection`, and `SectionHeader` are patterns; each must make optional visual slots and heading semantics explicit rather than render empty structural regions or fixed heading levels.
+A composition combines primitives/layout into a stable visual role without entity-specific data. A pattern is a larger cross-domain arrangement with a stable editorial, shell, or interaction responsibility. Card structure is a proven shared concern: `Card`, `CardContent`, `CardFooter`, and `CardMedia` provide the production anatomy, while `InfoCard` and `RouteCard` remain shared semantic compositions with distinct information and navigation roles. `ContentCard` and `MediaCard` are retired. Card parents own row relationships; Card owns row fill and internal growth, and `CardFooter` provides bottom action alignment where applicable. `PrimaryHero`, `CTASection`, and `SectionHeader` are patterns; each must make optional visual slots and heading semantics explicit rather than render empty structural regions or fixed heading levels.
 
 `Header`, `Footer`, and language/theme controls are site-shell patterns. They may depend on shared route/configuration infrastructure but never on modules or entity UI. `LanguageSwitcher` must be named for its real contract: a display-only locale indicator is not a switcher.
 
@@ -456,14 +456,14 @@ This inventory is the implementation baseline for the UI and Card System Works. 
 | `types.js` | Foundation support | Shared type support only; duplicated action shapes should become local strict types or one proven shared contract. |
 | `Button`, `TextLink`, `Icon`, `Logo`, `Metadata`, `IdentityPlaceholder`, `MediaPlaceholder` | UI primitives | Shared primitives. Clarify link/button, icon, logo locale, metadata/eyebrow, and meaningful/decorative media contracts before preserving APIs. |
 | `Container`, `Section` | Layout primitives | Shared layout. Consolidate their contracts away from global utility classes; preserve explicit semantics. |
-| `ContentCard`, `MediaCard` | Candidate shared compositions | Shared content-card and media-presentation concerns are subject to the Card System Work. `ContentCard` survives only if the content-card family remains a real stable boundary. The current `MediaCard` implementation/API may be preserved, decomposed, replaced, or retired; only the need for a shared media-presentation concern is established. |
+| `Card`, `CardContent`, `CardFooter`, `CardMedia` | Shared UI primitives | The canonical business-agnostic Card anatomy. Card owns surface, row fill, media footprint, and internal growth; parent layouts own relationships between cards. `CardFooter` aligns bottom actions where the contract calls for it. |
 | `InfoCard`, `RouteCard` | Shared compositions | Candidate shared content-card family; retain distinct roles only when their final contracts differ semantically. |
 | `SectionHeader`, `PrimaryHero`, `CTASection` | Shared patterns | Shared patterns; replace fixed headings, surface/tone coupling, and empty hero-grid behavior with explicit contracts. |
 | `ArticleHeader` | Editorial pattern | Blog module now; promote only if a real cross-domain editorial-header use emerges. |
 | `Header`, `Footer`, `LanguageSwitcher` | Site-shell pattern | Shared shell. Preserve shell ownership; replace misleading display-only language-switcher contract if it remains noninteractive. |
 | `ServiceCard` | Domain UI | Service entity UI; Home's service-specific production use proves a presentation boundary without requiring a broader service data model. |
 | `ArticleCard` | Module UI | Blog module UI until a real article entity is introduced; it is not generic shared UI. |
-| `ProjectCard`, `FeaturedProject` | Domain UI | Project entity UI. `ProjectCard` is justified; `FeaturedProject` is catalog-only and must prove a production use or be retired rather than duplicate shared media behavior. |
+| `ProjectCard` | Domain UI | Project entity UI. |
 | `ProductCard` | Domain UI | Product entity UI; preserve only a locale-safe, outline-safe contract. |
 | `OfferCard`, `ContactForm`, `HomeHeroVisual`, `IndexedItem` | Module UI | Services, contact, home, and about respectively; no demonstrated shared boundary. |
 | `HomePage`, `AboutPage`, `ProductsPage`, `ProductDetailPage`, `ServicesPage`, `ServiceDetailPage`, `ProjectsPage`, `ProjectDetailPage`, `BlogIndexPage`, `BlogArticlePage`, `ContactPage` | Module page compositions | Their modules; they are not `src/pages` route entries. Detail-page resemblance alone is insufficient for a shared abstraction. |
@@ -471,7 +471,7 @@ This inventory is the implementation baseline for the UI and Card System Works. 
 | `BaseLayout`, `404`, localized English inline pages | Shell/page consumers | Layouts/pages. English inline pages are an implementation drift to resolve in localization work, not a reason to weaken the shared layout contract. |
 | `ThemeToggle` | Required shared primitive, currently absent | Shared primitive when implemented. Its absence is implementation drift from the approved Header and theme contracts; this audit does not add it. |
 
-The current conflicts that must not be carried forward by default are: global CSS versus named layout ownership; the absent required `ThemeToggle`; `InfoCard`/`RouteCard` optional-prop overlap; the current `MediaCard`/`FeaturedProject` duplicated media composition; fixed heading levels in reusable components; `Section` surface-to-tone coupling; duplicated action types; and components whose names promise more behavior than they implement.
+The current conflicts that must not be carried forward by default are: global CSS versus named layout ownership; the absent required `ThemeToggle`; `InfoCard`/`RouteCard` optional-prop overlap; fixed heading levels in reusable components; `Section` surface-to-tone coupling; duplicated action types; and components whose names promise more behavior than they implement.
 
 ---
 

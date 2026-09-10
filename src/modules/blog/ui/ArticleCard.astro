@@ -1,6 +1,9 @@
 ---
 import type { MediaSource } from '@shared/media/source';
-import MediaCard from '@shared/ui/compositions/MediaCard.astro';
+import Card from '@shared/ui/primitives/Card.astro';
+import CardContent from '@shared/ui/primitives/CardContent.astro';
+import CardFooter from '@shared/ui/primitives/CardFooter.astro';
+import CardMedia from '@shared/ui/primitives/CardMedia.astro';
 import Metadata from '@shared/ui/primitives/Metadata.astro';
 import TextLink from '@shared/ui/primitives/TextLink.astro';
 
@@ -34,31 +37,37 @@ const {
 ---
 
 <article class="article-card" data-tone={tone}>
-  <MediaCard media={media} tone={tone}>
-    <div class="article-card__content">
-      <Metadata tone={tone}>
-        {publicationLabel} · <time datetime={publishedDateTime}
-          >{publishedAt}</time
-        >
-      </Metadata>
-      {
-        updatedAt && updatedLabel && (
-          <p class="article-card__updated">
-            {updatedLabel} · <time datetime={updatedDateTime}>{updatedAt}</time>
-          </p>
-        )
-      }
-      <h3 class="type-h4">{title}</h3>
-      {description && <p class="article-card__description">{description}</p>}
-      <TextLink href={action.href} tone={tone}>{action.label}</TextLink>
-    </div>
-  </MediaCard>
+  <Card tone={tone}>
+    <CardMedia media={media} tone={tone} />
+    <CardContent>
+      <div class="article-card__content">
+        <Metadata tone={tone}>
+          {publicationLabel} · <time datetime={publishedDateTime}
+            >{publishedAt}</time
+          >
+        </Metadata>
+        {
+          updatedAt && updatedLabel && (
+            <p class="article-card__updated">
+              {updatedLabel} ·{' '}
+              <time datetime={updatedDateTime}>{updatedAt}</time>
+            </p>
+          )
+        }
+        <h3 class="type-h4">{title}</h3>
+        {description && <p class="article-card__description">{description}</p>}
+      </div>
+    </CardContent>
+    <CardFooter
+      ><TextLink href={action.href} tone={tone}>{action.label}</TextLink
+      ></CardFooter
+    >
+  </Card>
 </article>
 
 <style>
   .article-card__content {
     display: grid;
-    min-height: 100%;
     align-content: start;
     gap: 1rem;
   }
@@ -89,9 +98,5 @@ const {
     font-family: var(--font-mono);
     font-size: var(--type-label-size);
     line-height: 1.4;
-  }
-
-  .article-card :global(.signal-link) {
-    margin-top: auto;
   }
 </style>

@@ -1,6 +1,10 @@
 ---
-import type { MediaSource } from '@shared/media/source';
-import MediaCard from '@shared/ui/compositions/MediaCard.astro';
+import { getMediaUrl, type MediaSource } from '@shared/media/source';
+import Card from '@shared/ui/primitives/Card.astro';
+import CardContent from '@shared/ui/primitives/CardContent.astro';
+import CardFooter from '@shared/ui/primitives/CardFooter.astro';
+import CardMedia from '@shared/ui/primitives/CardMedia.astro';
+import IdentityPlaceholder from '@shared/ui/primitives/IdentityPlaceholder.astro';
 import Metadata from '@shared/ui/primitives/Metadata.astro';
 import TextLink from '@shared/ui/primitives/TextLink.astro';
 
@@ -37,35 +41,67 @@ const identityName = clientLabel ?? name;
 ---
 
 <article class="project-card" data-tone={tone}>
-  <MediaCard
-    media={media}
-    identityMedia={logoImage}
-    identityName={identityName}
-    tone={tone}
-  >
-    <div class="project-card__content">
-      {metadata && <Metadata tone={tone}>{metadata}</Metadata>}
+  <Card tone={tone}>
+    <CardMedia media={media} tone={tone}>
       {
-        headingLevel === 4 ? (
-          <h4 class="type-h4">{title}</h4>
-        ) : (
-          <h3 class="type-h4">{title}</h3>
+        identityName && (
+          <div class="project-card__identity" slot="overlay">
+            {logoImage ? (
+              <img src={getMediaUrl(logoImage)} alt={logoImage.alt} />
+            ) : (
+              <IdentityPlaceholder name={identityName} tone={tone} />
+            )}
+          </div>
         )
       }
-      <p>{description}</p>
-      <TextLink href={action.href} tone={tone} ariaLabel={action.ariaLabel}>
-        {action.label}
-      </TextLink>
-    </div>
-  </MediaCard>
+    </CardMedia>
+    <CardContent>
+      <div class="project-card__content">
+        {metadata && <Metadata tone={tone}>{metadata}</Metadata>}
+        {
+          headingLevel === 4 ? (
+            <h4 class="type-h4">{title}</h4>
+          ) : (
+            <h3 class="type-h4">{title}</h3>
+          )
+        }
+        <p>{description}</p>
+      </div>
+    </CardContent>
+    <CardFooter
+      ><TextLink href={action.href} tone={tone} ariaLabel={action.ariaLabel}
+        >{action.label}</TextLink
+      ></CardFooter
+    >
+  </Card>
 </article>
 
 <style>
   .project-card__content {
     display: grid;
-    min-height: 100%;
     align-content: start;
     gap: 1rem;
+  }
+
+  .project-card__identity {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: flex;
+    align-items: center;
+    max-width: min(calc(100% - 1.5rem), 12rem);
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-raised);
+  }
+
+  .project-card__identity :global(img) {
+    display: block;
+    width: min(100%, 8rem);
+    max-height: 2rem;
+    object-fit: contain;
+    object-position: left center;
   }
 
   .project-card h3,

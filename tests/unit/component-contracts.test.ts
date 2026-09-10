@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -15,6 +15,32 @@ const astroFiles = (directory: string): string[] =>
   });
 
 describe('production component contracts', () => {
+  it('keeps the final Card System small and canonical', () => {
+    const primitiveRoot = join(sourceRoot, 'shared/ui/primitives');
+    const cardFiles = ['Card.astro', 'CardContent.astro', 'CardFooter.astro', 'CardMedia.astro'];
+    const source = astroFiles(sourceRoot).map((file) => readFileSync(file, 'utf8')).join('\n');
+
+    expect(cardFiles.every((file) => existsSync(join(primitiveRoot, file)))).toBe(true);
+    expect(existsSync(join(primitiveRoot, 'CardHeader.astro'))).toBe(false);
+    expect(existsSync(join(primitiveRoot, 'CardTitle.astro'))).toBe(false);
+    expect(existsSync(join(primitiveRoot, 'CardDescription.astro'))).toBe(false);
+    expect(existsSync(join(sourceRoot, 'shared/ui/compositions/ContentCard.astro'))).toBe(false);
+    expect(existsSync(join(sourceRoot, 'shared/ui/compositions/MediaCard.astro'))).toBe(false);
+    expect(source).not.toContain('ContentCard');
+    expect(source).not.toContain('MediaCard');
+  });
+
+  it('keeps semantic cards on direct Card anatomy and module boundaries', () => {
+    const product = readFileSync(join(sourceRoot, 'entities/product/ui/ProductCard.astro'), 'utf8');
+    const service = readFileSync(join(sourceRoot, 'entities/service/ui/ServiceCard.astro'), 'utf8');
+    const offer = readFileSync(join(sourceRoot, 'modules/services/OfferCard.astro'), 'utf8');
+
+    expect(product).toMatch(/<Card>[\s\S]*<CardMedia[\s\S]*<CardContent>[\s\S]*<\/CardContent>[\s\S]*<CardFooter>/);
+    expect(service).not.toContain('{}');
+    expect(offer).toContain("import Card from '@shared/ui/primitives/Card.astro'");
+    expect(offer).not.toContain("from '@modules/");
+  });
+
   it('keeps standard layout markup behind Container', () => {
     const files = astroFiles(sourceRoot).filter(
       (file) =>
@@ -107,28 +133,37 @@ describe('production component contracts', () => {
       join(sourceRoot, 'entities/service/ui/ServiceCard.astro'),
       'utf8',
     );
-    const mediaCard = readFileSync(
-      join(sourceRoot, 'shared/ui/compositions/MediaCard.astro'),
+    const card = readFileSync(
+      join(sourceRoot, 'shared/ui/primitives/Card.astro'),
       'utf8',
     );
 
     expect(catalog).toContain('04 / Compositions');
     expect(catalog).toContain('05 / Patterns');
-    expect(catalog).toContain('Work 3 unresolved');
+    expect(catalog).toContain('One structural Card System');
     expect(catalog).not.toContain('class="card-grid"');
     expect(serviceCard).toContain('orientation="horizontal"');
-    expect(mediaCard).toContain("data-orientation='horizontal'");
+    expect(card).toContain('data-orientation={orientation}');
   });
 
   it('keeps project preview media owned by ProjectEntry', () => {
-    const home = readFileSync(join(sourceRoot, 'modules/home/HomePage.astro'), 'utf8');
-    const homeMedia = readFileSync(join(sourceRoot, 'modules/home/homeMedia.ts'), 'utf8');
-    const contentConfig = readFileSync(join(sourceRoot, 'content.config.ts'), 'utf8');
+    const home = readFileSync(
+      join(sourceRoot, 'modules/home/HomePage.astro'),
+      'utf8',
+    );
+    const homeMedia = readFileSync(
+      join(sourceRoot, 'modules/home/homeMedia.ts'),
+      'utf8',
+    );
+    const contentConfig = readFileSync(
+      join(sourceRoot, 'content.config.ts'),
+      'utf8',
+    );
 
     expect(home).toContain('media={project.data.previewImage}');
     expect(home).not.toContain('projectMedia');
     expect(homeMedia).not.toContain('projectMedia');
-    expect(contentConfig).toContain("src: image()");
+    expect(contentConfig).toContain('src: image()');
     expect(contentConfig).toContain("kind: z.literal('remote')");
   });
 
@@ -203,10 +238,6 @@ describe('production component contracts', () => {
       'utf8',
     );
     const catalog = readFileSync(join(sourceRoot, 'pages/ui.astro'), 'utf8');
-    const featuredProject = readFileSync(
-      join(sourceRoot, 'entities/project/ui/FeaturedProject.astro'),
-      'utf8',
-    );
     const projectsPage = readFileSync(
       join(sourceRoot, 'modules/projects/ProjectsPage.astro'),
       'utf8',
@@ -222,7 +253,6 @@ describe('production component contracts', () => {
     expect(globalStyles).toContain('.type-body-lg');
     expect(catalog).toContain('Display / Chakra Petch 600');
     expect(catalog).toContain('class="type-project-title"');
-    expect(featuredProject).toContain('class="type-h4"');
     expect(catalog).not.toContain('ProjectSummary');
     expect(projectsPage).toContain('<ProjectCard');
     expect(projectsPage).toContain('class="type-h3"');

@@ -1,5 +1,6 @@
 ---
-import ContentCard from './ContentCard.astro';
+import Card from '@shared/ui/primitives/Card.astro';
+import CardContent from '@shared/ui/primitives/CardContent.astro';
 import Metadata from '@shared/ui/primitives/Metadata.astro';
 
 type Props = {
@@ -20,20 +21,22 @@ const {
 ---
 
 <article class="info-card" data-tone={tone}>
-  <ContentCard tone={tone}>
-    <div class="info-card__content">
-      {
-        index && (
-          <span class="info-card__index" aria-hidden="true">
-            {index}
-          </span>
-        )
-      }
-      {metadata && <Metadata tone={tone}>{metadata}</Metadata>}
-      <h3 class="type-h5">{title}</h3>
-      <p>{description}</p>
-    </div>
-  </ContentCard>
+  <Card tone={tone}>
+    <CardContent>
+      <div class="info-card__content">
+        {
+          index && (
+            <span class="info-card__index" aria-hidden="true">
+              {index}
+            </span>
+          )
+        }
+        {metadata && <Metadata tone={tone}>{metadata}</Metadata>}
+        <h3 class="type-h5">{title}</h3>
+        <p>{description}</p>
+      </div>
+    </CardContent>
+  </Card>
 </article>
 
 <style>

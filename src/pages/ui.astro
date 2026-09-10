@@ -16,7 +16,6 @@ import InfoCard from '@shared/ui/compositions/InfoCard.astro';
 import Icon from '@shared/ui/primitives/Icon.astro';
 import PrimaryHero from '@shared/ui/patterns/PrimaryHero.astro';
 import ProjectCard from '@entities/project/ui/ProjectCard.astro';
-import FeaturedProject from '@entities/project/ui/FeaturedProject.astro';
 import ProductCard from '@entities/product/ui/ProductCard.astro';
 import RouteCard from '@shared/ui/compositions/RouteCard.astro';
 import Section from '@shared/ui/layout/Section.astro';
@@ -25,12 +24,6 @@ import ServiceCard from '@entities/service/ui/ServiceCard.astro';
 import TextLink from '@shared/ui/primitives/TextLink.astro';
 import OfferCard from '@modules/services/OfferCard.astro';
 import ContactForm from '@modules/contact/ContactForm.astro';
-import { getCollection } from 'astro:content';
-
-const projects = await getCollection('projects');
-const demoProject = projects.find(
-  (project) => project.data.projectId === 'nerv',
-);
 const action = { label: 'Inspect pattern', href: '#compositions' };
 ---
 
@@ -278,19 +271,27 @@ const action = { label: 'Inspect pattern', href: '#compositions' };
       <section class="catalog-section" id="compositions">
         <Container>
           <p class="eyebrow">04 / Compositions</p><h2 class="type-h2">
-            Current production presentations, not a Card System decision.
+            One structural Card System, composed by domain and module UI.
           </h2>
           <p class="catalog-note">
             Shared composition candidates live in
             <code>src/shared/ui/compositions</code>. Domain and module UI is
             shown with its production owner and is not shared by catalog use.
-            Card-related contracts remain explicitly open for Work 3.
+            Card primitives own structure, surface, media footprint, and
+            row-fill behavior. Semantic cards own their domain meaning.
           </p>
           <section class="card-family" aria-labelledby="content-cards-title">
-            <Metadata>Domain and module UI / ownership labels</Metadata>
+            <Metadata>Shared Card anatomy / domain compositions</Metadata>
             <h3 id="content-cards-title" class="type-h5">
-              RouteCard / InfoCard
+              Card, CardContent, CardFooter, CardMedia
             </h3>
+            <p class="catalog-note">
+              Compose <code>Card</code> with slots for structure. Use
+              <code>CardContent</code> for growing copy, <code>CardFooter</code>
+              for actions, and <code>CardMedia</code> only when the presentation needs
+              a media region. The parent grid owns row stretching; the Card fills
+              that row and its footer stays at the bottom.
+            </p>
             <div class="content-card-grid">
               <RouteCard
                 index="01"
@@ -309,7 +310,9 @@ const action = { label: 'Inspect pattern', href: '#compositions' };
             </div>
           </section>
           <section class="card-family" aria-labelledby="media-cards-title">
-            <Metadata>Card-adjacent production UI / Work 3 unresolved</Metadata>
+            <Metadata
+              >Entity and module UI / shared structure composed locally</Metadata
+            >
             <h3 id="media-cards-title" class="type-h5">ServiceCard</h3>
             <div class="service-card-specimen">
               <Metadata>Horizontal service presentation</Metadata>
@@ -378,43 +381,6 @@ const action = { label: 'Inspect pattern', href: '#compositions' };
                 />
               </div>
             </div>
-          </section>
-          <section
-            class="card-family"
-            aria-labelledby="featured-projects-title"
-          >
-            <Metadata>Project entity UI / catalog-only FeaturedProject</Metadata
-            >
-            <h3 id="featured-projects-title" class="type-h5">
-              FeaturedProject
-            </h3>
-            {
-              demoProject && (
-                <div class="featured-projects">
-                  <>
-                    <div>
-                      <>
-                        <Metadata>Media left</Metadata>
-                        <FeaturedProject
-                          project={demoProject}
-                          action={action}
-                        />
-                      </>
-                    </div>
-                    <div>
-                      <>
-                        <Metadata>Media right</Metadata>
-                        <FeaturedProject
-                          project={demoProject}
-                          mediaPosition="right"
-                          action={action}
-                        />
-                      </>
-                    </div>
-                  </>
-                </div>
-              )
-            }
           </section>
           <section class="card-family" aria-labelledby="offer-cards-title">
             <Metadata>Services module UI / OfferCard</Metadata>
@@ -688,8 +654,7 @@ const action = { label: 'Inspect pattern', href: '#compositions' };
   .content-card-grid,
   .vertical-media-grid,
   .offer-card-grid,
-  .service-variants,
-  .featured-projects {
+  .service-variants {
     display: grid;
     gap: 1rem;
     margin-top: 1rem;
@@ -710,13 +675,9 @@ const action = { label: 'Inspect pattern', href: '#compositions' };
     grid-template-columns: repeat(2, minmax(0, 1fr));
     margin-top: 2rem;
   }
-  .service-variants > div,
-  .featured-projects > div {
+  .service-variants > div {
     display: grid;
     gap: 0.75rem;
-  }
-  .featured-projects {
-    gap: 2rem;
   }
   .figure-placeholder {
     display: grid;

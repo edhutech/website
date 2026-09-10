@@ -1,4 +1,7 @@
 ---
+import Card from '@shared/ui/primitives/Card.astro';
+import CardContent from '@shared/ui/primitives/CardContent.astro';
+import CardFooter from '@shared/ui/primitives/CardFooter.astro';
 import Metadata from '@shared/ui/primitives/Metadata.astro';
 import Icon from '@shared/ui/primitives/Icon.astro';
 import TextLink from '@shared/ui/primitives/TextLink.astro';
@@ -10,6 +13,7 @@ interface Props {
   primaryTerm?: string;
   supportingTerms?: string[];
   action?: { label: string; href: string; ariaLabel?: string };
+  tone?: 'default' | 'inverse';
 }
 
 const {
@@ -19,45 +23,49 @@ const {
   primaryTerm,
   supportingTerms = [],
   action,
+  tone = 'default',
 } = Astro.props as Props;
 ---
 
-<article class="offer-card">
-  {metadata && <Metadata>{metadata}</Metadata>}
-  <h3 class="type-h4">{title}</h3>
-  {primaryTerm && <p class="offer-card__primary-term type-h3">{primaryTerm}</p>}
-  <p class="offer-card__description">{description}</p>
-  {
-    supportingTerms.length > 0 && (
-      <ul>
-        {supportingTerms.map((term) => (
-          <li>
-            <Icon name="check" size={18} />
-            <span>{term}</span>
-          </li>
-        ))}
-      </ul>
-    )
-  }
-  {
-    action && (
-      <TextLink href={action.href} ariaLabel={action.ariaLabel}>
-        {action.label}
-      </TextLink>
-    )
-  }
+<article class="offer-card" data-tone={tone}>
+  <Card tone={tone}>
+    <CardContent>
+      {metadata && <Metadata>{metadata}</Metadata>}
+      <h3 class="type-h4">{title}</h3>
+      {
+        primaryTerm && (
+          <p class="offer-card__primary-term type-h3">{primaryTerm}</p>
+        )
+      }
+      <p class="offer-card__description">{description}</p>
+      {
+        supportingTerms.length > 0 && (
+          <ul>
+            {supportingTerms.map((term) => (
+              <li>
+                <Icon name="check" size={18} />
+                <span>{term}</span>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </CardContent>
+    {
+      action && (
+        <CardFooter>
+          <TextLink href={action.href} tone={tone} ariaLabel={action.ariaLabel}>
+            {action.label}
+          </TextLink>
+        </CardFooter>
+      )
+    }
+  </Card>
 </article>
 
 <style>
   .offer-card {
-    display: grid;
-    min-height: 100%;
-    grid-template-rows: auto auto auto minmax(4.5rem, auto) 1fr auto;
-    gap: 1rem;
-    padding: clamp(1.5rem, 4vw, 2.5rem);
-    border: 1px solid var(--border-subtle);
-    background: var(--surface-raised);
-    color: var(--text-primary);
+    min-width: 0;
   }
 
   .offer-card h3 {
@@ -101,9 +109,5 @@ const {
   .offer-card li :global(svg) {
     flex: 0 0 auto;
     color: var(--accent-text);
-  }
-
-  .offer-card :global(.signal-link) {
-    margin-top: auto;
   }
 </style>

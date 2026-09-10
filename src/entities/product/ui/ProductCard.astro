@@ -1,5 +1,8 @@
 ---
-import MediaCard from '@shared/ui/compositions/MediaCard.astro';
+import Card from '@shared/ui/primitives/Card.astro';
+import CardContent from '@shared/ui/primitives/CardContent.astro';
+import CardFooter from '@shared/ui/primitives/CardFooter.astro';
+import CardMedia from '@shared/ui/primitives/CardMedia.astro';
 import Metadata from '@shared/ui/primitives/Metadata.astro';
 import TextLink from '@shared/ui/primitives/TextLink.astro';
 import type { Product } from '../types';
@@ -9,72 +12,75 @@ const { product, href } = Astro.props as Props;
 ---
 
 <article class="product-card">
-  <MediaCard media={product.media} mediaFit="contain">
-    <div class="product-card__content">
-      <div class="product-card__labels">
-        <Metadata>{product.category}</Metadata>
-        <span class="product-card__status">{product.status}</span>
+  <Card>
+    <CardMedia media={product.media} fit="contain" />
+    <CardContent>
+      <div class="product-card__content">
+        <div class="product-card__labels">
+          <Metadata>{product.category}</Metadata>
+          <span class="product-card__status">{product.status}</span>
+        </div>
+        <h2 class="type-h4">{product.name}</h2>
+        <p>{product.description}</p>
       </div>
-      <h2 class="type-h4">{product.name}</h2>
-      <p>{product.description}</p>
+    </CardContent>
+    <CardFooter>
       <div class="product-card__meta">
         <span>{product.type}</span>
         <TextLink href={href}>Explorar producto</TextLink>
       </div>
-    </div>
-  </MediaCard>
+    </CardFooter>
+  </Card>
+
+  <style>
+    .product-card__content {
+      display: grid;
+      align-content: start;
+      gap: 1rem;
+    }
+
+    .product-card__labels,
+    .product-card__meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .product-card h2,
+    .product-card p {
+      margin: 0;
+    }
+
+    .product-card h2 {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+    }
+
+    .product-card p {
+      display: -webkit-box;
+      overflow: hidden;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 4;
+    }
+
+    .product-card__status,
+    .product-card__meta > span {
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: var(--type-label-size);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .product-card__meta {
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+  </style>
 </article>
-
-<style>
-  .product-card__content {
-    display: grid;
-    min-height: 100%;
-    align-content: start;
-    gap: 1rem;
-  }
-
-  .product-card__labels,
-  .product-card__meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-
-  .product-card h2,
-  .product-card p {
-    margin: 0;
-  }
-
-  .product-card h2 {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-  }
-
-  .product-card p {
-    display: -webkit-box;
-    overflow: hidden;
-    color: var(--text-secondary);
-    line-height: 1.6;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 4;
-  }
-
-  .product-card__status,
-  .product-card__meta > span {
-    color: var(--text-secondary);
-    font-family: var(--font-mono);
-    font-size: var(--type-label-size);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .product-card__meta {
-    margin-top: auto;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border-subtle);
-  }
-</style>

@@ -1,0 +1,80 @@
+---
+import { getMediaUrl, type MediaSource } from '@shared/media/source';
+import MediaPlaceholder from './MediaPlaceholder.astro';
+
+interface Props {
+  media?: MediaSource | null;
+  fit?: 'cover' | 'contain';
+  aspect?: 'wide' | 'preview';
+  tone?: 'default' | 'inverse';
+}
+
+const {
+  media,
+  fit = 'cover',
+  aspect = 'wide',
+  tone = 'default',
+} = Astro.props as Props;
+const hasSlot = Astro.slots.has('default');
+---
+
+<div class="card-media" data-fit={fit} data-aspect={aspect}>
+  {
+    media ? (
+      <img src={getMediaUrl(media)} alt={media.alt} />
+    ) : hasSlot ? (
+      <slot />
+    ) : (
+      <MediaPlaceholder tone={tone} />
+    )
+  }
+  <slot name="overlay" />
+</div>
+
+<style>
+  .card-media {
+    position: relative;
+    display: grid;
+    min-width: 0;
+    aspect-ratio: 5 / 2;
+    place-items: center;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--surface-soft);
+  }
+
+  .card-media[data-aspect='preview'] {
+    aspect-ratio: 16 / 9;
+  }
+
+  .card-media :global(img),
+  .card-media :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: var(--card-media-fit, cover);
+  }
+
+  .card-media[data-fit='contain'] :global(img),
+  .card-media[data-fit='contain'] :global(svg) {
+    object-fit: contain;
+  }
+
+  :global(.card[data-orientation='horizontal']) .card-media {
+    height: 100%;
+    aspect-ratio: auto;
+    grid-row: 1 / span 2;
+    border-bottom: 0;
+    border-inline-end: 1px solid var(--border-subtle);
+  }
+
+  @media (max-width: 47.999rem) {
+    :global(.card[data-orientation='horizontal']) .card-media {
+      height: auto;
+      aspect-ratio: 5 / 2;
+      grid-row: auto;
+      border-bottom: 1px solid var(--border-subtle);
+      border-inline-end: 0;
+    }
+  }
+</style>

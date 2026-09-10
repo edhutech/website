@@ -553,14 +553,13 @@ The catalog's information architecture mirrors the canonical component taxonomy:
 │   ├── TextLink
 │   ├── Metadata
 │   ├── Icon
-│   └── Card primitives (only once their contract is defined)
+│   └── Card primitives (Card, CardContent, CardFooter, CardMedia)
 ├── Layout primitives
 │   ├── Container
 │   └── Section
 ├── Compositions
-│   ├── Content-card compositions
-│   ├── Media-presentation compositions
-│   ├── Featured compositions
+│   ├── Info card and route card compositions
+│   ├── Entity and module card presentations
 │   └── Commercial compositions
 ├── Patterns
 │   ├── Section header
@@ -585,7 +584,7 @@ Every documented real component shows only the information needed to understand 
 
 `/ui` may demonstrate a domain component when that component is part of the production system, but it labels the component's domain owner. It does not promote domain UI into shared UI merely by displaying it. It may show a pattern in isolation; it must not reconstruct complete production pages to do so.
 
-Foundations demonstrate semantic tokens and their visual roles, never arbitrary token permutations. UI primitives demonstrate their native state model. Layout primitives demonstrate boundaries and rhythm without nesting fake page structure. Compositions demonstrate stable visual roles, not a flattened list called “cards.” The composition-family labels are catalog taxonomy only: they do not require preservation of `ContentCard`, `MediaCard`, or any current implementation abstraction. Patterns demonstrate how primitives and compositions work together while preserving their ownership. The catalog must make the distinction among primitives, compositions, patterns, and domain UI visible in its headings and supporting notes.
+Foundations demonstrate semantic tokens and their visual roles, never arbitrary token permutations. UI primitives demonstrate their native state model, including the canonical `Card` anatomy. Layout primitives demonstrate boundaries and rhythm without nesting fake page structure. Compositions demonstrate stable visual roles, not a flattened list called “cards.” `ContentCard` and `MediaCard` are retired; semantic cards remain owned by their entity or module. Patterns demonstrate how primitives and compositions work together while preserving their ownership. The catalog must make the distinction among primitives, compositions, patterns, and domain UI visible in its headings and supporting notes.
 
 The catalog remains able to review palette/contrast, typography, spacing, Light/Dark, default/inverse tone, interactive states, desktop/mobile behavior, keyboard focus, reduced motion, navigation shell, forms, project/article presentations, and representative long-form editorial content. It must use the actual production contract for each demonstrated surface; a component that is experimental, catalog-only, or has no approved production placement is explicitly marked as such rather than treated as canonical.
 

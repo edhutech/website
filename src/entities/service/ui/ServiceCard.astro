@@ -1,6 +1,9 @@
 ---
 import type { MediaSource } from '@shared/media/source';
-import MediaCard from '@shared/ui/compositions/MediaCard.astro';
+import Card from '@shared/ui/primitives/Card.astro';
+import CardContent from '@shared/ui/primitives/CardContent.astro';
+import CardFooter from '@shared/ui/primitives/CardFooter.astro';
+import CardMedia from '@shared/ui/primitives/CardMedia.astro';
 import Metadata from '@shared/ui/primitives/Metadata.astro';
 import TextLink from '@shared/ui/primitives/TextLink.astro';
 
@@ -25,32 +28,32 @@ const hasMediaSlot = Astro.slots.has('media');
 ---
 
 <article class="service-card" data-tone={tone}>
-  <MediaCard
-    media={media}
-    mediaFit="contain"
-    tone={tone}
-    orientation="horizontal"
-  >
-    {hasMediaSlot && <slot name="media" slot="media" />}
-    <div class="service-card__content">
-      {metadata && <Metadata tone={tone}>{metadata}</Metadata>}
-      <h3 class="type-h4">{title}</h3>
-      <p>{description}</p>
-      {
-        action && (
+  <Card tone={tone} orientation="horizontal">
+    <CardMedia media={media} fit="contain" tone={tone}>
+      {hasMediaSlot && <slot name="media" />}
+    </CardMedia>
+    <CardContent>
+      <div class="service-card__content">
+        {metadata && <Metadata tone={tone}>{metadata}</Metadata>}
+        <h3 class="type-h4">{title}</h3>
+        <p>{description}</p>
+      </div>
+    </CardContent>
+    {
+      action && (
+        <CardFooter>
           <TextLink href={action.href} tone={tone} ariaLabel={action.ariaLabel}>
             {action.label}
           </TextLink>
-        )
-      }
-    </div>
-  </MediaCard>
+        </CardFooter>
+      )
+    }
+  </Card>
 </article>
 
 <style>
   .service-card__content {
     display: grid;
-    min-height: 100%;
     align-content: start;
     gap: 1rem;
   }
@@ -68,9 +71,5 @@ const hasMediaSlot = Astro.slots.has('media');
     max-width: 42ch;
     color: var(--text-secondary);
     line-height: 1.6;
-  }
-
-  .service-card :global(.signal-link) {
-    margin-top: auto;
   }
 </style>

@@ -1,5 +1,7 @@
 ---
-import ContentCard from './ContentCard.astro';
+import Card from '@shared/ui/primitives/Card.astro';
+import CardContent from '@shared/ui/primitives/CardContent.astro';
+import CardFooter from '@shared/ui/primitives/CardFooter.astro';
 import Metadata from '@shared/ui/primitives/Metadata.astro';
 import TextLink from '@shared/ui/primitives/TextLink.astro';
 
@@ -26,30 +28,37 @@ const {
 ---
 
 <article class="route-card" data-tone={tone}>
-  <ContentCard tone={tone}>
-    <div class="route-card__content">
-      {
-        index && (
-          <span class="route-card__index" aria-hidden="true">
-            {index}
-          </span>
-        )
-      }
-      {metadata && <Metadata tone={tone}>{metadata}</Metadata>}
-      <h3 class="type-h5">{title}</h3>
-      <p>{description}</p>
-      {supportingText && <p class="route-card__supporting">{supportingText}</p>}
+  <Card tone={tone}>
+    <CardContent>
+      <div class="route-card__content">
+        {
+          index && (
+            <span class="route-card__index" aria-hidden="true">
+              {index}
+            </span>
+          )
+        }
+        {metadata && <Metadata tone={tone}>{metadata}</Metadata>}
+        <h3 class="type-h5">{title}</h3>
+        <p>{description}</p>
+        {
+          supportingText && (
+            <p class="route-card__supporting">{supportingText}</p>
+          )
+        }
+      </div>
+    </CardContent>
+    <CardFooter>
       <TextLink href={action.href} tone={tone} ariaLabel={action.ariaLabel}>
         {action.label}
       </TextLink>
-    </div>
-  </ContentCard>
+    </CardFooter>
+  </Card>
 </article>
 
 <style>
   .route-card__content {
     display: grid;
-    min-height: 100%;
     align-content: start;
     gap: 1rem;
   }
@@ -78,13 +87,8 @@ const {
   }
 
   .route-card__supporting {
-    margin-top: auto !important;
     padding-top: 1rem;
     border-top: 1px solid var(--border-subtle);
     color: var(--text-primary) !important;
-  }
-
-  .route-card :global(.signal-link) {
-    margin-top: auto;
   }
 </style>
