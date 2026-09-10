@@ -1,0 +1,92 @@
+---
+interface Props {
+  id: string;
+  name: string;
+  classification: string;
+  owner: string;
+  purpose: string;
+  notes?: string;
+}
+
+const { id, name, classification, owner, purpose, notes } =
+  Astro.props as Props;
+---
+
+<article class="ui-specimen" id={id} aria-labelledby={`${id}-title`}>
+  <header class="ui-specimen__header">
+    <div>
+      <p class="ui-specimen__classification">{classification}</p>
+      <h3 id={`${id}-title`} class="type-h4">{name}</h3>
+    </div>
+    <code class="ui-specimen__owner">{owner}</code>
+  </header>
+  <p class="ui-specimen__purpose">{purpose}</p>
+  <div class="ui-specimen__render"><slot /></div>
+  {
+    notes && (
+      <p class="ui-specimen__notes">
+        <strong>Review:</strong> {notes}
+      </p>
+    )
+  }
+</article>
+
+<style>
+  .ui-specimen {
+    display: grid;
+    gap: 1rem;
+    padding: 1.5rem;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-raised);
+    scroll-margin-top: 1rem;
+  }
+  .ui-specimen__header {
+    display: flex;
+    gap: 1rem;
+    align-items: start;
+    justify-content: space-between;
+  }
+  .ui-specimen__header h3,
+  .ui-specimen__purpose,
+  .ui-specimen__notes,
+  .ui-specimen__classification,
+  .ui-specimen__owner {
+    margin: 0;
+  }
+  .ui-specimen__classification,
+  .ui-specimen__owner {
+    margin-bottom: 0.5rem;
+    color: var(--accent-text);
+    font-family: var(--font-mono);
+    font-size: var(--type-label-size);
+  }
+  .ui-specimen__owner {
+    max-width: 25ch;
+    overflow-wrap: anywhere;
+    color: var(--text-secondary);
+    text-align: right;
+  }
+  .ui-specimen__purpose,
+  .ui-specimen__notes {
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+  .ui-specimen__render {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .ui-specimen__notes strong {
+    color: var(--text-primary);
+  }
+  @media (max-width: 47.999rem) {
+    .ui-specimen__header {
+      display: grid;
+    }
+    .ui-specimen__owner {
+      text-align: left;
+    }
+  }
+</style>

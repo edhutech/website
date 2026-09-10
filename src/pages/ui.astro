@@ -24,7 +24,97 @@ import ServiceCard from '@entities/service/ui/ServiceCard.astro';
 import TextLink from '@shared/ui/primitives/TextLink.astro';
 import OfferCard from '@modules/services/OfferCard.astro';
 import ContactForm from '@modules/contact/ContactForm.astro';
+import UiSpecimen from '@modules/ui-catalog/UiSpecimen.astro';
 const action = { label: 'Inspect pattern', href: '#compositions' };
+const catalogSections = [
+  {
+    id: 'foundations',
+    label: '01 Foundations',
+    items: [
+      { id: 'colors', label: 'Colors and surfaces' },
+      { id: 'typography', label: 'Typography' },
+      { id: 'spacing', label: 'Spacing' },
+      { id: 'geometry', label: 'Borders / geometry' },
+    ],
+  },
+  {
+    id: 'primitives',
+    label: '02 UI Primitives',
+    items: [
+      'button',
+      'text-link',
+      'metadata',
+      'icon',
+      'logo',
+      'media-placeholder',
+      'card',
+    ].map((id) => ({
+      id,
+      label:
+        id === 'text-link'
+          ? 'TextLink'
+          : id === 'media-placeholder'
+            ? 'MediaPlaceholder'
+            : id[0].toUpperCase() + id.slice(1),
+    })),
+  },
+  {
+    id: 'layout',
+    label: '03 Layout Primitives',
+    items: [
+      { id: 'container', label: 'Container' },
+      { id: 'section', label: 'Section' },
+    ],
+  },
+  {
+    id: 'compositions',
+    label: '04 Compositions',
+    items: [
+      'card-system',
+      'info-card',
+      'route-card',
+      'service-card',
+      'project-card',
+      'product-card',
+      'article-card',
+      'offer-card',
+    ].map((id) => ({
+      id,
+      label: id.replace(/(^|-)(.)/g, (_, __, character) =>
+        character.toUpperCase(),
+      ),
+    })),
+  },
+  {
+    id: 'patterns',
+    label: '05 Patterns',
+    items: [
+      'section-header',
+      'primary-hero',
+      'cta-section',
+      'header',
+      'footer',
+      'locale-indicator',
+      'contact-form',
+      'article-header',
+    ].map((id) => ({
+      id,
+      label: id.replace(/(^|-)(.)/g, (_, __, character) =>
+        character.toUpperCase(),
+      ),
+    })),
+  },
+  {
+    id: 'contexts',
+    label: '06 Verification Contexts',
+    items: [
+      { id: 'keyboard', label: 'Keyboard and focus' },
+      { id: 'responsive', label: 'Responsive behavior' },
+      { id: 'theme-tone', label: 'Theme and tone' },
+      { id: 'reduced-motion', label: 'Reduced motion' },
+    ],
+  },
+];
 ---
 
 <!doctype html>
@@ -43,676 +133,1047 @@ const action = { label: 'Inspect pattern', href: '#compositions' };
   </head>
   <body>
     <main>
-      <section class="catalog-hero" id="top">
-        <Container>
-          <div class="catalog-hero__topline">
-            <Logo /><Metadata>Internal visual reference</Metadata>
-          </div>
-          <p class="eyebrow">Signal Editorial / UI system</p>
-          <h1 class="type-display">Foundations, patterns, and signals.</h1>
-          <p class="catalog-intro">
-            The living reference for production UI ownership, contracts, and
-            verification contexts.
-          </p>
-          <nav class="catalog-index" aria-label="UI catalog sections">
-            <a href="#foundations">01 Foundations</a>
-            <a href="#primitives">02 UI Primitives</a>
-            <a href="#layout">03 Layout Primitives</a>
-            <a href="#compositions">04 Compositions</a>
-            <a href="#patterns">05 Patterns</a>
-            <a href="#contexts">06 Verification Contexts</a>
-          </nav>
-        </Container>
-      </section>
-
-      <section class="catalog-section" id="foundations">
-        <Container>
-          <p class="eyebrow">01 / Foundations</p>
-          <h2 class="type-h2">Tokens are the system's visual authority.</h2>
-          <p class="catalog-note">
-            Foundations live in <code>src/styles/global.css</code>. Theme and
-            tone are independent: theme sets the site-wide palette, while
-            inverse tone is a local editorial exception.
-          </p>
-          <div class="catalog-grid foundations-grid">
-            <div class="specimen">
-              <Metadata>Colors</Metadata><div class="swatches">
-                <span class="swatch swatch--paper">Paper</span><span
-                  class="swatch swatch--lavender">Lavender</span
-                ><span class="swatch swatch--ink">Ink</span><span
-                  class="swatch swatch--accent">Accent</span
-                >
-              </div>
+      <div class="catalog-shell">
+        <aside class="catalog-sidebar" aria-label="UI architecture index">
+          <div class="catalog-sidebar__inner">
+            <div class="catalog-sidebar__identity">
+              <Logo /><span>UI System</span>
             </div>
-            <div class="typography-specimen">
-              <Metadata>Typography</Metadata>
+            <nav>
+              {
+                catalogSections.map((section) => (
+                  <div class="catalog-nav-group">
+                    <a class="catalog-nav-section" href={`#${section.id}`}>
+                      {section.label}
+                    </a>
+                    <ul>
+                      {section.items.map((item) => (
+                        <li>
+                          <a href={`#${item.id}`}>{item.label}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))
+              }
+            </nav>
+          </div>
+        </aside>
+        <div class="catalog-main">
+          <section class="catalog-hero" id="top">
+            <Container>
+              <div class="catalog-hero__topline">
+                <Logo /><Metadata>Internal visual reference</Metadata>
+              </div>
+              <p class="eyebrow">Signal Editorial / UI system</p>
+              <h1 class="type-display">Foundations, patterns, and signals.</h1>
               <p class="catalog-intro">
-                Canonical visual roles shared by the production system.
+                The living reference for production UI ownership, contracts, and
+                verification contexts.
               </p>
-              <div class="typography-roles">
-                <div class="type-role">
-                  <span>Display / Chakra Petch 600</span><p
-                    class="type-display"
-                  >
-                    Expressive page display
-                  </p>
-                </div>
-                <div class="type-role">
-                  <span>H1 / Chakra Petch 600</span><p class="type-h1">
-                    Primary page heading
-                  </p>
-                </div>
-                <div class="type-role">
-                  <span>H2 / Chakra Petch 600</span><p class="type-h2">
-                    Major section heading
-                  </p>
-                </div>
-                <div class="type-role">
-                  <span>H3 / Chakra Petch 600</span><p class="type-h3">
-                    Subsection heading
-                  </p>
-                </div>
-                <div class="type-role">
-                  <span>H4 / Chakra Petch 600</span><p class="type-h4">
-                    Structural heading
-                  </p>
-                </div>
-                <div class="type-role">
-                  <span>H5 / Chakra Petch 600</span><p class="type-h5">
-                    Minor heading
-                  </p>
-                </div>
-                <div class="type-role">
-                  <span>Project title / Chakra Petch 600</span><p
-                    class="type-project-title"
-                  >
-                    Project identity
-                  </p>
-                </div>
-                <div class="type-role">
-                  <span>Body large / Inter 400</span><p class="type-body-lg">
-                    Introductory supporting copy with a generous reading rhythm.
-                  </p>
-                </div>
-                <div class="type-role">
-                  <span>Body / Inter 400</span><p class="type-body">
-                    Standard reading text for production content.
-                  </p>
-                </div>
-                <div class="type-role">
-                  <span>Body small / Inter 400</span><p class="type-body-sm">
-                    Secondary supporting text for compact details.
-                  </p>
-                </div>
-                <div class="type-role">
-                  <span>Metadata / IBM Plex Mono 600</span><p
-                    class="type-metadata"
-                  >
-                    SIGNAL / METADATA / LABEL
-                  </p>
-                </div>
-                <div class="type-role">
-                  <span>UI Label / IBM Plex Mono 600</span><p
-                    class="type-label-ui"
-                  >
-                    Compact UI control
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div class="specimen">
-              <Metadata>Spacing</Metadata><p class="type-body">
-                Compact 8px, component 16px, content group 32px, section 48px,
-                major section 80px+.
-              </p>
-            </div>
-            <div class="specimen">
-              <Metadata>Borders and geometry</Metadata><p class="type-body">
-                One-pixel borders, square-to-subtle editorial corners, and
-                restrained angular cuts carry hierarchy without shadows.
-              </p>
-            </div>
-            <div class="specimen">
-              <Metadata>Surfaces, theme, and tone</Metadata><div
-                class="surface-row"
-              >
-                <span class="surface surface--paper">Default</span><span
-                  class="surface surface--lavender">Lavender</span
-                ><span class="surface surface--ink">Inverse</span>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
+            </Container>
+          </section>
 
-      <section class="catalog-section" id="primitives">
-        <Container>
-          <p class="eyebrow">02 / UI Primitives</p><h2 class="type-h2">
-            Small, business-agnostic semantic contracts.
-          </h2>
-          <p class="catalog-note">
-            Owner: <code>src/shared/ui/primitives</code>. Primitives provide
-            controls, labels, identity, and fallbacks; they do not model a
-            project, product, service, or article.
-          </p>
-          <div class="catalog-grid">
-            <div class="specimen">
-              <Metadata>Logo</Metadata><div class="row">
-                <Logo /><Logo tone="inverse" />
-              </div>
-            </div>
-            <div class="specimen">
-              <Metadata>Metadata</Metadata><div class="row">
-                <Metadata>Technical label</Metadata><Metadata uppercase={false}
-                  >Readable label</Metadata
+          <div class="catalog-layout">
+            <div class="catalog-content">
+              <nav
+                class="catalog-mobile-index"
+                aria-label="Compact UI architecture index"
+              >
+                <label for="catalog-jump">Jump to</label>
+                <select
+                  id="catalog-jump"
+                  onchange="if (this.value) window.location.hash = this.value"
                 >
-              </div>
-            </div>
-            <div class="specimen">
-              <Metadata>Icon</Metadata><div class="row">
-                <Icon name="menu" label="Open menu" /><Icon
-                  name="mail"
-                  label="Email"
-                /><Icon name="check" label="Complete" />
-              </div>
-            </div>
-            <div class="specimen">
-              <Metadata>Button</Metadata><div class="row">
-                <Button label="Primary action" href="#compositions" /><Button
-                  label="Secondary action"
-                  href="#compositions"
-                  variant="secondary"
-                />
-              </div>
-            </div>
-            <div class="specimen">
-              <Metadata>TextLink</Metadata><TextLink href="#editorial"
-                >Explore editorial</TextLink
-              >
-            </div>
-            <div class="specimen">
-              <Metadata>Media fallback</Metadata><MediaPlaceholder />
-            </div>
-          </div>
-        </Container>
-      </section>
+                  <option value="">Select a section or component</option>
+                  {
+                    catalogSections.map((section) => (
+                      <optgroup label={section.label}>
+                        <option value={section.id}>{section.label}</option>
+                        {section.items.map((item) => (
+                          <option value={item.id}>{item.label}</option>
+                        ))}
+                      </optgroup>
+                    ))
+                  }
+                </select>
+              </nav>
 
-      <section class="catalog-section" id="layout">
-        <Container>
-          <p class="eyebrow">03 / Layout Primitives</p><h2 class="type-h2">
-            Boundaries establish hierarchy.
-          </h2>
-          <p class="catalog-note">
-            Owner: <code>src/shared/ui/layout</code>. Container owns measure;
-            Section owns a labelled section boundary and vertical rhythm.
-          </p>
-          <div class="catalog-grid">
-            <div class="specimen">
-              <Metadata>Container</Metadata><Container
-                ><p class="type-body">
-                  Readable width and responsive side margins.
-                </p></Container
-              >
-            </div>
-            <div class="specimen">
-              <Metadata>Section</Metadata><Section
-                surface="lavender-light"
-                labelledBy="section-title"
-              >
-                <h3 id="section-title" class="type-h4">
-                  A labelled section boundary
-                </h3>
-              </Section>
-            </div>
-          </div>
-        </Container>
-      </section>
+              <section class="catalog-section" id="foundations">
+                <Container>
+                  <p class="eyebrow">01 / Foundations</p>
+                  <h2 class="type-h2">
+                    Tokens are the system's visual authority.
+                  </h2>
+                  <p class="catalog-note">
+                    Foundations live in <code>src/styles/global.css</code>.
+                    Theme and tone are independent: theme sets the site-wide
+                    palette, while inverse tone is a local editorial exception.
+                  </p>
+                  <div class="catalog-grid foundations-grid">
+                    <div class="specimen" id="colors">
+                      <Metadata>Colors</Metadata><div class="swatches">
+                        <span class="swatch swatch--paper">Paper</span><span
+                          class="swatch swatch--lavender">Lavender</span
+                        ><span class="swatch swatch--ink">Ink</span><span
+                          class="swatch swatch--accent">Accent</span
+                        >
+                      </div>
+                    </div>
+                    <div class="typography-specimen" id="typography">
+                      <Metadata>Typography</Metadata>
+                      <p class="catalog-intro">
+                        Canonical visual roles shared by the production system.
+                      </p>
+                      <div class="typography-roles">
+                        <div class="type-role">
+                          <span>Display / Chakra Petch 600</span><p
+                            class="type-display"
+                          >
+                            Expressive page display
+                          </p>
+                        </div>
+                        <div class="type-role">
+                          <span>H1 / Chakra Petch 600</span><p class="type-h1">
+                            Primary page heading
+                          </p>
+                        </div>
+                        <div class="type-role">
+                          <span>H2 / Chakra Petch 600</span><p class="type-h2">
+                            Major section heading
+                          </p>
+                        </div>
+                        <div class="type-role">
+                          <span>H3 / Chakra Petch 600</span><p class="type-h3">
+                            Subsection heading
+                          </p>
+                        </div>
+                        <div class="type-role">
+                          <span>H4 / Chakra Petch 600</span><p class="type-h4">
+                            Structural heading
+                          </p>
+                        </div>
+                        <div class="type-role">
+                          <span>H5 / Chakra Petch 600</span><p class="type-h5">
+                            Minor heading
+                          </p>
+                        </div>
+                        <div class="type-role">
+                          <span>Project title / Chakra Petch 600</span><p
+                            class="type-project-title"
+                          >
+                            Project identity
+                          </p>
+                        </div>
+                        <div class="type-role">
+                          <span>Body large / Inter 400</span><p
+                            class="type-body-lg"
+                          >
+                            Introductory supporting copy with a generous reading
+                            rhythm.
+                          </p>
+                        </div>
+                        <div class="type-role">
+                          <span>Body / Inter 400</span><p class="type-body">
+                            Standard reading text for production content.
+                          </p>
+                        </div>
+                        <div class="type-role">
+                          <span>Body small / Inter 400</span><p
+                            class="type-body-sm"
+                          >
+                            Secondary supporting text for compact details.
+                          </p>
+                        </div>
+                        <div class="type-role">
+                          <span>Metadata / IBM Plex Mono 600</span><p
+                            class="type-metadata"
+                          >
+                            SIGNAL / METADATA / LABEL
+                          </p>
+                        </div>
+                        <div class="type-role">
+                          <span>UI Label / IBM Plex Mono 600</span><p
+                            class="type-label-ui"
+                          >
+                            Compact UI control
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="specimen" id="spacing">
+                      <Metadata>Spacing</Metadata><p class="type-body">
+                        Compact 8px, component 16px, content group 32px, section
+                        48px, major section 80px+.
+                      </p>
+                    </div>
+                    <div class="specimen" id="geometry">
+                      <Metadata>Borders and geometry</Metadata><p
+                        class="type-body"
+                      >
+                        One-pixel borders, square-to-subtle editorial corners,
+                        and restrained angular cuts carry hierarchy without
+                        shadows.
+                      </p>
+                    </div>
+                    <div class="specimen" id="theme-tone">
+                      <Metadata>Surfaces, theme, and tone</Metadata><div
+                        class="surface-row"
+                      >
+                        <span class="surface surface--paper">Default</span><span
+                          class="surface surface--lavender">Lavender</span
+                        ><span class="surface surface--ink">Inverse</span>
+                      </div>
+                    </div>
+                  </div>
+                </Container>
+              </section>
 
-      <section class="catalog-section" id="compositions">
-        <Container>
-          <p class="eyebrow">04 / Compositions</p><h2 class="type-h2">
-            One structural Card System, composed by domain and module UI.
-          </h2>
-          <p class="catalog-note">
-            Shared composition candidates live in
-            <code>src/shared/ui/compositions</code>. Domain and module UI is
-            shown with its production owner and is not shared by catalog use.
-            Card primitives own structure, surface, media footprint, and
-            row-fill behavior. Semantic cards own their domain meaning.
-          </p>
-          <section class="card-family" aria-labelledby="content-cards-title">
-            <Metadata>Shared Card anatomy / domain compositions</Metadata>
-            <h3 id="content-cards-title" class="type-h5">
-              Card, CardContent, CardFooter, CardMedia
-            </h3>
-            <p class="catalog-note">
-              Compose <code>Card</code> with slots for structure. Use
-              <code>CardContent</code> for growing copy, <code>CardFooter</code>
-              for actions, and <code>CardMedia</code> only when the presentation needs
-              a media region. The parent grid owns row stretching; the Card fills
-              that row and its footer stays at the bottom.
-            </p>
-            <div class="content-card-grid">
-              <RouteCard
-                index="01"
-                metadata="Route card"
-                title="Choose a path"
-                description="A clear route to the right project path."
-                supportingText="Includes a next step"
-                action={action}
-              />
-              <InfoCard
-                index="01"
-                metadata="Info card"
-                title="Compact information"
-                description="A short structured explanation."
-              />
-            </div>
-          </section>
-          <section class="card-family" aria-labelledby="media-cards-title">
-            <Metadata
-              >Entity and module UI / shared structure composed locally</Metadata
-            >
-            <h3 id="media-cards-title" class="type-h5">ServiceCard</h3>
-            <div class="service-card-specimen">
-              <Metadata>Horizontal service presentation</Metadata>
-              <ServiceCard
-                metadata="Service"
-                title="Service card"
-                description="Media-first service presentation with a horizontal content contract."
-                action={action}
-              />
-            </div>
-            <h4 class="type-h5">
-              Project entity / Product entity / Blog module
-            </h4>
-            <p class="catalog-note">
-              ProjectCard belongs to <code>src/entities/project/ui</code>,
-              ProductCard to <code>src/entities/product/ui</code>, and
-              ArticleCard to <code>src/modules/blog/ui</code> until an article entity
-              is justified.
-            </p>
-            <div class="vertical-media-grid">
-              <ProjectCard
-                metadata="Project"
-                name="Grupo Romero"
-                title="Project card"
-                description="Project evidence and context."
-                action={action}
-                media={null}
-                logoImage={null}
-              />
-              <ProductCard
-                product={{
-                  id: 'demo',
-                  name: 'Product card',
-                  category: 'Product',
-                  type: 'Demo',
-                  status: 'Active',
-                  description: 'Product catalog presentation.',
-                  media: null,
-                }}
-                href="#compositions"
-              />
-              <ArticleCard
-                title="Article card"
-                description="A restrained editorial listing card."
-                publicationLabel="Published"
-                publishedAt="Demo date"
-                action={action}
-              />
-            </div>
-            <div class="service-variants">
-              <div>
-                <Metadata>ServiceCard / default</Metadata><ServiceCard
-                  metadata="Default tone"
-                  title="Default service"
-                  description="The default horizontal service presentation."
-                  action={action}
-                />
-              </div>
-              <div>
-                <Metadata>ServiceCard / inverse</Metadata><ServiceCard
-                  tone="inverse"
-                  metadata="Inverse tone"
-                  title="Inverse service"
-                  description="The same horizontal contract on an inverse surface."
-                  action={action}
-                />
-              </div>
-            </div>
-          </section>
-          <section class="card-family" aria-labelledby="offer-cards-title">
-            <Metadata>Services module UI / OfferCard</Metadata>
-            <h3 id="offer-cards-title" class="type-h5">OfferCard</h3>
-            <div class="offer-card-grid">
-              <OfferCard
-                title="Representative offer"
-                metadata="Reference plan"
-                primaryTerm="Scoped option"
-                description="Commercial terms stay readable and independent from card height."
-                supportingTerms={['Reference term']}
-                action={action}
-              />
-              <OfferCard
-                title="Extended offer"
-                metadata="Extended plan"
-                primaryTerm="Longer scope"
-                description="A second state keeps included terms readable."
-                supportingTerms={['Additional term']}
-                action={action}
-              />
-              <OfferCard
-                title="Focused offer"
-                metadata="Focused plan"
-                primaryTerm="Defined scope"
-                description="A concise commercial option with supporting context."
-                supportingTerms={['Covered deliverable']}
-                action={action}
-              />
-            </div>
-          </section>
-        </Container>
-      </section>
+              <section class="catalog-section" id="primitives">
+                <Container>
+                  <p class="eyebrow">02 / UI Primitives</p><h2 class="type-h2">
+                    Small, business-agnostic semantic contracts.
+                  </h2>
+                  <p class="catalog-note">
+                    Owner: <code>src/shared/ui/primitives</code>. Primitives
+                    provide controls, labels, identity, and fallbacks; they do
+                    not model a project, product, service, or article.
+                  </p>
+                  <div class="catalog-grid">
+                    <div class="specimen" id="logo">
+                      <Metadata>Logo</Metadata><div class="row">
+                        <Logo /><Logo tone="inverse" />
+                      </div>
+                    </div>
+                    <div class="specimen" id="metadata">
+                      <Metadata>Metadata</Metadata><div class="row">
+                        <Metadata>Technical label</Metadata><Metadata
+                          uppercase={false}>Readable label</Metadata
+                        >
+                      </div>
+                    </div>
+                    <div class="specimen" id="icon">
+                      <Metadata>Icon</Metadata><div class="row">
+                        <Icon name="menu" label="Open menu" /><Icon
+                          name="mail"
+                          label="Email"
+                        /><Icon name="check" label="Complete" />
+                      </div>
+                    </div>
+                    <UiSpecimen
+                      id="button"
+                      name="Button"
+                      classification="Primitive"
+                      owner="src/shared/ui/primitives/Button.astro"
+                      purpose="Primary action and navigation control."
+                      notes="Compare primary, secondary, inverse, disabled, and keyboard focus states."
+                    >
+                      <div class="row">
+                        <Button
+                          label="Primary action"
+                          href="#compositions"
+                        /><Button
+                          label="Secondary action"
+                          href="#compositions"
+                          variant="secondary"
+                        />
+                        <Button label="Disabled action" disabled />
+                      </div>
+                    </UiSpecimen>
+                    <div class="specimen" id="text-link">
+                      <Metadata>TextLink</Metadata><TextLink href="#editorial"
+                        >Explore editorial</TextLink
+                      >
+                    </div>
+                    <div class="specimen" id="media-placeholder">
+                      <Metadata>Media fallback</Metadata><MediaPlaceholder />
+                    </div>
+                  </div>
+                </Container>
+              </section>
 
-      <section class="catalog-section" id="patterns">
-        <Container
-          ><p class="eyebrow">05 / Patterns</p><h2 class="type-h2">
-            Production patterns preserve the consuming document outline.
-          </h2><p class="catalog-note">
-            Shared patterns live in <code>src/shared/ui/patterns</code>; shell
-            lives in <code>src/shared/ui/shell</code>. Contact and article
-            patterns remain module-owned.
-          </p><div class="catalog-grid">
-            <div class="specimen">
-              <Metadata>Shared pattern / SectionHeader</Metadata><SectionHeader
-                eyebrow="Section pattern"
-                title="A heading hierarchy owned by the consuming page"
-                description="Use an explicit heading level when document reuse requires it."
-              />
-            </div>
-            <div class="specimen">
-              <Metadata>Shared pattern / PrimaryHero</Metadata><PrimaryHero
-                eyebrow="Hero pattern"
-                title="A global hero shell"
-                description="The consuming module supplies an optional visual slot."
-                actions={[action]}><HomeHeroVisual slot="visual" /></PrimaryHero
-              >
-            </div>
-            <div class="specimen">
-              <Metadata>Shared shell / Header</Metadata><Header />
-            </div>
-            <div class="specimen">
-              <Metadata>Shared shell / LocaleIndicator</Metadata
-              ><LocaleIndicator />
-            </div>
-            <div class="specimen">
-              <Metadata>Module pattern / ContactForm</Metadata><ContactForm />
-            </div>
-            <div class="specimen">
-              <Metadata>Shared shell / Footer</Metadata><Footer />
-            </div>
-          </div><div class="catalog-stack">
-            <CTASection
-              eyebrow="CTA pattern"
-              title="A focused next step."
-              description="The canonical section-level call to action."
-              actions={[action]}
-              tone="inverse"
-            /><ArticleHeader
-              eyebrow="Editorial pattern"
-              title="A neutral article header"
-              description="The title leads and metadata stays concise."
-              publicationLabel="Published"
-              publishedAt="Demo date"
-            />
-          </div></Container
-        >
-      </section>
+              <section class="catalog-section" id="layout">
+                <Container>
+                  <p class="eyebrow">03 / Layout Primitives</p><h2
+                    class="type-h2"
+                  >
+                    Boundaries establish hierarchy.
+                  </h2>
+                  <p class="catalog-note">
+                    Owner: <code>src/shared/ui/layout</code>. Container owns
+                    measure; Section owns a labelled section boundary and
+                    vertical rhythm.
+                  </p>
+                  <div class="catalog-grid">
+                    <div class="specimen" id="container">
+                      <Metadata>Container</Metadata><Container
+                        ><p class="type-body">
+                          Readable width and responsive side margins.
+                        </p></Container
+                      >
+                    </div>
+                    <div class="specimen" id="section">
+                      <Metadata>Section</Metadata><Section
+                        surface="lavender-light"
+                        labelledBy="section-title"
+                      >
+                        <h3 id="section-title" class="type-h4">
+                          A labelled section boundary
+                        </h3>
+                      </Section>
+                    </div>
+                  </div>
+                </Container>
+              </section>
 
-      <section class="catalog-section" id="contexts">
-        <Container
-          ><p class="eyebrow">06 / Verification contexts</p><h2 class="type-h2">
-            Review the real system across state, input, and viewport contexts.
-          </h2><div class="prose">
-            <p>
-              Keyboard focus uses the global two-pixel signal outline. Check
-              every interactive specimen by keyboard, at narrow and wide widths,
-              with reduced motion enabled, and in both Light/Dark with default
-              and inverse tone where the component supports it.
-            </p><h2>Structure creates a signal</h2><p>
-              Long-form content uses typography and whitespace before
-              decoration. Links, emphasis, and measure remain legible across
-              sustained reading.
-            </p><h3>Useful structure stays quiet</h3><ul>
-              <li>Unordered lists preserve rhythm.</li><li>
-                Nested information remains readable.
-              </li>
-            </ul><blockquote>
-              Technology appears through structure, form, and behavior.
-            </blockquote><figure>
-              <div class="figure-placeholder">
-                Figure placeholder
-              </div><figcaption>
-                Neutral figure and caption treatment.
-              </figcaption>
-            </figure><div class="table-wrap">
-              <table>
-                <caption>Editorial patterns</caption><thead
-                  ><tr><th scope="col">Pattern</th><th scope="col">Role</th></tr
-                  ></thead
-                ><tbody
-                  ><tr
-                    ><th scope="row">Links</th><td
-                      >Persistent text affordance</td
-                    ></tr
-                  ></tbody
+              <section class="catalog-section" id="compositions">
+                <Container>
+                  <p class="eyebrow">04 / Compositions</p><h2 class="type-h2">
+                    One structural Card System, composed by domain and module
+                    UI.
+                  </h2>
+                  <p class="catalog-note">
+                    Shared composition candidates live in
+                    <code>src/shared/ui/compositions</code>. Domain and module
+                    UI is shown with its production owner and is not shared by
+                    catalog use. Card primitives own structure, surface, media
+                    footprint, and row-fill behavior. Semantic cards own their
+                    domain meaning.
+                  </p>
+                  <section
+                    class="card-family"
+                    id="card-system"
+                    aria-labelledby="card"
+                  >
+                    <Metadata
+                      >Shared Card anatomy / domain compositions</Metadata
+                    >
+                    <h3 id="card" class="type-h5">
+                      Card, CardContent, CardFooter, CardMedia
+                    </h3>
+                    <p class="catalog-note">
+                      Compose <code>Card</code> with slots for structure. Use
+                      <code>CardContent</code> for growing copy, <code
+                        >CardFooter</code
+                      >
+                      for actions, and <code>CardMedia</code> only when the presentation
+                      needs a media region. The parent grid owns row stretching; the
+                      Card fills that row and its footer stays at the bottom.
+                    </p>
+                    <div class="content-card-grid">
+                      <div id="route-card">
+                        <RouteCard
+                          index="01"
+                          metadata="Route card"
+                          title="Choose a path"
+                          description="A clear route to the right project path."
+                          supportingText="Includes a next step"
+                          action={action}
+                        />
+                      </div>
+                      <div id="info-card">
+                        <InfoCard
+                          index="01"
+                          metadata="Info card"
+                          title="Compact information"
+                          description="A short structured explanation."
+                        />
+                      </div>
+                    </div>
+                  </section>
+                  <section
+                    class="card-family"
+                    id="service-card"
+                    aria-labelledby="media-cards-title"
+                  >
+                    <Metadata
+                      >Entity and module UI / shared structure composed locally</Metadata
+                    >
+                    <h3 id="media-cards-title" class="type-h5">ServiceCard</h3>
+                    <div class="service-card-specimen">
+                      <Metadata>Horizontal service presentation</Metadata>
+                      <ServiceCard
+                        metadata="Service"
+                        title="Service card"
+                        description="Media-first service presentation with a horizontal content contract."
+                        action={action}
+                      />
+                    </div>
+                    <h4 class="type-h5">
+                      Project entity / Product entity / Blog module
+                    </h4>
+                    <p class="catalog-note">
+                      ProjectCard belongs to <code>src/entities/project/ui</code
+                      >, ProductCard to <code>src/entities/product/ui</code>,
+                      and ArticleCard to <code>src/modules/blog/ui</code> until an
+                      article entity is justified.
+                    </p>
+                    <div class="vertical-media-grid">
+                      <ProjectCard
+                        metadata="Project"
+                        name="Grupo Romero"
+                        title="Project card"
+                        description="Project evidence and context."
+                        action={action}
+                        media={null}
+                        logoImage={null}
+                      />
+                      <ProductCard
+                        product={{
+                          id: 'demo',
+                          name: 'Product card',
+                          category: 'Product',
+                          type: 'Demo',
+                          status: 'Active',
+                          description: 'Product catalog presentation.',
+                          media: null,
+                        }}
+                        href="#compositions"
+                      />
+                      <ArticleCard
+                        title="Article card"
+                        description="A restrained editorial listing card."
+                        publicationLabel="Published"
+                        publishedAt="Demo date"
+                        action={action}
+                      />
+                    </div>
+                    <div class="service-variants">
+                      <div>
+                        <Metadata>ServiceCard / default</Metadata><ServiceCard
+                          metadata="Default tone"
+                          title="Default service"
+                          description="The default horizontal service presentation."
+                          action={action}
+                        />
+                      </div>
+                      <div>
+                        <Metadata>ServiceCard / inverse</Metadata><ServiceCard
+                          tone="inverse"
+                          metadata="Inverse tone"
+                          title="Inverse service"
+                          description="The same horizontal contract on an inverse surface."
+                          action={action}
+                        />
+                      </div>
+                    </div>
+                  </section>
+                  <section
+                    class="card-family"
+                    id="offer-card"
+                    aria-labelledby="offer-cards-title"
+                  >
+                    <Metadata>Services module UI / OfferCard</Metadata>
+                    <h3 id="offer-cards-title" class="type-h5">OfferCard</h3>
+                    <div class="offer-card-grid">
+                      <OfferCard
+                        title="Representative offer"
+                        metadata="Reference plan"
+                        primaryTerm="Scoped option"
+                        description="Commercial terms stay readable and independent from card height."
+                        supportingTerms={['Reference term']}
+                        action={action}
+                      />
+                      <OfferCard
+                        title="Extended offer"
+                        metadata="Extended plan"
+                        primaryTerm="Longer scope"
+                        description="A second state keeps included terms readable."
+                        supportingTerms={['Additional term']}
+                        action={action}
+                      />
+                      <OfferCard
+                        title="Focused offer"
+                        metadata="Focused plan"
+                        primaryTerm="Defined scope"
+                        description="A concise commercial option with supporting context."
+                        supportingTerms={['Covered deliverable']}
+                        action={action}
+                      />
+                    </div>
+                  </section>
+                </Container>
+              </section>
+
+              <section class="catalog-section" id="patterns">
+                <Container
+                  ><p class="eyebrow">05 / Patterns</p><h2 class="type-h2">
+                    Production patterns preserve the consuming document outline.
+                  </h2><p class="catalog-note">
+                    Shared patterns live in <code>src/shared/ui/patterns</code>;
+                    shell lives in <code>src/shared/ui/shell</code>. Contact and
+                    article patterns remain module-owned.
+                  </p><div class="catalog-grid">
+                    <div class="specimen" id="section-header">
+                      <Metadata>Shared pattern / SectionHeader</Metadata
+                      ><SectionHeader
+                        eyebrow="Section pattern"
+                        title="A heading hierarchy owned by the consuming page"
+                        description="Use an explicit heading level when document reuse requires it."
+                      />
+                    </div>
+                    <div class="specimen" id="primary-hero">
+                      <Metadata>Shared pattern / PrimaryHero</Metadata
+                      ><PrimaryHero
+                        eyebrow="Hero pattern"
+                        title="A global hero shell"
+                        description="The consuming module supplies an optional visual slot."
+                        actions={[action]}
+                        ><HomeHeroVisual slot="visual" /></PrimaryHero
+                      >
+                    </div>
+                    <div class="specimen" id="header">
+                      <Metadata>Shared shell / Header</Metadata><Header />
+                    </div>
+                    <div class="specimen" id="locale-indicator">
+                      <Metadata>Shared shell / LocaleIndicator</Metadata
+                      ><LocaleIndicator />
+                    </div>
+                    <div class="specimen" id="contact-form">
+                      <Metadata>Module pattern / ContactForm</Metadata
+                      ><ContactForm />
+                    </div>
+                    <div class="specimen" id="footer">
+                      <Metadata>Shared shell / Footer</Metadata><Footer />
+                    </div>
+                  </div><div class="catalog-stack">
+                    <div id="cta-section">
+                      <CTASection
+                        eyebrow="CTA pattern"
+                        title="A focused next step."
+                        description="The canonical section-level call to action."
+                        actions={[action]}
+                        tone="inverse"
+                      />
+                    </div><div id="article-header">
+                      <ArticleHeader
+                        eyebrow="Editorial pattern"
+                        title="A neutral article header"
+                        description="The title leads and metadata stays concise."
+                        publicationLabel="Published"
+                        publishedAt="Demo date"
+                      />
+                    </div>
+                  </div></Container
                 >
-              </table>
-            </div><pre><code>const signal = 'structure before decoration';</code></pre>
-          </div></Container
-        >
-      </section>
+              </section>
+
+              <section class="catalog-section" id="contexts">
+                <Container
+                  ><p class="eyebrow">06 / Verification contexts</p><h2
+                    class="type-h2"
+                  >
+                    Review the real system across state, input, and viewport
+                    contexts.
+                  </h2><div class="prose">
+                    <p>
+                      Keyboard focus uses the global two-pixel signal outline.
+                      Check every interactive specimen by keyboard, at narrow
+                      and wide widths, with reduced motion enabled, and in both
+                      Light/Dark with default and inverse tone where the
+                      component supports it.
+                    </p><h2>Structure creates a signal</h2><p>
+                      Long-form content uses typography and whitespace before
+                      decoration. Links, emphasis, and measure remain legible
+                      across sustained reading.
+                    </p><h3>Useful structure stays quiet</h3><ul>
+                      <li>Unordered lists preserve rhythm.</li><li>
+                        Nested information remains readable.
+                      </li>
+                    </ul><blockquote>
+                      Technology appears through structure, form, and behavior.
+                    </blockquote><figure>
+                      <div class="figure-placeholder">
+                        Figure placeholder
+                      </div><figcaption>
+                        Neutral figure and caption treatment.
+                      </figcaption>
+                    </figure><div class="table-wrap">
+                      <table>
+                        <caption>Editorial patterns</caption><thead
+                          ><tr
+                            ><th scope="col">Pattern</th><th scope="col"
+                              >Role</th
+                            ></tr
+                          ></thead
+                        ><tbody
+                          ><tr
+                            ><th scope="row">Links</th><td
+                              >Persistent text affordance</td
+                            ></tr
+                          ></tbody
+                        >
+                      </table>
+                    </div><pre><code>const signal = 'structure before decoration';</code></pre>
+                  </div>
+                  <div class="verification-grid">
+                    <div class="verification-context" id="keyboard">
+                      <Metadata>Keyboard and focus</Metadata>
+                      <h3 class="type-h5">Tab through real controls</h3>
+                      <p>
+                        Button, TextLink, Header navigation, and ContactForm
+                        controls use the production focus outline. Verify focus
+                        order and accessible names without a catalog-only
+                        interaction layer.
+                      </p>
+                      <div class="row">
+                        <Button
+                          label="Focus target"
+                          href="#keyboard"
+                        /><TextLink href="#keyboard">Focus link</TextLink>
+                      </div>
+                    </div>
+                    <div class="verification-context" id="responsive">
+                      <Metadata>Responsive behavior</Metadata>
+                      <h3 class="type-h5">Resize the browser naturally</h3>
+                      <p>
+                        Use the viewport to verify the card grid, horizontal
+                        ServiceCard transition, navigation, and form layout. The
+                        bounded examples above make overflow visible rather than
+                        simulating a browser.
+                      </p>
+                    </div>
+                    <div class="verification-context" id="reduced-motion">
+                      <Metadata>Reduced motion and editorial</Metadata>
+                      <h3 class="type-h5">Structure before decoration</h3>
+                      <p>
+                        Enable reduced motion in the browser or operating system
+                        and confirm production transitions are suppressed. The
+                        reading context above verifies measure, hierarchy,
+                        lists, figures, tables, and code.
+                      </p>
+                    </div>
+                  </div>
+                </Container>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
     </main>
   </body>
-</html>
 
-<style>
-  .catalog-hero,
-  .catalog-section {
-    color: var(--text-primary);
-    background: var(--surface-page);
-  }
-  .catalog-hero {
-    padding-block: 2rem 0;
-  }
-  .catalog-hero__topline,
-  .row,
-  .surface-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-  .catalog-hero h1,
-  .catalog-section > .layout-container > h2 {
-    max-width: 16ch;
-    margin-block: 1rem 1.5rem;
-  }
-  .catalog-intro {
-    max-width: 48ch;
-    color: var(--text-secondary);
-  }
-  .catalog-note {
-    max-width: 72ch;
-    color: var(--text-secondary);
-    line-height: 1.6;
-  }
-  .catalog-note code {
-    color: var(--text-primary);
-    font-family: var(--font-mono);
-    font-size: 0.875em;
-  }
-  .catalog-index {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 1.5rem;
-    margin-top: 3rem;
-    padding-block: 1rem;
-    border-block: 1px solid var(--border-subtle);
-  }
-  .catalog-index a {
-    color: inherit;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    text-decoration: none;
-  }
-  .catalog-section {
-    padding-block: clamp(4rem, 8vw, 8rem);
-    border-bottom: 1px solid var(--border-subtle);
-  }
-  .catalog-grid,
-  .catalog-stack {
-    display: grid;
-    gap: 1rem;
-    margin-top: 3rem;
-  }
-  .specimen {
-    display: grid;
-    gap: 1rem;
-    min-width: 0;
-    padding: 1.5rem;
-    border: 1px solid var(--border-subtle);
-    background: var(--surface-raised);
-  }
-  .typography-specimen {
-    display: grid;
-    grid-column: 1 / -1;
-    gap: 1rem;
-  }
-  .typography-specimen > .catalog-intro {
-    margin: 0;
-  }
-  .typography-roles {
-    display: grid;
-    gap: 0;
-  }
-  .type-role {
-    display: grid;
-    gap: 0.75rem;
-    padding-block: 1.25rem;
-    border-block-end: 1px solid var(--border-subtle);
-  }
-  .type-role > span {
-    color: var(--accent-line);
-    font-family: var(--font-mono);
-    font-size: var(--type-label-size);
-    text-transform: uppercase;
-  }
-  .type-role > p {
-    margin: 0;
-  }
-  .foundations-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .swatches,
-  .surface-row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem;
-  }
-  .swatch,
-  .surface {
-    display: grid;
-    min-height: 5rem;
-    align-content: end;
-    padding: 0.75rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-  }
-  .swatch--paper,
-  .surface--paper {
-    background: var(--surface-paper);
-  }
-  .swatch--lavender,
-  .surface--lavender {
-    background: var(--surface-lavender-light);
-  }
-  .swatch--ink,
-  .surface--ink {
-    color: var(--text-on-strong);
-    background: var(--surface-strong);
-  }
-  .swatch--accent {
-    color: var(--text-on-accent);
-    background: var(--accent-line);
-  }
-  .card-family + .card-family {
-    margin-top: clamp(3rem, 6vw, 5rem);
-  }
-  .content-card-grid,
-  .vertical-media-grid,
-  .offer-card-grid,
-  .service-variants {
-    display: grid;
-    gap: 1rem;
-    margin-top: 1rem;
-  }
-  .content-card-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .vertical-media-grid,
-  .offer-card-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .service-card-specimen {
-    display: grid;
-    gap: 0.75rem;
-    margin-top: 1rem;
-  }
-  .service-variants {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: 2rem;
-  }
-  .service-variants > div {
-    display: grid;
-    gap: 0.75rem;
-  }
-  .figure-placeholder {
-    display: grid;
-    min-height: 12rem;
-    place-items: center;
-    background: var(--surface-soft);
-  }
-  .prose {
-    max-width: 72ch;
-  }
-  .prose pre {
-    max-width: 100%;
-    overflow-x: auto;
-  }
-  .table-wrap {
-    max-width: 100%;
-    overflow-x: auto;
-  }
-  @media (max-width: 63.999rem) {
-    .vertical-media-grid,
-    .offer-card-grid {
+  <script>
+    const catalogLinks = [...document.querySelectorAll('.catalog-sidebar a')];
+    const catalogTargets = catalogLinks
+      .map((link) =>
+        document.getElementById(link.getAttribute('href')?.slice(1) ?? ''),
+      )
+      .filter((target): target is HTMLElement => target instanceof HTMLElement);
+
+    const setCurrentTarget = (id: string) => {
+      catalogLinks.forEach((link) => {
+        const current = link.getAttribute('href') === `#${id}`;
+        if (current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    };
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort(
+              (a, b) => a.boundingClientRect.top - b.boundingClientRect.top,
+            )[0];
+          if (visible) setCurrentTarget(visible.target.id);
+        },
+        { rootMargin: '-18% 0px -68% 0px' },
+      );
+      catalogTargets.forEach((target) => observer.observe(target));
+    }
+  </script>
+
+  <style>
+    .catalog-hero,
+    .catalog-section {
+      color: var(--text-primary);
+      background: var(--surface-page);
+    }
+    .catalog-hero {
+      padding-block: 1.5rem 0;
+    }
+    .catalog-hero h1 {
+      max-width: 18ch;
+      margin-block: 0.75rem 1rem;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+    }
+    .catalog-shell {
+      display: grid;
+      grid-template-columns: minmax(17.5rem, 18.75rem) minmax(0, 1fr);
+      min-height: 100vh;
+    }
+    .catalog-sidebar {
+      min-width: 0;
+      border-right: 1px solid var(--border-subtle);
+      background: var(--surface-soft);
+    }
+    .catalog-sidebar__inner {
+      position: sticky;
+      top: 0;
+      display: grid;
+      height: 100vh;
+      align-content: start;
+      padding: 1.5rem 1.25rem;
+      overflow-y: auto;
+    }
+    .catalog-sidebar__identity {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: var(--type-label-size);
+      font-weight: 600;
+    }
+    .catalog-sidebar nav,
+    .catalog-nav-group ul {
+      display: grid;
+      gap: 0.35rem;
+    }
+    .catalog-nav-group {
+      display: grid;
+      gap: 0.35rem;
+      margin-top: 1.25rem;
+    }
+    .catalog-nav-section,
+    .catalog-nav-group a {
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: var(--type-label-size);
+      text-decoration: none;
+    }
+    .catalog-nav-section {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    .catalog-nav-section[aria-current='location'],
+    .catalog-nav-group a[aria-current='location'] {
+      color: var(--accent-text);
+    }
+    .catalog-nav-group a[aria-current='location'] {
+      border-left: 2px solid var(--accent-line);
+      padding-left: 0.5rem;
+    }
+    .catalog-nav-group ul {
+      margin: 0;
+      padding: 0 0 0 0.75rem;
+      list-style: none;
+    }
+    .catalog-nav-group a:hover,
+    .catalog-nav-group a:focus-visible {
+      color: var(--accent-text);
+    }
+    .catalog-content {
+      min-width: 0;
+    }
+    .catalog-mobile-index {
+      display: none;
+    }
+    .catalog-hint {
+      max-width: 48ch;
+      margin: 2rem 0 0;
+      color: var(--text-secondary);
+    }
+    .catalog-section,
+    .ui-specimen,
+    .verification-context {
+      scroll-margin-top: 1rem;
+    }
+    .ui-specimen {
+      display: grid;
+      gap: 1rem;
+      padding: 1.5rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-raised);
+    }
+    .ui-specimen__header {
+      display: flex;
+      gap: 1rem;
+      align-items: start;
+      justify-content: space-between;
+    }
+    .ui-specimen__header h3,
+    .ui-specimen__purpose,
+    .ui-specimen__notes {
+      margin: 0;
+    }
+    .ui-specimen__classification,
+    .ui-specimen__owner {
+      margin: 0 0 0.5rem;
+      color: var(--accent-text);
+      font-family: var(--font-mono);
+      font-size: var(--type-label-size);
+    }
+    .ui-specimen__owner {
+      max-width: 25ch;
+      overflow-wrap: anywhere;
+      color: var(--text-secondary);
+      text-align: right;
+    }
+    .ui-specimen__purpose,
+    .ui-specimen__notes {
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .ui-specimen__render {
+      display: grid;
+      gap: 1rem;
+      min-width: 0;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .ui-specimen__notes strong {
+      color: var(--text-primary);
+    }
+    .verification-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+    .verification-context {
+      display: grid;
+      align-content: start;
+      gap: 0.75rem;
+      padding: 1.5rem;
+      border-block: 1px solid var(--border-subtle);
+    }
+    .verification-context h3,
+    .verification-context p {
+      margin: 0;
+    }
+    .verification-context p {
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .catalog-hero__topline,
+    .row,
+    .surface-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .catalog-hero h1,
+    .catalog-section > .layout-container > h2 {
+      max-width: 16ch;
+      margin-block: 1rem 1.5rem;
+    }
+    .catalog-intro {
+      max-width: 48ch;
+      color: var(--text-secondary);
+    }
+    .catalog-note {
+      max-width: 72ch;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .catalog-note code {
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+    }
+    .catalog-index {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      margin-top: 3rem;
+      padding-block: 1rem;
+      border-block: 1px solid var(--border-subtle);
+    }
+    .catalog-index a {
+      color: inherit;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-decoration: none;
+    }
+    .catalog-section {
+      padding-block: clamp(4rem, 8vw, 8rem);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .catalog-grid,
+    .catalog-stack {
+      display: grid;
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+    .specimen {
+      display: grid;
+      gap: 1rem;
+      min-width: 0;
+      padding: 1.5rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-raised);
+    }
+    .typography-specimen {
+      display: grid;
+      grid-column: 1 / -1;
+      gap: 1rem;
+    }
+    .typography-specimen > .catalog-intro {
+      margin: 0;
+    }
+    .typography-roles {
+      display: grid;
+      gap: 0;
+    }
+    .type-role {
+      display: grid;
+      gap: 0.75rem;
+      padding-block: 1.25rem;
+      border-block-end: 1px solid var(--border-subtle);
+    }
+    .type-role > span {
+      color: var(--accent-line);
+      font-family: var(--font-mono);
+      font-size: var(--type-label-size);
+      text-transform: uppercase;
+    }
+    .type-role > p {
+      margin: 0;
+    }
+    .foundations-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-  }
-  @media (max-width: 47.999rem) {
-    .foundations-grid,
+    .swatches,
+    .surface-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    .swatch,
+    .surface {
+      display: grid;
+      min-height: 5rem;
+      align-content: end;
+      padding: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+    .swatch--paper,
+    .surface--paper {
+      background: var(--surface-paper);
+    }
+    .swatch--lavender,
+    .surface--lavender {
+      background: var(--surface-lavender-light);
+    }
+    .swatch--ink,
+    .surface--ink {
+      color: var(--text-on-strong);
+      background: var(--surface-strong);
+    }
+    .swatch--accent {
+      color: var(--text-on-accent);
+      background: var(--accent-line);
+    }
+    .card-family + .card-family {
+      margin-top: clamp(3rem, 6vw, 5rem);
+    }
     .content-card-grid,
     .vertical-media-grid,
     .offer-card-grid,
     .service-variants {
-      grid-template-columns: 1fr;
+      display: grid;
+      gap: 1rem;
+      margin-top: 1rem;
     }
-    .catalog-hero__topline {
-      align-items: flex-start;
-      flex-direction: column;
+    .content-card-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-  }
-</style>
+    .vertical-media-grid,
+    .offer-card-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .service-card-specimen {
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .service-variants {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 2rem;
+    }
+    .service-variants > div {
+      display: grid;
+      gap: 0.75rem;
+    }
+    .figure-placeholder {
+      display: grid;
+      min-height: 12rem;
+      place-items: center;
+      background: var(--surface-soft);
+    }
+    .prose {
+      max-width: 72ch;
+    }
+    .prose pre {
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    .table-wrap {
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    @media (max-width: 63.999rem) {
+      .catalog-shell {
+        display: block;
+      }
+      .catalog-sidebar {
+        display: none;
+      }
+      .catalog-mobile-index {
+        display: grid;
+        gap: 0.5rem;
+        padding: 1rem 1.5rem;
+        border-block: 1px solid var(--border-subtle);
+        background: var(--surface-page);
+      }
+      .catalog-mobile-index label {
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        font-size: var(--type-label-size);
+      }
+      .catalog-mobile-index select {
+        min-height: 2.75rem;
+        padding: 0.5rem;
+        border: 1px solid var(--border-subtle);
+        border-radius: 0;
+        color: var(--text-primary);
+        background: var(--surface-raised);
+        font: inherit;
+      }
+      .verification-grid {
+        grid-template-columns: 1fr;
+      }
+      .vertical-media-grid,
+      .offer-card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 47.999rem) {
+      .foundations-grid,
+      .content-card-grid,
+      .vertical-media-grid,
+      .offer-card-grid,
+      .service-variants {
+        grid-template-columns: 1fr;
+      }
+      .catalog-hero__topline {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .ui-specimen__header {
+        display: grid;
+      }
+      .ui-specimen__owner {
+        text-align: left;
+      }
+    }
+  </style>
+</html>
