@@ -5,6 +5,7 @@ import SectionHeader from '@shared/ui/SectionHeader.astro';
 import ProductCard from '@entities/product/ui/ProductCard.astro';
 import type { Product } from '@entities/product/types';
 import { getRoutePath } from '@shared/i18n/routes';
+import { getProductDetailPath } from '@entities/product/products';
 
 type Props = { products: Product[] };
 const { products } = Astro.props as Props;
@@ -38,7 +39,10 @@ const { products } = Astro.props as Props;
     <div class="products-catalog__items mt-12 lg:mt-20">
       {
         products.map((product) => (
-          <ProductCard product={product} href={`/productos/${product.id}`} />
+          <ProductCard
+            product={product}
+            href={getProductDetailPath(product.id)}
+          />
         ))
       }
     </div>
@@ -48,9 +52,9 @@ const { products } = Astro.props as Props;
     title="¿Quieres construir algo?"
     description="Trabajo con equipos y organizaciones para convertir problemas y oportunidades en productos digitales."
     actions={[
-      { label: 'Ver servicios →', href: getRoutePath('services', 'es') },
+      { label: 'Ver servicios', href: getRoutePath('services', 'es') },
       {
-        label: 'Conversemos →',
+        label: 'Conversemos',
         href: getRoutePath('contact', 'es'),
         variant: 'secondary',
       },

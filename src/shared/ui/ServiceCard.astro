@@ -25,7 +25,12 @@ const hasMediaSlot = Astro.slots.has('media');
 ---
 
 <article class="service-card" data-tone={tone}>
-  <MediaCard media={media} mediaFit="contain" tone={tone}>
+  <MediaCard
+    media={media}
+    mediaFit="contain"
+    tone={tone}
+    orientation="horizontal"
+  >
     {hasMediaSlot && <slot name="media" slot="media" />}
     <div class="service-card__content">
       {metadata && <Metadata tone={tone}>{metadata}</Metadata>}

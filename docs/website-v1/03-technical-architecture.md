@@ -394,8 +394,6 @@ Shared patterns may include:
 - Header.
 - Footer.
 - CTASection.
-- LogoStrip.
-- CornerLine.
 - Container.
 - Section.
 

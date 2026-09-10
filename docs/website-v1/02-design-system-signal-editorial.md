@@ -105,7 +105,6 @@ Do not:
 - replace the wordmark typeface;
 - emphasize `tech` separately;
 - add gradients, glow, drop shadows, or 3D effects;
-- rebuild the logo using CornerLine patterns.
 
 ---
 
@@ -142,7 +141,7 @@ Typical uses:
 - primary CTA;
 - active links and selected states;
 - line nodes/endpoints;
-- small CornerLine segments;
+- small restrained line segments;
 - one focal part of selected 3D/illustrative compositions;
 - logo accent.
 
@@ -231,32 +230,7 @@ Signal Editorial uses editorial rectangles with partially open/cut corners.
 
 ---
 
-## 8. CornerLine
-
-CornerLine is the primary distinctive graphic device.
-
-It behaves as visual infrastructure:
-
-- guide the eye;
-- connect blocks;
-- mark entry/exit points;
-- emphasize direction;
-- frame without enclosing every surface.
-
-Rules:
-
-- use sparingly;
-- prefer alignment with the grid;
-- coral endpoints/segments are accents;
-- do not place decorative CornerLine noise inside every card;
-- mobile variants must simplify line density;
-- animation must respect `prefers-reduced-motion`.
-
-CornerLine must never become a replacement logo.
-
----
-
-## 9. Imagery and 3D direction
+## 8. Imagery and 3D direction
 
 Preferred image direction:
 
@@ -294,8 +268,6 @@ Signal Editorial must support, at minimum:
 - Header.
 - Footer.
 - CTASection.
-- LogoStrip.
-- CornerLine.
 - ProjectCard.
 - ArticleCard.
 - ThemeToggle.
@@ -406,7 +378,7 @@ An article header may contain:
 - reading metadata if implemented and accurate;
 - optional cover image.
 
-The title remains the dominant element. CornerLine may frame or anchor the header, but must not compete with the title.
+ The title remains the dominant element. Supporting layout must not compete with the title.
 
 ## 13.2 Article body
 
@@ -480,7 +452,7 @@ Do not turn every article into a sales landing.
 ## 13.4 Reading experience
 
 - Typography and whitespace are more important than decorative geometry inside long-form content.
-- CornerLine density decreases inside article bodies.
+- Decorative density decreases inside article bodies.
 - Light/Dark must both maintain comfortable long-form contrast.
 - Reduced motion applies to article UI as elsewhere.
 
@@ -520,7 +492,6 @@ Mobile is not a compressed desktop screenshot.
 
 On smaller screens:
 
-- simplify CornerLine;
 - preserve hierarchy;
 - allow editorial blocks to stack;
 - keep touch targets usable;
@@ -575,7 +546,6 @@ It must support review of:
 - default/inverse tones;
 - Header with Blog navigation, language, theme, CTA;
 - cards and CTA patterns;
-- CornerLine;
 - project patterns;
 - ArticleCard;
 - ArticleHeader;
@@ -593,7 +563,7 @@ Before approving a new pattern:
 - Is hierarchy recognizable without coral?
 - Is coral acting as signal rather than dominant fill?
 - Does technology come from structure/form rather than cliché?
-- Does CornerLine guide rather than decorate?
+- Does supporting detail guide rather than decorate?
 - Is theme distinct from section tone?
 - Is the logo unchanged and legible?
 - Are typeface roles respected?
@@ -618,7 +588,7 @@ Before approving a new pattern:
 - Light first visit.
 - User-selectable persistent Dark.
 - Section tone: default/inverse.
-- CornerLine as distinctive device.
+- Restrained line accents as supporting detail.
 - ES/EN language control.
 - Blog in primary navigation.
 - Blog long-form patterns are part of the system.

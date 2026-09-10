@@ -312,7 +312,6 @@ Turn Signal Editorial into real reusable tokens/components before page-scale imp
 - LanguageSwitcher;
 - compact icon-based ThemeToggle with accessible state;
 - CTA pattern;
-- CornerLine;
 - service/project cards;
 - Blog `ArticleCard`;
 - representative `ArticleHeader`/long-form primitives needed to validate the system;

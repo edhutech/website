@@ -98,6 +98,26 @@ describe('production component contracts', () => {
     expect(catalog).toContain('<PrimaryHero');
   });
 
+  it('keeps the card catalog organized by semantic family', () => {
+    const catalog = readFileSync(join(sourceRoot, 'pages/ui.astro'), 'utf8');
+    const serviceCard = readFileSync(
+      join(sourceRoot, 'shared/ui/ServiceCard.astro'),
+      'utf8',
+    );
+    const mediaCard = readFileSync(
+      join(sourceRoot, 'shared/ui/MediaCard.astro'),
+      'utf8',
+    );
+
+    expect(catalog).toContain('01 / Content Cards');
+    expect(catalog).toContain('02 / Media Cards');
+    expect(catalog).toContain('03 / Featured Projects');
+    expect(catalog).toContain('04 / Offer Cards');
+    expect(catalog).not.toContain('class="card-grid"');
+    expect(serviceCard).toContain('orientation="horizontal"');
+    expect(mediaCard).toContain("data-orientation='horizontal'");
+  });
+
   it('keeps project preview media owned by ProjectEntry', () => {
     const home = readFileSync(join(sourceRoot, 'modules/home/HomePage.astro'), 'utf8');
     const homeMedia = readFileSync(join(sourceRoot, 'modules/home/homeMedia.ts'), 'utf8');
@@ -198,7 +218,7 @@ describe('production component contracts', () => {
     expect(globalStyles).toContain('.type-h1');
     expect(globalStyles).toContain('.type-body-lg');
     expect(catalog).toContain('Display / Chakra Petch 600');
-    expect(catalog).toContain('Project title / Chakra Petch 600');
+    expect(catalog).toContain('class="type-project-title"');
     expect(featuredProject).toContain('class="type-h4"');
     expect(catalog).not.toContain('ProjectSummary');
     expect(projectsPage).toContain('<ProjectCard');
@@ -278,9 +298,6 @@ describe('production component contracts', () => {
     expect(
       readFileSync(join(sourceRoot, 'shared/ui/Metadata.astro'), 'utf8'),
     ).toContain('background: var(--accent-line);');
-    expect(
-      readFileSync(join(sourceRoot, 'shared/ui/SignalArtwork.astro'), 'utf8'),
-    ).toContain('var(--accent-line)');
   });
 
   it('keeps the JSON Turnstile form contract aligned with the endpoint', () => {

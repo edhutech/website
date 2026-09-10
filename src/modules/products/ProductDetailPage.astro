@@ -27,18 +27,17 @@ const { product } = Astro.props as Props;
   </header>
   <Section class="product-detail__body">
     <div class="product-detail__content">
-      <h2 class="type-h2">Una herramienta para construir con agentes</h2>
-      <p>
-        Explora Nerv como producto y conoce el entorno de trabajo que he creado
-        para desarrolladores que construyen software con coding agents.
-      </p>
+      <h2 class="type-h2">
+        {product.detail?.title ?? 'Detalles del producto'}
+      </h2>
+      {product.detail && <p>{product.detail.description}</p>}
       {
         product.externalLink && (
           <TextLink
             href={product.externalLink}
             ariaLabel={`Explorar ${product.name}`}
           >
-            Explorar producto →
+            {product.detail?.actionLabel ?? 'Explorar producto'}
           </TextLink>
         )
       }
@@ -49,9 +48,9 @@ const { product } = Astro.props as Props;
     title="¿Quieres construir algo?"
     description="Trabajo con equipos y organizaciones para convertir problemas y oportunidades en productos digitales."
     actions={[
-      { label: 'Ver servicios →', href: getRoutePath('services', 'es') },
+      { label: 'Ver servicios', href: getRoutePath('services', 'es') },
       {
-        label: 'Conversemos →',
+        label: 'Conversemos',
         href: getRoutePath('contact', 'es'),
         variant: 'secondary',
       },
@@ -69,7 +68,7 @@ const { product } = Astro.props as Props;
   }
   .product-detail__hero-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(14rem, 0.65fr);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
     gap: clamp(2rem, 8vw, 8rem);
   }
   .product-detail h1 {

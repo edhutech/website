@@ -1,6 +1,5 @@
 ---
 import ContactForm from './ContactForm.astro';
-import CornerLine from '@shared/ui/CornerLine.astro';
 import Metadata from '@shared/ui/Metadata.astro';
 import Section from '@shared/ui/Section.astro';
 ---
@@ -13,7 +12,6 @@ import Section from '@shared/ui/Section.astro';
   >
     <div class="contact-composition__grid">
       <div class="contact-composition__context">
-        <CornerLine position="top-left" size="large" accent node />
         <Metadata>CONVERSEMOS</Metadata>
         <h1 id="contact-title" class="type-display">
           Conversemos sobre tu proyecto
@@ -45,7 +43,7 @@ import Section from '@shared/ui/Section.astro';
 
   .contact-composition__grid {
     display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(24rem, 1.2fr);
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     gap: clamp(3rem, 9vw, 9rem);
     align-items: start;
   }

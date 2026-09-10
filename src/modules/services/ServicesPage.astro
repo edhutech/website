@@ -63,13 +63,7 @@ const principles = [
     class="services-hero"
     title="Servicios para construir productos y soluciones digitales"
     description="Trabajo con empresas, organizaciones y equipos que necesitan construir una solución digital, avanzar un producto o desarrollar una experiencia de formación."
-  >
-    <div slot="visual" class="services-hero__signal" aria-hidden="true">
-      <span class="services-hero__signal-frame"></span>
-      <span class="services-hero__signal-node"></span>
-      <span class="services-hero__signal-lines">///</span>
-    </div>
-  </PrimaryHero>
+  />
 
   <Section
     labelledBy="services-paths-title"
@@ -155,46 +149,6 @@ const principles = [
     background: var(--surface-page);
   }
 
-  .services-hero__signal {
-    position: relative;
-    min-height: clamp(18rem, 36vw, 30rem);
-    border: 1px solid var(--border-subtle);
-    background:
-      linear-gradient(
-        135deg,
-        transparent 49.8%,
-        var(--border-subtle) 50%,
-        transparent 50.2%
-      ),
-      var(--surface-soft);
-    clip-path: polygon(0 0, 92% 0, 100% 9%, 100% 100%, 8% 100%, 0 91%);
-  }
-
-  .services-hero__signal-frame {
-    position: absolute;
-    inset: 12% 10%;
-    border: 1px solid var(--border-subtle);
-    clip-path: polygon(0 0, 86% 0, 100% 14%, 100% 100%, 14% 100%, 0 86%);
-  }
-
-  .services-hero__signal-node {
-    position: absolute;
-    top: 24%;
-    right: 22%;
-    width: 3.5rem;
-    height: 3.5rem;
-    background: var(--accent-fill);
-  }
-
-  .services-hero__signal-lines {
-    position: absolute;
-    right: 12%;
-    bottom: 12%;
-    color: var(--accent-text);
-    font-family: var(--font-mono);
-    letter-spacing: 0.2em;
-  }
-
   .services-paths {
     padding-block: clamp(4.5rem, 9vw, 8rem);
   }
@@ -236,13 +190,9 @@ const principles = [
     .services-approach__layout {
       grid-template-columns: 1fr;
     }
-
-    .services-hero__signal {
-      min-height: 18rem;
-    }
   }
 
-  @media (max-width: 39.999rem) {
+  @media (max-width: 47.999rem) {
     .services-paths__grid {
       grid-template-columns: 1fr;
     }

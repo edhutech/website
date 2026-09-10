@@ -9,4 +9,9 @@ export type Product = {
   description: string;
   externalLink?: string;
   media?: MediaSource | null;
+  detail?: {
+    title: string;
+    description: string;
+    actionLabel: string;
+  };
 };
