@@ -1,7 +1,7 @@
 ---
-import Button from './Button.astro';
-import Container from './Container.astro';
-import Metadata from './Metadata.astro';
+import Button from '@shared/ui/primitives/Button.astro';
+import Container from '@shared/ui/layout/Container.astro';
+import Metadata from '@shared/ui/primitives/Metadata.astro';
 
 interface Action {
   label: string;
@@ -15,6 +15,7 @@ export interface Props {
   eyebrow?: string;
   eyebrowUppercase?: boolean;
   title: string;
+  headingLevel?: 'h1' | 'h2' | 'h3';
   description?: string;
   actions?: Action[];
   tone?: 'default' | 'inverse';
@@ -26,12 +27,14 @@ const {
   eyebrow,
   eyebrowUppercase = true,
   title,
+  headingLevel = 'h1',
   description,
   actions = [],
   tone = 'default',
   class: className,
   ...rest
 } = Astro.props as Props;
+const Heading = headingLevel;
 ---
 
 <section
@@ -43,7 +46,8 @@ const {
   <Container class="primary-hero__grid">
     <div class="primary-hero__content">
       {eyebrow && <Metadata uppercase={eyebrowUppercase}>{eyebrow}</Metadata>}
-      <h1 id={id} class="type-display">{title}</h1>
+      <Heading id={id} class="primary-hero__title type-display">{title}</Heading
+      >
       {
         description && (
           <div class="primary-hero__description type-body-lg">
@@ -69,16 +73,33 @@ const {
         )
       }
     </div>
-    <div class="primary-hero__visual"><slot name="visual" /></div>
+    {
+      Astro.slots.has('visual') && (
+        <div class="primary-hero__visual">
+          <slot name="visual" />
+        </div>
+      )
+    }
   </Container>
 </section>
 
 <style>
+  .primary-hero {
+    display: grid;
+    min-height: calc(100dvh - var(--header-height));
+    padding-block: clamp(2rem, 3.5vw, 3rem);
+    align-items: center;
+  }
+
   .primary-hero__grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: clamp(3rem, 9vw, 9rem);
     align-items: center;
+  }
+
+  .primary-hero__grid:not(:has(.primary-hero__visual)) {
+    grid-template-columns: 1fr;
   }
 
   .primary-hero__content {
@@ -87,7 +108,7 @@ const {
     padding-block: 2rem;
   }
 
-  .primary-hero h1 {
+  .primary-hero__title {
     max-width: 14ch;
     margin: 1.5rem 0;
   }

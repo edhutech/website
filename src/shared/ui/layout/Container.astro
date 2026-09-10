@@ -1,0 +1,28 @@
+---
+export interface Props {
+  class?: string;
+}
+
+const { class: className, ...rest } = Astro.props as Props;
+---
+
+<div class:list={['layout-container', className]} {...rest}><slot /></div>
+
+<style>
+  .layout-container {
+    width: min(100% - 2.5rem, 80rem);
+    margin-inline: auto;
+  }
+
+  @media (min-width: 40rem) {
+    .layout-container {
+      width: min(100% - 4rem, 80rem);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .layout-container {
+      width: min(100% - 8rem, 80rem);
+    }
+  }
+</style>

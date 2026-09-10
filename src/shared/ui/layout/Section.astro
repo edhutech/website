@@ -1,9 +1,10 @@
 ---
-import Container from './Container.astro';
+import Container from '@shared/ui/layout/Container.astro';
 
 export interface Props {
   id?: string;
   surface?: 'paper' | 'lavender-light' | 'ink';
+  tone?: 'default' | 'inverse';
   labelledBy?: string;
   class?: string;
   'aria-live'?: 'off' | 'polite' | 'assertive';
@@ -12,17 +13,17 @@ export interface Props {
 const {
   id,
   surface = 'paper',
+  tone = 'default',
   labelledBy,
   class: className,
   'aria-live': ariaLive,
   ...rest
 } = Astro.props as Props;
-const tone = surface === 'ink' ? 'inverse' : 'default';
 ---
 
 <section
   {...rest}
-  class:list={['section-block py-16 lg:py-32', className]}
+  class:list={['section-block', className]}
   data-surface={surface}
   data-tone={tone}
   id={id}
@@ -35,6 +36,11 @@ const tone = surface === 'ink' ? 'inverse' : 'default';
 </section>
 
 <style>
+  .section-block {
+    padding-block: clamp(3.5rem, 8vw, 8rem);
+    color: var(--text-primary);
+  }
+
   .section-block[data-surface='paper'] {
     background: var(--surface-paper);
   }

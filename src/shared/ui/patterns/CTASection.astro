@@ -1,12 +1,19 @@
 ---
 import { Image } from 'astro:assets';
-import Button from './Button.astro';
-import Container from './Container.astro';
-import ctaConnectorDark from '../../assets/placeholders/cta-connector-dark.webp';
-import ctaConnectorLight from '../../assets/placeholders/cta-connector-light.webp';
+import Button from '@shared/ui/primitives/Button.astro';
+import Container from '@shared/ui/layout/Container.astro';
+import ctaConnectorDark from '../../../assets/placeholders/cta-connector-dark.webp';
+import ctaConnectorLight from '../../../assets/placeholders/cta-connector-light.webp';
 
-/** @type {{ eyebrow?: string; title: string; description: string; actions: import('./types.js').Action[]; tone?: 'default' | 'inverse' }} */
-const { eyebrow, title, description, tone = 'default' } = Astro.props;
+/** @type {{ eyebrow?: string; title: string; description: string; actions: Array<{ label: string; href: string; variant?: 'primary' | 'secondary' }>; tone?: 'default' | 'inverse'; headingLevel?: 'h2' | 'h3' }} */
+const {
+  eyebrow,
+  title,
+  description,
+  tone = 'default',
+  headingLevel = 'h2',
+} = Astro.props;
+const Heading = headingLevel;
 const ctaArtwork = tone === 'inverse' ? ctaConnectorDark : ctaConnectorLight;
 /** @type {Array<{ label: string; href: string; variant?: 'primary' | 'secondary' }>} */
 const typedActions = Astro.props.actions;
@@ -16,7 +23,7 @@ const typedActions = Astro.props.actions;
   <Container class="cta-section__inner">
     <div class="cta-section__content">
       {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-      <h2 class="type-h2">{title}</h2>
+      <Heading class="cta-section__title type-h2">{title}</Heading>
       <p class="cta-section__description type-body-lg">{description}</p>
       <div class="cta-section__actions">
         {
@@ -88,7 +95,7 @@ const typedActions = Astro.props.actions;
     pointer-events: none;
   }
 
-  .cta-section h2 {
+  .cta-section__title {
     max-width: 14ch;
     margin: 1rem 0 1.25rem;
   }

@@ -1,5 +1,5 @@
 ---
-import Container from './Container.astro';
+import Container from '@shared/ui/layout/Container.astro';
 /** @typedef {{ eyebrow?: string; title: string; description?: string; publishedAt: string; publishedDateTime?: string; publicationLabel: string; updatedAt?: string; updatedDateTime?: string; updatedLabel?: string; tone?: 'default' | 'inverse'; surface?: 'paper' | 'lavender-light' | 'ink' }} Props */
 /** @type {Props} */
 const props = Astro.props;
@@ -46,9 +46,11 @@ const {
   </Container>
   {
     Astro.slots.has('lead-media') && (
-      <Container as="figure" class="article-header__media">
-        <slot name="lead-media" />
-      </Container>
+      <figure class="article-header__media">
+        <Container>
+          <slot name="lead-media" />
+        </Container>
+      </figure>
     )
   }
 </header>
@@ -72,9 +74,8 @@ const {
   }
 
   .article-header__content,
-  .article-header__media {
-    width: min(100% - 2.5rem, 68rem);
-    margin-inline: auto;
+  .article-header__media > :global(.layout-container) {
+    max-width: 68rem;
   }
 
   .article-header h1 {
@@ -150,19 +151,5 @@ const {
     width: 100%;
     height: auto;
     object-fit: cover;
-  }
-
-  @media (min-width: 40rem) {
-    .article-header__content,
-    .article-header__media {
-      width: min(100% - 4rem, 80rem);
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .article-header__content,
-    .article-header__media {
-      width: min(100% - 8rem, 80rem);
-    }
   }
 </style>

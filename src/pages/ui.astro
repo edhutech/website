@@ -1,27 +1,28 @@
 ---
 import '../styles/global.css';
-import ArticleCard from '@shared/ui/ArticleCard.astro';
-import ArticleHeader from '@shared/ui/ArticleHeader.astro';
-import Button from '@shared/ui/Button.astro';
-import Container from '@shared/ui/Container.astro';
-import CTASection from '@shared/ui/CTASection.astro';
-import Footer from '@shared/ui/Footer.astro';
-import Header from '@shared/ui/Header.astro';
+import ArticleCard from '@modules/blog/ui/ArticleCard.astro';
+import ArticleHeader from '@modules/blog/ui/ArticleHeader.astro';
+import Button from '@shared/ui/primitives/Button.astro';
+import Container from '@shared/ui/layout/Container.astro';
+import CTASection from '@shared/ui/patterns/CTASection.astro';
+import Footer from '@shared/ui/shell/Footer.astro';
+import Header from '@shared/ui/shell/Header.astro';
 import HomeHeroVisual from '@modules/home/HomeHeroVisual.astro';
-import LanguageSwitcher from '@shared/ui/LanguageSwitcher.astro';
-import Logo from '@shared/ui/Logo.astro';
-import Metadata from '@shared/ui/Metadata.astro';
-import InfoCard from '@shared/ui/InfoCard.astro';
-import Icon from '@shared/ui/Icon.astro';
-import PrimaryHero from '@shared/ui/PrimaryHero.astro';
+import LocaleIndicator from '@shared/ui/shell/LocaleIndicator.astro';
+import Logo from '@shared/ui/primitives/Logo.astro';
+import Metadata from '@shared/ui/primitives/Metadata.astro';
+import MediaPlaceholder from '@shared/ui/primitives/MediaPlaceholder.astro';
+import InfoCard from '@shared/ui/compositions/InfoCard.astro';
+import Icon from '@shared/ui/primitives/Icon.astro';
+import PrimaryHero from '@shared/ui/patterns/PrimaryHero.astro';
 import ProjectCard from '@entities/project/ui/ProjectCard.astro';
 import FeaturedProject from '@entities/project/ui/FeaturedProject.astro';
 import ProductCard from '@entities/product/ui/ProductCard.astro';
-import RouteCard from '@shared/ui/RouteCard.astro';
-import Section from '@shared/ui/Section.astro';
-import SectionHeader from '@shared/ui/SectionHeader.astro';
-import ServiceCard from '@shared/ui/ServiceCard.astro';
-import TextLink from '@shared/ui/TextLink.astro';
+import RouteCard from '@shared/ui/compositions/RouteCard.astro';
+import Section from '@shared/ui/layout/Section.astro';
+import SectionHeader from '@shared/ui/patterns/SectionHeader.astro';
+import ServiceCard from '@entities/service/ui/ServiceCard.astro';
+import TextLink from '@shared/ui/primitives/TextLink.astro';
 import OfferCard from '@modules/services/OfferCard.astro';
 import ContactForm from '@modules/contact/ContactForm.astro';
 import { getCollection } from 'astro:content';
@@ -30,7 +31,7 @@ const projects = await getCollection('projects');
 const demoProject = projects.find(
   (project) => project.data.projectId === 'nerv',
 );
-const action = { label: 'Inspect pattern', href: '#cards' };
+const action = { label: 'Inspect pattern', href: '#compositions' };
 ---
 
 <!doctype html>
@@ -57,16 +58,16 @@ const action = { label: 'Inspect pattern', href: '#cards' };
           <p class="eyebrow">Signal Editorial / UI system</p>
           <h1 class="type-display">Foundations, patterns, and signals.</h1>
           <p class="catalog-intro">
-            A structured inspection surface for the reusable production system.
+            The living reference for production UI ownership, contracts, and
+            verification contexts.
           </p>
           <nav class="catalog-index" aria-label="UI catalog sections">
             <a href="#foundations">01 Foundations</a>
-            <a href="#primitives">02 Primitives</a>
-            <a href="#layout">03 Layout</a>
-            <a href="#navigation">04 Navigation and Forms</a>
-            <a href="#cards">05 Cards</a>
-            <a href="#patterns">06 Composite Patterns</a>
-            <a href="#editorial">07 Editorial</a>
+            <a href="#primitives">02 UI Primitives</a>
+            <a href="#layout">03 Layout Primitives</a>
+            <a href="#compositions">04 Compositions</a>
+            <a href="#patterns">05 Patterns</a>
+            <a href="#contexts">06 Verification Contexts</a>
           </nav>
         </Container>
       </section>
@@ -74,7 +75,12 @@ const action = { label: 'Inspect pattern', href: '#cards' };
       <section class="catalog-section" id="foundations">
         <Container>
           <p class="eyebrow">01 / Foundations</p>
-          <h2 class="type-h2">Color, type, spacing, and surfaces.</h2>
+          <h2 class="type-h2">Tokens are the system's visual authority.</h2>
+          <p class="catalog-note">
+            Foundations live in <code>src/styles/global.css</code>. Theme and
+            tone are independent: theme sets the site-wide palette, while
+            inverse tone is a local editorial exception.
+          </p>
           <div class="catalog-grid foundations-grid">
             <div class="specimen">
               <Metadata>Colors</Metadata><div class="swatches">
@@ -168,7 +174,15 @@ const action = { label: 'Inspect pattern', href: '#cards' };
               </p>
             </div>
             <div class="specimen">
-              <Metadata>Surfaces / tones</Metadata><div class="surface-row">
+              <Metadata>Borders and geometry</Metadata><p class="type-body">
+                One-pixel borders, square-to-subtle editorial corners, and
+                restrained angular cuts carry hierarchy without shadows.
+              </p>
+            </div>
+            <div class="specimen">
+              <Metadata>Surfaces, theme, and tone</Metadata><div
+                class="surface-row"
+              >
                 <span class="surface surface--paper">Default</span><span
                   class="surface surface--lavender">Lavender</span
                 ><span class="surface surface--ink">Inverse</span>
@@ -180,9 +194,14 @@ const action = { label: 'Inspect pattern', href: '#cards' };
 
       <section class="catalog-section" id="primitives">
         <Container>
-          <p class="eyebrow">02 / Primitives</p><h2 class="type-h2">
-            Small reusable pieces.
+          <p class="eyebrow">02 / UI Primitives</p><h2 class="type-h2">
+            Small, business-agnostic semantic contracts.
           </h2>
+          <p class="catalog-note">
+            Owner: <code>src/shared/ui/primitives</code>. Primitives provide
+            controls, labels, identity, and fallbacks; they do not model a
+            project, product, service, or article.
+          </p>
           <div class="catalog-grid">
             <div class="specimen">
               <Metadata>Logo</Metadata><div class="row">
@@ -206,9 +225,9 @@ const action = { label: 'Inspect pattern', href: '#cards' };
             </div>
             <div class="specimen">
               <Metadata>Button</Metadata><div class="row">
-                <Button label="Primary action" href="#cards" /><Button
+                <Button label="Primary action" href="#compositions" /><Button
                   label="Secondary action"
-                  href="#cards"
+                  href="#compositions"
                   variant="secondary"
                 />
               </div>
@@ -218,15 +237,22 @@ const action = { label: 'Inspect pattern', href: '#cards' };
                 >Explore editorial</TextLink
               >
             </div>
+            <div class="specimen">
+              <Metadata>Media fallback</Metadata><MediaPlaceholder />
+            </div>
           </div>
         </Container>
       </section>
 
       <section class="catalog-section" id="layout">
         <Container>
-          <p class="eyebrow">03 / Layout</p><h2 class="type-h2">
+          <p class="eyebrow">03 / Layout Primitives</p><h2 class="type-h2">
             Boundaries establish hierarchy.
           </h2>
+          <p class="catalog-note">
+            Owner: <code>src/shared/ui/layout</code>. Container owns measure;
+            Section owns a labelled section boundary and vertical rhythm.
+          </p>
           <div class="catalog-grid">
             <div class="specimen">
               <Metadata>Container</Metadata><Container
@@ -236,55 +262,32 @@ const action = { label: 'Inspect pattern', href: '#cards' };
               >
             </div>
             <div class="specimen">
-              <Metadata>Section / SectionHeader</Metadata><Section
+              <Metadata>Section</Metadata><Section
                 surface="lavender-light"
                 labelledBy="section-title"
-                ><SectionHeader
-                  id="section-title"
-                  eyebrow="Section eyebrow"
-                  title="A reusable rhythm boundary"
-                  description="Spacing and tone belong to the section boundary."
-                /></Section
               >
-            </div>
-            <div class="specimen">
-              <Metadata>PrimaryHero</Metadata><PrimaryHero
-                eyebrow="Hero specimen"
-                title="A global hero shell"
-                description="The consuming module supplies the visual slot."
-                actions={[action]}><HomeHeroVisual slot="visual" /></PrimaryHero
-              >
+                <h3 id="section-title" class="type-h4">
+                  A labelled section boundary
+                </h3>
+              </Section>
             </div>
           </div>
         </Container>
       </section>
 
-      <section class="catalog-section" id="navigation">
+      <section class="catalog-section" id="compositions">
         <Container>
-          <p class="eyebrow">04 / Navigation and Forms</p><h2 class="type-h2">
-            Production chrome carries the system.
+          <p class="eyebrow">04 / Compositions</p><h2 class="type-h2">
+            Current production presentations, not a Card System decision.
           </h2>
-          <div class="catalog-grid">
-            <div class="specimen">
-              <Metadata>Header</Metadata><Header />
-            </div><div class="specimen">
-              <Metadata>LanguageSwitcher</Metadata><LanguageSwitcher />
-            </div><div class="specimen">
-              <Metadata>ContactForm</Metadata><ContactForm />
-            </div><div class="specimen">
-              <Metadata>Footer</Metadata><Footer />
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      <section class="catalog-section" id="cards">
-        <Container>
-          <p class="eyebrow">05 / Cards</p><h2 class="type-h2">
-            Semantic card contracts.
-          </h2>
+          <p class="catalog-note">
+            Shared composition candidates live in
+            <code>src/shared/ui/compositions</code>. Domain and module UI is
+            shown with its production owner and is not shared by catalog use.
+            Card-related contracts remain explicitly open for Work 3.
+          </p>
           <section class="card-family" aria-labelledby="content-cards-title">
-            <Metadata>01 / Content Cards</Metadata>
+            <Metadata>Domain and module UI / ownership labels</Metadata>
             <h3 id="content-cards-title" class="type-h5">
               RouteCard / InfoCard
             </h3>
@@ -306,7 +309,7 @@ const action = { label: 'Inspect pattern', href: '#cards' };
             </div>
           </section>
           <section class="card-family" aria-labelledby="media-cards-title">
-            <Metadata>02 / Media Cards</Metadata>
+            <Metadata>Card-adjacent production UI / Work 3 unresolved</Metadata>
             <h3 id="media-cards-title" class="type-h5">ServiceCard</h3>
             <div class="service-card-specimen">
               <Metadata>Horizontal service presentation</Metadata>
@@ -317,7 +320,15 @@ const action = { label: 'Inspect pattern', href: '#cards' };
                 action={action}
               />
             </div>
-            <h4 class="type-h5">Project / Product / Article</h4>
+            <h4 class="type-h5">
+              Project entity / Product entity / Blog module
+            </h4>
+            <p class="catalog-note">
+              ProjectCard belongs to <code>src/entities/project/ui</code>,
+              ProductCard to <code>src/entities/product/ui</code>, and
+              ArticleCard to <code>src/modules/blog/ui</code> until an article entity
+              is justified.
+            </p>
             <div class="vertical-media-grid">
               <ProjectCard
                 metadata="Project"
@@ -338,7 +349,7 @@ const action = { label: 'Inspect pattern', href: '#cards' };
                   description: 'Product catalog presentation.',
                   media: null,
                 }}
-                href="#cards"
+                href="#compositions"
               />
               <ArticleCard
                 title="Article card"
@@ -372,7 +383,8 @@ const action = { label: 'Inspect pattern', href: '#cards' };
             class="card-family"
             aria-labelledby="featured-projects-title"
           >
-            <Metadata>03 / Featured Projects</Metadata>
+            <Metadata>Project entity UI / catalog-only FeaturedProject</Metadata
+            >
             <h3 id="featured-projects-title" class="type-h5">
               FeaturedProject
             </h3>
@@ -405,7 +417,7 @@ const action = { label: 'Inspect pattern', href: '#cards' };
             }
           </section>
           <section class="card-family" aria-labelledby="offer-cards-title">
-            <Metadata>04 / Offer Cards</Metadata>
+            <Metadata>Services module UI / OfferCard</Metadata>
             <h3 id="offer-cards-title" class="type-h5">OfferCard</h3>
             <div class="offer-card-grid">
               <OfferCard
@@ -439,9 +451,42 @@ const action = { label: 'Inspect pattern', href: '#cards' };
 
       <section class="catalog-section" id="patterns">
         <Container
-          ><p class="eyebrow">06 / Composite Patterns</p><h2 class="type-h2">
-            Compositions built from primitives.
-          </h2><div class="catalog-stack">
+          ><p class="eyebrow">05 / Patterns</p><h2 class="type-h2">
+            Production patterns preserve the consuming document outline.
+          </h2><p class="catalog-note">
+            Shared patterns live in <code>src/shared/ui/patterns</code>; shell
+            lives in <code>src/shared/ui/shell</code>. Contact and article
+            patterns remain module-owned.
+          </p><div class="catalog-grid">
+            <div class="specimen">
+              <Metadata>Shared pattern / SectionHeader</Metadata><SectionHeader
+                eyebrow="Section pattern"
+                title="A heading hierarchy owned by the consuming page"
+                description="Use an explicit heading level when document reuse requires it."
+              />
+            </div>
+            <div class="specimen">
+              <Metadata>Shared pattern / PrimaryHero</Metadata><PrimaryHero
+                eyebrow="Hero pattern"
+                title="A global hero shell"
+                description="The consuming module supplies an optional visual slot."
+                actions={[action]}><HomeHeroVisual slot="visual" /></PrimaryHero
+              >
+            </div>
+            <div class="specimen">
+              <Metadata>Shared shell / Header</Metadata><Header />
+            </div>
+            <div class="specimen">
+              <Metadata>Shared shell / LocaleIndicator</Metadata
+              ><LocaleIndicator />
+            </div>
+            <div class="specimen">
+              <Metadata>Module pattern / ContactForm</Metadata><ContactForm />
+            </div>
+            <div class="specimen">
+              <Metadata>Shared shell / Footer</Metadata><Footer />
+            </div>
+          </div><div class="catalog-stack">
             <CTASection
               eyebrow="CTA pattern"
               title="A focused next step."
@@ -459,17 +504,20 @@ const action = { label: 'Inspect pattern', href: '#cards' };
         >
       </section>
 
-      <section class="catalog-section" id="editorial">
+      <section class="catalog-section" id="contexts">
         <Container
-          ><p class="eyebrow">07 / Editorial</p><h2 class="type-h2">
-            Reading and body system.
+          ><p class="eyebrow">06 / Verification contexts</p><h2 class="type-h2">
+            Review the real system across state, input, and viewport contexts.
           </h2><div class="prose">
             <p>
-              Long-form content uses typography and whitespace before
-              decoration.
+              Keyboard focus uses the global two-pixel signal outline. Check
+              every interactive specimen by keyboard, at narrow and wide widths,
+              with reduced motion enabled, and in both Light/Dark with default
+              and inverse tone where the component supports it.
             </p><h2>Structure creates a signal</h2><p>
-              Links, emphasis, and measure remain legible across sustained
-              reading.
+              Long-form content uses typography and whitespace before
+              decoration. Links, emphasis, and measure remain legible across
+              sustained reading.
             </p><h3>Useful structure stays quiet</h3><ul>
               <li>Unordered lists preserve rhythm.</li><li>
                 Nested information remains readable.
@@ -529,6 +577,16 @@ const action = { label: 'Inspect pattern', href: '#cards' };
   .catalog-intro {
     max-width: 48ch;
     color: var(--text-secondary);
+  }
+  .catalog-note {
+    max-width: 72ch;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+  .catalog-note code {
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.875em;
   }
   .catalog-index {
     display: flex;

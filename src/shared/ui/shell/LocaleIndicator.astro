@@ -1,5 +1,5 @@
 ---
-/** @typedef {{ current?: import('@shared/i18n/routes').Locale; currentRoute?: import('@shared/i18n/routes').FixedRouteId; tone?: 'default' | 'inverse' }} Props */
+/** @typedef {{ current?: import('@shared/i18n/routes').Locale; tone?: 'default' | 'inverse' }} Props */
 
 /** @type {Props} */
 const props = Astro.props;
@@ -9,21 +9,21 @@ const localeLabel = current === 'es' ? 'ES' : 'EN';
 const languageLabel = current === 'es' ? 'Idioma' : 'Language';
 ---
 
-<nav class="language-switcher" data-tone={tone} aria-label={languageLabel}>
+<span class="locale-indicator" data-tone={tone} aria-label={languageLabel}>
   <span
-    class="language-switcher__current"
+    class="locale-indicator__current"
     lang={current}
     aria-label={current === 'es'
       ? 'Español, disponible actualmente'
       : 'English, currently available'}
   >
     <span>{localeLabel}</span>
-    <span class="language-switcher__exchange" aria-hidden="true">⇄</span>
+    <span class="locale-indicator__exchange" aria-hidden="true">⇄</span>
   </span>
-</nav>
+</span>
 
 <style>
-  .language-switcher {
+  .locale-indicator {
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
@@ -35,21 +35,16 @@ const languageLabel = current === 'es' ? 'Idioma' : 'Language';
     letter-spacing: 0.08em;
   }
 
-  .language-switcher__current {
+  .locale-indicator__current {
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
     gap: 0.4rem;
     padding: 0.5rem 0.375rem;
     color: var(--text-secondary);
-    text-decoration: none;
   }
 
-  .language-switcher__current:hover {
-    color: var(--accent-text);
-  }
-
-  .language-switcher__exchange {
+  .locale-indicator__exchange {
     font-family: var(--font-body);
     font-size: 0.875rem;
     line-height: 1;

@@ -226,6 +226,7 @@ Current entities:
 
 - `project`
 - `product`
+- `service` (UI only; ServiceCard is a proven service-presentation boundary)
 
 Article content and UI remain Blog-owned until a real reusable `article` entity is introduced through a separate approved need. Do not create an entity merely because a noun exists.
 
@@ -419,7 +420,7 @@ A composition combines primitives/layout into a stable visual role without entit
 
 #### Domain and module UI
 
-Domain UI renders an entity's facts and actions: `ProjectCard` remains project-owned and `ProductCard` remains product-owned. Article presentation belongs with an `article` entity when that entity is introduced; until then it remains blog-module UI. Module UI remains local when it carries service, offer, contact, or page-specific meaning: `ServiceCard`, `OfferCard`, `ContactForm`, `HomeHeroVisual`, and `IndexedItem` do not qualify for shared ownership.
+Domain UI renders an entity's facts and actions: `ProjectCard` remains project-owned, `ProductCard` remains product-owned, and `ServiceCard` remains service-owned because Home consumes a service-specific presentation without introducing service vocabulary into shared UI or a Home-to-Services module dependency. Article presentation belongs with an `article` entity when that entity is introduced; until then it remains blog-module UI. Module UI remains local when it carries offer, contact, or page-specific meaning: `OfferCard`, `ContactForm`, `HomeHeroVisual`, and `IndexedItem` do not qualify for shared ownership.
 
 Route pages hand off to lower layers; they do not recreate design-system rules or absorb module composition. Module Page components compose their module's lower-layer UI while preserving the module boundary. Similar detail-page markup is not extracted until its common semantic contract is stable and materially reduces maintenance.
 
@@ -460,7 +461,7 @@ This inventory is the implementation baseline for the UI and Card System Works. 
 | `SectionHeader`, `PrimaryHero`, `CTASection` | Shared patterns | Shared patterns; replace fixed headings, surface/tone coupling, and empty hero-grid behavior with explicit contracts. |
 | `ArticleHeader` | Editorial pattern | Blog module now; promote only if a real cross-domain editorial-header use emerges. |
 | `Header`, `Footer`, `LanguageSwitcher` | Site-shell pattern | Shared shell. Preserve shell ownership; replace misleading display-only language-switcher contract if it remains noninteractive. |
-| `ServiceCard` | Module UI | Services module; it is service-specific despite its current shared location. |
+| `ServiceCard` | Domain UI | Service entity UI; Home's service-specific production use proves a presentation boundary without requiring a broader service data model. |
 | `ArticleCard` | Module UI | Blog module UI until a real article entity is introduced; it is not generic shared UI. |
 | `ProjectCard`, `FeaturedProject` | Domain UI | Project entity UI. `ProjectCard` is justified; `FeaturedProject` is catalog-only and must prove a production use or be retired rather than duplicate shared media behavior. |
 | `ProductCard` | Domain UI | Product entity UI; preserve only a locale-safe, outline-safe contract. |

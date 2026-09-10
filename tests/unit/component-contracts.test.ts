@@ -33,26 +33,29 @@ describe('production component contracts', () => {
 
   it('keeps transparent component boundaries forwarding Astro scope attributes', () => {
     const container = readFileSync(
-      join(sourceRoot, 'shared/ui/Container.astro'),
+      join(sourceRoot, 'shared/ui/layout/Container.astro'),
       'utf8',
     );
     const button = readFileSync(
-      join(sourceRoot, 'shared/ui/Button.astro'),
+      join(sourceRoot, 'shared/ui/primitives/Button.astro'),
       'utf8',
     );
     const section = readFileSync(
-      join(sourceRoot, 'shared/ui/Section.astro'),
+      join(sourceRoot, 'shared/ui/layout/Section.astro'),
       'utf8',
     );
     const primaryHero = readFileSync(
-      join(sourceRoot, 'shared/ui/PrimaryHero.astro'),
+      join(sourceRoot, 'shared/ui/patterns/PrimaryHero.astro'),
       'utf8',
     );
     const indexedItem = readFileSync(
-      join(sourceRoot, 'shared/ui/IndexedItem.astro'),
+      join(sourceRoot, 'modules/about/ui/IndexedItem.astro'),
       'utf8',
     );
-    const icon = readFileSync(join(sourceRoot, 'shared/ui/Icon.astro'), 'utf8');
+    const icon = readFileSync(
+      join(sourceRoot, 'shared/ui/primitives/Icon.astro'),
+      'utf8',
+    );
 
     expect(container).toContain('...rest');
     expect(container).toMatch(/<div class:list=\{[^\n]+\} \{\.\.\.rest\}>/);
@@ -89,30 +92,29 @@ describe('production component contracts', () => {
     const catalog = readFileSync(join(sourceRoot, 'pages/ui.astro'), 'utf8');
 
     expect(contactForm).toContain(
-      "import Button from '@shared/ui/Button.astro'",
+      "import Button from '@shared/ui/primitives/Button.astro'",
     );
     expect(contactForm).toMatch(/<Button[\s\S]*type="submit"/);
     expect(catalog).toContain(
-      "import PrimaryHero from '@shared/ui/PrimaryHero.astro'",
+      "import PrimaryHero from '@shared/ui/patterns/PrimaryHero.astro'",
     );
     expect(catalog).toContain('<PrimaryHero');
   });
 
-  it('keeps the card catalog organized by semantic family', () => {
+  it('keeps the catalog organized by architecture and ownership', () => {
     const catalog = readFileSync(join(sourceRoot, 'pages/ui.astro'), 'utf8');
     const serviceCard = readFileSync(
-      join(sourceRoot, 'shared/ui/ServiceCard.astro'),
+      join(sourceRoot, 'entities/service/ui/ServiceCard.astro'),
       'utf8',
     );
     const mediaCard = readFileSync(
-      join(sourceRoot, 'shared/ui/MediaCard.astro'),
+      join(sourceRoot, 'shared/ui/compositions/MediaCard.astro'),
       'utf8',
     );
 
-    expect(catalog).toContain('01 / Content Cards');
-    expect(catalog).toContain('02 / Media Cards');
-    expect(catalog).toContain('03 / Featured Projects');
-    expect(catalog).toContain('04 / Offer Cards');
+    expect(catalog).toContain('04 / Compositions');
+    expect(catalog).toContain('05 / Patterns');
+    expect(catalog).toContain('Work 3 unresolved');
     expect(catalog).not.toContain('class="card-grid"');
     expect(serviceCard).toContain('orientation="horizontal"');
     expect(mediaCard).toContain("data-orientation='horizontal'");
@@ -174,12 +176,13 @@ describe('production component contracts', () => {
       'utf8',
     );
     const articleHeader = readFileSync(
-      join(sourceRoot, 'shared/ui/ArticleHeader.astro'),
+      join(sourceRoot, 'modules/blog/ui/ArticleHeader.astro'),
       'utf8',
     );
 
     expect(home).toContain('surface="lavender-light"');
-    expect(home).toContain('<Section surface="ink"');
+    expect(home).toContain('surface="ink"');
+    expect(home).toContain('tone="inverse"');
     expect(services).toContain('surface="lavender-light"');
     expect(services).toContain('tone="inverse"');
     expect(serviceDetail).toContain('surface="lavender-light"');
@@ -266,15 +269,15 @@ describe('production component contracts', () => {
       'utf8',
     );
     const header = readFileSync(
-      join(sourceRoot, 'shared/ui/Header.astro'),
+      join(sourceRoot, 'shared/ui/shell/Header.astro'),
       'utf8',
     );
     const language = readFileSync(
-      join(sourceRoot, 'shared/ui/LanguageSwitcher.astro'),
+      join(sourceRoot, 'shared/ui/shell/LocaleIndicator.astro'),
       'utf8',
     );
     const button = readFileSync(
-      join(sourceRoot, 'shared/ui/Button.astro'),
+      join(sourceRoot, 'shared/ui/primitives/Button.astro'),
       'utf8',
     );
     const styles = readFileSync(join(sourceRoot, 'styles/global.css'), 'utf8');
@@ -286,6 +289,10 @@ describe('production component contracts', () => {
     );
     expect(header).toContain('Navegación principal');
     expect(language).not.toContain('href={currentHref}');
+    expect(language).not.toContain('<nav');
+    expect(language).not.toContain('currentRoute');
+    expect(language).not.toContain('language-switcher');
+    expect(language).toContain('locale-indicator');
     expect(language).toContain('Idioma');
     expect(button).toContain('background: var(--accent-fill);');
     expect(button).toContain('color: var(--text-on-accent);');
@@ -296,7 +303,10 @@ describe('production component contracts', () => {
     expect(styles).toContain('--color-accent-text: #be3529');
     expect(styles).toContain('background: var(--accent-line);');
     expect(
-      readFileSync(join(sourceRoot, 'shared/ui/Metadata.astro'), 'utf8'),
+      readFileSync(
+        join(sourceRoot, 'shared/ui/primitives/Metadata.astro'),
+        'utf8',
+      ),
     ).toContain('background: var(--accent-line);');
   });
 

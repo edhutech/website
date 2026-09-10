@@ -1,9 +1,10 @@
 ---
-import Metadata from './Metadata.astro';
+import Metadata from '@shared/ui/primitives/Metadata.astro';
 
 type Props = {
   eyebrow?: string;
   title: string;
+  headingLevel?: 'h2' | 'h3' | 'h4';
   description?: string;
   id?: string;
   tone?: 'default' | 'inverse';
@@ -12,15 +13,17 @@ type Props = {
 const {
   eyebrow,
   title,
+  headingLevel = 'h2',
   description,
   id,
   tone = 'default',
 } = Astro.props as Props;
+const Heading = headingLevel;
 ---
 
 <header class="grid max-w-3xl gap-4" data-tone={tone}>
   {eyebrow && <Metadata tone={tone}>{eyebrow}</Metadata>}
-  <h2 class="section-header__title type-h2" id={id}>{title}</h2>
+  <Heading class="section-header__title type-h2" id={id}>{title}</Heading>
   {description && <p class="section-header__description">{description}</p>}
 </header>
 

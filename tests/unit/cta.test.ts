@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const ctaSource = readFileSync(
-  new URL('../../src/shared/ui/CTASection.astro', import.meta.url),
+  new URL('../../src/shared/ui/patterns/CTASection.astro', import.meta.url),
   'utf8',
 );
 

@@ -1,9 +1,9 @@
 ---
-import Button from './Button.astro';
-import Container from './Container.astro';
-import Icon from './Icon.astro';
-import LanguageSwitcher from './LanguageSwitcher.astro';
-import Logo from './Logo.astro';
+import Button from '@shared/ui/primitives/Button.astro';
+import Container from '@shared/ui/layout/Container.astro';
+import Icon from '@shared/ui/primitives/Icon.astro';
+import LocaleIndicator from './LocaleIndicator.astro';
+import Logo from '@shared/ui/primitives/Logo.astro';
 import {
   getNavigationGroups,
   getNavigationItems,
@@ -97,11 +97,7 @@ const menuLabel = currentLocale === 'es' ? 'Menú' : 'Menu';
         </ul>
       </nav>
       <div class="site-header__utilities">
-        <LanguageSwitcher
-          current={currentLocale}
-          currentRoute={currentRoute}
-          tone={tone}
-        />
+        <LocaleIndicator current={currentLocale} tone={tone} />
         <Button
           label={contactLabel}
           href={getRoutePath('contact', currentLocale)}

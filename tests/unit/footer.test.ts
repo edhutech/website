@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const footerSource = readFileSync(
-  new URL('../../src/shared/ui/Footer.astro', import.meta.url),
+  new URL('../../src/shared/ui/shell/Footer.astro', import.meta.url),
   'utf8',
 );
 

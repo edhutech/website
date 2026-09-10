@@ -1,14 +1,14 @@
 ---
 import type { MediaSource } from '@shared/media/source';
-import MediaCard from './MediaCard.astro';
-import Metadata from './Metadata.astro';
-import TextLink from './TextLink.astro';
+import MediaCard from '@shared/ui/compositions/MediaCard.astro';
+import Metadata from '@shared/ui/primitives/Metadata.astro';
+import TextLink from '@shared/ui/primitives/TextLink.astro';
 
 interface Props {
   title: string;
   description: string;
   metadata?: string;
-  action?: import('./types.js').Action;
+  action?: { label: string; href: string; ariaLabel?: string };
   tone?: 'default' | 'inverse';
   media?: MediaSource | null;
 }

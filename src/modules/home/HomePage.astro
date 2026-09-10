@@ -1,13 +1,13 @@
 ---
 import { getCollection } from 'astro:content';
-import CTASection from '@shared/ui/CTASection.astro';
-import Metadata from '@shared/ui/Metadata.astro';
-import PrimaryHero from '@shared/ui/PrimaryHero.astro';
+import CTASection from '@shared/ui/patterns/CTASection.astro';
+import Metadata from '@shared/ui/primitives/Metadata.astro';
+import PrimaryHero from '@shared/ui/patterns/PrimaryHero.astro';
 import ProjectCard from '@entities/project/ui/ProjectCard.astro';
-import ServiceCard from '@shared/ui/ServiceCard.astro';
-import Section from '@shared/ui/Section.astro';
-import SectionHeader from '@shared/ui/SectionHeader.astro';
-import TextLink from '@shared/ui/TextLink.astro';
+import ServiceCard from '@entities/service/ui/ServiceCard.astro';
+import Section from '@shared/ui/layout/Section.astro';
+import SectionHeader from '@shared/ui/patterns/SectionHeader.astro';
+import TextLink from '@shared/ui/primitives/TextLink.astro';
 import { getRoutePath } from '@shared/i18n/routes';
 import { getHomeProjects } from '@entities/project/types';
 import { getProjectDetailPath } from '@entities/project/cases';
@@ -178,7 +178,12 @@ const organizationGroups = [
     </div>
   </Section>
 
-  <Section surface="ink" labelledBy="projects-title" class="home-projects">
+  <Section
+    surface="ink"
+    tone="inverse"
+    labelledBy="projects-title"
+    class="home-projects"
+  >
     <div>
       <SectionHeader
         id="projects-title"
