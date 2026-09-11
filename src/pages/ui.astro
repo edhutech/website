@@ -40,14 +40,17 @@ import {
   cardFooterArchitecture,
   articleCardArchitecture,
   buttonArchitecture,
-  cardConsumerArchitecture,
   contactFormArchitecture,
   ctaSectionArchitecture,
   containerArchitecture,
+  sectionArchitecture,
   footerArchitecture,
   headerArchitecture,
   offerCardArchitecture,
+  projectCardArchitecture,
+  productCardArchitecture,
   primaryHeroArchitecture,
+  serviceCardArchitecture,
 } from '@modules/ui-catalog/catalogArchitecture';
 
 const action = { label: 'Inspect pattern', href: '#shared-compositions' };
@@ -407,17 +410,22 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                           Readable width and responsive side margins.
                         </p></Container
                       ></UiSpecimen
-                    ><div class="specimen" id="section">
-                      <Metadata>Section</Metadata><Section
+                    ><UiSpecimen
+                      id="section"
+                      name="Section"
+                      classification="Layout primitive"
+                      owner="src/shared/ui/layout/Section.astro"
+                      purpose={sectionArchitecture.purpose ?? ''}
+                      ><Section
                         surface="lavender-light"
                         labelledBy="section-title"
                         ><h3 id="section-title" class="type-h4">
                           A labelled section boundary
                         </h3></Section
-                      >
-                    </div>
-                  </div></Container
-                >
+                      ></UiSpecimen
+                    >
+                  </div>
+                </Container>
               </section>
 
               <section class="catalog-section" id="shared-compositions">
@@ -496,7 +504,7 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                         title="A global hero shell"
                         description="The consuming module supplies an optional visual slot."
                         actions={[action]}
-                        ><div id="home-hero-visual" slot="visual">
+                        ><div slot="visual">
                           <HomeHeroVisual />
                         </div></PrimaryHero
                       ></UiSpecimen
@@ -545,7 +553,7 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                       name="LocaleIndicator"
                       classification="Shell"
                       owner="src/shared/ui/shell/LocaleIndicator.astro"
-                      purpose="Current locale context and switch affordance."
+                      purpose="Displays the currently available locale context."
                       ><LocaleIndicator /></UiSpecimen
                     >
                   </div></Container
@@ -565,19 +573,8 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                       name="ServiceCard"
                       classification="Domain UI"
                       owner="src/entities/service/ui/ServiceCard.astro"
-                      purpose="Media-first service presentation with a horizontal content contract."
-                      builtWith={cardConsumerArchitecture(
-                        'src/entities/service/ui/ServiceCard.astro',
-                        'Domain UI',
-                        [
-                          'Card',
-                          'CardContent',
-                          'CardFooter',
-                          'CardMedia',
-                          'Metadata',
-                          'TextLink',
-                        ],
-                      ).builtWith}
+                      purpose={serviceCardArchitecture.purpose ?? ''}
+                      builtWith={serviceCardArchitecture.builtWith}
                       ><ServiceCard
                         metadata="Service"
                         title="Service card"
@@ -589,16 +586,8 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                       name="ProjectCard"
                       classification="Domain UI"
                       owner="src/entities/project/ui/ProjectCard.astro"
-                      purpose="Project evidence and context."
-                      builtWith={[
-                        'Card',
-                        'CardContent',
-                        'CardFooter',
-                        'CardMedia',
-                        'IdentityPlaceholder',
-                        'Metadata',
-                        'TextLink',
-                      ]}
+                      purpose={projectCardArchitecture.purpose ?? ''}
+                      builtWith={projectCardArchitecture.builtWith}
                       ><ProjectCard
                         metadata="Project"
                         name="Example identity"
@@ -613,15 +602,8 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                       name="ProductCard"
                       classification="Domain UI"
                       owner="src/entities/product/ui/ProductCard.astro"
-                      purpose="Product catalog presentation."
-                      builtWith={[
-                        'Card',
-                        'CardContent',
-                        'CardFooter',
-                        'CardMedia',
-                        'Metadata',
-                        'TextLink',
-                      ]}
+                      purpose={productCardArchitecture.purpose ?? ''}
+                      builtWith={productCardArchitecture.builtWith}
                       ><ProductCard
                         product={{
                           id: 'demo',
@@ -695,6 +677,13 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                       builtWith={contactFormArchitecture.builtWith}
                       ><ContactForm /></UiSpecimen
                     ><UiSpecimen
+                      id="home-hero-visual"
+                      name="HomeHeroVisual"
+                      classification="Module UI"
+                      owner="src/modules/home/HomeHeroVisual.astro"
+                      purpose="Production visual module for the home hero slot."
+                      ><HomeHeroVisual /></UiSpecimen
+                    ><UiSpecimen
                       id="indexed-item"
                       name="IndexedItem"
                       classification="Module UI"
@@ -765,196 +754,196 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
             </div>
           </div>
         </div>
+
+        <style>
+          .catalog-shell {
+            display: grid;
+            grid-template-columns: minmax(17.5rem, 18.75rem) minmax(0, 1fr);
+            min-height: 100vh;
+          }
+          .catalog-shell[data-catalog-collapsed] {
+            grid-template-columns: 4rem minmax(0, 1fr);
+          }
+          .catalog-content,
+          .catalog-main,
+          .catalog-section {
+            min-width: 0;
+          }
+          .catalog-hero,
+          .catalog-section {
+            color: var(--text-primary);
+            background: var(--surface-page);
+          }
+          .catalog-hero {
+            padding-block: 1.5rem 0;
+          }
+          .catalog-hero h1 {
+            max-width: 18ch;
+            margin-block: 0.75rem 1rem;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+          }
+          .catalog-intro,
+          .catalog-introduction,
+          .catalog-note {
+            max-width: 72ch;
+            color: var(--text-secondary);
+            line-height: 1.6;
+          }
+          .catalog-introduction {
+            display: grid;
+            gap: 0.5rem;
+            margin-top: 2rem;
+            padding: 1.25rem;
+            border-block: 1px solid var(--border-subtle);
+            background: var(--surface-raised);
+          }
+          .catalog-introduction p {
+            margin: 0;
+          }
+          .catalog-introduction h2 {
+            margin: 0;
+          }
+          .catalog-introduction code,
+          .catalog-note code {
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+          }
+          .catalog-section {
+            scroll-margin-top: 1rem;
+            padding-block: clamp(4rem, 8vw, 8rem);
+            border-bottom: 1px solid var(--border-subtle);
+          }
+          .catalog-section > .layout-container > h2 {
+            max-width: 16ch;
+            margin-block: 1rem 1.5rem;
+          }
+          .catalog-grid,
+          .catalog-stack {
+            display: grid;
+            gap: 1rem;
+            margin-top: 3rem;
+          }
+          .catalog-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+          .catalog-stack {
+            grid-template-columns: 1fr;
+          }
+          .specimen,
+          .typography-specimen,
+          .verification-context {
+            display: grid;
+            gap: 1rem;
+            min-width: 0;
+            padding: 1.5rem;
+            border: 1px solid var(--border-subtle);
+            background: var(--surface-raised);
+          }
+          .typography-specimen {
+            grid-column: 1 / -1;
+          }
+          .typography-roles,
+          .verification-grid {
+            display: grid;
+            gap: 1rem;
+          }
+          .type-role {
+            display: grid;
+            gap: 0.75rem;
+            padding-block: 1.25rem;
+            border-block-end: 1px solid var(--border-subtle);
+          }
+          .type-role > span,
+          .anatomy-label {
+            color: var(--accent-text);
+            font-family: var(--font-mono);
+            font-size: var(--type-label-size);
+            text-transform: uppercase;
+          }
+          .type-role > p,
+          .verification-context h3,
+          .verification-context p {
+            margin: 0;
+          }
+          .swatches,
+          .surface-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.5rem;
+          }
+          .swatch,
+          .surface {
+            display: grid;
+            min-height: 5rem;
+            align-content: end;
+            padding: 0.75rem;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+          }
+          .swatch--paper,
+          .surface--paper {
+            background: var(--surface-paper);
+          }
+          .swatch--lavender,
+          .surface--lavender {
+            background: var(--surface-lavender-light);
+          }
+          .swatch--ink,
+          .surface--ink {
+            color: var(--text-on-strong);
+            background: var(--surface-strong);
+          }
+          .swatch--accent {
+            color: var(--text-on-accent);
+            background: var(--accent-line);
+          }
+          .row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem;
+          }
+          .content-card-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+          }
+          .equal-height-grid {
+            align-items: stretch;
+          }
+          .card-anatomy {
+            width: min(100%, 24rem);
+          }
+          .card-anatomy .card-content p {
+            margin: 0;
+            color: var(--text-secondary);
+          }
+          .verification-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            margin-top: 3rem;
+          }
+          .verification-context p {
+            color: var(--text-secondary);
+            line-height: 1.55;
+          }
+          @media (max-width: 63.999rem) {
+            .catalog-shell {
+              display: block;
+            }
+            .catalog-grid,
+            .content-card-grid,
+            .verification-grid {
+              grid-template-columns: 1fr;
+            }
+          }
+          @media (max-width: 47.999rem) {
+            .swatches,
+            .surface-row {
+              grid-template-columns: 1fr;
+            }
+          }
+        </style>
       </div>
     </main>
   </body>
 </html>
-
-<style>
-  .catalog-shell {
-    display: grid;
-    grid-template-columns: minmax(17.5rem, 18.75rem) minmax(0, 1fr);
-    min-height: 100vh;
-  }
-  .catalog-shell[data-catalog-collapsed] {
-    grid-template-columns: 4rem minmax(0, 1fr);
-  }
-  .catalog-content,
-  .catalog-main,
-  .catalog-section {
-    min-width: 0;
-  }
-  .catalog-hero,
-  .catalog-section {
-    color: var(--text-primary);
-    background: var(--surface-page);
-  }
-  .catalog-hero {
-    padding-block: 1.5rem 0;
-  }
-  .catalog-hero h1 {
-    max-width: 18ch;
-    margin-block: 0.75rem 1rem;
-    font-size: clamp(2rem, 4vw, 3.5rem);
-  }
-  .catalog-intro,
-  .catalog-introduction,
-  .catalog-note {
-    max-width: 72ch;
-    color: var(--text-secondary);
-    line-height: 1.6;
-  }
-  .catalog-introduction {
-    display: grid;
-    gap: 0.5rem;
-    margin-top: 2rem;
-    padding: 1.25rem;
-    border-block: 1px solid var(--border-subtle);
-    background: var(--surface-raised);
-  }
-  .catalog-introduction p {
-    margin: 0;
-  }
-  .catalog-introduction h2 {
-    margin: 0;
-  }
-  .catalog-introduction code,
-  .catalog-note code {
-    color: var(--text-primary);
-    font-family: var(--font-mono);
-  }
-  .catalog-section {
-    scroll-margin-top: 1rem;
-    padding-block: clamp(4rem, 8vw, 8rem);
-    border-bottom: 1px solid var(--border-subtle);
-  }
-  .catalog-section > .layout-container > h2 {
-    max-width: 16ch;
-    margin-block: 1rem 1.5rem;
-  }
-  .catalog-grid,
-  .catalog-stack {
-    display: grid;
-    gap: 1rem;
-    margin-top: 3rem;
-  }
-  .catalog-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .catalog-stack {
-    grid-template-columns: 1fr;
-  }
-  .specimen,
-  .typography-specimen,
-  .verification-context {
-    display: grid;
-    gap: 1rem;
-    min-width: 0;
-    padding: 1.5rem;
-    border: 1px solid var(--border-subtle);
-    background: var(--surface-raised);
-  }
-  .typography-specimen {
-    grid-column: 1 / -1;
-  }
-  .typography-roles,
-  .verification-grid {
-    display: grid;
-    gap: 1rem;
-  }
-  .type-role {
-    display: grid;
-    gap: 0.75rem;
-    padding-block: 1.25rem;
-    border-block-end: 1px solid var(--border-subtle);
-  }
-  .type-role > span,
-  .anatomy-label {
-    color: var(--accent-text);
-    font-family: var(--font-mono);
-    font-size: var(--type-label-size);
-    text-transform: uppercase;
-  }
-  .type-role > p,
-  .verification-context h3,
-  .verification-context p {
-    margin: 0;
-  }
-  .swatches,
-  .surface-row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem;
-  }
-  .swatch,
-  .surface {
-    display: grid;
-    min-height: 5rem;
-    align-content: end;
-    padding: 0.75rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-  }
-  .swatch--paper,
-  .surface--paper {
-    background: var(--surface-paper);
-  }
-  .swatch--lavender,
-  .surface--lavender {
-    background: var(--surface-lavender-light);
-  }
-  .swatch--ink,
-  .surface--ink {
-    color: var(--text-on-strong);
-    background: var(--surface-strong);
-  }
-  .swatch--accent {
-    color: var(--text-on-accent);
-    background: var(--accent-line);
-  }
-  .row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem;
-  }
-  .content-card-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-  }
-  .equal-height-grid {
-    align-items: stretch;
-  }
-  .card-anatomy {
-    width: min(100%, 24rem);
-  }
-  .card-anatomy .card-content p {
-    margin: 0;
-    color: var(--text-secondary);
-  }
-  .verification-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: 3rem;
-  }
-  .verification-context p {
-    color: var(--text-secondary);
-    line-height: 1.55;
-  }
-  @media (max-width: 63.999rem) {
-    .catalog-shell {
-      display: block;
-    }
-    .catalog-grid,
-    .content-card-grid,
-    .verification-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-  @media (max-width: 47.999rem) {
-    .swatches,
-    .surface-row {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>

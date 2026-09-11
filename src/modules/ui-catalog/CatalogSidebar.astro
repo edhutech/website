@@ -137,15 +137,26 @@ const { sections } = Astro.props as Props;
     const query = search.value.trim().toLowerCase();
     groups.forEach((group) => {
       const groupLinks = [...group.querySelectorAll<HTMLAnchorElement>('a')];
-      const visible = groupLinks.some((link) =>
-        link.textContent?.toLowerCase().includes(query),
-      );
+      const groupMatches =
+        group
+          .querySelector('summary')
+          ?.textContent?.toLowerCase()
+          .includes(query) ?? false;
+      const visible =
+        groupMatches ||
+        groupLinks.some((link) =>
+          link.textContent?.toLowerCase().includes(query),
+        );
       group.hidden = Boolean(query && !visible);
       if (query && visible) group.setAttribute('open', '');
       groupLinks.forEach((link) => {
         link.parentElement?.toggleAttribute(
           'hidden',
-          Boolean(query && !link.textContent?.toLowerCase().includes(query)),
+          Boolean(
+            query &&
+            !groupMatches &&
+            !link.textContent?.toLowerCase().includes(query),
+          ),
         );
       });
     });
@@ -314,7 +325,9 @@ const { sections } = Astro.props as Props;
     outline-offset: -2px;
   }
   :global(.catalog-shell[data-catalog-collapsed]) .catalog-sidebar__header {
-    justify-content: center;
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
   }
   :global(.catalog-shell[data-catalog-collapsed])
     .catalog-sidebar__identity
@@ -327,7 +340,7 @@ const { sections } = Astro.props as Props;
     display: none;
   }
   :global(.catalog-shell[data-catalog-collapsed]) .catalog-sidebar__inner {
-    padding-inline: 0.75rem;
+    padding-inline: 0.5rem;
   }
   :global(.catalog-shell[data-catalog-collapsed]) .catalog-sidebar__identity {
     justify-content: center;

@@ -30,6 +30,12 @@ export const containerArchitecture: CatalogArchitectureMetadata = {
   usedBy: ['PrimaryHero', 'CTASection', 'Header', 'Footer', 'ArticleHeader'],
 };
 
+export const sectionArchitecture: CatalogArchitectureMetadata = {
+  layer: 'Layout Primitive',
+  owner: 'src/shared/ui/layout/Section.astro',
+  purpose: 'Owns a labelled section boundary and vertical rhythm.',
+};
+
 export const primaryHeroArchitecture: CatalogArchitectureMetadata = {
   layer: 'Shared Pattern',
   owner: 'src/shared/ui/patterns/PrimaryHero.astro',
@@ -48,7 +54,7 @@ export const headerArchitecture: CatalogArchitectureMetadata = {
   layer: 'Shell',
   owner: 'src/shared/ui/shell/Header.astro',
   purpose: 'Primary site navigation and identity.',
-  builtWith: ['Container', 'Logo', 'Icon', 'Button'],
+  builtWith: ['Container', 'Logo', 'Icon', 'LocaleIndicator', 'Button'],
 };
 
 export const footerArchitecture: CatalogArchitectureMetadata = {
@@ -91,6 +97,50 @@ export const contactFormArchitecture: CatalogArchitectureMetadata = {
   owner: 'src/modules/contact/ContactForm.astro',
   purpose: 'Contact workflow form with production fields.',
   builtWith: ['Button'],
+};
+
+export const serviceCardArchitecture: CatalogArchitectureMetadata = {
+  layer: 'Domain UI',
+  owner: 'src/entities/service/ui/ServiceCard.astro',
+  purpose:
+    'Media-first service presentation with a horizontal content contract.',
+  builtWith: [
+    'Card',
+    'CardContent',
+    'CardFooter',
+    'CardMedia',
+    'Metadata',
+    'TextLink',
+  ],
+};
+
+export const projectCardArchitecture: CatalogArchitectureMetadata = {
+  layer: 'Domain UI',
+  owner: 'src/entities/project/ui/ProjectCard.astro',
+  purpose: 'Project evidence and context.',
+  builtWith: [
+    'Card',
+    'CardContent',
+    'CardFooter',
+    'CardMedia',
+    'IdentityPlaceholder',
+    'Metadata',
+    'TextLink',
+  ],
+};
+
+export const productCardArchitecture: CatalogArchitectureMetadata = {
+  layer: 'Domain UI',
+  owner: 'src/entities/product/ui/ProductCard.astro',
+  purpose: 'Product catalog presentation.',
+  builtWith: [
+    'Card',
+    'CardContent',
+    'CardFooter',
+    'CardMedia',
+    'Metadata',
+    'TextLink',
+  ],
 };
 
 export const cardArchitecture: CatalogArchitectureMetadata = {
@@ -143,13 +193,3 @@ export const cardFooterArchitecture: CatalogArchitectureMetadata = {
     'OfferCard',
   ],
 };
-
-export const cardConsumerArchitecture = (
-  owner: string,
-  layer: CatalogLayer,
-  builtWith: string[],
-): CatalogArchitectureMetadata => ({
-  layer,
-  owner,
-  builtWith,
-});
