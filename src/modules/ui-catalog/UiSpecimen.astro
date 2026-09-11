@@ -1,10 +1,13 @@
 ---
+import type { CatalogArchitectureMetadata } from './catalogArchitecture';
+
 interface Props {
   id: string;
   name: string;
-  classification: string;
-  owner: string;
-  purpose: string;
+  architecture?: CatalogArchitectureMetadata;
+  classification?: string;
+  owner?: string;
+  purpose?: string;
   notes?: string;
   builtWith?: string[];
   representativeConsumers?: string[];
@@ -14,6 +17,7 @@ interface Props {
 const {
   id,
   name,
+  architecture,
   classification,
   owner,
   purpose,
@@ -22,6 +26,13 @@ const {
   representativeConsumers,
   tone = 'default',
 } = Astro.props as Props;
+
+const resolvedClassification = classification ?? architecture?.layer ?? '';
+const resolvedOwner = owner ?? architecture?.owner ?? '';
+const resolvedPurpose = purpose ?? architecture?.purpose ?? '';
+const resolvedBuiltWith = builtWith ?? architecture?.builtWith;
+const resolvedConsumers =
+  representativeConsumers ?? architecture?.representativeConsumers;
 ---
 
 <article
@@ -32,24 +43,24 @@ const {
 >
   <header class="ui-specimen__header">
     <div>
-      <p class="ui-specimen__classification">{classification}</p>
+      <p class="ui-specimen__classification">{resolvedClassification}</p>
       <h3 id={`${id}-title`} class="type-h4">{name}</h3>
     </div>
-    <code class="ui-specimen__owner">{owner}</code>
+    <code class="ui-specimen__owner">{resolvedOwner}</code>
   </header>
-  <p class="ui-specimen__purpose">{purpose}</p>
+  <p class="ui-specimen__purpose">{resolvedPurpose}</p>
   {
-    (builtWith || representativeConsumers) && (
+    (resolvedBuiltWith || resolvedConsumers) && (
       <div class="ui-specimen__architecture">
-        {builtWith && (
+        {resolvedBuiltWith && (
           <p>
-            <strong>Built with</strong> {builtWith.join(' / ')}
+            <strong>Built with</strong> {resolvedBuiltWith.join(' / ')}
           </p>
         )}
-        {representativeConsumers && (
+        {resolvedConsumers && (
           <p>
             <strong>Representative consumers</strong>{' '}
-            {representativeConsumers.join(' / ')}
+            {resolvedConsumers.join(' / ')}
           </p>
         )}
       </div>

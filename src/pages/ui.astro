@@ -46,6 +46,7 @@ import {
   sectionArchitecture,
   footerArchitecture,
   headerArchitecture,
+  localeIndicatorArchitecture,
   offerCardArchitecture,
   projectCardArchitecture,
   productCardArchitecture,
@@ -487,10 +488,7 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                     <UiSpecimen
                       id="button"
                       name="Button"
-                      classification="Primitive"
-                      owner="src/shared/ui/primitives/Button.astro"
-                      purpose="Primary action and navigation control."
-                      representativeConsumers={buttonArchitecture.representativeConsumers}
+                      architecture={buttonArchitecture}
                       notes="Compare primary, secondary, disabled, and keyboard focus states."
                       ><div class="row">
                         <Button
@@ -568,10 +566,7 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                     <UiSpecimen
                       id="card"
                       name="Card"
-                      classification="UI Primitive / Card System"
-                      owner="src/shared/ui/primitives/Card.astro"
-                      purpose={cardArchitecture.purpose ?? ''}
-                      representativeConsumers={cardArchitecture.representativeConsumers}
+                      architecture={cardArchitecture}
                       ><Card
                         ><CardContent
                           ><Metadata>Card surface</Metadata><p
@@ -589,20 +584,14 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                     <UiSpecimen
                       id="card-media"
                       name="CardMedia"
-                      classification="Primitive / Card System"
-                      owner="src/shared/ui/primitives/CardMedia.astro"
-                      purpose={cardMediaArchitecture.purpose ?? ''}
-                      representativeConsumers={cardMediaArchitecture.representativeConsumers}
+                      architecture={cardMediaArchitecture}
                       ><Card><CardMedia><MediaPlaceholder /></CardMedia></Card
                       ></UiSpecimen
                     >
                     <UiSpecimen
                       id="card-content"
                       name="CardContent"
-                      classification="Primitive / Card System"
-                      owner="src/shared/ui/primitives/CardContent.astro"
-                      purpose={cardContentArchitecture.purpose ?? ''}
-                      representativeConsumers={cardContentArchitecture.representativeConsumers}
+                      architecture={cardContentArchitecture}
                       ><Card
                         ><CardContent
                           ><Metadata>Growing region</Metadata><p
@@ -616,10 +605,7 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                     <UiSpecimen
                       id="card-footer"
                       name="CardFooter"
-                      classification="Primitive / Card System"
-                      owner="src/shared/ui/primitives/CardFooter.astro"
-                      purpose={cardFooterArchitecture.purpose ?? ''}
-                      representativeConsumers={cardFooterArchitecture.representativeConsumers}
+                      architecture={cardFooterArchitecture}
                       ><Card
                         ><CardContent
                           ><p class="type-body">
@@ -710,10 +696,7 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                     <UiSpecimen
                       id="container"
                       name="Container"
-                      classification="Layout primitive"
-                      owner="src/shared/ui/layout/Container.astro"
-                      purpose="Readable measure and responsive side margins."
-                      representativeConsumers={containerArchitecture.representativeConsumers}
+                      architecture={containerArchitecture}
                       ><Container
                         ><p class="type-body">
                           Readable width and responsive side margins.
@@ -722,9 +705,7 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                     ><UiSpecimen
                       id="section"
                       name="Section"
-                      classification="Layout primitive"
-                      owner="src/shared/ui/layout/Section.astro"
-                      purpose={sectionArchitecture.purpose ?? ''}
+                      architecture={sectionArchitecture}
                       ><Section
                         surface="lavender-light"
                         labelledBy="section-title"
@@ -841,10 +822,7 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                     ><UiSpecimen
                       id="primary-hero"
                       name="PrimaryHero"
-                      classification="Shared pattern"
-                      owner="src/shared/ui/patterns/PrimaryHero.astro"
-                      purpose="Global hero shell with an optional visual slot."
-                      builtWith={primaryHeroArchitecture.builtWith}
+                      architecture={primaryHeroArchitecture}
                       ><PrimaryHero
                         eyebrow="Hero pattern"
                         title="A global hero shell"
@@ -857,10 +835,7 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                     ><UiSpecimen
                       id="cta-section"
                       name="CTASection"
-                      classification="Shared pattern"
-                      owner="src/shared/ui/patterns/CTASection.astro"
-                      purpose="Focused section-level call to action."
-                      builtWith={ctaSectionArchitecture.builtWith}
+                      architecture={ctaSectionArchitecture}
                       ><CTASection
                         eyebrow="CTA pattern"
                         title="A focused next step."
@@ -894,30 +869,23 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                       <strong>Must not depend on</strong> entities or modules.
                     </p><p>
                       <strong>Current examples</strong> Header, Footer, LocaleIndicator.
+                    </p><p>
+                      <strong>Creation signal</strong> Create Shell UI only for the
+                      site-wide frame or context.
                     </p>
                   </div><div class="catalog-stack">
                     <UiSpecimen
                       id="header"
                       name="Header"
-                      classification="Shell"
-                      owner="src/shared/ui/shell/Header.astro"
-                      purpose="Primary site navigation and identity."
-                      builtWith={headerArchitecture.builtWith}
-                      ><Header /></UiSpecimen
+                      architecture={headerArchitecture}><Header /></UiSpecimen
                     ><UiSpecimen
                       id="footer"
                       name="Footer"
-                      classification="Shell"
-                      owner="src/shared/ui/shell/Footer.astro"
-                      purpose="Site-wide closing navigation and identity."
-                      builtWith={footerArchitecture.builtWith}
-                      ><Footer /></UiSpecimen
+                      architecture={footerArchitecture}><Footer /></UiSpecimen
                     ><UiSpecimen
                       id="locale-indicator"
                       name="LocaleIndicator"
-                      classification="Shell"
-                      owner="src/shared/ui/shell/LocaleIndicator.astro"
-                      purpose="Displays the currently available locale context."
+                      architecture={localeIndicatorArchitecture}
                       ><LocaleIndicator /></UiSpecimen
                     >
                   </div></Container
@@ -955,10 +923,7 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                     <UiSpecimen
                       id="service-card"
                       name="ServiceCard"
-                      classification="Domain UI"
-                      owner="src/entities/service/ui/ServiceCard.astro"
-                      purpose={serviceCardArchitecture.purpose ?? ''}
-                      builtWith={serviceCardArchitecture.builtWith}
+                      architecture={serviceCardArchitecture}
                       ><ServiceCard
                         metadata="Service"
                         title="Service card"
@@ -968,10 +933,7 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                     ><UiSpecimen
                       id="project-card"
                       name="ProjectCard"
-                      classification="Domain UI"
-                      owner="src/entities/project/ui/ProjectCard.astro"
-                      purpose={projectCardArchitecture.purpose ?? ''}
-                      builtWith={projectCardArchitecture.builtWith}
+                      architecture={projectCardArchitecture}
                       ><ProjectCard
                         metadata="Project"
                         name="Example identity"
@@ -984,10 +946,7 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                     ><UiSpecimen
                       id="product-card"
                       name="ProductCard"
-                      classification="Domain UI"
-                      owner="src/entities/product/ui/ProductCard.astro"
-                      purpose={productCardArchitecture.purpose ?? ''}
-                      builtWith={productCardArchitecture.builtWith}
+                      architecture={productCardArchitecture}
                       ><ProductCard
                         product={{
                           id: 'demo',
@@ -1035,10 +994,7 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                     <UiSpecimen
                       id="article-card"
                       name="ArticleCard"
-                      classification="Module UI"
-                      owner="src/modules/blog/ui/ArticleCard.astro"
-                      purpose="Editorial listing card."
-                      builtWith={articleCardArchitecture.builtWith}
+                      architecture={articleCardArchitecture}
                       ><ArticleCard
                         title="Article card"
                         description="A restrained editorial listing card."
@@ -1062,10 +1018,7 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                     ><UiSpecimen
                       id="offer-card"
                       name="OfferCard"
-                      classification="Module UI"
-                      owner="src/modules/services/OfferCard.astro"
-                      purpose="Service workflow offer with terms and action."
-                      builtWith={offerCardArchitecture.builtWith}
+                      architecture={offerCardArchitecture}
                       ><OfferCard
                         title="Representative offer"
                         metadata="Reference plan"
@@ -1077,10 +1030,7 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                     ><UiSpecimen
                       id="contact-form"
                       name="ContactForm"
-                      classification="Module UI"
-                      owner="src/modules/contact/ContactForm.astro"
-                      purpose="Contact workflow form with production fields."
-                      builtWith={contactFormArchitecture.builtWith}
+                      architecture={contactFormArchitecture}
                       ><ContactForm /></UiSpecimen
                     ><UiSpecimen
                       id="home-hero-visual"

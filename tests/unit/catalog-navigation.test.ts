@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   catalogNavigation,
+  catalogViewIds,
   getCatalogViewId,
   isCatalogDestination,
   isCatalogView,
@@ -8,8 +9,9 @@ import {
 
 describe('UI catalog navigation', () => {
   it('defines the canonical handbook views once', () => {
-    expect(catalogNavigation.map((section) => section.viewId)).toEqual([
+    expect(catalogViewIds).toEqual([
       'overview',
+      'building-ui',
       'foundations',
       'primitives',
       'layout',
@@ -20,6 +22,10 @@ describe('UI catalog navigation', () => {
       'modules',
       'contexts',
     ]);
+    expect(isCatalogView('overview')).toBe(true);
+    expect(isCatalogView('building-ui')).toBe(true);
+    expect(isCatalogView('domain')).toBe(true);
+    expect(isCatalogView('product-card')).toBe(false);
   });
 
   it('resolves component destinations to their parent view', () => {
@@ -27,6 +33,7 @@ describe('UI catalog navigation', () => {
     expect(getCatalogViewId('product-card')).toBe('domain');
     expect(getCatalogViewId('offer-card')).toBe('modules');
     expect(getCatalogViewId('domain')).toBe('domain');
+    expect(getCatalogViewId('building-ui')).toBe('building-ui');
   });
 
   it('falls back safely for unknown hashes', () => {

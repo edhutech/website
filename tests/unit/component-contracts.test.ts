@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { catalogNavigation } from '../../src/modules/ui-catalog/catalogNavigation';
 
 const sourceRoot = join(import.meta.dirname, '../../src');
 
@@ -166,13 +167,25 @@ describe('production component contracts', () => {
       'utf8',
     );
 
-    expect(catalog).toContain('04 / Shared Compositions');
-    expect(catalog).toContain('05 / Shared Patterns');
-    expect(catalog).toContain('UI Primitive / Card System');
-    expect(catalog).toContain('Representative consumers');
+    expect(catalog).toContain('data-catalog-view="shared-compositions"');
+    expect(catalog).toContain('data-catalog-view="patterns"');
+    expect(catalog).toContain('architecture={cardArchitecture}');
     expect(catalog).not.toContain('class="card-grid"');
     expect(serviceCard).toContain('orientation="horizontal"');
     expect(card).toContain('data-orientation={orientation}');
+  });
+
+  it('keeps navigation destinations represented in the catalog markup', () => {
+    const catalog = readFileSync(join(sourceRoot, 'pages/ui.astro'), 'utf8');
+    const renderedIds = new Set(
+      [...catalog.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]),
+    );
+    const destinations = catalogNavigation.flatMap((section) => [
+      section.viewId,
+      ...section.items.map((item) => item.id),
+    ]);
+
+    expect(destinations.every((id) => renderedIds.has(id))).toBe(true);
   });
 
   it('keeps project preview media owned by ProjectEntry', () => {

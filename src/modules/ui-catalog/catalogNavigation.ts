@@ -11,6 +11,11 @@ export interface CatalogNavigationSection {
   items: CatalogNavigationItem[];
 }
 
+export const catalogDocumentationViews = [
+  { id: 'overview', label: 'UI System' },
+  { id: 'building-ui', label: 'Building UI' },
+] as const;
+
 export const catalogNavigation: CatalogNavigationSection[] = [
   {
     id: 'overview-group',
@@ -141,14 +146,21 @@ export const catalogNavigation: CatalogNavigationSection[] = [
   },
 ];
 
-export const catalogViewIds = catalogNavigation.map(
-  (section) => section.viewId,
-);
+export const catalogViewIds = [
+  ...new Set([
+    ...catalogDocumentationViews.map((view) => view.id),
+    ...catalogNavigation.map((section) => section.viewId),
+  ]),
+];
 
 export const isCatalogView = (id: string): boolean =>
   catalogViewIds.includes(id);
 
 export const getCatalogViewId = (id: string): string => {
+  const documentationView = catalogDocumentationViews.find(
+    (view) => view.id === id,
+  );
+  if (documentationView) return documentationView.id;
   for (const section of catalogNavigation) {
     if (section.viewId === id) return section.viewId;
     const item = section.items.find((entry) => entry.id === id);
@@ -158,7 +170,16 @@ export const getCatalogViewId = (id: string): string => {
 };
 
 export const isCatalogDestination = (id: string): boolean =>
+  catalogDocumentationViews.some((view) => view.id === id) ||
   catalogNavigation.some(
     (section) =>
       section.viewId === id || section.items.some((item) => item.id === id),
   );
+
+export const catalogDestinationViewMap = Object.fromEntries([
+  ...catalogDocumentationViews.map((view) => [view.id, view.id]),
+  ...catalogNavigation.flatMap((section) => [
+    [section.viewId, section.viewId],
+    ...section.items.map((item) => [item.id, item.viewId]),
+  ]),
+]);

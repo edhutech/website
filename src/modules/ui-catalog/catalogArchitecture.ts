@@ -75,6 +75,12 @@ export const footerArchitecture: CatalogArchitectureMetadata = {
   builtWith: ['Container', 'Logo'],
 };
 
+export const localeIndicatorArchitecture: CatalogArchitectureMetadata = {
+  layer: 'Shell',
+  owner: 'src/shared/ui/shell/LocaleIndicator.astro',
+  purpose: 'Displays the currently available locale context.',
+};
+
 export const articleCardArchitecture: CatalogArchitectureMetadata = {
   layer: 'Module UI',
   owner: 'src/modules/blog/ui/ArticleCard.astro',

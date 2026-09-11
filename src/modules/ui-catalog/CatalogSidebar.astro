@@ -2,6 +2,7 @@
 import Logo from '@shared/ui/primitives/Logo.astro';
 import Icon from '@shared/ui/primitives/Icon.astro';
 import type { CatalogNavigationSection } from './catalogNavigation';
+import { catalogDestinationViewMap } from './catalogNavigation';
 
 interface Props {
   sections: CatalogNavigationSection[];
@@ -11,7 +12,10 @@ const { sections } = Astro.props as Props;
 ---
 
 <aside class="catalog-sidebar" aria-label="UI architecture index">
-  <div class="catalog-sidebar__inner">
+  <div
+    class="catalog-sidebar__inner"
+    data-catalog-destination-map={JSON.stringify(catalogDestinationViewMap)}
+  >
     <div class="catalog-sidebar__expanded" data-sidebar-expanded>
       <header class="catalog-sidebar__header">
         <div class="catalog-sidebar__identity">
@@ -40,7 +44,9 @@ const { sections } = Astro.props as Props;
           sections.map((section) => (
             <details class="catalog-nav-group" open data-nav-group>
               <summary class="catalog-nav-section">
-                <a href={`#${section.viewId}`}>{section.label}</a>
+                <a href={`#${section.viewId}`} data-nav-group-label>
+                  {section.label}
+                </a>
               </summary>
               <ul>
                 {section.items.map((item) => (
@@ -108,11 +114,6 @@ const { sections } = Astro.props as Props;
   const views = [
     ...document.querySelectorAll<HTMLElement>('[data-catalog-view]'),
   ];
-  const targets = links
-    .map((link) =>
-      document.getElementById(link.getAttribute('href')?.slice(1) ?? ''),
-    )
-    .filter((target): target is HTMLElement => target instanceof HTMLElement);
   const setView = (viewId: string) => {
     views.forEach((view) => {
       view.toggleAttribute('hidden', view.dataset.catalogView !== viewId);
@@ -177,12 +178,12 @@ const { sections } = Astro.props as Props;
   search?.addEventListener('input', () => {
     const query = search.value.trim().toLowerCase();
     groups.forEach((group) => {
-      const groupLinks = [...group.querySelectorAll<HTMLAnchorElement>('a')];
+      const groupLabel = group.querySelector<HTMLAnchorElement>(
+        '[data-nav-group-label]',
+      );
+      const groupLinks = [...group.querySelectorAll<HTMLAnchorElement>('ul a')];
       const groupMatches =
-        group
-          .querySelector('summary')
-          ?.textContent?.toLowerCase()
-          .includes(query) ?? false;
+        groupLabel?.textContent?.toLowerCase().includes(query) ?? false;
       const visible =
         groupMatches ||
         groupLinks.some((link) =>
@@ -190,16 +191,18 @@ const { sections } = Astro.props as Props;
         );
       group.hidden = Boolean(query && !visible);
       if (query && visible) group.setAttribute('open', '');
-      groupLinks.forEach((link) => {
-        link.parentElement?.toggleAttribute(
-          'hidden',
-          Boolean(
-            query &&
-            !groupMatches &&
-            !link.textContent?.toLowerCase().includes(query),
+      groupLinks.forEach((link) =>
+        link
+          .closest('li')
+          ?.toggleAttribute(
+            'hidden',
+            Boolean(
+              query &&
+              !groupMatches &&
+              !link.textContent?.toLowerCase().includes(query),
+            ),
           ),
-        );
-      });
+      );
     });
   });
   search?.addEventListener('keydown', (event) => {
@@ -208,17 +211,28 @@ const { sections } = Astro.props as Props;
       search.dispatchEvent(new Event('input'));
     }
   });
+  const destinationMap = JSON.parse(
+    document.querySelector<HTMLElement>('[data-catalog-destination-map]')
+      ?.dataset.catalogDestinationMap ?? '{}',
+  ) as Record<string, string>;
   const syncHash = () => {
     const hashId = window.location.hash.slice(1);
-    const target = document.getElementById(hashId);
-    if (target) {
-      target.closest('details')?.setAttribute('open', '');
-      setCurrent(
-        target.id,
-        target.closest<HTMLElement>('[data-catalog-view]')?.dataset
-          .catalogView ?? 'overview',
-      );
-    } else setCurrent('overview', 'overview');
+    const viewId = destinationMap[hashId] ?? 'overview';
+    const targetId = destinationMap[hashId] ? hashId : 'overview';
+    const target = document.getElementById(targetId);
+    const targetView = target?.closest<HTMLElement>('[data-catalog-view]')
+      ?.dataset.catalogView;
+    if (
+      !target ||
+      !document.querySelector(`[data-catalog-view="${viewId}"]`) ||
+      targetView !== viewId
+    ) {
+      setCurrent('overview', 'overview');
+      return;
+    }
+    target.closest('details')?.setAttribute('open', '');
+    setCurrent(target.id, viewId);
+    requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
   };
   window.addEventListener('hashchange', syncHash);
   syncHash();
@@ -226,27 +240,6 @@ const { sections } = Astro.props as Props;
     const value = (event.currentTarget as HTMLSelectElement).value;
     if (value) window.location.hash = value;
   });
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort(
-            (a, b) => a.boundingClientRect.top - b.boundingClientRect.top,
-          )[0];
-        if (visible) {
-          const target = visible.target as HTMLElement;
-          setCurrent(
-            target.id,
-            target.closest<HTMLElement>('[data-catalog-view]')?.dataset
-              .catalogView ?? 'overview',
-          );
-        }
-      },
-      { rootMargin: '-18% 0px -68% 0px' },
-    );
-    targets.forEach((target) => observer.observe(target));
-  }
 </script>
 
 <style>
@@ -374,7 +367,9 @@ const { sections } = Astro.props as Props;
     display: grid;
     min-height: 100vh;
     place-items: start center;
-    padding: 1rem 0.5rem;
+    width: 100%;
+    padding-block: 1rem;
+    padding-inline: 0;
   }
   .catalog-sidebar__rail[hidden],
   .catalog-sidebar__expanded[hidden] {
@@ -386,6 +381,10 @@ const { sections } = Astro.props as Props;
   .catalog-sidebar__toggle:focus-visible {
     outline: 2px solid var(--focus-accent);
     outline-offset: 3px;
+  }
+  :global(.catalog-shell[data-catalog-collapsed]) .catalog-sidebar__inner {
+    padding: 0;
+    overflow: hidden;
   }
   .catalog-mobile-index {
     display: none;
