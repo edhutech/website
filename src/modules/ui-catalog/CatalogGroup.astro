@@ -25,11 +25,11 @@ const { id, classification, title, description } = Astro.props as Props;
 <style>
   .catalog-group {
     display: grid;
-    gap: 2rem;
+    gap: 1.5rem;
     scroll-margin-top: 1rem;
   }
   .catalog-group + .catalog-group {
-    margin-top: clamp(3rem, 6vw, 4rem);
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
   }
   .catalog-group__header {
     display: grid;
@@ -53,7 +53,7 @@ const { id, classification, title, description } = Astro.props as Props;
   }
   .catalog-group__preview {
     display: grid;
-    gap: 2rem;
+    gap: 1.5rem;
     min-width: 0;
   }
 </style>

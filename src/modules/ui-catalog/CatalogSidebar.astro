@@ -23,11 +23,12 @@ const { sections } = Astro.props as Props;
         aria-label="Collapse UI navigation">&lt;-&gt;</button
       >
     </header>
-    <label class="catalog-sidebar__search">
+    <label class="catalog-sidebar__search" for="catalog-search">
       <span>Search components...</span>
       <input
         type="search"
         placeholder="Search components..."
+        id="catalog-search"
         data-catalog-search
       />
     </label>
@@ -107,17 +108,30 @@ const { sections } = Astro.props as Props;
       toggle.textContent = collapsed ? '->' : '<->';
     }
   };
+  const desktopQuery = window.matchMedia('(min-width: 64rem)');
   let stored = false;
   try {
     stored = localStorage.getItem('ui-catalog-sidebar-collapsed') === 'true';
   } catch {}
-  if (window.matchMedia('(min-width: 64rem)').matches) setCollapsed(stored);
+  if (desktopQuery.matches) setCollapsed(stored);
   toggle?.addEventListener('click', () => {
+    if (!desktopQuery.matches) return;
     const collapsed = shell?.hasAttribute('data-catalog-collapsed') ?? false;
     setCollapsed(!collapsed);
     try {
       localStorage.setItem('ui-catalog-sidebar-collapsed', String(!collapsed));
     } catch {}
+  });
+  desktopQuery.addEventListener('change', (event) => {
+    if (!event.matches) setCollapsed(false);
+    else {
+      let collapsed = false;
+      try {
+        collapsed =
+          localStorage.getItem('ui-catalog-sidebar-collapsed') === 'true';
+      } catch {}
+      setCollapsed(collapsed);
+    }
   });
   search?.addEventListener('input', () => {
     const query = search.value.trim().toLowerCase();
@@ -320,6 +334,13 @@ const { sections } = Astro.props as Props;
   }
   :global(.catalog-shell[data-catalog-collapsed]) .catalog-sidebar__toggle {
     width: 2.75rem;
+  }
+  :global(.catalog-shell[data-catalog-collapsed]) .catalog-sidebar__header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding-bottom: 0.75rem;
+    background: var(--surface-soft);
   }
   .catalog-mobile-index {
     display: none;

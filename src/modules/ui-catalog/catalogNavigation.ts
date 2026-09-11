@@ -18,7 +18,7 @@ export const catalogNavigation: CatalogNavigationSection[] = [
       { id: 'typography', label: 'Typography' },
       { id: 'spacing', label: 'Spacing' },
       { id: 'geometry', label: 'Geometry' },
-      { id: 'theme-tone', label: 'Theme foundations' },
+      { id: 'foundation-theme', label: 'Theme foundations' },
     ],
   },
   {
@@ -89,16 +89,18 @@ export const catalogNavigation: CatalogNavigationSection[] = [
       { id: 'article-header', label: 'ArticleHeader' },
       { id: 'offer-card', label: 'OfferCard' },
       { id: 'contact-form', label: 'ContactForm' },
+      { id: 'home-hero-visual', label: 'HomeHeroVisual' },
+      { id: 'indexed-item', label: 'IndexedItem' },
     ],
   },
   {
     id: 'contexts',
     label: '09 VERIFICATION CONTEXTS',
     items: [
-      { id: 'theme-tone', label: 'Theme and tone' },
       { id: 'responsive', label: 'Responsive behavior' },
       { id: 'keyboard', label: 'Keyboard and focus' },
       { id: 'reduced-motion', label: 'Reduced motion' },
+      { id: 'verification-theme-tone', label: 'Theme and tone' },
     ],
   },
 ];

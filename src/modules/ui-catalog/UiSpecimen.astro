@@ -8,13 +8,28 @@ interface Props {
   notes?: string;
   builtWith?: string[];
   usedBy?: string[];
+  tone?: 'default' | 'inverse';
 }
 
-const { id, name, classification, owner, purpose, notes, builtWith, usedBy } =
-  Astro.props as Props;
+const {
+  id,
+  name,
+  classification,
+  owner,
+  purpose,
+  notes,
+  builtWith,
+  usedBy,
+  tone = 'default',
+} = Astro.props as Props;
 ---
 
-<article class="ui-specimen" id={id} aria-labelledby={`${id}-title`}>
+<article
+  class="ui-specimen"
+  id={id}
+  data-tone={tone}
+  aria-labelledby={`${id}-title`}
+>
   <header class="ui-specimen__header">
     <div>
       <p class="ui-specimen__classification">{classification}</p>
