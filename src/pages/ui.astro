@@ -112,7 +112,9 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                     <dt>Owner</dt><dd>Production source path.</dd>
                     <dt>Purpose</dt><dd>Why the component exists.</dd>
                     <dt>Built with</dt><dd>Lower-level UI it composes.</dd>
-                    <dt>Used by</dt><dd>Higher-level UI that consumes it.</dd>
+                    <dt>Representative consumers</dt><dd>
+                      Selected higher-level UI that consumes it.
+                    </dd>
                     <dt>Preview</dt><dd>The real production component.</dd>
                     <dt>Review</dt><dd>
                       Manual inspection notes where useful.
@@ -488,7 +490,7 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                       classification="Primitive"
                       owner="src/shared/ui/primitives/Button.astro"
                       purpose="Primary action and navigation control."
-                      usedBy={buttonArchitecture.usedBy}
+                      representativeConsumers={buttonArchitecture.representativeConsumers}
                       notes="Compare primary, secondary, disabled, and keyboard focus states."
                       ><div class="row">
                         <Button
@@ -566,10 +568,10 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                     <UiSpecimen
                       id="card"
                       name="Card"
-                      classification="One structural Card System / Primitive"
+                      classification="UI Primitive / Card System"
                       owner="src/shared/ui/primitives/Card.astro"
                       purpose={cardArchitecture.purpose ?? ''}
-                      usedBy={cardArchitecture.usedBy}
+                      representativeConsumers={cardArchitecture.representativeConsumers}
                       ><Card
                         ><CardContent
                           ><Metadata>Card surface</Metadata><p
@@ -590,7 +592,7 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                       classification="Primitive / Card System"
                       owner="src/shared/ui/primitives/CardMedia.astro"
                       purpose={cardMediaArchitecture.purpose ?? ''}
-                      usedBy={cardMediaArchitecture.usedBy}
+                      representativeConsumers={cardMediaArchitecture.representativeConsumers}
                       ><Card><CardMedia><MediaPlaceholder /></CardMedia></Card
                       ></UiSpecimen
                     >
@@ -600,7 +602,7 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                       classification="Primitive / Card System"
                       owner="src/shared/ui/primitives/CardContent.astro"
                       purpose={cardContentArchitecture.purpose ?? ''}
-                      usedBy={cardContentArchitecture.usedBy}
+                      representativeConsumers={cardContentArchitecture.representativeConsumers}
                       ><Card
                         ><CardContent
                           ><Metadata>Growing region</Metadata><p
@@ -617,7 +619,7 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                       classification="Primitive / Card System"
                       owner="src/shared/ui/primitives/CardFooter.astro"
                       purpose={cardFooterArchitecture.purpose ?? ''}
-                      usedBy={cardFooterArchitecture.usedBy}
+                      representativeConsumers={cardFooterArchitecture.representativeConsumers}
                       ><Card
                         ><CardContent
                           ><p class="type-body">
@@ -711,7 +713,7 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                       classification="Layout primitive"
                       owner="src/shared/ui/layout/Container.astro"
                       purpose="Readable measure and responsive side margins."
-                      usedBy={containerArchitecture.usedBy}
+                      representativeConsumers={containerArchitecture.representativeConsumers}
                       ><Container
                         ><p class="type-body">
                           Readable width and responsive side margins.
@@ -761,7 +763,7 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                       a stable contract and no domain meaning.
                     </p>
                   </div><p class="catalog-note">
-                    04 / Compositions: only <code>InfoCard</code> and <code
+                    Shared Compositions: only <code>InfoCard</code> and <code
                       >RouteCard</code
                     > belong to
                     <code>src/shared/ui/compositions</code>.
@@ -1133,6 +1135,9 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                       </h3><p>
                         Verify light and dark themes with default and inverse
                         local surfaces.
+                      </p><p class="catalog-note">
+                        Known production gap: <code>ThemeToggle</code> is not implemented
+                        yet. This catalog does not provide interactive theme switching.
                       </p>
                     </div><div class="verification-context" id="responsive">
                       <Metadata>Responsive behavior</Metadata><h3

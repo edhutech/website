@@ -7,7 +7,7 @@ interface Props {
   purpose: string;
   notes?: string;
   builtWith?: string[];
-  usedBy?: string[];
+  representativeConsumers?: string[];
   tone?: 'default' | 'inverse';
 }
 
@@ -19,7 +19,7 @@ const {
   purpose,
   notes,
   builtWith,
-  usedBy,
+  representativeConsumers,
   tone = 'default',
 } = Astro.props as Props;
 ---
@@ -39,16 +39,17 @@ const {
   </header>
   <p class="ui-specimen__purpose">{purpose}</p>
   {
-    (builtWith || usedBy) && (
+    (builtWith || representativeConsumers) && (
       <div class="ui-specimen__architecture">
         {builtWith && (
           <p>
             <strong>Built with</strong> {builtWith.join(' / ')}
           </p>
         )}
-        {usedBy && (
+        {representativeConsumers && (
           <p>
-            <strong>Used by</strong> {usedBy.join(' / ')}
+            <strong>Representative consumers</strong>{' '}
+            {representativeConsumers.join(' / ')}
           </p>
         )}
       </div>

@@ -12,49 +12,60 @@ const { sections } = Astro.props as Props;
 
 <aside class="catalog-sidebar" aria-label="UI architecture index">
   <div class="catalog-sidebar__inner">
-    <header class="catalog-sidebar__header">
-      <div class="catalog-sidebar__identity">
-        <Logo compact /><span>UI System</span>
-      </div>
+    <div class="catalog-sidebar__expanded" data-sidebar-expanded>
+      <header class="catalog-sidebar__header">
+        <div class="catalog-sidebar__identity">
+          <Logo compact /><span>UI System</span>
+        </div>
+        <button
+          class="catalog-sidebar__toggle"
+          type="button"
+          data-sidebar-toggle
+          aria-expanded="true"
+          aria-label="Collapse UI navigation"
+          ><Icon name="chevron-right" size={18} /></button
+        >
+      </header>
+      <label class="catalog-sidebar__search" for="catalog-search">
+        <span>Search components...</span>
+        <input
+          type="search"
+          placeholder="Search components..."
+          id="catalog-search"
+          data-catalog-search
+        />
+      </label>
+      <nav data-catalog-navigation>
+        {
+          sections.map((section) => (
+            <details class="catalog-nav-group" open data-nav-group>
+              <summary class="catalog-nav-section">
+                <a href={`#${section.viewId}`}>{section.label}</a>
+              </summary>
+              <ul>
+                {section.items.map((item) => (
+                  <li>
+                    <a href={`#${item.id}`} data-view-id={item.viewId}>
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ))
+        }
+      </nav>
+    </div>
+    <div class="catalog-sidebar__rail" data-sidebar-rail hidden>
       <button
         class="catalog-sidebar__toggle"
         type="button"
-        data-sidebar-toggle
-        aria-expanded="true"
-        aria-label="Collapse UI navigation"
+        data-sidebar-rail-toggle
+        aria-expanded="false"
+        aria-label="Expand UI navigation"
         ><Icon name="chevron-right" size={18} /></button
       >
-    </header>
-    <label class="catalog-sidebar__search" for="catalog-search">
-      <span>Search components...</span>
-      <input
-        type="search"
-        placeholder="Search components..."
-        id="catalog-search"
-        data-catalog-search
-      />
-    </label>
-    <nav data-catalog-navigation>
-      {
-        sections.map((section) => (
-          <details class="catalog-nav-group" open data-nav-group>
-            <summary class="catalog-nav-section">{section.label}</summary>
-            <ul>
-              {section.items.map((item) => (
-                <li>
-                  <a
-                    href={`#${item.id}`}
-                    data-view-id={item.viewId ?? section.id}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </details>
-        ))
-      }
-    </nav>
+    </div>
   </div>
 </aside>
 
@@ -65,7 +76,7 @@ const { sections } = Astro.props as Props;
     {
       sections.map((section) => (
         <optgroup label={section.label}>
-          <option value={section.id}>{section.label}</option>
+          <option value={section.viewId}>{section.label}</option>
           {section.items.map((item) => (
             <option value={item.id}>{item.label}</option>
           ))}
@@ -79,6 +90,10 @@ const { sections } = Astro.props as Props;
   const shell = document.querySelector<HTMLElement>('.catalog-shell');
   const toggle = document.querySelector<HTMLButtonElement>(
     '[data-sidebar-toggle]',
+  );
+  const rail = document.querySelector<HTMLElement>('[data-sidebar-rail]');
+  const railToggle = document.querySelector<HTMLButtonElement>(
+    '[data-sidebar-rail-toggle]',
   );
   const search = document.querySelector<HTMLInputElement>(
     '[data-catalog-search]',
@@ -119,6 +134,10 @@ const { sections } = Astro.props as Props;
   };
   const setCollapsed = (collapsed: boolean) => {
     shell?.toggleAttribute('data-catalog-collapsed', collapsed);
+    rail?.toggleAttribute('hidden', !collapsed);
+    document
+      .querySelector<HTMLElement>('[data-sidebar-expanded]')
+      ?.toggleAttribute('hidden', collapsed);
     if (toggle) {
       toggle.setAttribute('aria-expanded', String(!collapsed));
       toggle.setAttribute(
@@ -126,6 +145,7 @@ const { sections } = Astro.props as Props;
         collapsed ? 'Expand UI navigation' : 'Collapse UI navigation',
       );
     }
+    railToggle?.setAttribute('aria-expanded', String(!collapsed));
   };
   const desktopQuery = window.matchMedia('(min-width: 64rem)');
   let stored = false;
@@ -133,14 +153,16 @@ const { sections } = Astro.props as Props;
     stored = localStorage.getItem('ui-catalog-sidebar-collapsed') === 'true';
   } catch {}
   if (desktopQuery.matches) setCollapsed(stored);
-  toggle?.addEventListener('click', () => {
+  const toggleSidebar = () => {
     if (!desktopQuery.matches) return;
     const collapsed = shell?.hasAttribute('data-catalog-collapsed') ?? false;
     setCollapsed(!collapsed);
     try {
       localStorage.setItem('ui-catalog-sidebar-collapsed', String(!collapsed));
     } catch {}
-  });
+  };
+  toggle?.addEventListener('click', toggleSidebar);
+  railToggle?.addEventListener('click', toggleSidebar);
   desktopQuery.addEventListener('change', (event) => {
     if (!event.matches) setCollapsed(false);
     else {
@@ -186,8 +208,9 @@ const { sections } = Astro.props as Props;
       search.dispatchEvent(new Event('input'));
     }
   });
-  window.addEventListener('hashchange', () => {
-    const target = document.getElementById(window.location.hash.slice(1));
+  const syncHash = () => {
+    const hashId = window.location.hash.slice(1);
+    const target = document.getElementById(hashId);
     if (target) {
       target.closest('details')?.setAttribute('open', '');
       setCurrent(
@@ -195,21 +218,10 @@ const { sections } = Astro.props as Props;
         target.closest<HTMLElement>('[data-catalog-view]')?.dataset
           .catalogView ?? 'overview',
       );
-    }
-  });
-  if (window.location.hash) {
-    const target = document.getElementById(window.location.hash.slice(1));
-    if (target) {
-      target.closest('details')?.setAttribute('open', '');
-      setCurrent(
-        target.id,
-        target.closest<HTMLElement>('[data-catalog-view]')?.dataset
-          .catalogView ?? 'overview',
-      );
-    }
-  } else {
-    setView('overview');
-  }
+    } else setCurrent('overview', 'overview');
+  };
+  window.addEventListener('hashchange', syncHash);
+  syncHash();
   jump?.addEventListener('change', (event) => {
     const value = (event.currentTarget as HTMLSelectElement).value;
     if (value) window.location.hash = value;
@@ -358,43 +370,22 @@ const { sections } = Astro.props as Props;
   .catalog-nav-group a:focus-visible {
     outline-offset: -2px;
   }
-  :global(.catalog-shell[data-catalog-collapsed]) .catalog-sidebar__header {
+  .catalog-sidebar__rail {
     display: grid;
-    justify-items: center;
-    gap: 0.75rem;
+    min-height: 100vh;
+    place-items: start center;
+    padding: 1rem 0.5rem;
   }
-  :global(.catalog-shell[data-catalog-collapsed]) .catalog-sidebar__identity,
-  :global(.catalog-shell[data-catalog-collapsed]) .catalog-sidebar__search,
-  :global(.catalog-shell[data-catalog-collapsed]) .catalog-sidebar nav {
+  .catalog-sidebar__rail[hidden],
+  .catalog-sidebar__expanded[hidden] {
     display: none;
   }
-  :global(.catalog-shell[data-catalog-collapsed]) .catalog-sidebar__inner {
-    padding-inline: 0.5rem;
-  }
-  :global(.catalog-shell[data-catalog-collapsed]) .catalog-sidebar__identity {
-    justify-content: center;
-  }
-  :global(.catalog-shell[data-catalog-collapsed]) .catalog-sidebar__toggle {
-    width: 2.75rem;
-  }
-  .catalog-sidebar__toggle :global(svg) {
+  .catalog-sidebar__expanded .catalog-sidebar__toggle :global(svg) {
     transform: rotate(180deg);
-  }
-  :global(.catalog-shell[data-catalog-collapsed])
-    .catalog-sidebar__toggle
-    :global(svg) {
-    transform: none;
   }
   .catalog-sidebar__toggle:focus-visible {
     outline: 2px solid var(--focus-accent);
     outline-offset: 3px;
-  }
-  :global(.catalog-shell[data-catalog-collapsed]) .catalog-sidebar__header {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    padding-bottom: 0.75rem;
-    background: var(--surface-soft);
   }
   .catalog-mobile-index {
     display: none;

@@ -13,21 +13,32 @@ export interface CatalogArchitectureMetadata {
   owner: string;
   purpose?: string;
   builtWith?: string[];
-  usedBy?: string[];
+  representativeConsumers?: string[];
 }
 
 export const buttonArchitecture: CatalogArchitectureMetadata = {
   layer: 'UI Primitive',
   owner: 'src/shared/ui/primitives/Button.astro',
   purpose: 'Primary action and navigation control.',
-  usedBy: ['Header', 'PrimaryHero', 'CTASection', 'ContactForm'],
+  representativeConsumers: [
+    'Header',
+    'PrimaryHero',
+    'CTASection',
+    'ContactForm',
+  ],
 };
 
 export const containerArchitecture: CatalogArchitectureMetadata = {
   layer: 'Layout Primitive',
   owner: 'src/shared/ui/layout/Container.astro',
   purpose: 'Readable measure and responsive side margins.',
-  usedBy: ['PrimaryHero', 'CTASection', 'Header', 'Footer', 'ArticleHeader'],
+  representativeConsumers: [
+    'PrimaryHero',
+    'CTASection',
+    'Header',
+    'Footer',
+    'ArticleHeader',
+  ],
 };
 
 export const sectionArchitecture: CatalogArchitectureMetadata = {
@@ -147,7 +158,7 @@ export const cardArchitecture: CatalogArchitectureMetadata = {
   layer: 'UI Primitive',
   owner: 'src/shared/ui/primitives/Card.astro',
   purpose: 'Structural surface and row fill for composed cards.',
-  usedBy: [
+  representativeConsumers: [
     'InfoCard',
     'RouteCard',
     'ServiceCard',
@@ -162,14 +173,19 @@ export const cardMediaArchitecture: CatalogArchitectureMetadata = {
   layer: 'UI Primitive',
   owner: 'src/shared/ui/primitives/CardMedia.astro',
   purpose: 'Media footprint and neutral media fallback inside Card.',
-  usedBy: ['ServiceCard', 'ProjectCard', 'ProductCard', 'ArticleCard'],
+  representativeConsumers: [
+    'ServiceCard',
+    'ProjectCard',
+    'ProductCard',
+    'ArticleCard',
+  ],
 };
 
 export const cardContentArchitecture: CatalogArchitectureMetadata = {
   layer: 'UI Primitive',
   owner: 'src/shared/ui/primitives/CardContent.astro',
   purpose: 'Flexible content region that grows within Card.',
-  usedBy: [
+  representativeConsumers: [
     'InfoCard',
     'RouteCard',
     'ServiceCard',
@@ -184,7 +200,7 @@ export const cardFooterArchitecture: CatalogArchitectureMetadata = {
   layer: 'UI Primitive',
   owner: 'src/shared/ui/primitives/CardFooter.astro',
   purpose: 'Bottom action placement inside Card.',
-  usedBy: [
+  representativeConsumers: [
     'RouteCard',
     'ServiceCard',
     'ProjectCard',

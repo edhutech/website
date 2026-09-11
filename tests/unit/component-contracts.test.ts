@@ -17,27 +17,55 @@ const astroFiles = (directory: string): string[] =>
 describe('production component contracts', () => {
   it('keeps the final Card System small and canonical', () => {
     const primitiveRoot = join(sourceRoot, 'shared/ui/primitives');
-    const cardFiles = ['Card.astro', 'CardContent.astro', 'CardFooter.astro', 'CardMedia.astro'];
-    const source = astroFiles(sourceRoot).map((file) => readFileSync(file, 'utf8')).join('\n');
+    const cardFiles = [
+      'Card.astro',
+      'CardContent.astro',
+      'CardFooter.astro',
+      'CardMedia.astro',
+    ];
+    const source = astroFiles(sourceRoot)
+      .map((file) => readFileSync(file, 'utf8'))
+      .join('\n');
 
-    expect(cardFiles.every((file) => existsSync(join(primitiveRoot, file)))).toBe(true);
+    expect(
+      cardFiles.every((file) => existsSync(join(primitiveRoot, file))),
+    ).toBe(true);
     expect(existsSync(join(primitiveRoot, 'CardHeader.astro'))).toBe(false);
     expect(existsSync(join(primitiveRoot, 'CardTitle.astro'))).toBe(false);
-    expect(existsSync(join(primitiveRoot, 'CardDescription.astro'))).toBe(false);
-    expect(existsSync(join(sourceRoot, 'shared/ui/compositions/ContentCard.astro'))).toBe(false);
-    expect(existsSync(join(sourceRoot, 'shared/ui/compositions/MediaCard.astro'))).toBe(false);
+    expect(existsSync(join(primitiveRoot, 'CardDescription.astro'))).toBe(
+      false,
+    );
+    expect(
+      existsSync(join(sourceRoot, 'shared/ui/compositions/ContentCard.astro')),
+    ).toBe(false);
+    expect(
+      existsSync(join(sourceRoot, 'shared/ui/compositions/MediaCard.astro')),
+    ).toBe(false);
     expect(source).not.toContain('ContentCard');
     expect(source).not.toContain('MediaCard');
   });
 
   it('keeps semantic cards on direct Card anatomy and module boundaries', () => {
-    const product = readFileSync(join(sourceRoot, 'entities/product/ui/ProductCard.astro'), 'utf8');
-    const service = readFileSync(join(sourceRoot, 'entities/service/ui/ServiceCard.astro'), 'utf8');
-    const offer = readFileSync(join(sourceRoot, 'modules/services/OfferCard.astro'), 'utf8');
+    const product = readFileSync(
+      join(sourceRoot, 'entities/product/ui/ProductCard.astro'),
+      'utf8',
+    );
+    const service = readFileSync(
+      join(sourceRoot, 'entities/service/ui/ServiceCard.astro'),
+      'utf8',
+    );
+    const offer = readFileSync(
+      join(sourceRoot, 'modules/services/OfferCard.astro'),
+      'utf8',
+    );
 
-    expect(product).toMatch(/<Card>[\s\S]*<CardMedia[\s\S]*<CardContent>[\s\S]*<\/CardContent>[\s\S]*<CardFooter>/);
+    expect(product).toMatch(
+      /<Card>[\s\S]*<CardMedia[\s\S]*<CardContent>[\s\S]*<\/CardContent>[\s\S]*<CardFooter>/,
+    );
     expect(service).not.toContain('{}');
-    expect(offer).toContain("import Card from '@shared/ui/primitives/Card.astro'");
+    expect(offer).toContain(
+      "import Card from '@shared/ui/primitives/Card.astro'",
+    );
     expect(offer).not.toContain("from '@modules/");
   });
 
@@ -138,9 +166,10 @@ describe('production component contracts', () => {
       'utf8',
     );
 
-    expect(catalog).toContain('04 / Compositions');
-    expect(catalog).toContain('05 / Patterns');
-    expect(catalog).toContain('One structural Card System');
+    expect(catalog).toContain('04 / Shared Compositions');
+    expect(catalog).toContain('05 / Shared Patterns');
+    expect(catalog).toContain('UI Primitive / Card System');
+    expect(catalog).toContain('Representative consumers');
     expect(catalog).not.toContain('class="card-grid"');
     expect(serviceCard).toContain('orientation="horizontal"');
     expect(card).toContain('data-orientation={orientation}');

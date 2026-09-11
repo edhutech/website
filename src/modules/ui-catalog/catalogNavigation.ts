@@ -1,27 +1,30 @@
 export interface CatalogNavigationItem {
   id: string;
   label: string;
-  viewId?: string;
+  viewId: string;
 }
 
 export interface CatalogNavigationSection {
   id: string;
   label: string;
+  viewId: string;
   items: CatalogNavigationItem[];
 }
 
 export const catalogNavigation: CatalogNavigationSection[] = [
   {
-    id: 'overview',
+    id: 'overview-group',
     label: 'OVERVIEW',
+    viewId: 'overview',
     items: [
-      { id: 'overview', label: 'UI System' },
-      { id: 'building-ui', label: 'Building UI' },
+      { id: 'overview', label: 'UI System', viewId: 'overview' },
+      { id: 'building-ui', label: 'Building UI', viewId: 'building-ui' },
     ],
   },
   {
     id: 'foundations',
     label: '01 FOUNDATIONS',
+    viewId: 'foundations',
     items: [
       { id: 'colors', label: 'Colors & Surfaces', viewId: 'foundations' },
       { id: 'typography', label: 'Typography', viewId: 'foundations' },
@@ -37,6 +40,7 @@ export const catalogNavigation: CatalogNavigationSection[] = [
   {
     id: 'primitives',
     label: '02 UI PRIMITIVES',
+    viewId: 'primitives',
     items: [
       { id: 'button', label: 'Button', viewId: 'primitives' },
       { id: 'text-link', label: 'TextLink', viewId: 'primitives' },
@@ -62,6 +66,7 @@ export const catalogNavigation: CatalogNavigationSection[] = [
   {
     id: 'layout',
     label: '03 LAYOUT PRIMITIVES',
+    viewId: 'layout',
     items: [
       { id: 'container', label: 'Container', viewId: 'layout' },
       { id: 'section', label: 'Section', viewId: 'layout' },
@@ -70,6 +75,7 @@ export const catalogNavigation: CatalogNavigationSection[] = [
   {
     id: 'shared-compositions',
     label: '04 SHARED COMPOSITIONS',
+    viewId: 'shared-compositions',
     items: [
       { id: 'info-card', label: 'InfoCard', viewId: 'shared-compositions' },
       { id: 'route-card', label: 'RouteCard', viewId: 'shared-compositions' },
@@ -78,6 +84,7 @@ export const catalogNavigation: CatalogNavigationSection[] = [
   {
     id: 'patterns',
     label: '05 SHARED PATTERNS',
+    viewId: 'patterns',
     items: [
       { id: 'section-header', label: 'SectionHeader', viewId: 'patterns' },
       { id: 'primary-hero', label: 'PrimaryHero', viewId: 'patterns' },
@@ -87,6 +94,7 @@ export const catalogNavigation: CatalogNavigationSection[] = [
   {
     id: 'shell',
     label: '06 SHELL',
+    viewId: 'shell',
     items: [
       { id: 'header', label: 'Header', viewId: 'shell' },
       { id: 'footer', label: 'Footer', viewId: 'shell' },
@@ -96,6 +104,7 @@ export const catalogNavigation: CatalogNavigationSection[] = [
   {
     id: 'domain',
     label: '07 DOMAIN UI',
+    viewId: 'domain',
     items: [
       { id: 'service-card', label: 'ServiceCard', viewId: 'domain' },
       { id: 'project-card', label: 'ProjectCard', viewId: 'domain' },
@@ -105,6 +114,7 @@ export const catalogNavigation: CatalogNavigationSection[] = [
   {
     id: 'modules',
     label: '08 MODULE UI',
+    viewId: 'modules',
     items: [
       { id: 'article-card', label: 'ArticleCard', viewId: 'modules' },
       { id: 'article-header', label: 'ArticleHeader', viewId: 'modules' },
@@ -117,6 +127,7 @@ export const catalogNavigation: CatalogNavigationSection[] = [
   {
     id: 'contexts',
     label: '09 VERIFICATION CONTEXTS',
+    viewId: 'contexts',
     items: [
       { id: 'responsive', label: 'Responsive behavior', viewId: 'contexts' },
       { id: 'keyboard', label: 'Keyboard and focus', viewId: 'contexts' },
@@ -129,3 +140,25 @@ export const catalogNavigation: CatalogNavigationSection[] = [
     ],
   },
 ];
+
+export const catalogViewIds = catalogNavigation.map(
+  (section) => section.viewId,
+);
+
+export const isCatalogView = (id: string): boolean =>
+  catalogViewIds.includes(id);
+
+export const getCatalogViewId = (id: string): string => {
+  for (const section of catalogNavigation) {
+    if (section.viewId === id) return section.viewId;
+    const item = section.items.find((entry) => entry.id === id);
+    if (item) return item.viewId;
+  }
+  return 'overview';
+};
+
+export const isCatalogDestination = (id: string): boolean =>
+  catalogNavigation.some(
+    (section) =>
+      section.viewId === id || section.items.some((item) => item.id === id),
+  );

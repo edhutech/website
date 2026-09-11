@@ -49,10 +49,10 @@ theme = light | dark
 tone  = default | inverse
 ```
 
-| Theme | default tone | inverse tone |
-|---|---|---|
+| Theme | default tone              | inverse tone              |
+| ----- | ------------------------- | ------------------------- |
 | Light | light surface / dark text | dark surface / light text |
-| Dark | dark surface / light text | light surface / dark text |
+| Dark  | dark surface / light text | light surface / dark text |
 
 Do not create separate Light/Dark copies of the same component.
 
@@ -112,25 +112,25 @@ Do not:
 
 ### 4.1 Core palette
 
-| Token | Hex | Role |
-|---|---:|---|
-| `signal-coral` | `#F04F3D` | brand signal, action, selection |
-| `ink-950` | `#0D1020` | dark background, primary text, structure |
-| `lavender-400` | `#B7B3C7` | borders, lines, secondary details |
+| Token          |       Hex | Role                                                |
+| -------------- | --------: | --------------------------------------------------- |
+| `signal-coral` | `#F04F3D` | brand signal, action, selection                     |
+| `ink-950`      | `#0D1020` | dark background, primary text, structure            |
+| `lavender-400` | `#B7B3C7` | borders, lines, secondary details                   |
 | `lavender-100` | `#E7E8EC` | cool Silver Lavender secondary surface and dividers |
-| `paper-50` | `#F6F4FA` | light background and light-on-dark text |
+| `paper-50`     | `#F6F4FA` | light background and light-on-dark text             |
 
 ### 4.2 Semantic roles
 
-| Role | Light | Dark |
-|---|---|---|
-| Main background | `#F6F4FA` | `#0D1020` |
-| Primary text | `#0D1020` | `#F6F4FA` |
-| Secondary text | primary at ~72% | primary at ~72% |
-| Border | lavender-400 ~65% | lavender-400 ~42% |
-| Secondary surface | `#E7E8EC` Silver Lavender | paper at ~6% |
-| Primary action | `#F04F3D` | `#F04F3D` |
-| Focus | coral + 2px separation | coral + 2px separation |
+| Role              | Light                     | Dark                   |
+| ----------------- | ------------------------- | ---------------------- |
+| Main background   | `#F6F4FA`                 | `#0D1020`              |
+| Primary text      | `#0D1020`                 | `#F6F4FA`              |
+| Secondary text    | primary at ~72%           | primary at ~72%        |
+| Border            | lavender-400 ~65%         | lavender-400 ~42%      |
+| Secondary surface | `#E7E8EC` Silver Lavender | paper at ~6%           |
+| Primary action    | `#F04F3D`                 | `#F04F3D`              |
+| Focus             | coral + 2px separation    | coral + 2px separation |
 
 ### 4.3 Coral usage
 
@@ -160,12 +160,12 @@ Do not rely on coral alone for state meaning.
 
 ## 5. Typography
 
-| Role | Family | Weights |
-|---|---|---|
-| Wordmark | Oxanium | 600 |
-| Headings | Chakra Petch | 600 |
-| Body/UI | Inter | 400, 500, 600 |
-| Metadata/code labels | IBM Plex Mono | 500, 600 |
+| Role                 | Family        | Weights       |
+| -------------------- | ------------- | ------------- |
+| Wordmark             | Oxanium       | 600           |
+| Headings             | Chakra Petch  | 600           |
+| Body/UI              | Inter         | 400, 500, 600 |
+| Metadata/code labels | IBM Plex Mono | 500, 600      |
 
 Rules:
 
@@ -177,17 +177,17 @@ Rules:
 
 ### 5.1 Web type scale
 
-| Token | Typeface/weight | Size | Line height |
-|---|---|---:|---:|
-| `display-xl` | Chakra Petch 600 | `clamp(3rem, 7vw, 6.5rem)` | .94 |
-| `display-lg` | Chakra Petch 600 | `clamp(2.5rem, 5vw, 4.75rem)` | .98 |
-| `heading-1` | Chakra Petch 600 | `clamp(2.25rem, 4vw, 3.75rem)` | 1.02 |
-| `heading-2` | Chakra Petch 600 | `clamp(1.75rem, 3vw, 2.75rem)` | 1.08 |
-| `heading-3` | Chakra Petch 600 | `1.5rem` | 1.16 |
-| `body-lg` | Inter 400 | `1.125rem` | 1.65 |
-| `body-md` | Inter 400 | `1rem` | 1.6 |
-| `body-sm` | Inter 400 | `.875rem` | 1.55 |
-| `label` | IBM Plex Mono 600 | `.75rem` | 1.3 |
+| Token        | Typeface/weight   |                           Size | Line height |
+| ------------ | ----------------- | -----------------------------: | ----------: |
+| `display-xl` | Chakra Petch 600  |     `clamp(3rem, 7vw, 6.5rem)` |         .94 |
+| `display-lg` | Chakra Petch 600  |  `clamp(2.5rem, 5vw, 4.75rem)` |         .98 |
+| `heading-1`  | Chakra Petch 600  | `clamp(2.25rem, 4vw, 3.75rem)` |        1.02 |
+| `heading-2`  | Chakra Petch 600  | `clamp(1.75rem, 3vw, 2.75rem)` |        1.08 |
+| `heading-3`  | Chakra Petch 600  |                       `1.5rem` |        1.16 |
+| `body-lg`    | Inter 400         |                     `1.125rem` |        1.65 |
+| `body-md`    | Inter 400         |                         `1rem` |         1.6 |
+| `body-sm`    | Inter 400         |                      `.875rem` |        1.55 |
+| `label`      | IBM Plex Mono 600 |                       `.75rem` |         1.3 |
 
 Default long-form measure: **55–72 characters per line**.
 
@@ -199,11 +199,11 @@ Default long-form measure: **55–72 characters per line**.
 - Primary rhythm: multiples of `8px`.
 - Scale: `4, 8, 12, 16, 24, 32, 48, 64, 80, 96, 128`.
 
-| Viewport | Side margin | Columns | Gutter |
-|---|---:|---:|---:|
-| Mobile `<640` | 20px | 4 | 16px |
-| Tablet `640–1023` | 32px | 8 | 20px |
-| Desktop `≥1024` | 48–64px | 12 | 24px |
+| Viewport          | Side margin | Columns | Gutter |
+| ----------------- | ----------: | ------: | -----: |
+| Mobile `<640`     |        20px |       4 |   16px |
+| Tablet `640–1023` |        32px |       8 |   20px |
+| Desktop `≥1024`   |     48–64px |      12 |   24px |
 
 Recommended max content width: `1280px`.
 
@@ -380,7 +380,7 @@ An article header may contain:
 - reading metadata if implemented and accurate;
 - optional cover image.
 
- The title remains the dominant element. Supporting layout must not compete with the title.
+The title remains the dominant element. Supporting layout must not compete with the title.
 
 ## 13.2 Article body
 
@@ -541,6 +541,8 @@ The catalog's information architecture mirrors the canonical component taxonomy:
 
 ```text
 /ui
+├── Overview
+├── Building UI
 ├── Foundations
 │   ├── Color
 │   ├── Typography
@@ -557,17 +559,25 @@ The catalog's information architecture mirrors the canonical component taxonomy:
 ├── Layout primitives
 │   ├── Container
 │   └── Section
-├── Compositions
-│   ├── Info card and route card compositions
-│   ├── Entity and module card presentations
-│   └── Commercial compositions
-├── Patterns
+├── Shared Compositions
+│   ├── InfoCard
+│   └── RouteCard
+├── Shared Patterns
 │   ├── Section header
 │   ├── Hero
 │   ├── CTA
-│   ├── Navigation and shell
-│   ├── Forms
-│   └── Editorial patterns
+├── Shell
+│   ├── Header
+│   ├── Footer
+│   └── LocaleIndicator
+├── Domain UI
+│   ├── ServiceCard
+│   ├── ProjectCard
+│   └── ProductCard
+├── Module UI
+│   ├── ArticleCard, ArticleHeader
+│   ├── OfferCard, ContactForm
+│   └── HomeHeroVisual, IndexedItem
 └── Verification contexts
     ├── Responsive behavior
     ├── Keyboard and focus
@@ -584,7 +594,7 @@ Every documented real component shows only the information needed to understand 
 
 `/ui` may demonstrate a domain component when that component is part of the production system, but it labels the component's domain owner. It does not promote domain UI into shared UI merely by displaying it. It may show a pattern in isolation; it must not reconstruct complete production pages to do so.
 
-Foundations demonstrate semantic tokens and their visual roles, never arbitrary token permutations. UI primitives demonstrate their native state model, including the canonical `Card` anatomy. Layout primitives demonstrate boundaries and rhythm without nesting fake page structure. Compositions demonstrate stable visual roles, not a flattened list called “cards.” `ContentCard` and `MediaCard` are retired; semantic cards remain owned by their entity or module. Patterns demonstrate how primitives and compositions work together while preserving their ownership. The catalog must make the distinction among primitives, compositions, patterns, and domain UI visible in its headings and supporting notes.
+Foundations demonstrate semantic tokens and their visual roles, never arbitrary token permutations. UI primitives demonstrate their native state model, including the canonical `Card` anatomy. Layout primitives demonstrate boundaries and rhythm without nesting fake page structure. Shared compositions demonstrate stable generic roles; entity and module presentations remain in their owning layers. `ContentCard` and `MediaCard` are retired. Shared patterns demonstrate larger editorial or structural arrangements while preserving consumer-controlled heading semantics. Shell, domain UI, module UI, and verification contexts remain explicit catalog views so the taxonomy matches the technical architecture.
 
 The catalog remains able to review palette/contrast, typography, spacing, Light/Dark, default/inverse tone, interactive states, desktop/mobile behavior, keyboard focus, reduced motion, navigation shell, forms, project/article presentations, and representative long-form editorial content. It must use the actual production contract for each demonstrated surface; a component that is experimental, catalog-only, or has no approved production placement is explicitly marked as such rather than treated as canonical.
 
