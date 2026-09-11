@@ -75,39 +75,306 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
       <div class="catalog-shell">
         <CatalogSidebar sections={catalogNavigation} />
         <div class="catalog-main">
-          <section class="catalog-hero" id="top">
+          <section
+            class="catalog-hero catalog-view catalog-document-view"
+            id="overview"
+            data-catalog-view="overview"
+          >
             <Container>
               <p class="eyebrow">Internal visual reference</p>
               <h1 class="type-display">UI System</h1>
               <p class="catalog-intro">
-                Production components and visual contracts.
+                An architecture handbook, production component catalog, and
+                manual review surface.
               </p>
-              <div class="catalog-introduction">
-                <h2 class="type-h4">How this UI System is organized</h2>
-                <p>
-                  Read the system from the approved repository direction: <code
-                    >pages -&gt; modules -&gt; entities -&gt; shared</code
-                  >.
-                </p>
-                <p>
-                  Pages compose modules. Modules own workflow UI, entities own
-                  domain UI, and shared owns reusable primitives, compositions,
-                  patterns, layout, and shell. A component is demonstrated here
-                  in its production ownership layer, not reclassified by how it
-                  is previewed.
-                </p>
+              <div class="handbook-grid">
+                <article class="handbook-block handbook-block--wide">
+                  <h2 class="type-h4">How this UI System is organized</h2>
+                  <p>
+                    The repository direction is <code
+                      >pages → modules/entities/shared</code
+                    >. Pages own route entry and locale metadata, then hand off
+                    to lower layers; they do not own design-system rules.
+                  </p>
+                  <p>
+                    Modules own workflow or page-area UI and may depend on
+                    entities and shared. Entities own reusable domain concepts
+                    and may depend on shared. Shared owns business-agnostic UI
+                    and cross-cutting infrastructure. Shared must not depend on
+                    entities, modules, or pages; modules must not import sibling
+                    modules.
+                  </p>
+                </article>
+                <article class="handbook-block">
+                  <h2 class="type-h4">How to read a specimen</h2>
+                  <dl class="handbook-list">
+                    <dt>Layer</dt><dd>Architectural responsibility.</dd>
+                    <dt>Owner</dt><dd>Production source path.</dd>
+                    <dt>Purpose</dt><dd>Why the component exists.</dd>
+                    <dt>Built with</dt><dd>Lower-level UI it composes.</dd>
+                    <dt>Used by</dt><dd>Higher-level UI that consumes it.</dd>
+                    <dt>Preview</dt><dd>The real production component.</dd>
+                    <dt>Review</dt><dd>
+                      Manual inspection notes where useful.
+                    </dd>
+                  </dl>
+                </article>
+                <article class="handbook-block handbook-block--wide">
+                  <h2 class="type-h4">Composition in practice</h2>
+                  <p><strong>ProductCard</strong> · Domain UI</p>
+                  <pre><code>Card
+├── CardMedia
+├── CardContent
+│   └── Metadata
+└── CardFooter
+    └── TextLink</code></pre>
+                  <p>
+                    The reverse relationship is curated on the Card specimen:
+                    InfoCard, RouteCard, ServiceCard, ProjectCard, ProductCard,
+                    ArticleCard, and OfferCard use Card. Shared pieces compose
+                    into more specific UI without forcing every consumer into
+                    the same anatomy.
+                  </p>
+                </article>
+                <article class="handbook-block handbook-block--wide">
+                  <h2 class="type-h4">Canonical taxonomy</h2>
+                  <div class="taxonomy-list">
+                    <p>
+                      <strong>FOUNDATIONS</strong> · Visual authority and global defaults.
+                      <code>src/styles/</code> · color, typography, spacing, geometry.
+                    </p>
+                    <p>
+                      <strong>UI PRIMITIVES</strong> · Small business-agnostic semantic
+                      building blocks. <code>src/shared/ui/primitives/</code> · Button,
+                      TextLink, Card, Metadata.
+                    </p>
+                    <p>
+                      <strong>LAYOUT PRIMITIVES</strong> · Measure, rhythm, grouping,
+                      and landmarks. <code>src/shared/ui/layout/</code> · Container,
+                      Section.
+                    </p>
+                    <p>
+                      <strong>SHARED COMPOSITIONS</strong> · Generic stable assemblies
+                      without domain meaning. <code
+                        >src/shared/ui/compositions/</code
+                      > · InfoCard, RouteCard.
+                    </p>
+                    <p>
+                      <strong>SHARED PATTERNS</strong> · Larger editorial or structural
+                      arrangements. <code>src/shared/ui/patterns/</code> · PrimaryHero,
+                      CTASection, SectionHeader.
+                    </p>
+                    <p>
+                      <strong>SHELL</strong> · Site-wide frame, navigation, and context.
+                      <code>src/shared/ui/shell/</code> · Header, Footer, LocaleIndicator.
+                    </p>
+                    <p>
+                      <strong>DOMAIN UI</strong> · Presentation of reusable entities.
+                      <code>src/entities/&lt;entity&gt;/ui/</code> · ServiceCard,
+                      ProjectCard, ProductCard.
+                    </p>
+                    <p>
+                      <strong>MODULE UI</strong> · Workflow, page-area, commercial,
+                      or editorial UI. <code>src/modules/&lt;module&gt;/</code> ·
+                      OfferCard, ArticleCard, ContactForm, HomeHeroVisual.
+                    </p>
+                    <p>
+                      <strong>VERIFICATION CONTEXTS</strong> · Manual behavior, accessibility,
+                      responsive, theme, and editorial review. Owner: ui-catalog only.
+                    </p>
+                  </div>
+                </article>
+              </div>
+            </Container>
+          </section>
+
+          <section
+            class="catalog-section catalog-view catalog-document-view"
+            id="building-ui"
+            data-catalog-view="building-ui"
+          >
+            <Container>
+              <p class="eyebrow">Building UI</p>
+              <h1 class="type-display">
+                Build from responsibility, not markup.
+              </h1>
+              <p class="catalog-intro">
+                Use this workflow before adding a component or promoting one
+                toward shared.
+              </p>
+              <div class="building-ui-grid">
+                <article class="handbook-block handbook-block--wide">
+                  <h2 class="type-h4">
+                    1–3 · Responsibility, reuse, classification
+                  </h2>
+                  <ol class="handbook-steps">
+                    <li>
+                      <strong>Identify the responsibility.</strong> Ask what problem
+                      the UI solves: visual rule, semantic building block, layout
+                      boundary, generic composition, shared pattern, shell, domain
+                      concept, or module workflow.
+                    </li>
+                    <li>
+                      <strong>Check existing UI first.</strong> Inspect /ui, primitives,
+                      compositions, patterns, and relevant domain/module UI. Compose
+                      an existing contract before creating another abstraction.
+                    </li>
+                    <li>
+                      <strong>Classify by ownership.</strong> Foundations live in
+                      <code>src/styles/</code>; primitives, layout,
+                      compositions, patterns, and shell live under <code
+                        >src/shared/ui/</code
+                      >; domain UI lives under <code
+                        >src/entities/&lt;entity&gt;/ui/</code
+                      >; module UI lives under <code
+                        >src/modules/&lt;module&gt;/</code
+                      >.
+                    </li>
+                  </ol>
+                  <p>
+                    Do not promote UI toward shared because it may be reused
+                    someday.
+                  </p>
+                </article>
+                <article class="handbook-block">
+                  <h2 class="type-h4">4 · Local-first promotion</h2>
+                  <p>
+                    Start local. Promote only when there is more than one real
+                    consumer, a stable semantic contract, no domain vocabulary,
+                    less duplication or maintenance, and no consumer-specific
+                    exceptions.
+                  </p>
+                  <p>
+                    Do not extract speculative abstractions, create entities for
+                    every noun, or make shared components accept unrelated data
+                    unions.
+                  </p>
+                </article>
+                <article class="handbook-block handbook-block--wide">
+                  <h2 class="type-h4">
+                    5–7 · Contract, dependencies, composition
+                  </h2>
+                  <ul class="handbook-list handbook-list--bullets">
+                    <li>
+                      Define one responsibility; use semantic HTML, Astro, slots
+                      for structural regions, and props for stable semantic
+                      variants.
+                    </li>
+                    <li>
+                      Keep heading level with the consuming document, CSS beside
+                      the component, theme and tone independent, and shared UI
+                      free of domain vocabulary.
+                    </li>
+                    <li>
+                      Allowed direction: pages → modules/entities/shared;
+                      modules → entities/shared; entities → shared. Shared
+                      cannot depend upward, and modules cannot import siblings.
+                    </li>
+                    <li>
+                      For a new card or section pattern, inspect Card,
+                      CardMedia, CardContent, CardFooter, Metadata, TextLink,
+                      Container, Section, SectionHeader, and Button before
+                      adding new UI.
+                    </li>
+                  </ul>
+                </article>
+                <article class="handbook-block">
+                  <h2 class="type-h4">8–9 · Document and record metadata</h2>
+                  <p>
+                    Add the correct navigation entry, one stable anchor, the
+                    real production preview, name, layer, owner, purpose, and
+                    only useful real variants or review notes.
+                  </p>
+                  <p>
+                    Stable relationships belong in <code
+                      >src/modules/ui-catalog/catalogArchitecture.ts</code
+                    >; navigation belongs in <code>catalogNavigation.ts</code>;
+                    production code never imports catalog metadata.
+                  </p>
+                </article>
+                <article class="handbook-block handbook-block--wide">
+                  <h2 class="type-h4">10 · Validation checklist</h2>
+                  <div class="checklist-grid">
+                    <div>
+                      <strong>ARCHITECTURE</strong><ul>
+                        <li>Responsibility and owner identified</li><li>
+                          Dependencies allowed
+                        </li><li>Existing reuse checked</li><li>
+                          No speculative extraction
+                        </li>
+                      </ul>
+                    </div>
+                    <div>
+                      <strong>IMPLEMENTATION</strong><ul>
+                        <li>Semantic HTML and minimal API</li><li>
+                          Real variants and accessibility
+                        </li><li>Responsive behavior</li><li>
+                          Theme/tone behavior
+                        </li>
+                      </ul>
+                    </div>
+                    <div>
+                      <strong>/UI DOCUMENTATION</strong><ul>
+                        <li>Correct group and stable anchor</li><li>
+                          Real preview and owner
+                        </li><li>Useful Built with / Used by</li><li>
+                          Review context only if needed
+                        </li>
+                      </ul>
+                    </div>
+                    <div>
+                      <strong>COMMANDS</strong><ul>
+                        <li><code>git diff --check</code></li><li>
+                          <code>npm run format:check</code>
+                        </li><li><code>npm run lint</code></li><li>
+                          <code>npm run check</code>, <code>npm test</code>, <code
+                            >npm run build</code
+                          >, manual visual review
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </article>
+                <article class="handbook-block handbook-block--wide">
+                  <h2 class="type-h4">When not to create a component</h2>
+                  <p>
+                    Do not create one for simple one-off markup, an existing
+                    semantic responsibility, hypothetical reuse, a rename-only
+                    extraction, many unrelated optional props, domain vocabulary
+                    in shared, or to make /ui look more complete.
+                  </p>
+                </article>
               </div>
             </Container>
           </section>
 
           <div class="catalog-layout">
             <div class="catalog-content">
-              <section class="catalog-section" id="foundations">
+              <section
+                class="catalog-section catalog-view"
+                id="foundations"
+                data-catalog-view="foundations"
+              >
                 <Container>
                   <p class="eyebrow">01 / Foundations</p>
                   <h2 class="type-h2">
                     Tokens are the system's visual authority.
                   </h2>
+                  <div class="layer-intro">
+                    <p>
+                      <strong>Responsibility</strong> Visual authority: tokens, type,
+                      theme, tone, and defaults.
+                    </p><p>
+                      <strong>Ownership</strong>
+                      <code>src/styles/</code>
+                    </p><p>
+                      <strong>Current examples</strong> Colors, Typography, Spacing,
+                      Geometry
+                    </p><p>
+                      <strong>Creation signal</strong> Add a foundation when a visual
+                      rule must be global.
+                    </p>
+                  </div>
                   <p class="catalog-note">
                     Foundations live in <code>src/styles/global.css</code>.
                     Theme sets the palette; tone is a local surface decision.
@@ -181,12 +448,33 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                 </Container>
               </section>
 
-              <section class="catalog-section" id="primitives">
+              <section
+                class="catalog-section catalog-view"
+                id="primitives"
+                data-catalog-view="primitives"
+              >
                 <Container>
                   <p class="eyebrow">02 / UI Primitives</p>
                   <h2 class="type-h2">
                     Small, business-agnostic semantic contracts.
                   </h2>
+                  <div class="layer-intro">
+                    <p>
+                      <strong>Responsibility</strong> Focused semantic building blocks
+                      without domain meaning.
+                    </p><p>
+                      <strong>Ownership</strong>
+                      <code>src/shared/ui/primitives/</code>
+                    </p><p>
+                      <strong>May depend on</strong> generic shared foundations and
+                      utilities.
+                    </p><p>
+                      <strong>Current examples</strong> Button, TextLink, Card, Metadata.
+                    </p><p>
+                      <strong>Creation signal</strong> Create one focused contract
+                      reused across contexts.
+                    </p>
+                  </div>
                   <p class="catalog-note">
                     Owner: <code>src/shared/ui/primitives</code>. The Card
                     System remains inspectable alongside every canonical
@@ -387,13 +675,32 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                 </Container>
               </section>
 
-              <section class="catalog-section" id="layout">
+              <section
+                class="catalog-section catalog-view"
+                id="layout"
+                data-catalog-view="layout"
+              >
                 <Container
                   ><p class="eyebrow">03 / Layout Primitives</p><h2
                     class="type-h2"
                   >
                     Boundaries establish hierarchy.
-                  </h2><p class="catalog-note">
+                  </h2><div class="layer-intro">
+                    <p>
+                      <strong>Responsibility</strong> Reusable measure, rhythm, grouping,
+                      and landmarks.
+                    </p><p>
+                      <strong>Ownership</strong>
+                      <code>src/shared/ui/layout/</code>
+                    </p><p>
+                      <strong>May depend on</strong> shared primitives.
+                    </p><p>
+                      <strong>Current examples</strong> Container, Section.
+                    </p><p>
+                      <strong>Creation signal</strong> Create a boundary when structure,
+                      not domain meaning, is the responsibility.
+                    </p>
+                  </div><p class="catalog-note">
                     Owner: <code>src/shared/ui/layout</code>. Container owns
                     measure; Section owns a labelled boundary and vertical
                     rhythm.
@@ -428,13 +735,32 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                 </Container>
               </section>
 
-              <section class="catalog-section" id="shared-compositions">
+              <section
+                class="catalog-section catalog-view"
+                id="shared-compositions"
+                data-catalog-view="shared-compositions"
+              >
                 <Container
                   ><p class="eyebrow">04 / Shared Compositions</p><h2
                     class="type-h2"
                   >
                     Reusable relationships with no domain meaning.
-                  </h2><p class="catalog-note">
+                  </h2><div class="layer-intro">
+                    <p>
+                      <strong>Responsibility</strong> Stable generic assemblies of
+                      shared UI.
+                    </p><p>
+                      <strong>Ownership</strong>
+                      <code>src/shared/ui/compositions/</code>
+                    </p><p>
+                      <strong>May depend on</strong> shared primitives and layout.
+                    </p><p>
+                      <strong>Current examples</strong> InfoCard, RouteCard.
+                    </p><p>
+                      <strong>Creation signal</strong> Extract a generic role with
+                      a stable contract and no domain meaning.
+                    </p>
+                  </div><p class="catalog-note">
                     04 / Compositions: only <code>InfoCard</code> and <code
                       >RouteCard</code
                     > belong to
@@ -471,13 +797,31 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                 >
               </section>
 
-              <section class="catalog-section" id="patterns">
+              <section
+                class="catalog-section catalog-view"
+                id="patterns"
+                data-catalog-view="patterns"
+              >
                 <Container
                   ><p class="eyebrow">05 / Shared Patterns</p><h2
                     class="type-h2"
                   >
                     Production patterns preserve the consuming document outline.
-                  </h2><p class="catalog-note">
+                  </h2><div class="layer-intro">
+                    <p>
+                      <strong>Responsibility</strong> Larger reusable editorial or
+                      structural arrangements.
+                    </p><p>
+                      <strong>Ownership</strong>
+                      <code>src/shared/ui/patterns/</code>
+                    </p><p><strong>May depend on</strong> shared UI.</p><p>
+                      <strong>Current examples</strong> SectionHeader, PrimaryHero,
+                      CTASection.
+                    </p><p>
+                      <strong>Creation signal</strong> Create a pattern for a stable
+                      cross-domain arrangement.
+                    </p>
+                  </div><p class="catalog-note">
                     05 / Patterns: shared patterns own page-level rhythm and
                     slots; they do not own domain or workflow meaning.
                   </p><div class="catalog-stack">
@@ -527,11 +871,29 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                 >
               </section>
 
-              <section class="catalog-section" id="shell">
+              <section
+                class="catalog-section catalog-view"
+                id="shell"
+                data-catalog-view="shell"
+              >
                 <Container
                   ><p class="eyebrow">06 / Shell</p><h2 class="type-h2">
                     Shared site frame and locale context.
-                  </h2><div class="catalog-stack">
+                  </h2><div class="layer-intro">
+                    <p>
+                      <strong>Responsibility</strong> Site-wide frame, navigation,
+                      and context.
+                    </p><p>
+                      <strong>Ownership</strong>
+                      <code>src/shared/ui/shell/</code>
+                    </p><p>
+                      <strong>May depend on</strong> shared UI and route infrastructure.
+                    </p><p>
+                      <strong>Must not depend on</strong> entities or modules.
+                    </p><p>
+                      <strong>Current examples</strong> Header, Footer, LocaleIndicator.
+                    </p>
+                  </div><div class="catalog-stack">
                     <UiSpecimen
                       id="header"
                       name="Header"
@@ -560,11 +922,31 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                 >
               </section>
 
-              <section class="catalog-section" id="domain">
+              <section
+                class="catalog-section catalog-view"
+                id="domain"
+                data-catalog-view="domain"
+              >
                 <Container
                   ><p class="eyebrow">07 / Domain UI</p><h2 class="type-h2">
                     Entity-owned meaning built on shared UI.
-                  </h2><p class="catalog-note">
+                  </h2><div class="layer-intro">
+                    <p>
+                      <strong>Responsibility</strong> Presentation of a reusable domain
+                      entity.
+                    </p><p>
+                      <strong>Ownership</strong>
+                      <code>src/entities/&lt;entity&gt;/ui/</code>
+                    </p><p><strong>May depend on</strong> shared.</p><p>
+                      <strong>Must not depend on</strong> modules or pages.
+                    </p><p>
+                      <strong>Current examples</strong> ServiceCard, ProjectCard,
+                      ProductCard.
+                    </p><p>
+                      <strong>Creation signal</strong> Create Domain UI when entity
+                      presentation crosses module boundaries.
+                    </p>
+                  </div><p class="catalog-note">
                     The curated relationships below reflect the imports in each
                     production entity component.
                   </p><div class="catalog-stack">
@@ -621,11 +1003,33 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                 >
               </section>
 
-              <section class="catalog-section" id="modules">
+              <section
+                class="catalog-section catalog-view"
+                id="modules"
+                data-catalog-view="modules"
+              >
                 <Container
                   ><p class="eyebrow">08 / Module UI</p><h2 class="type-h2">
                     Workflow-specific interfaces composed from approved layers.
-                  </h2><div class="catalog-stack">
+                  </h2><div class="layer-intro">
+                    <p>
+                      <strong>Responsibility</strong> UI tied to one workflow, module,
+                      page area, or commercial/editorial context.
+                    </p><p>
+                      <strong>Ownership</strong>
+                      <code>src/modules/&lt;module&gt;/</code>
+                    </p><p>
+                      <strong>May depend on</strong> entities and shared.
+                    </p><p>
+                      <strong>Must not depend on</strong> sibling modules.
+                    </p><p>
+                      <strong>Current examples</strong> OfferCard, ArticleCard, ContactForm,
+                      HomeHeroVisual.
+                    </p><p>
+                      <strong>Creation signal</strong> Keep UI here when it only makes
+                      sense in one module context.
+                    </p>
+                  </div><div class="catalog-stack">
                     <UiSpecimen
                       id="article-card"
                       name="ArticleCard"
@@ -699,14 +1103,27 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
                 >
               </section>
 
-              <section class="catalog-section" id="contexts">
+              <section
+                class="catalog-section catalog-view"
+                id="contexts"
+                data-catalog-view="contexts"
+              >
                 <Container
                   ><p class="eyebrow">09 / Verification Contexts</p><h2
                     class="type-h2"
                   >
                     Review the real system across state, input, and viewport
                     contexts.
-                  </h2><div class="verification-grid">
+                  </h2><div class="layer-intro">
+                    <p>
+                      <strong>Responsibility</strong> Manual inspection contexts for
+                      behavior, accessibility, responsive layout, theme, tone, and
+                      editorial rendering.
+                    </p><p><strong>Ownership</strong> ui-catalog only.</p><p>
+                      <strong>Current examples</strong> Responsive behavior, Keyboard
+                      and focus, Reduced motion, Theme and tone.
+                    </p>
+                  </div><div class="verification-grid">
                     <div
                       class="verification-context"
                       id="verification-theme-tone"
@@ -754,196 +1171,325 @@ const action = { label: 'Inspect pattern', href: '#shared-compositions' };
             </div>
           </div>
         </div>
+      </div>
 
-        <style>
+      <style>
+        .catalog-shell {
+          display: grid;
+          grid-template-columns: minmax(17.5rem, 18.75rem) minmax(0, 1fr);
+          min-height: 100vh;
+        }
+        .catalog-shell[data-catalog-collapsed] {
+          grid-template-columns: 4rem minmax(0, 1fr);
+        }
+        .catalog-content,
+        .catalog-main,
+        .catalog-section {
+          min-width: 0;
+        }
+        .catalog-view[hidden] {
+          display: none;
+        }
+        .catalog-hero,
+        .catalog-section {
+          color: var(--text-primary);
+          background: var(--surface-page);
+        }
+        .catalog-hero {
+          padding-block: 1.5rem 0;
+        }
+        .catalog-hero h1 {
+          max-width: 18ch;
+          margin-block: 0.75rem 1rem;
+          font-size: clamp(2rem, 4vw, 3.5rem);
+        }
+        .catalog-intro,
+        .catalog-introduction,
+        .catalog-note {
+          max-width: 72ch;
+          color: var(--text-secondary);
+          line-height: 1.6;
+        }
+        .catalog-introduction {
+          display: grid;
+          gap: 0.5rem;
+          margin-top: 2rem;
+          padding: 1.25rem;
+          border-block: 1px solid var(--border-subtle);
+          background: var(--surface-raised);
+        }
+        .catalog-introduction p {
+          margin: 0;
+        }
+        .catalog-introduction h2 {
+          margin: 0;
+        }
+        .catalog-introduction code,
+        .catalog-note code {
+          color: var(--text-primary);
+          font-family: var(--font-mono);
+        }
+        .catalog-document-view {
+          padding-block: 2rem 5rem;
+        }
+        .catalog-document-view h1 {
+          max-width: 18ch;
+          margin-block: 0.75rem 1rem;
+        }
+        .handbook-grid,
+        .building-ui-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 1rem;
+          margin-top: 2.5rem;
+        }
+        .handbook-block {
+          display: grid;
+          align-content: start;
+          gap: 1rem;
+          min-width: 0;
+          padding: 1.5rem;
+          border: 1px solid var(--border-subtle);
+          background: var(--surface-raised);
+        }
+        .handbook-block--wide {
+          grid-column: 1 / -1;
+        }
+        .handbook-block h2,
+        .handbook-block p {
+          margin: 0;
+        }
+        .handbook-block p,
+        .handbook-block li,
+        .handbook-list dd {
+          color: var(--text-secondary);
+          line-height: 1.6;
+        }
+        .handbook-list,
+        .handbook-steps,
+        .handbook-list--bullets,
+        .checklist-grid ul {
+          margin: 0;
+          padding: 0;
+        }
+        .handbook-list {
+          display: grid;
+          grid-template-columns: auto 1fr;
+          gap: 0.5rem 1rem;
+        }
+        .handbook-list dt {
+          color: var(--accent-text);
+          font-family: var(--font-mono);
+          font-size: var(--type-label-size);
+          font-weight: 600;
+        }
+        .handbook-list dd {
+          margin: 0;
+        }
+        .handbook-list--bullets,
+        .handbook-steps {
+          display: grid;
+          gap: 0.75rem;
+          padding-left: 1.25rem;
+        }
+        .handbook-steps li::marker {
+          color: var(--accent-text);
+          font-family: var(--font-mono);
+        }
+        .handbook-block pre {
+          margin: 0;
+          padding: 1rem;
+          overflow-x: auto;
+          background: var(--surface-strong);
+          color: var(--text-on-strong);
+          font-family: var(--font-mono);
+          line-height: 1.5;
+        }
+        .taxonomy-list,
+        .checklist-grid {
+          display: grid;
+          gap: 0.75rem;
+        }
+        .taxonomy-list p {
+          padding-top: 0.75rem;
+          border-top: 1px solid var(--border-subtle);
+        }
+        .taxonomy-list strong,
+        .checklist-grid strong {
+          color: var(--text-primary);
+          font-family: var(--font-mono);
+          font-size: var(--type-label-size);
+        }
+        .checklist-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .checklist-grid ul {
+          display: grid;
+          gap: 0.35rem;
+          margin-top: 0.5rem;
+          padding-left: 1.25rem;
+        }
+        .catalog-section {
+          scroll-margin-top: 1rem;
+          padding-block: clamp(4rem, 8vw, 8rem);
+          border-bottom: 1px solid var(--border-subtle);
+        }
+        .catalog-section > .layout-container > h2 {
+          max-width: 16ch;
+          margin-block: 1rem 1.5rem;
+        }
+        .layer-intro {
+          display: grid;
+          gap: 0.5rem;
+          margin-block: 1.5rem;
+          padding: 1rem;
+          border-block: 1px solid var(--border-subtle);
+          background: var(--surface-raised);
+        }
+        .layer-intro p {
+          margin: 0;
+          color: var(--text-secondary);
+          line-height: 1.5;
+        }
+        .layer-intro strong {
+          color: var(--text-primary);
+          font-family: var(--font-mono);
+          font-size: var(--type-label-size);
+        }
+        .catalog-grid,
+        .catalog-stack {
+          display: grid;
+          gap: 1rem;
+          margin-top: 3rem;
+        }
+        .catalog-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .catalog-stack {
+          grid-template-columns: 1fr;
+        }
+        .specimen,
+        .typography-specimen,
+        .verification-context {
+          display: grid;
+          gap: 1rem;
+          min-width: 0;
+          padding: 1.5rem;
+          border: 1px solid var(--border-subtle);
+          background: var(--surface-raised);
+        }
+        .typography-specimen {
+          grid-column: 1 / -1;
+        }
+        .typography-roles,
+        .verification-grid {
+          display: grid;
+          gap: 1rem;
+        }
+        .type-role {
+          display: grid;
+          gap: 0.75rem;
+          padding-block: 1.25rem;
+          border-block-end: 1px solid var(--border-subtle);
+        }
+        .type-role > span,
+        .anatomy-label {
+          color: var(--accent-text);
+          font-family: var(--font-mono);
+          font-size: var(--type-label-size);
+          text-transform: uppercase;
+        }
+        .type-role > p,
+        .verification-context h3,
+        .verification-context p {
+          margin: 0;
+        }
+        .swatches,
+        .surface-row {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.5rem;
+        }
+        .swatch,
+        .surface {
+          display: grid;
+          min-height: 5rem;
+          align-content: end;
+          padding: 0.75rem;
+          font-family: var(--font-mono);
+          font-size: 0.75rem;
+        }
+        .swatch--paper,
+        .surface--paper {
+          background: var(--surface-paper);
+        }
+        .swatch--lavender,
+        .surface--lavender {
+          background: var(--surface-lavender-light);
+        }
+        .swatch--ink,
+        .surface--ink {
+          color: var(--text-on-strong);
+          background: var(--surface-strong);
+        }
+        .swatch--accent {
+          color: var(--text-on-accent);
+          background: var(--accent-line);
+        }
+        .row {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 1rem;
+        }
+        .content-card-grid {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 1rem;
+        }
+        .equal-height-grid {
+          align-items: stretch;
+        }
+        .card-anatomy {
+          width: min(100%, 24rem);
+        }
+        .card-anatomy .card-content p {
+          margin: 0;
+          color: var(--text-secondary);
+        }
+        .verification-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          margin-top: 3rem;
+        }
+        .verification-context p {
+          color: var(--text-secondary);
+          line-height: 1.55;
+        }
+        @media (max-width: 63.999rem) {
           .catalog-shell {
-            display: grid;
-            grid-template-columns: minmax(17.5rem, 18.75rem) minmax(0, 1fr);
-            min-height: 100vh;
-          }
-          .catalog-shell[data-catalog-collapsed] {
-            grid-template-columns: 4rem minmax(0, 1fr);
-          }
-          .catalog-content,
-          .catalog-main,
-          .catalog-section {
-            min-width: 0;
-          }
-          .catalog-hero,
-          .catalog-section {
-            color: var(--text-primary);
-            background: var(--surface-page);
-          }
-          .catalog-hero {
-            padding-block: 1.5rem 0;
-          }
-          .catalog-hero h1 {
-            max-width: 18ch;
-            margin-block: 0.75rem 1rem;
-            font-size: clamp(2rem, 4vw, 3.5rem);
-          }
-          .catalog-intro,
-          .catalog-introduction,
-          .catalog-note {
-            max-width: 72ch;
-            color: var(--text-secondary);
-            line-height: 1.6;
-          }
-          .catalog-introduction {
-            display: grid;
-            gap: 0.5rem;
-            margin-top: 2rem;
-            padding: 1.25rem;
-            border-block: 1px solid var(--border-subtle);
-            background: var(--surface-raised);
-          }
-          .catalog-introduction p {
-            margin: 0;
-          }
-          .catalog-introduction h2 {
-            margin: 0;
-          }
-          .catalog-introduction code,
-          .catalog-note code {
-            color: var(--text-primary);
-            font-family: var(--font-mono);
-          }
-          .catalog-section {
-            scroll-margin-top: 1rem;
-            padding-block: clamp(4rem, 8vw, 8rem);
-            border-bottom: 1px solid var(--border-subtle);
-          }
-          .catalog-section > .layout-container > h2 {
-            max-width: 16ch;
-            margin-block: 1rem 1.5rem;
+            display: block;
           }
           .catalog-grid,
-          .catalog-stack {
-            display: grid;
-            gap: 1rem;
-            margin-top: 3rem;
-          }
-          .catalog-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-          }
-          .catalog-stack {
+          .content-card-grid,
+          .verification-grid,
+          .handbook-grid,
+          .building-ui-grid {
             grid-template-columns: 1fr;
           }
-          .specimen,
-          .typography-specimen,
-          .verification-context {
-            display: grid;
-            gap: 1rem;
-            min-width: 0;
-            padding: 1.5rem;
-            border: 1px solid var(--border-subtle);
-            background: var(--surface-raised);
+          .handbook-block--wide {
+            grid-column: auto;
           }
-          .typography-specimen {
-            grid-column: 1 / -1;
+          .checklist-grid {
+            grid-template-columns: 1fr;
           }
-          .typography-roles,
-          .verification-grid {
-            display: grid;
-            gap: 1rem;
-          }
-          .type-role {
-            display: grid;
-            gap: 0.75rem;
-            padding-block: 1.25rem;
-            border-block-end: 1px solid var(--border-subtle);
-          }
-          .type-role > span,
-          .anatomy-label {
-            color: var(--accent-text);
-            font-family: var(--font-mono);
-            font-size: var(--type-label-size);
-            text-transform: uppercase;
-          }
-          .type-role > p,
-          .verification-context h3,
-          .verification-context p {
-            margin: 0;
-          }
+        }
+        @media (max-width: 47.999rem) {
           .swatches,
           .surface-row {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 0.5rem;
+            grid-template-columns: 1fr;
           }
-          .swatch,
-          .surface {
-            display: grid;
-            min-height: 5rem;
-            align-content: end;
-            padding: 0.75rem;
-            font-family: var(--font-mono);
-            font-size: 0.75rem;
-          }
-          .swatch--paper,
-          .surface--paper {
-            background: var(--surface-paper);
-          }
-          .swatch--lavender,
-          .surface--lavender {
-            background: var(--surface-lavender-light);
-          }
-          .swatch--ink,
-          .surface--ink {
-            color: var(--text-on-strong);
-            background: var(--surface-strong);
-          }
-          .swatch--accent {
-            color: var(--text-on-accent);
-            background: var(--accent-line);
-          }
-          .row {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 1rem;
-          }
-          .content-card-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1rem;
-          }
-          .equal-height-grid {
-            align-items: stretch;
-          }
-          .card-anatomy {
-            width: min(100%, 24rem);
-          }
-          .card-anatomy .card-content p {
-            margin: 0;
-            color: var(--text-secondary);
-          }
-          .verification-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            margin-top: 3rem;
-          }
-          .verification-context p {
-            color: var(--text-secondary);
-            line-height: 1.55;
-          }
-          @media (max-width: 63.999rem) {
-            .catalog-shell {
-              display: block;
-            }
-            .catalog-grid,
-            .content-card-grid,
-            .verification-grid {
-              grid-template-columns: 1fr;
-            }
-          }
-          @media (max-width: 47.999rem) {
-            .swatches,
-            .surface-row {
-              grid-template-columns: 1fr;
-            }
-          }
-        </style>
-      </div>
+        }
+      </style>
     </main>
   </body>
 </html>
