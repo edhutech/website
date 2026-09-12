@@ -447,6 +447,8 @@ UI layers do not override this direction. Shared primitives, layout, composition
 
 Keep a new UI piece local first. Promote it only when actual reuse, a stable cross-domain accessibility/behavior contract, or a clear maintenance reduction proves the boundary. Before promotion, remove domain vocabulary and verify that the resulting API remains smaller and clearer than two local implementations. Do not extract markup only because it looks similar, and do not create folders, barrels, registries, or future variants before a consumer requires them.
 
+`src/modules/ui-catalog/` is an internal development/reference module, not a production UI dependency. It has a narrow read-only exception to compose representative production UI from shared, entity, and multiple product-module layers for documentation and review. The catalog must not be imported by production modules, entities, or shared code; it must not import route pages; and it must not introduce cross-module production behavior. This exception applies only to the catalog's reference composition and does not weaken sibling-module restrictions elsewhere.
+
 ### 9.5 Audited current inventory and target ownership
 
 This inventory is the implementation baseline for the UI and Card System Works. “Target owner” defines the intended architecture, not an instruction to migrate it in this Work.

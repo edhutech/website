@@ -47,6 +47,15 @@ describe('UI catalog navigation', () => {
     expect(isCatalogView('product-card')).toBe(false);
   });
 
+  it('recognizes every canonical destination category', () => {
+    expect(isCatalogDestination('overview')).toBe(true);
+    expect(isCatalogDestination('building-ui')).toBe(true);
+    expect(isCatalogDestination('button')).toBe(true);
+    expect(isCatalogDestination('product-card')).toBe(true);
+    expect(isCatalogDestination('card-anatomy')).toBe(true);
+    expect(isCatalogDestination('equal-height')).toBe(true);
+  });
+
   it('contains unique navigation IDs', () => {
     const groupIds = catalogNavigation.map((section) => section.id);
     const viewIds = catalogViewIds;

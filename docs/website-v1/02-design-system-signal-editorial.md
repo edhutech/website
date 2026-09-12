@@ -581,7 +581,8 @@ The catalog's information architecture mirrors the canonical component taxonomy:
 └── Verification contexts
     ├── Responsive behavior
     ├── Keyboard and focus
-    └── Reduced motion
+    ├── Reduced motion
+    └── Theme and tone
 ```
 
 Every documented real component shows only the information needed to understand and review its production contract:

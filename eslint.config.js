@@ -47,7 +47,23 @@ export default [
   {
     files: ['src/modules/ui-catalog/**/*.{js,mjs,cjs,ts,tsx,astro}'],
     rules: {
-      'no-restricted-imports': 'off',
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['@pages/*'],
+              message: 'ui-catalog must not import route pages.',
+            },
+            {
+              regex:
+                '^@modules/(?!about/ui/IndexedItem\\.astro$|blog/ui/ArticleCard\\.astro$|blog/ui/ArticleHeader\\.astro$|contact/ContactForm\\.astro$|home/HomeHeroVisual\\.astro$|services/OfferCard\\.astro$|ui-catalog(?:/|$))',
+              message:
+                'ui-catalog may import only approved representative module UI.',
+            },
+          ],
+        },
+      ],
     },
   },
 ];

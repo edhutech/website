@@ -193,11 +193,7 @@ export const getCatalogViewId = (id: string): string => {
 };
 
 export const isCatalogDestination = (id: string): boolean =>
-  catalogDocumentationViews.some((view) => view.id === id) ||
-  catalogNavigation.some(
-    (section) =>
-      section.viewId === id || section.items.some((item) => item.id === id),
-  );
+  Object.hasOwn(catalogDestinationViewMap, id);
 
 export const catalogDestinationViewMap = Object.fromEntries([
   ...catalogDocumentationViews.map((view) => [view.id, view.id]),
