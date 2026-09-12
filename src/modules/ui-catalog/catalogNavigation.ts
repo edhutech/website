@@ -11,6 +11,13 @@ export interface CatalogNavigationSection {
   items: CatalogNavigationItem[];
 }
 
+export interface CatalogDestination {
+  id: string;
+  label: string;
+  viewId: string;
+  navigation: boolean;
+}
+
 export const catalogDocumentationViews = [
   { id: 'overview', label: 'UI System' },
   { id: 'building-ui', label: 'Building UI' },
@@ -21,13 +28,10 @@ export const catalogNavigation: CatalogNavigationSection[] = [
     id: 'overview-group',
     label: 'OVERVIEW',
     viewId: 'overview',
-    items: [
-      { id: 'overview', label: 'UI System', viewId: 'overview' },
-      { id: 'building-ui', label: 'Building UI', viewId: 'building-ui' },
-    ],
+    items: [{ id: 'building-ui', label: 'Building UI', viewId: 'building-ui' }],
   },
   {
-    id: 'foundations',
+    id: 'foundations-group',
     label: '01 FOUNDATIONS',
     viewId: 'foundations',
     items: [
@@ -43,7 +47,7 @@ export const catalogNavigation: CatalogNavigationSection[] = [
     ],
   },
   {
-    id: 'primitives',
+    id: 'primitives-group',
     label: '02 UI PRIMITIVES',
     viewId: 'primitives',
     items: [
@@ -69,7 +73,7 @@ export const catalogNavigation: CatalogNavigationSection[] = [
     ],
   },
   {
-    id: 'layout',
+    id: 'layout-group',
     label: '03 LAYOUT PRIMITIVES',
     viewId: 'layout',
     items: [
@@ -78,7 +82,7 @@ export const catalogNavigation: CatalogNavigationSection[] = [
     ],
   },
   {
-    id: 'shared-compositions',
+    id: 'shared-compositions-group',
     label: '04 SHARED COMPOSITIONS',
     viewId: 'shared-compositions',
     items: [
@@ -87,7 +91,7 @@ export const catalogNavigation: CatalogNavigationSection[] = [
     ],
   },
   {
-    id: 'patterns',
+    id: 'patterns-group',
     label: '05 SHARED PATTERNS',
     viewId: 'patterns',
     items: [
@@ -97,7 +101,7 @@ export const catalogNavigation: CatalogNavigationSection[] = [
     ],
   },
   {
-    id: 'shell',
+    id: 'shell-group',
     label: '06 SHELL',
     viewId: 'shell',
     items: [
@@ -107,7 +111,7 @@ export const catalogNavigation: CatalogNavigationSection[] = [
     ],
   },
   {
-    id: 'domain',
+    id: 'domain-group',
     label: '07 DOMAIN UI',
     viewId: 'domain',
     items: [
@@ -117,7 +121,7 @@ export const catalogNavigation: CatalogNavigationSection[] = [
     ],
   },
   {
-    id: 'modules',
+    id: 'modules-group',
     label: '08 MODULE UI',
     viewId: 'modules',
     items: [
@@ -130,7 +134,7 @@ export const catalogNavigation: CatalogNavigationSection[] = [
     ],
   },
   {
-    id: 'contexts',
+    id: 'contexts-group',
     label: '09 VERIFICATION CONTEXTS',
     viewId: 'contexts',
     items: [
@@ -143,6 +147,21 @@ export const catalogNavigation: CatalogNavigationSection[] = [
         viewId: 'contexts',
       },
     ],
+  },
+];
+
+export const catalogNonNavigationDestinations: CatalogDestination[] = [
+  {
+    id: 'card-anatomy',
+    label: 'Card System anatomy',
+    viewId: 'primitives',
+    navigation: false,
+  },
+  {
+    id: 'equal-height',
+    label: 'Card equal-height verification',
+    viewId: 'primitives',
+    navigation: false,
   },
 ];
 
@@ -161,6 +180,10 @@ export const getCatalogViewId = (id: string): string => {
     (view) => view.id === id,
   );
   if (documentationView) return documentationView.id;
+  const nonNavigationDestination = catalogNonNavigationDestinations.find(
+    (destination) => destination.id === id,
+  );
+  if (nonNavigationDestination) return nonNavigationDestination.viewId;
   for (const section of catalogNavigation) {
     if (section.viewId === id) return section.viewId;
     const item = section.items.find((entry) => entry.id === id);
@@ -182,4 +205,8 @@ export const catalogDestinationViewMap = Object.fromEntries([
     [section.viewId, section.viewId],
     ...section.items.map((item) => [item.id, item.viewId]),
   ]),
-]);
+  ...catalogNonNavigationDestinations.map((destination) => [
+    destination.id,
+    destination.viewId,
+  ]),
+]) as Record<string, string>;

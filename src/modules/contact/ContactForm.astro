@@ -3,13 +3,21 @@ import Button from '@shared/ui/primitives/Button.astro';
 import { contactNeeds } from './validation';
 
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+interface Props {
+  submissionEnabled?: boolean;
+}
+
+const { submissionEnabled = true } = Astro.props as Props;
 ---
 
 <form
   class="contact-form"
   data-contact-form
   data-submit-contract="json-turnstile"
-  data-turnstile-site-key={turnstileSiteKey || undefined}
+  data-submission-enabled={submissionEnabled ? undefined : 'false'}
+  data-turnstile-site-key={submissionEnabled
+    ? turnstileSiteKey || undefined
+    : undefined}
   novalidate
 >
   <div class="contact-form__fields">
@@ -133,6 +141,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
       'button[type="submit"]',
     );
     const siteKey = form.dataset.turnstileSiteKey;
+    const submissionEnabled = form.dataset.submissionEnabled !== 'false';
     const turnstileContainer = form.querySelector<HTMLElement>(
       '[data-turnstile-container]',
     );
@@ -188,6 +197,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
     };
 
     const loadTurnstile = () => {
+      if (!submissionEnabled) return;
       if (!siteKey || !turnstileContainer) return;
       const render = () => {
         if (!window.turnstile) return;
@@ -230,6 +240,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
+      if (!submissionEnabled) return;
       if (submit?.disabled) return;
       clearErrors();
       setStatus('', '');

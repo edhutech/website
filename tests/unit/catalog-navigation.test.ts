@@ -1,6 +1,9 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   catalogNavigation,
+  catalogNonNavigationDestinations,
+  catalogDestinationViewMap,
   catalogViewIds,
   getCatalogViewId,
   isCatalogDestination,
@@ -34,6 +37,7 @@ describe('UI catalog navigation', () => {
     expect(getCatalogViewId('offer-card')).toBe('modules');
     expect(getCatalogViewId('domain')).toBe('domain');
     expect(getCatalogViewId('building-ui')).toBe('building-ui');
+    expect(getCatalogViewId('card-anatomy')).toBe('primitives');
   });
 
   it('falls back safely for unknown hashes', () => {
@@ -44,10 +48,34 @@ describe('UI catalog navigation', () => {
   });
 
   it('contains unique navigation IDs', () => {
-    const ids = catalogNavigation.flatMap((section) => [
-      section.id,
-      ...section.items.map((item) => item.id),
-    ]);
-    expect(new Set(ids).size).toBe(ids.length);
+    const groupIds = catalogNavigation.map((section) => section.id);
+    const viewIds = catalogViewIds;
+    const destinationIds = [
+      ...catalogNavigation.flatMap((section) =>
+        section.items.map((item) => item.id),
+      ),
+      ...catalogNonNavigationDestinations.map((destination) => destination.id),
+    ];
+    expect(new Set(groupIds).size).toBe(groupIds.length);
+    expect(new Set(viewIds).size).toBe(viewIds.length);
+    expect(new Set(destinationIds).size).toBe(destinationIds.length);
+    expect(catalogDestinationViewMap['card-anatomy']).toBe('primitives');
+  });
+
+  it('classifies every static internal catalog hash', () => {
+    const catalog = readFileSync(
+      new URL(
+        '../../src/modules/ui-catalog/UiCatalogPage.astro',
+        import.meta.url,
+      ),
+      'utf8',
+    );
+    const hashes = [...catalog.matchAll(/href="#([^" ]+)"/g)].map(
+      (match) => match[1],
+    );
+
+    expect(hashes.every((hash) => hash in catalogDestinationViewMap)).toBe(
+      true,
+    );
   });
 });

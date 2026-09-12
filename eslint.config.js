@@ -44,4 +44,10 @@ export default [
       ],
     },
   },
+  {
+    files: ['src/modules/ui-catalog/**/*.{js,mjs,cjs,ts,tsx,astro}'],
+    rules: {
+      'no-restricted-imports': 'off',
+    },
+  },
 ];

@@ -386,7 +386,8 @@ The UI system is classified by responsibility, not by its current directory or b
 | UI primitives | Small, business-agnostic controls or visual building blocks with a stable semantic contract. | `src/shared/ui/primitives/` |
 | Layout primitives | Reusable structural boundaries that own dimensions, rhythm, or landmarks, not page meaning. | `src/shared/ui/layout/` |
 | Shared compositions | Stable, business-agnostic assemblies of primitives and layout that communicate a recurring UI role. | `src/shared/ui/compositions/` |
-| Shared patterns | Cross-domain, higher-level arrangements with stable behavior or editorial structure. | `src/shared/ui/patterns/` or `src/shared/ui/shell/` |
+| Shared patterns | Cross-domain, higher-level arrangements with stable behavior or editorial structure. | `src/shared/ui/patterns/` |
+| Shell | Site-wide frame, navigation, locale/theme context, and global shell behavior. | `src/shared/ui/shell/` |
 | Domain UI | A presentation of one real entity and its domain semantics. | `src/entities/<entity>/ui/` |
 | Module UI | A page-area or interaction tied to one module's content, workflow, or commercial meaning. | `src/modules/<module>/ui/` or the module root while small |
 | Route pages | Route entry, locale resolution, route metadata, and high-level route handoff. | `src/pages/` |
@@ -412,11 +413,11 @@ Primitives expose only stable semantic variants and states, such as visual empha
 
 Layout primitives define width, spacing, grouping, and landmarks without deciding the content's domain semantics. `Container` owns horizontal measure. `Section` owns a section boundary, vertical rhythm, and an explicit optional label relationship. Neither should be a general polymorphic escape hatch or prescribe a heading level.
 
-#### Compositions and patterns
+#### Compositions, patterns, and shell
 
 A composition combines primitives/layout into a stable visual role without entity-specific data. A pattern is a larger cross-domain arrangement with a stable editorial, shell, or interaction responsibility. Card structure is a proven shared concern: `Card`, `CardContent`, `CardFooter`, and `CardMedia` provide the production anatomy, while `InfoCard` and `RouteCard` remain shared semantic compositions with distinct information and navigation roles. `ContentCard` and `MediaCard` are retired. Card parents own row relationships; Card owns row fill and internal growth, and `CardFooter` provides bottom action alignment where applicable. `PrimaryHero`, `CTASection`, and `SectionHeader` are patterns; each must make optional visual slots and heading semantics explicit rather than render empty structural regions or fixed heading levels.
 
-`Header`, `Footer`, and language/theme controls are site-shell patterns. They may depend on shared route/configuration infrastructure but never on modules or entity UI. `LanguageSwitcher` must be named for its real contract: a display-only locale indicator is not a switcher.
+`Header`, `Footer`, and locale/theme context controls belong to Shell. They may depend on shared route/configuration infrastructure but never on modules or entity UI. `LocaleIndicator` is display-only; it is not a language switcher.
 
 #### Domain and module UI
 
@@ -460,14 +461,14 @@ This inventory is the implementation baseline for the UI and Card System Works. 
 | `InfoCard`, `RouteCard` | Shared compositions | Candidate shared content-card family; retain distinct roles only when their final contracts differ semantically. |
 | `SectionHeader`, `PrimaryHero`, `CTASection` | Shared patterns | Shared patterns; replace fixed headings, surface/tone coupling, and empty hero-grid behavior with explicit contracts. |
 | `ArticleHeader` | Editorial pattern | Blog module now; promote only if a real cross-domain editorial-header use emerges. |
-| `Header`, `Footer`, `LanguageSwitcher` | Site-shell pattern | Shared shell. Preserve shell ownership; replace misleading display-only language-switcher contract if it remains noninteractive. |
+| `Header`, `Footer`, `LocaleIndicator` | Shell | Shared shell. Preserve shell ownership and describe the display-only locale contract accurately. |
 | `ServiceCard` | Domain UI | Service entity UI; Home's service-specific production use proves a presentation boundary without requiring a broader service data model. |
 | `ArticleCard` | Module UI | Blog module UI until a real article entity is introduced; it is not generic shared UI. |
 | `ProjectCard` | Domain UI | Project entity UI. |
 | `ProductCard` | Domain UI | Product entity UI; preserve only a locale-safe, outline-safe contract. |
 | `OfferCard`, `ContactForm`, `HomeHeroVisual`, `IndexedItem` | Module UI | Services, contact, home, and about respectively; no demonstrated shared boundary. |
 | `HomePage`, `AboutPage`, `ProductsPage`, `ProductDetailPage`, `ServicesPage`, `ServiceDetailPage`, `ProjectsPage`, `ProjectDetailPage`, `BlogIndexPage`, `BlogArticlePage`, `ContactPage` | Module page compositions | Their modules; they are not `src/pages` route entries. Detail-page resemblance alone is insufficient for a shared abstraction. |
-| `pages/ui.astro` | Route page | `pages`; it imports representative real components but must become an architecture-led reference, not a flat component showcase. |
+| `pages/ui.astro` | Route page | `pages`; it delegates to the `ui-catalog` module, which owns the architecture-led reference and production previews. |
 | `BaseLayout`, `404`, localized English inline pages | Shell/page consumers | Layouts/pages. English inline pages are an implementation drift to resolve in localization work, not a reason to weaken the shared layout contract. |
 | `ThemeToggle` | Required shared primitive, currently absent | Shared primitive when implemented. Its absence is implementation drift from the approved Header and theme contracts; this audit does not add it. |
 
@@ -575,7 +576,7 @@ Locale equivalents live in a central typed semantic route registry.
 It drives:
 
 - navigation;
-- LanguageSwitcher;
+- locale navigation controls;
 - canonical;
 - hreflang;
 - breadcrumbs;
@@ -946,7 +947,7 @@ Playwright critical flows include:
 
 - ES navigation.
 - EN navigation.
-- LanguageSwitcher.
+- locale navigation behavior.
 - Light first visit.
 - Dark persistence.
 - mobile navigation.

@@ -311,7 +311,7 @@ Turn Signal Editorial into real reusable tokens/components before page-scale imp
 - Section;
 - Header;
 - Footer;
-- LanguageSwitcher;
+- LocaleIndicator (display-only locale context);
 - compact icon-based ThemeToggle with accessible state;
 - CTA pattern;
 - service/project cards;
@@ -353,7 +353,7 @@ Implement cross-cutting capabilities used by every route.
 - global Header/Footer.
 - base ES/EN routing.
 - typed semantic route registry.
-- LanguageSwitcher.
+- LocaleIndicator displays the current locale context.
 - theme persistence and early bootstrap.
 - SEO helpers/layout.
 - canonical.
@@ -764,7 +764,7 @@ The Blog index itself exists in both locales.
 ## Exit gate
 
 - all required site routes have correct English counterparts;
-- LanguageSwitcher is semantic;
+- LocaleIndicator is semantic and display-only;
 - no runtime machine translation;
 - reciprocal hreflang where counterpart exists;
 - Contact works from `/en/contact`;
@@ -792,7 +792,7 @@ Run the integrated final quality gate before production-like staging approval.
 - ES navigation.
 - EN navigation.
 - Blog navigation/index/article.
-- LanguageSwitcher.
+- LocaleIndicator.
 - Light default.
 - Dark persistence.
 - mobile navigation.
@@ -1079,7 +1079,7 @@ Blocking conditions are objective product/quality/security/design issues. Score 
 - V1 routes work;
 - ES works;
 - EN works;
-- LanguageSwitcher works;
+- LocaleIndicator displays the current locale;
 - Light default works;
 - Dark persists;
 - mobile navigation works;

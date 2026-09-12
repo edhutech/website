@@ -1,7 +1,11 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { catalogNavigation } from '../../src/modules/ui-catalog/catalogNavigation';
+import {
+  catalogNavigation,
+  catalogNonNavigationDestinations,
+  catalogViewIds,
+} from '../../src/modules/ui-catalog/catalogNavigation';
 
 const sourceRoot = join(import.meta.dirname, '../../src');
 
@@ -144,7 +148,10 @@ describe('production component contracts', () => {
       join(sourceRoot, 'modules/contact/ContactForm.astro'),
       'utf8',
     );
-    const catalog = readFileSync(join(sourceRoot, 'pages/ui.astro'), 'utf8');
+    const catalog = readFileSync(
+      join(sourceRoot, 'modules/ui-catalog/UiCatalogPage.astro'),
+      'utf8',
+    );
 
     expect(contactForm).toContain(
       "import Button from '@shared/ui/primitives/Button.astro'",
@@ -157,7 +164,10 @@ describe('production component contracts', () => {
   });
 
   it('keeps the catalog organized by architecture and ownership', () => {
-    const catalog = readFileSync(join(sourceRoot, 'pages/ui.astro'), 'utf8');
+    const catalog = readFileSync(
+      join(sourceRoot, 'modules/ui-catalog/UiCatalogPage.astro'),
+      'utf8',
+    );
     const serviceCard = readFileSync(
       join(sourceRoot, 'entities/service/ui/ServiceCard.astro'),
       'utf8',
@@ -175,15 +185,49 @@ describe('production component contracts', () => {
     expect(card).toContain('data-orientation={orientation}');
   });
 
+  it('keeps the /ui route thin and catalog-owned', () => {
+    const route = readFileSync(join(sourceRoot, 'pages/ui.astro'), 'utf8');
+    const catalog = readFileSync(
+      join(sourceRoot, 'modules/ui-catalog/UiCatalogPage.astro'),
+      'utf8',
+    );
+
+    expect(route).toContain(
+      "import UiCatalogPage from '@modules/ui-catalog/UiCatalogPage.astro'",
+    );
+    expect(route).toContain('noindex, nofollow');
+    expect(route).not.toContain('@entities/');
+    expect(catalog).toContain('<ContactForm submissionEnabled={false} />');
+  });
+
+  it('keeps ContactForm submission enabled by default and suppressible generically', () => {
+    const form = readFileSync(
+      join(sourceRoot, 'modules/contact/ContactForm.astro'),
+      'utf8',
+    );
+
+    expect(form).toContain('submissionEnabled = true');
+    expect(form).toContain("form.dataset.submissionEnabled !== 'false'");
+    expect(form).toContain('if (!submissionEnabled) return;');
+    expect(form).not.toContain('catalog');
+    expect(form).not.toContain('ui-catalog');
+  });
+
   it('keeps navigation destinations represented in the catalog markup', () => {
-    const catalog = readFileSync(join(sourceRoot, 'pages/ui.astro'), 'utf8');
+    const catalog = readFileSync(
+      join(sourceRoot, 'modules/ui-catalog/UiCatalogPage.astro'),
+      'utf8',
+    );
     const renderedIds = new Set(
       [...catalog.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]),
     );
-    const destinations = catalogNavigation.flatMap((section) => [
-      section.viewId,
-      ...section.items.map((item) => item.id),
-    ]);
+    const destinations = [
+      ...catalogViewIds,
+      ...catalogNavigation.flatMap((section) =>
+        section.items.map((item) => item.id),
+      ),
+      ...catalogNonNavigationDestinations.map((destination) => destination.id),
+    ];
 
     expect(destinations.every((id) => renderedIds.has(id))).toBe(true);
   });
@@ -279,7 +323,10 @@ describe('production component contracts', () => {
       join(sourceRoot, 'styles/global.css'),
       'utf8',
     );
-    const catalog = readFileSync(join(sourceRoot, 'pages/ui.astro'), 'utf8');
+    const catalog = readFileSync(
+      join(sourceRoot, 'modules/ui-catalog/UiCatalogPage.astro'),
+      'utf8',
+    );
     const projectsPage = readFileSync(
       join(sourceRoot, 'modules/projects/ProjectsPage.astro'),
       'utf8',
@@ -400,7 +447,7 @@ describe('production component contracts', () => {
 
   it('keeps production color ownership behind semantic tokens', () => {
     const productionFiles = astroFiles(sourceRoot).filter(
-      (file) => !file.endsWith('/ui.astro'),
+      (file) => !file.endsWith('/ui.astro') && !file.includes('/ui-catalog/'),
     );
     const rawDeclaration =
       /(?:color|background(?:-color)?|border(?:-[a-z-]+)?|outline|box-shadow|fill|stroke)\s*:[^;{}]*(?:#[0-9a-f]{3,8}\b|\b(?:rgb|rgba|hsl|hsla)\s*\()/i;

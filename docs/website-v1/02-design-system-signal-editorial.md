@@ -271,7 +271,7 @@ Signal Editorial must support, at minimum:
 - ProjectCard.
 - ArticleCard.
 - ThemeToggle.
-- LanguageSwitcher.
+- LocaleIndicator (display-only locale context).
 
 Interactive components must define:
 
